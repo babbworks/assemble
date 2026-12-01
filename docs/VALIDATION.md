@@ -9,3 +9,5 @@ The import review additionally examined private source URLs, tracker links, mach
 Selection and transformations are described in IMPORT-POLICY.md. Original source digests and transformed-file digests differ intentionally. Historical test receipts, schema examples, generated counts and implementation assertions are retained as dated source accounts; no source service test suite or deployment was run by this task.
 
 The local source collection does not certify remote freshness, other-machine completeness, semantic validity of redacted runtime examples, external URL availability or exhaustive disclosure safety. The repository is initially private and has no newly asserted license. Review publication audience and rights before making it public.
+
+Initial publication: `babbworks/assemble` was created as a private repository and `main` was pushed successfully at `76e461d`. GitHub readback confirmed private visibility and the main default branch. Subsequent bookkeeping changes record completion without changing source imports.
