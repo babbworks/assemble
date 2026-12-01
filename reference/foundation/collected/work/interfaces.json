@@ -1,0 +1,27 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "work",
+  "resource": "interfaces",
+  "data": {
+    "items": [
+      {
+        "key": "work--coordinates-through--issues",
+        "from": "work",
+        "to": "issues",
+        "relation": "coordinates-through",
+        "contract": "External Linear provider; no new automated connector declared",
+        "authority_boundary": "Issue priority remains a human/provider decision.",
+        "status": "source-described; not requalified here"
+      },
+      {
+        "key": "work--coordinates-through--repos",
+        "from": "work",
+        "to": "repos",
+        "relation": "coordinates-through",
+        "contract": "External GitHub provider; no new automated connector declared",
+        "authority_boundary": "A code merge does not approve facts, Join or publication.",
+        "status": "source-described; not requalified here"
+      }
+    ]
+  }
+}

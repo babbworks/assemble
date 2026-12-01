@@ -1,0 +1,87 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "make.review",
+  "resource": "terms",
+  "data": {
+    "items": [
+      {
+        "key": "digest",
+        "name": "Digest",
+        "definition": "A typed grouping of returned candidate material for native intake and review.",
+        "status": "working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "make.review",
+        "source_references": [
+          "assembly/pipeline.py",
+          "services/join/review_app.py"
+        ]
+      },
+      {
+        "key": "record-review",
+        "name": "Record review",
+        "definition": "A granular decision about a candidate record that preserves evidence and attribution.",
+        "status": "working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "make.review",
+        "source_references": [
+          "assembly/pipeline.py",
+          "services/join/review_app.py"
+        ]
+      },
+      {
+        "key": "digest-review",
+        "name": "Digest review",
+        "definition": "A native decision about a returned package, separate from the approval of individual facts and exact Join writes.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "make.review",
+        "source_references": [
+          "assembly/pipeline.py",
+          "services/join/review_app.py"
+        ]
+      },
+      {
+        "key": "candidate-record",
+        "name": "Candidate record",
+        "definition": "Proposed information retaining source evidence and uncertainty until the relevant granular review.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "make.review",
+        "source_references": [
+          "assembly/pipeline.py",
+          "services/join/review_app.py"
+        ]
+      },
+      {
+        "key": "identity-review",
+        "name": "Identity review",
+        "definition": "A decision relating candidate mentions or keys to native canonical identities, independent of scanner suggestions.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "make.review",
+        "source_references": [
+          "assembly/pipeline.py",
+          "services/join/review_app.py"
+        ]
+      },
+      {
+        "key": "review-workspace",
+        "name": "Review workspace",
+        "definition": "An isolated staging area for candidate inputs, evidence and granular decisions before exact integration proposal.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "make.review",
+        "source_references": [
+          "assembly/pipeline.py",
+          "services/join/review_app.py"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "make.review",
+  "resource": "component",
+  "data": {
+    "key": "make.review",
+    "title": "Digest and record review",
+    "kind": "microservice",
+    "parent": "make",
+    "children": [],
+    "purpose": "Review digest arrivals and individual candidate records before exact Join decisions.",
+    "implementation_state": "observed-source",
+    "spec_owner": "make",
+    "native_identity_policy": "Catalogue key only; native ABC and MAKE identities are preserved.",
+    "informational_dependencies": [
+      "make.news-researcher"
+    ],
+    "independent_installation": false,
+    "provider": "make",
+    "placement": "owning source repository",
+    "source_references": [
+      "assembly/pipeline.py",
+      "services/join/review_app.py"
+    ],
+    "architecture": {
+      "scope": "general",
+      "responsibility": "Native review of returned packages and granular candidate material.",
+      "operating_model": "Receipt verifies the frozen input and sealed result before registering a digest. Digest acceptance, rework or rejection applies to the returned package. Record, field-evidence, identity and editorial decisions retain separate scopes and evidence.",
+      "authority_and_failure_boundaries": "Accepted digest status permits a propose-only request and does not approve every record. Exact Join review binds the resulting proposal bytes; changed inputs or baseline require renewed decisions.",
+      "evolution_and_limits": "Review interfaces may present related decisions together while keeping their native targets and meanings separate. Failed or limited results retain honest diagnostic and coverage states.",
+      "status": "working architectural account; implementation qualifications remain separate"
+    }
+  }
+}

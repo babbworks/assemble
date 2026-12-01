@@ -1,0 +1,21 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "records",
+  "resource": "terms",
+  "data": {
+    "items": [
+      {
+        "key": "records",
+        "name": "Records",
+        "definition": "Substantive sector, company, product, process, place, geography, news, source and evidence information across native owners. Records is distinct from the Operator Index.",
+        "status": "owner-adopted-vocabulary",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "records",
+        "source_references": [
+          "decision:owner-records-explore"
+        ]
+      }
+    ]
+  }
+}

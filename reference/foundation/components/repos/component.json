@@ -1,0 +1,33 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "repos",
+  "resource": "component",
+  "data": {
+    "key": "repos",
+    "title": "Repos",
+    "kind": "top-level-service",
+    "parent": "assemble",
+    "children": [],
+    "purpose": "Host and review source repositories; GitHub is the current external provider.",
+    "implementation_state": "catalogued-boundary",
+    "spec_owner": "assemble-specs",
+    "native_identity_policy": "Catalogue key only; native ABC and MAKE identities are preserved.",
+    "informational_dependencies": [
+      "work"
+    ],
+    "independent_installation": false,
+    "provider": "GitHub",
+    "placement": "interim named component folder; migrate alongside the owning implementation when identified",
+    "source_references": [
+      "decision:owner-top-level-repos"
+    ],
+    "architecture": {
+      "scope": "general",
+      "responsibility": "The top-level responsibility for source versioning and review.",
+      "operating_model": "Maintain repositories, commits, branches, code PRs, releases and implementation evidence. Keep primary source, development worktrees and installed artifacts identifiable and distinct.",
+      "authority_and_failure_boundaries": "A source merge does not approve a candidate fact, native Join or publication. Preserve runtime data and credential boundaries of each repository.",
+      "evolution_and_limits": "Hosting provider and private/public repository choices are organization bindings. The specification product does not create or publish repositories automatically.",
+      "status": "working architectural account; implementation qualifications remain separate"
+    }
+  }
+}

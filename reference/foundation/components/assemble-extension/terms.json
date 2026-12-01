@@ -1,0 +1,69 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "assemble-extension",
+  "resource": "terms",
+  "data": {
+    "items": [
+      {
+        "key": "assemble-extension",
+        "name": "Assemble Extension",
+        "definition": "A versioned domain/capability addition declaring all affected lifecycle, interface, view, storage and reconstruction touchpoints.",
+        "status": "proposed-v1-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "assemble-extension",
+        "source_references": [
+          "owner:extension-direction-2026-11-09"
+        ]
+      },
+      {
+        "key": "extension-touchpoint",
+        "name": "Extension touchpoint",
+        "definition": "A named place where an extension inherits, extends or explicitly does not apply to the base system.",
+        "status": "proposed-v1-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "assemble-extension",
+        "source_references": [
+          "owner:extension-direction-2026-11-09"
+        ]
+      },
+      {
+        "key": "consumer-capability",
+        "name": "Consumer capability",
+        "definition": "An explicit declaration of supported artifact types, contract versions, actions and presentation behavior.",
+        "status": "proposed-v1-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "assemble-extension",
+        "source_references": [
+          "owner:extension-direction-2026-11-09"
+        ]
+      },
+      {
+        "key": "extension-preflight",
+        "name": "Extension preflight",
+        "definition": "Validation of required registrations, producer/consumer compatibility, dependencies and input readiness before consequential execution.",
+        "status": "proposed-v1-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "assemble-extension",
+        "source_references": [
+          "owner:extension-direction-2026-11-09"
+        ]
+      },
+      {
+        "key": "extension-qualification",
+        "name": "Extension qualification",
+        "definition": "Bounded evidence that the declared extension works across its affected native and product interfaces.",
+        "status": "proposed-v1-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "assemble-extension",
+        "source_references": [
+          "owner:extension-direction-2026-11-09"
+        ]
+      }
+    ]
+  }
+}

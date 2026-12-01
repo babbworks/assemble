@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Assemble organization profile v1",
+  "type": "object",
+  "required": [
+    "contract",
+    "key",
+    "base",
+    "changes",
+    "commentary"
+  ],
+  "properties": {
+    "contract": {
+      "const": "assemble-specs/organization-profile/v1"
+    },
+    "base": {
+      "type": "object",
+      "required": [
+        "version",
+        "sha256"
+      ]
+    },
+    "changes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "key",
+          "op",
+          "path",
+          "value",
+          "rationale",
+          "basis",
+          "implementation_state",
+          "change_type"
+        ],
+        "properties": {
+          "op": {
+            "enum": [
+              "add",
+              "replace"
+            ]
+          },
+          "path": {
+            "type": "string",
+            "pattern": "^/"
+          },
+          "change_type": {
+            "enum": [
+              "binding",
+              "use_case",
+              "extension",
+              "deviation"
+            ]
+          }
+        }
+      }
+    },
+    "commentary": {
+      "type": "array"
+    }
+  }
+}

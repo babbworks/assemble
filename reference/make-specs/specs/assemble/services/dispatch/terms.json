@@ -1,0 +1,113 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "make.dispatch",
+  "resource": "terms",
+  "data": {
+    "items": [
+      {
+        "key": "dispatch",
+        "name": "Dispatch",
+        "definition": "A frozen assignment describing identity, scope and required return contract.",
+        "status": "working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "make.dispatch",
+        "source_references": [
+          "assembly/pipeline.py",
+          "assembly/execution.py"
+        ]
+      },
+      {
+        "key": "typed-return",
+        "name": "Typed return",
+        "definition": "A worker result validated against its declared schema and Dispatch references; validity does not approve its facts.",
+        "status": "working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "make.dispatch",
+        "source_references": [
+          "assembly/pipeline.py",
+          "assembly/execution.py"
+        ]
+      },
+      {
+        "key": "work-recipe",
+        "name": "Work recipe",
+        "definition": "Versioned authored preparation/development instructions binding intentions to bounded tasks, supports, outputs and resources.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "make.dispatch",
+        "source_references": [
+          "assembly/pipeline.py",
+          "assembly/execution.py"
+        ]
+      },
+      {
+        "key": "work-package",
+        "name": "Work package",
+        "definition": "The frozen task/context/output requirements assigned for execution under a named domain contract.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "make.dispatch",
+        "source_references": [
+          "assembly/pipeline.py",
+          "assembly/execution.py"
+        ]
+      },
+      {
+        "key": "execution-occurrence",
+        "name": "Execution occurrence",
+        "definition": "A compatible scope/period/part/attempt binding used to identify and replay prepared work.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "make.dispatch",
+        "source_references": [
+          "assembly/pipeline.py",
+          "assembly/execution.py"
+        ]
+      },
+      {
+        "key": "attempt",
+        "name": "Attempt",
+        "definition": "An explicit execution/preparation retry distinction; changed bound inputs require the owning protocol's attempt rules.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "make.dispatch",
+        "source_references": [
+          "assembly/pipeline.py",
+          "assembly/execution.py"
+        ]
+      },
+      {
+        "key": "routing-packet",
+        "name": "Routing packet",
+        "definition": "Artifacts binding a frozen assignment to an executor/machine and its permitted local execution paths.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "make.dispatch",
+        "source_references": [
+          "assembly/pipeline.py",
+          "assembly/execution.py"
+        ]
+      },
+      {
+        "key": "domain-output-contract",
+        "name": "Domain output contract",
+        "definition": "The schema, lineage, validation and review requirements for a particular domain's result artifacts.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "make.dispatch",
+        "source_references": [
+          "assembly/pipeline.py",
+          "assembly/execution.py"
+        ]
+      }
+    ]
+  }
+}

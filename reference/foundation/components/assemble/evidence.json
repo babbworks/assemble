@@ -1,0 +1,16 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "assemble",
+  "resource": "evidence",
+  "data": {
+    "reviewed_on": "2026-11-09",
+    "sources": [
+      "decision:owner-2026-11-09"
+    ],
+    "source_base_commit": null,
+    "basis": "declared",
+    "gaps": [],
+    "runtime_testing": "Not performed at owner request.",
+    "coverage": "Initial bounded inventory; does not claim every existing script, native schema or product is catalogued."
+  }
+}

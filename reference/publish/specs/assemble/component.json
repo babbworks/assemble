@@ -1,0 +1,34 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "publish",
+  "resource": "component",
+  "data": {
+    "key": "publish",
+    "title": "Publish",
+    "kind": "top-level-service",
+    "parent": "assemble",
+    "children": [],
+    "purpose": "Prepare and render reviewed Desk exports as website, PDF and email drafts.",
+    "implementation_state": "observed-source",
+    "spec_owner": "publish",
+    "native_identity_policy": "Catalogue key only; native ABC and MAKE identities are preserved.",
+    "informational_dependencies": [
+      "make.join"
+    ],
+    "independent_installation": true,
+    "provider": "publish",
+    "placement": "owning source repository",
+    "source_references": [
+      "README.md",
+      "products/desk/contract.py"
+    ],
+    "architecture": {
+      "scope": "general",
+      "responsibility": "Verified product composition and channel-specific draft rendering.",
+      "operating_model": "Read reviewed domain exports through explicit provider boundaries and verify their fingerprints/lineage. Preserve selected membership, safe public notes, quantities, dates, original flags and editorial states across web, reader, email and print/PDF views.",
+      "authority_and_failure_boundaries": "Do not write back to evidence/review stores or silently change statuses to satisfy a renderer. Rendering, sending, deployment, public release and correction registration are distinct effects.",
+      "evolution_and_limits": "Product branding, region assets, editorial voice, audience and issue numbering belong to the organization profile. Full distribution and correction automation remain separately qualified work.",
+      "status": "working architectural account; implementation qualifications remain separate"
+    }
+  }
+}

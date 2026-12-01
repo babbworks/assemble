@@ -1,0 +1,17 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "work",
+  "resource": "evidence",
+  "data": {
+    "reviewed_on": "2026-11-09",
+    "sources": [
+      "README.md",
+      "docs/agent-pickup.md"
+    ],
+    "source_base_commit": "565e14ad1e96f8d0c52288e6f6268b7b7ed565e1",
+    "basis": "observed-source",
+    "gaps": [],
+    "runtime_testing": "Not performed at owner request.",
+    "coverage": "Initial bounded inventory; does not claim every existing script, native schema or product is catalogued."
+  }
+}

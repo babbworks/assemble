@@ -1,0 +1,25 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "assemble-specs",
+  "resource": "component",
+  "data": {
+    "key": "assemble-specs",
+    "title": "Assemble Specs",
+    "kind": "specification-product",
+    "parent": "assemble",
+    "children": [
+      "assemble-extension"
+    ],
+    "purpose": "Maintain service-owned descriptions and aggregate them into a reproducible architecture, glossary and setup blueprint.",
+    "implementation_state": "declared",
+    "spec_owner": "assemble-specs",
+    "native_identity_policy": "Catalogue key only; native ABC and MAKE identities are preserved.",
+    "informational_dependencies": [],
+    "independent_installation": false,
+    "provider": "not-yet-audited",
+    "placement": "owning source repository",
+    "source_references": [
+      "README.md"
+    ]
+  }
+}

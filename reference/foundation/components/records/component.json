@@ -1,0 +1,33 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "records",
+  "resource": "component",
+  "data": {
+    "key": "records",
+    "title": "Records",
+    "kind": "information-capability",
+    "parent": "assemble",
+    "children": [],
+    "purpose": "Describe substantive company, sector, product, process, geographical, news and evidence records across native owners.",
+    "implementation_state": "catalogued-boundary",
+    "spec_owner": "assemble-specs",
+    "native_identity_policy": "Catalogue key only; native ABC and MAKE identities are preserved.",
+    "informational_dependencies": [
+      "service-data"
+    ],
+    "independent_installation": false,
+    "provider": "not-yet-audited",
+    "placement": "interim named component folder; migrate alongside the owning implementation when identified",
+    "source_references": [
+      "decision:owner-records-explore"
+    ],
+    "architecture": {
+      "scope": "general",
+      "responsibility": "Substantive information about entities, products, processes, places, news and their evidence.",
+      "operating_model": "Preserve distinct domain schemas, source provenance, date roles, uncertainty, matching decisions and review states. Link company/production identities without reminting them from descriptive keys.",
+      "authority_and_failure_boundaries": "Records is not synonymous with the private Operator Index. A filtered public view needs an explicit safe projection and its own editorial/visibility decisions.",
+      "evolution_and_limits": "Extending domains should add reviewed adapters and type definitions. It should not force spatial layers, business contracts and articles into one universal fact table.",
+      "status": "working architectural account; implementation qualifications remain separate"
+    }
+  }
+}

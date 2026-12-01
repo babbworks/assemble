@@ -1,0 +1,18 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "autos",
+  "resource": "interfaces",
+  "data": {
+    "items": [
+      {
+        "key": "autos--installs-code--mach",
+        "from": "autos",
+        "to": "mach",
+        "relation": "installs-code",
+        "contract": "Exact Git archive release plus deployment receipt",
+        "authority_boundary": "Installation does not activate runs, credentials or a second native writer.",
+        "status": "source-described; not requalified here"
+      }
+    ]
+  }
+}

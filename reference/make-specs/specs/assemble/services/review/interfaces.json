@@ -1,0 +1,18 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "make.review",
+  "resource": "interfaces",
+  "data": {
+    "items": [
+      {
+        "key": "make.review--authorizes--make.join",
+        "from": "make.review",
+        "to": "make.join",
+        "relation": "authorizes",
+        "contract": "join-service/v1; exact native Join authorization schema 1",
+        "authority_boundary": "Granular review and an exact authorization are required; source PR merge is insufficient.",
+        "status": "source-described; not requalified here"
+      }
+    ]
+  }
+}

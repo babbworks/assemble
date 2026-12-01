@@ -1,0 +1,29 @@
+{
+  "kind": "join",
+  "prefix": "JN",
+  "description": "Managed local pipeline control record; external data stays at its pointer.",
+  "fields": [
+    {
+      "name": "key",
+      "type": "text",
+      "required": true
+    },
+    {
+      "name": "digest",
+      "type": "link",
+      "required": true,
+      "target": "digest"
+    },
+    {
+      "name": "manifest",
+      "type": "text",
+      "required": false
+    },
+    {
+      "name": "sha256",
+      "type": "text",
+      "required": false
+    }
+  ],
+  "steps": []
+}

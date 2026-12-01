@@ -1,0 +1,141 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "assemble-specs",
+  "resource": "terms",
+  "data": {
+    "items": [
+      {
+        "key": "self-assembly",
+        "name": "Self-assembly",
+        "definition": "Reconstruct architecture and code setup from versioned specifications through reviewed provider tools.",
+        "status": "working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "assemble-specs",
+        "source_references": [
+          "README.md"
+        ]
+      },
+      {
+        "key": "specification-bundle",
+        "name": "Specification bundle",
+        "definition": "The same eight resources held by each component and collected upward into system bundles.",
+        "status": "working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "assemble-specs",
+        "source_references": [
+          "README.md"
+        ]
+      },
+      {
+        "key": "declaration",
+        "name": "Declaration",
+        "definition": "A stated design or desired contract, distinct from observed implementation.",
+        "status": "working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "assemble-specs",
+        "source_references": [
+          "README.md"
+        ]
+      },
+      {
+        "key": "observation",
+        "name": "Observation",
+        "definition": "A dated inspection of source, installation or command construction with provenance.",
+        "status": "working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "assemble-specs",
+        "source_references": [
+          "README.md"
+        ]
+      },
+      {
+        "key": "qualification",
+        "name": "Qualification",
+        "definition": "Recorded evidence that an explicit workflow or contract works in a stated environment.",
+        "status": "working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "assemble-specs",
+        "source_references": [
+          "README.md"
+        ]
+      },
+      {
+        "key": "reconstruction-plan",
+        "name": "Reconstruction plan",
+        "definition": "A read-only ordered setup description; it neither executes installation nor enables native authority.",
+        "status": "working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "assemble-specs",
+        "source_references": [
+          "README.md"
+        ]
+      },
+      {
+        "key": "general-specification",
+        "name": "General specification",
+        "definition": "The reusable Assemble architecture, including contracts, approvals, identities, lifecycle and extension rules.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "assemble-specs",
+        "source_references": [
+          "README.md"
+        ]
+      },
+      {
+        "key": "organization-profile",
+        "name": "Organization profile",
+        "definition": "A base-version-bound account of an organization's uses, products, provider choices, extensions and explicit deviations.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "assemble-specs",
+        "source_references": [
+          "README.md"
+        ]
+      },
+      {
+        "key": "effective-specification",
+        "name": "Effective specification",
+        "definition": "The generated result of applying a validated organization profile to its exact general baseline.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "assemble-specs",
+        "source_references": [
+          "README.md"
+        ]
+      },
+      {
+        "key": "specification-deviation",
+        "name": "Specification deviation",
+        "definition": "An explicit replacement of a base declaration, retaining the previous value, rationale and decision basis.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "assemble-specs",
+        "source_references": [
+          "README.md"
+        ]
+      },
+      {
+        "key": "specification-extension",
+        "name": "Specification extension",
+        "definition": "An explicit addition absent from the base, retaining its reason and implementation state.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "assemble-specs",
+        "source_references": [
+          "README.md"
+        ]
+      }
+    ]
+  }
+}

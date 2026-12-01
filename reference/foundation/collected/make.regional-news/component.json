@@ -1,0 +1,32 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "make.regional-news",
+  "resource": "component",
+  "data": {
+    "key": "make.regional-news",
+    "title": "Regional News",
+    "kind": "domain-adapter",
+    "parent": "make",
+    "children": [],
+    "purpose": "Apply the common factory to regional desks, news scans and reviewed edition exports.",
+    "implementation_state": "observed-source",
+    "spec_owner": "make",
+    "native_identity_policy": "Catalogue key only; native ABC and MAKE identities are preserved.",
+    "informational_dependencies": [],
+    "independent_installation": false,
+    "provider": "make",
+    "placement": "owning source repository",
+    "source_references": [
+      "domains/regional_news/operator.py",
+      "assembly/regional_route.py"
+    ],
+    "architecture": {
+      "scope": "general",
+      "responsibility": "A reusable regional news domain adapter and editorial preparation method.",
+      "operating_model": "Regional profiles, explicit time plans, original question treatments, developed inquiries, source-access evidence and accepted taxonomies specialize common preparation. Candidate sources, observations, field support, assessments and conflicts retain domain schemas.",
+      "authority_and_failure_boundaries": "Date roles, scope, identity matching, quantity meaning and source independence remain explicit. Candidate evidence and internal assessments are not silently promoted into public factual assertions.",
+      "evolution_and_limits": "Specific desks, geographic membership, issue numbering and product priorities belong to the organization profile. Domain implementation does not redefine MAKE as a news-only system.",
+      "status": "working architectural account; implementation qualifications remain separate"
+    }
+  }
+}

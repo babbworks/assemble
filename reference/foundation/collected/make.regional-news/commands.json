@@ -1,0 +1,24 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "make.regional-news",
+  "resource": "commands",
+  "data": {
+    "items": [
+      {
+        "invocation": [
+          "regional-news"
+        ],
+        "effect_class": "consult provider contract; inventory does not authorize execution",
+        "inventory_basis": "source-described command; see dated command observations for parser coverage"
+      },
+      {
+        "invocation": [
+          "assembly",
+          "route"
+        ],
+        "effect_class": "consult provider contract; inventory does not authorize execution",
+        "inventory_basis": "source-described command; see dated command observations for parser coverage"
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "publish",
+  "resource": "evidence",
+  "data": {
+    "reviewed_on": "2026-11-09",
+    "sources": [
+      "README.md",
+      "products/desk/contract.py"
+    ],
+    "source_base_commit": "e7fc352f825abc258c7e0e2940bb01dd368c73d9",
+    "basis": "observed-source",
+    "gaps": [],
+    "runtime_testing": "Not performed at owner request.",
+    "coverage": "Initial bounded inventory; does not claim every existing script, native schema or product is catalogued."
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "kind": "dispatch",
+  "prefix": "DP",
+  "description": "Managed local pipeline control record; external data stays at its pointer.",
+  "fields": [
+    {
+      "name": "key",
+      "type": "text",
+      "required": true
+    },
+    {
+      "name": "input_sha256",
+      "type": "text",
+      "required": true
+    },
+    {
+      "name": "manifest",
+      "type": "text",
+      "required": false
+    },
+    {
+      "name": "sha256",
+      "type": "text",
+      "required": false
+    },
+    {
+      "name": "digest",
+      "type": "link",
+      "required": false,
+      "target": "digest"
+    }
+  ],
+  "steps": []
+}

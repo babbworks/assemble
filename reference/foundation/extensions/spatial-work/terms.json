@@ -1,0 +1,69 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "spatial-work",
+  "resource": "terms",
+  "data": {
+    "items": [
+      {
+        "key": "spatial-work-package",
+        "name": "Spatial work package",
+        "definition": "A proposed frozen GIS assignment with source/software baselines, typed outputs, constraints and validation requirements.",
+        "status": "proposed-v1-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "spatial-work",
+        "source_references": [
+          "owner:extension-direction-2026-11-09"
+        ]
+      },
+      {
+        "key": "spatial-artifact-manifest",
+        "name": "Spatial artifact manifest",
+        "definition": "A proposed content/provenance inventory for dataset, layer, validation and preview outputs.",
+        "status": "proposed-v1-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "spatial-work",
+        "source_references": [
+          "owner:extension-direction-2026-11-09"
+        ]
+      },
+      {
+        "key": "spatial-validation-report",
+        "name": "Spatial validation report",
+        "definition": "A proposed attributable account of domain checks and their pass/fail/unknown/not-applicable results.",
+        "status": "proposed-v1-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "spatial-work",
+        "source_references": [
+          "owner:extension-direction-2026-11-09"
+        ]
+      },
+      {
+        "key": "spatial-change-proposal",
+        "name": "Spatial change proposal",
+        "definition": "A proposed exact, baseline-bound request to integrate reviewed spatial artifacts or deltas.",
+        "status": "proposed-v1-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "spatial-work",
+        "source_references": [
+          "owner:extension-direction-2026-11-09"
+        ]
+      },
+      {
+        "key": "software-change-reference",
+        "name": "Software change reference",
+        "definition": "A source revision or PR reference with checks and compatibility implications, retaining separate software review and deployment state.",
+        "status": "proposed-v1-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "spatial-work",
+        "source_references": [
+          "owner:extension-direction-2026-11-09"
+        ]
+      }
+    ]
+  }
+}

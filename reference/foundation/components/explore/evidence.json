@@ -1,0 +1,19 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "explore",
+  "resource": "evidence",
+  "data": {
+    "reviewed_on": "2026-11-09",
+    "sources": [
+      "decision:owner-records-explore"
+    ],
+    "source_base_commit": null,
+    "basis": "catalogued-boundary",
+    "gaps": [
+      "Existing application checkout and current Records view need a dedicated source audit before claiming an implemented Explore contract.",
+      "Provider-local bundle placement pending; this named folder is an interim specification home."
+    ],
+    "runtime_testing": "Not performed at owner request.",
+    "coverage": "Initial bounded inventory; does not claim every existing script, native schema or product is catalogued."
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "spatial-work",
+  "resource": "reconstruction",
+  "data": {
+    "mode": "describe-only",
+    "installation": {
+      "provider": null,
+      "recipe": null,
+      "execution": "No runtime installation"
+    },
+    "install_dependencies": [],
+    "native_writer": "No authority granted",
+    "qualification": {
+      "status": "design only"
+    }
+  }
+}

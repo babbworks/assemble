@@ -1,0 +1,21 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "issues",
+  "resource": "terms",
+  "data": {
+    "items": [
+      {
+        "key": "issues",
+        "name": "Issues",
+        "definition": "The top-level service for priorities and delivery tracking, currently provided by Linear.",
+        "status": "owner-adopted-vocabulary",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "issues",
+        "source_references": [
+          "decision:owner-top-level-issues"
+        ]
+      }
+    ]
+  }
+}

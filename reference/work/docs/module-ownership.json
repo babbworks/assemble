@@ -1,0 +1,811 @@
+{
+  "contract": "assemble-module-ownership/v1",
+  "issue": "LEGACY-388",
+  "modules": {
+    "assembly/locking.py": {
+      "owner": "make",
+      "role": "source"
+    },
+    "assembly/service.py": {
+      "owner": "make",
+      "role": "source"
+    },
+    "assembly/change.py": {
+      "owner": "make",
+      "role": "source"
+    },
+    "assembly/records.py": {
+      "owner": "make",
+      "role": "source"
+    },
+    "assembly/preparation.py": {
+      "owner": "make",
+      "role": "source"
+    },
+    "assembly/ids.py": {
+      "owner": "make",
+      "role": "source"
+    },
+    "assembly/preparation_library.py": {
+      "owner": "make",
+      "role": "source"
+    },
+    "assembly/create.py": {
+      "owner": "make",
+      "role": "source"
+    },
+    "assembly/period.py": {
+      "owner": "make",
+      "role": "source"
+    },
+    "assembly/handoff.py": {
+      "owner": "make",
+      "role": "source"
+    },
+    "assembly/__init__.py": {
+      "owner": "make",
+      "role": "source"
+    },
+    "assembly/pipeline.py": {
+      "owner": "make",
+      "role": "source"
+    },
+    "assembly/timeplan.py": {
+      "owner": "make",
+      "role": "source"
+    },
+    "assembly/handback.py": {
+      "owner": "make",
+      "role": "source"
+    },
+    "assembly/artifact_paths.py": {
+      "owner": "make",
+      "role": "source"
+    },
+    "assembly/frontmatter.py": {
+      "owner": "make",
+      "role": "source"
+    },
+    "assembly/cli.py": {
+      "owner": "make",
+      "role": "source"
+    },
+    "assembly/preparation_cli.py": {
+      "owner": "make",
+      "role": "source"
+    },
+    "assembly/execution.py": {
+      "owner": "make",
+      "role": "source"
+    },
+    "assembly/regional_route.py": {
+      "owner": "make",
+      "role": "source"
+    },
+    "assembly/bundle.py": {
+      "owner": "make",
+      "role": "source"
+    },
+    "assembly/lint.py": {
+      "owner": "make",
+      "role": "source"
+    },
+    "assembly/planning.py": {
+      "owner": "make",
+      "role": "source"
+    },
+    "assembly/kinds.py": {
+      "owner": "make",
+      "role": "source"
+    },
+    "assembly/actions.py": {
+      "owner": "make",
+      "role": "source"
+    },
+    "services/__init__.py": {
+      "owner": "make",
+      "role": "source"
+    },
+    "services/runtime.py": {
+      "owner": "make",
+      "role": "source"
+    },
+    "services/layout.py": {
+      "owner": "make",
+      "role": "source"
+    },
+    "services/artifacts.py": {
+      "owner": "make",
+      "role": "source"
+    },
+    "services/operations/research_outcomes.py": {
+      "owner": "operations",
+      "role": "source"
+    },
+    "services/operations/__init__.py": {
+      "owner": "operations",
+      "role": "source"
+    },
+    "services/operations/operations_bridge.py": {
+      "owner": "operations",
+      "role": "source"
+    },
+    "services/join/integration.py": {
+      "owner": "join",
+      "role": "source"
+    },
+    "services/join/__init__.py": {
+      "owner": "join",
+      "role": "source"
+    },
+    "services/join/warehouse_cli.py": {
+      "owner": "join",
+      "role": "source"
+    },
+    "services/join/stage_packets.py": {
+      "owner": "join",
+      "role": "source"
+    },
+    "services/join/news_core.py": {
+      "owner": "join",
+      "role": "source"
+    },
+    "services/join/cli.py": {
+      "owner": "join",
+      "role": "source"
+    },
+    "services/join/review_app.py": {
+      "owner": "join",
+      "role": "source"
+    },
+    "services/join/ingest.py": {
+      "owner": "join",
+      "role": "source"
+    },
+    "services/join/export.py": {
+      "owner": "join",
+      "role": "source"
+    },
+    "services/join/renumber_scan_ids.py": {
+      "owner": "join",
+      "role": "source"
+    },
+    "services/join/resolve_scan_csv_merge.py": {
+      "owner": "join",
+      "role": "source"
+    },
+    "services/news_researcher/harness.py": {
+      "owner": "news-researcher",
+      "role": "source"
+    },
+    "services/news_researcher/discovery_campaign_cli.py": {
+      "owner": "news-researcher",
+      "role": "source"
+    },
+    "services/news_researcher/__init__.py": {
+      "owner": "news-researcher",
+      "role": "source"
+    },
+    "services/news_researcher/returns.py": {
+      "owner": "news-researcher",
+      "role": "source"
+    },
+    "services/news_researcher/cli.py": {
+      "owner": "news-researcher",
+      "role": "source"
+    },
+    "services/news_researcher/log_runs.py": {
+      "owner": "news-researcher",
+      "role": "source"
+    },
+    "services/news_researcher/scanlib/runrecord.py": {
+      "owner": "news-researcher",
+      "role": "source"
+    },
+    "services/news_researcher/scanlib/archive.py": {
+      "owner": "news-researcher",
+      "role": "source"
+    },
+    "services/news_researcher/scanlib/adapters.py": {
+      "owner": "news-researcher",
+      "role": "source"
+    },
+    "services/news_researcher/scanlib/fetch.py": {
+      "owner": "news-researcher",
+      "role": "source"
+    },
+    "services/news_researcher/scanlib/__init__.py": {
+      "owner": "news-researcher",
+      "role": "source"
+    },
+    "services/news_researcher/scanlib/fragments.py": {
+      "owner": "news-researcher",
+      "role": "source"
+    },
+    "services/news_researcher/scanlib/schedule.py": {
+      "owner": "news-researcher",
+      "role": "source"
+    },
+    "services/news_researcher/scanlib/sheets.py": {
+      "owner": "news-researcher",
+      "role": "source"
+    },
+    "services/news_researcher/scanlib/windows.py": {
+      "owner": "news-researcher",
+      "role": "source"
+    },
+    "services/news_researcher/scanlib/controls.py": {
+      "owner": "news-researcher",
+      "role": "source"
+    },
+    "services/news_researcher/scanlib/slots.py": {
+      "owner": "news-researcher",
+      "role": "source"
+    },
+    "services/news_researcher/scanlib/runner.py": {
+      "owner": "news-researcher",
+      "role": "source"
+    },
+    "services/news_researcher/scanlib/parse.py": {
+      "owner": "news-researcher",
+      "role": "source"
+    },
+    "services/news_researcher/scanlib/gather.py": {
+      "owner": "news-researcher",
+      "role": "source"
+    },
+    "services/news_researcher/scanlib/health.py": {
+      "owner": "news-researcher",
+      "role": "source"
+    },
+    "services/news_researcher/scanlib/publish.py": {
+      "owner": "news-researcher",
+      "role": "source"
+    },
+    "services/news_researcher/scanlib/doctor.py": {
+      "owner": "news-researcher",
+      "role": "source"
+    },
+    "services/news_researcher/scanlib/shards.py": {
+      "owner": "news-researcher",
+      "role": "source"
+    },
+    "services/news_researcher/scanlib/routines.py": {
+      "owner": "news-researcher",
+      "role": "source"
+    },
+    "services/news_researcher/scanlib/merge.py": {
+      "owner": "news-researcher",
+      "role": "source"
+    },
+    "tests/test_cli.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "tests/test_pipeline_cli.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "tests/test_pipeline_inspection.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "tests/test_regional_route.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "tests/test_lint.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "tests/test_handback.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "tests/__init__.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "tests/test_conformance_mach.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "tests/test_planning_contract.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "tests/test_pipeline.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "tests/test_preparation_dispatch.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "tests/test_task_dependencies.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "tests/test_execution_contract.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "tests/test_reviewed_treatment.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "tests/test_artifact_paths.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "tests/test_service.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "tests/test_preparation_library.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "tests/test_create.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "tests/test_preparation.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "tests/test_bundle.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "tests/test_temporal_contract.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "tests/test_question_drafts.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "tests/test_ids_records.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "tests/test_actions.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "tests/test_handoff.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "tests/test_change.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "tests/test_kinds.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/__init__.py": {
+      "owner": "make",
+      "role": "source"
+    },
+    "domains/regional_news/desk_health.py": {
+      "owner": "regional-news",
+      "role": "source"
+    },
+    "domains/regional_news/identity.py": {
+      "owner": "regional-news",
+      "role": "source"
+    },
+    "domains/regional_news/ids.py": {
+      "owner": "regional-news",
+      "role": "source"
+    },
+    "domains/regional_news/inquiry_plan.py": {
+      "owner": "regional-news",
+      "role": "source"
+    },
+    "domains/regional_news/stories.py": {
+      "owner": "regional-news",
+      "role": "source"
+    },
+    "domains/regional_news/scan_prompt.py": {
+      "owner": "regional-news",
+      "role": "source"
+    },
+    "domains/regional_news/internal_assessment.py": {
+      "owner": "regional-news",
+      "role": "source"
+    },
+    "domains/regional_news/confirm_brief.py": {
+      "owner": "regional-news",
+      "role": "source"
+    },
+    "domains/regional_news/ops_sheets.py": {
+      "owner": "regional-news",
+      "role": "source"
+    },
+    "domains/regional_news/calendar_events.py": {
+      "owner": "regional-news",
+      "role": "source"
+    },
+    "domains/regional_news/packets.py": {
+      "owner": "regional-news",
+      "role": "source"
+    },
+    "domains/regional_news/__init__.py": {
+      "owner": "regional-news",
+      "role": "source"
+    },
+    "domains/regional_news/source_access.py": {
+      "owner": "regional-news",
+      "role": "source"
+    },
+    "domains/regional_news/windows.py": {
+      "owner": "regional-news",
+      "role": "source"
+    },
+    "domains/regional_news/dispatch_context.py": {
+      "owner": "regional-news",
+      "role": "source"
+    },
+    "domains/regional_news/temporal.py": {
+      "owner": "regional-news",
+      "role": "source"
+    },
+    "domains/regional_news/regional_evidence.py": {
+      "owner": "regional-news",
+      "role": "source"
+    },
+    "domains/regional_news/run_issues.py": {
+      "owner": "regional-news",
+      "role": "source"
+    },
+    "domains/regional_news/seed_endpoints.py": {
+      "owner": "regional-news",
+      "role": "source"
+    },
+    "domains/regional_news/dispatch_planning.py": {
+      "owner": "regional-news",
+      "role": "source"
+    },
+    "domains/regional_news/weeks.py": {
+      "owner": "regional-news",
+      "role": "source"
+    },
+    "domains/regional_news/contracts.py": {
+      "owner": "regional-news",
+      "role": "source"
+    },
+    "domains/regional_news/overnight.py": {
+      "owner": "regional-news",
+      "role": "source"
+    },
+    "domains/regional_news/operator.py": {
+      "owner": "regional-news",
+      "role": "source"
+    },
+    "domains/regional_news/lanes.py": {
+      "owner": "regional-news",
+      "role": "source"
+    },
+    "domains/regional_news/question_treatment.py": {
+      "owner": "regional-news",
+      "role": "source"
+    },
+    "domains/regional_news/packet_normalize.py": {
+      "owner": "regional-news",
+      "role": "source"
+    },
+    "domains/regional_news/scan_purpose.py": {
+      "owner": "regional-news",
+      "role": "source"
+    },
+    "domains/regional_news/scan_cycles.py": {
+      "owner": "regional-news",
+      "role": "source"
+    },
+    "domains/regional_news/discovery_campaign.py": {
+      "owner": "regional-news",
+      "role": "source"
+    },
+    "domains/regional_news/tests/test_packet_store.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/test_research_harness.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/test_routine_schedule.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/test_stage_packets.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/test_windows.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/test_scan_prompt.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/test_cli_clean_preview.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/test_internal_assessment.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/test_scan_cycles.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/test_dispatch_planning.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/test_dispatch_context.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/test_scan_publish.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/test_scan_sheets.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/test_typed_evidence_bridge.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/test_scan_doctor.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/test_scan_runrecord.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/test_regional_evidence.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/test_reviewed_publication_date.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/test_desk_health.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/test_scan_merge.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/test_harness_bridge.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/test_inquiry_plan.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/test_question_treatment.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/test_weeks.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/test_scan_health.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/test_scan_runner.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/test_packets.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/test_regional_publication.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/test_news.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/test_temporal.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/scan_helpers.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/test_scan_controls.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/test_wny_scope.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/test_temporal_bridge.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/test_scan_parse.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/test_scan_shards.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/test_scan_schedule.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/test_renumber_scan_ids.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/test_discovery_campaign_cli.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/test_calendar_events.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/test_confirm_brief.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/test_task_dependencies.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/test_na_cli.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/test_discovery_campaign.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/test_packet_contract.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/test_artifact_paths.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/test_dispatch_watchlist_queries.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/test_lanes.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/test_source_access.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/test_dispatch_context_integration.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/test_service_commands.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/test_dispatch_planning_validation.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/test_scan_gather.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/test_operations_bridge.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/test_ops_sheets.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/test_scan_purpose.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/test_seed_endpoints.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/test_identity.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/test_run_with_agent.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/test_cloud_scripts.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/test_prompt_week_examples.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/test_module_ownership.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/test_scan_adapters.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/test_harness_research_plan.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/tests/test_assembly_bridge.py": {
+      "owner": "validation",
+      "role": "test"
+    },
+    "domains/regional_news/geo/__init__.py": {
+      "owner": "regional-news",
+      "role": "source"
+    },
+    "domains/sector_research/__init__.py": {
+      "owner": "sector-research",
+      "role": "source"
+    },
+    "domains/sector_research/maintenance/electronics/validate_csvs.py": {
+      "owner": "sector-research",
+      "role": "source"
+    },
+    "domains/sector_research/maintenance/electronics/ems-ontario/check_step5.py": {
+      "owner": "sector-research",
+      "role": "source"
+    },
+    "domains/sector_research/maintenance/aerospace-defense/validate_csvs.py": {
+      "owner": "sector-research",
+      "role": "source"
+    },
+    "domains/sector_research/maintenance/aerospace-defense/components-western-ny/validate_slice.py": {
+      "owner": "sector-research",
+      "role": "source"
+    },
+    "domains/sector_research/maintenance/aerospace-defense/components-western-ny/build_research.py": {
+      "owner": "sector-research",
+      "role": "source"
+    },
+    "domains/sector_research/maintenance/aerospace-defense/components-western-ny/directory-pass-2026-09-30/validate.py": {
+      "owner": "sector-research",
+      "role": "source"
+    },
+    "domains/sector_research/maintenance/aerospace-defense/components-western-ny/deepening-2026-09-30/validate_deepening.py": {
+      "owner": "sector-research",
+      "role": "source"
+    }
+  },
+  "unassigned": 0
+}

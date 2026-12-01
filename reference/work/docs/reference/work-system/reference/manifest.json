@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "recorded": "2026-11-02",
+  "source": "Original six GitHub / Linear / private documentation role tables in this conversation",
+  "status": "frozen-reference-not-implementation",
+  "role_count": 66,
+  "role_groups": {
+    "product direction and architecture": 10,
+    "roadmap planning and delivery coordination": 12,
+    "engineering, quality and implementation evidence": 11,
+    "operations and the Assembly workflow itself": 11,
+    "public communication, contribution and releases": 8,
+    "synchronization, privacy and agent efficiency": 14
+  },
+  "files": {
+    "reference/three-surface-responsibility-matrix-v1.md": "33be9d1e7a174dd3f27eeb3f6cae2bf775cb7af784d679b9489ac0e97899325e",
+    "original-role-matrix.csv": "cf50ad16db90919e62a0f09d9e045426aa22fde8664d0228e8d67d9635c3b7e5"
+  },
+  "keys": "Descriptive reference anchors only; not canonical Assembly IDs",
+  "coverage": "Tracked separately in role-coverage.csv; initially unmapped"
+}

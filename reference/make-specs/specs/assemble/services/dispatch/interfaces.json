@@ -1,0 +1,18 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "make.dispatch",
+  "resource": "interfaces",
+  "data": {
+    "items": [
+      {
+        "key": "make.dispatch--assigns--make.news-researcher",
+        "from": "make.dispatch",
+        "to": "make.news-researcher",
+        "relation": "assigns",
+        "contract": "make-service/v1; frozen Dispatch schema 1",
+        "authority_boundary": "Frozen scope and native identifiers must survive worker transport.",
+        "status": "source-described; not requalified here"
+      }
+    ]
+  }
+}

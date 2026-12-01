@@ -1,0 +1,3 @@
+file,title,rows,description
+original-role-matrix.csv,Original three-surface role matrix,66,Frozen complete role rows from the original conversation; companion Markdown retains the original table wording.
+role-coverage.csv,Implementation coverage against original roles,66,"Editable future crosswalk; initially all roles are unmapped, without implementation or acceptance claims."

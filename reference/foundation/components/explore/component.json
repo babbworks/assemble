@@ -1,0 +1,34 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "explore",
+  "resource": "component",
+  "data": {
+    "key": "explore",
+    "title": "Explore",
+    "kind": "application",
+    "parent": "assemble",
+    "children": [],
+    "purpose": "Enable unified discovery and investigation across databases of relevant assets and entities, with distinct internal-company and public views.",
+    "implementation_state": "catalogued-boundary",
+    "spec_owner": "assemble-specs",
+    "native_identity_policy": "Catalogue key only; native ABC and MAKE identities are preserved.",
+    "informational_dependencies": [
+      "records"
+    ],
+    "independent_installation": false,
+    "provider": "not-yet-audited",
+    "placement": "interim named component folder; migrate alongside the owning implementation when identified",
+    "source_references": [
+      "decision:owner-records-explore",
+      "owner:explore-scope-2026-11-09"
+    ],
+    "architecture": {
+      "scope": "general",
+      "responsibility": "A unified investigative view across aggregated databases of assets and entities of concern to different parties.",
+      "operating_model": "Support discovery, filtering and relationships across declared native sources, including substantive Records and other relevant assets/entities. Provide distinct internal-company and public views while retaining source identities, provenance, qualifications and visibility rules.",
+      "authority_and_failure_boundaries": "Aggregating views does not consolidate native write authority or grant permission to disclose private records. Operator remains the work-oriented interface; Explore serves asset/entity discovery through supported read projections.",
+      "evolution_and_limits": "The comprehensive application and source/contract audit are pending. Earlier filtered Records views are predecessors, not proof of every planned interaction.",
+      "status": "working architectural account; implementation qualifications remain separate"
+    }
+  }
+}

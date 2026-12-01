@@ -1,0 +1,33 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "publish",
+  "resource": "layout",
+  "data": {
+    "items": [
+      {
+        "role": "specification-bundle",
+        "path": "specs/assemble",
+        "scope": "source",
+        "syncthing": false
+      },
+      {
+        "role": "configuration",
+        "path": "provider-specific external configuration; see provider references",
+        "scope": "external",
+        "syncthing": "explicit selected configuration only"
+      },
+      {
+        "role": "maintained-source",
+        "path": "{home}/github/example-organization/publish",
+        "scope": "source",
+        "syncthing": false
+      },
+      {
+        "role": "installed-code",
+        "path": "{home}/.local/opt/publish/current",
+        "scope": "installed",
+        "syncthing": false
+      }
+    ]
+  }
+}

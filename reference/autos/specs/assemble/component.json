@@ -1,0 +1,34 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "autos",
+  "resource": "component",
+  "data": {
+    "key": "autos",
+    "title": "Autos",
+    "kind": "top-level-service",
+    "parent": "assemble",
+    "children": [
+      "operator-index"
+    ],
+    "purpose": "Install exact reviewed code releases and orchestrate declared export and transfer operations.",
+    "implementation_state": "observed-source",
+    "spec_owner": "autos",
+    "native_identity_policy": "Catalogue key only; native ABC and MAKE identities are preserved.",
+    "informational_dependencies": [],
+    "independent_installation": true,
+    "provider": "autos",
+    "placement": "owning source repository",
+    "source_references": [
+      "README.md",
+      "docs/installed-tools.md"
+    ],
+    "architecture": {
+      "scope": "general",
+      "responsibility": "Reviewed installation, code deployment and selected transfer/export orchestration.",
+      "operating_model": "Installation data pins exact source commits and declared component relationships. Code deployment uses known recipes and argument vectors. Provenance receipts distinguish installed versions from checkout revisions; configuration and native state remain external.",
+      "authority_and_failure_boundaries": "Installation confers no fact, identity, Join, publication or multiple-writer authority. Unsafe paths, stale declarations, conflicting ownership and incompatible source inputs must be refused by the owning implementation.",
+      "evolution_and_limits": "Exports and assignment transfer use declared contracts. Reconstruction can reuse these capabilities while keeping source-only planning, real deployment and actual remote qualification distinct.",
+      "status": "working architectural account; implementation qualifications remain separate"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "records",
+  "resource": "interfaces",
+  "data": {
+    "items": [
+      {
+        "key": "records--supplies-information--explore",
+        "from": "records",
+        "to": "explore",
+        "relation": "supplies-information",
+        "contract": "Conceptual boundary; cross-record contract still to specify",
+        "authority_boundary": "Record types retain domain-specific schemas and native owners.",
+        "status": "conceptual"
+      }
+    ]
+  }
+}

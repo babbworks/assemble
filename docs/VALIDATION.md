@@ -1,0 +1,11 @@
+# Initial consolidation validation
+
+Date: 1 December 2026.
+
+The repository validator passed for 360 imported files from 13 source groups. It checked exported content hashes, committed-source revision format, complete reference-manifest coverage, JSON parsing, local Markdown links, active CSV register shape/counts/statuses and common credential/path/IP disclosure patterns.
+
+The import review additionally examined private source URLs, tracker links, machine/person/organization identifiers, UUIDs, profile examples and source exclusions. No common credential-token pattern was found. Known private identifiers were generalized before the initial Git history was created. Unresolved source-file references are explicitly preserved as non-link references rather than pretending the referenced code/configuration was imported.
+
+Selection and transformations are described in IMPORT-POLICY.md. Original source digests and transformed-file digests differ intentionally. Historical test receipts, schema examples, generated counts and implementation assertions are retained as dated source accounts; no source service test suite or deployment was run by this task.
+
+The local source collection does not certify remote freshness, other-machine completeness, semantic validity of redacted runtime examples, external URL availability or exhaustive disclosure safety. The repository is initially private and has no newly asserted license. Review publication audience and rights before making it public.

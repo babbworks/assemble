@@ -1,0 +1,32 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "make.preparation",
+  "resource": "component",
+  "data": {
+    "key": "make.preparation",
+    "title": "Preparation Bundles",
+    "kind": "microservice",
+    "parent": "make",
+    "children": [],
+    "purpose": "Turn intentions and reusable recipes into bounded preparation bundles.",
+    "implementation_state": "observed-source",
+    "spec_owner": "make",
+    "native_identity_policy": "Catalogue key only; native ABC and MAKE identities are preserved.",
+    "informational_dependencies": [],
+    "independent_installation": false,
+    "provider": "make",
+    "placement": "owning source repository",
+    "source_references": [
+      "assembly/preparation.py",
+      "assembly/preparation_cli.py"
+    ],
+    "architecture": {
+      "scope": "general",
+      "responsibility": "Mutable, attributable development of bounded work before freezing.",
+      "operating_model": "Bundle Requests preserve original text and actor. Compositions reuse question snapshots, reasons, framing, outcomes, supporting blocks and anchored commentary. Question review and bundle review are separate. Readiness is recomputed from current bindings.",
+      "authority_and_failure_boundaries": "Finalization previews exact composition/question/recipe/time/output/attempt inputs and refuses stale changes. Comments remain recorded even when unresolved or detached by composition edits.",
+      "evolution_and_limits": "Versioned libraries retrieve references, taxonomies, framing and rules through explicit compatible selections. Connected AI decomposition, arbitrary nested anchors and semantic resolution remain separate capabilities.",
+      "status": "working architectural account; implementation qualifications remain separate"
+    }
+  }
+}

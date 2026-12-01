@@ -1,0 +1,953 @@
+{
+  "issue": "LEGACY-388",
+  "from_repository": "example-organization/na-research",
+  "source_commit": "6804e55b07783055ba4d27eccb4575249f14784b",
+  "transfers": [
+    {
+      "from": "app.js",
+      "owner": "publish",
+      "to": "references/research-site/app.js",
+      "sha256": "ca812d43c3500f26c82293d4075c1a58f22dd6f137513a4652eeeafbf03f9b87"
+    },
+    {
+      "from": "data.json",
+      "owner": "publish",
+      "to": "references/research-site/data.json",
+      "sha256": "82972bf6e4bf3ce0c6a45bddd295629a84ba0a77dddab876a9905a8138d9da0d"
+    },
+    {
+      "from": "index.html",
+      "owner": "publish",
+      "to": "references/research-site/index.html",
+      "sha256": "b6577c476f87666b5c77b9c89f4bb3023c7e49ce4ecf31911b543a4f559d0b61"
+    },
+    {
+      "from": "research/news/tests/scan_helpers.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/scan_helpers.py",
+      "sha256": "de7d9a95fbe31027c22eefded2fa390fc58c427f5c17d1fe5371ee79d18e4788"
+    },
+    {
+      "from": "research/news/tests/test_artifact_paths.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_artifact_paths.py",
+      "sha256": "96a45f1ab24ec658b2479fe156e17874748827ecf8b3d09e0061ef0f34894c6f"
+    },
+    {
+      "from": "research/news/tests/test_assembly_bridge.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_assembly_bridge.py",
+      "sha256": "00add50557c93f853f1bac8ea9064b27b641bf420eab0b276773c08d566caaf2"
+    },
+    {
+      "from": "research/news/tests/test_calendar_events.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_calendar_events.py",
+      "sha256": "4bb4d928126e9332b25fecaa3c53d505ddb20954ac22c463f6ebf682e0b36e26"
+    },
+    {
+      "from": "research/news/tests/test_cli_clean_preview.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_cli_clean_preview.py",
+      "sha256": "2f3f9d882c1b46fa9ee2bd47ded00201253ef2ce5d1cd863e1e4ad737259e46c"
+    },
+    {
+      "from": "research/news/tests/test_cloud_scripts.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_cloud_scripts.py",
+      "sha256": "a95ee81062f7fe66ff4395717f11b39562d81eda715b00123fdb3a2ded21d628"
+    },
+    {
+      "from": "research/news/tests/test_confirm_brief.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_confirm_brief.py",
+      "sha256": "8d9975aa1d97feec70a1be0299c591391ae16fa09ef9f2e3a9aacd7cc37951c7"
+    },
+    {
+      "from": "research/news/tests/test_desk_health.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_desk_health.py",
+      "sha256": "1b6613fae8f6d74a2b44bec87204dbacf53d5322b72be01ae0897a60f17d27ba"
+    },
+    {
+      "from": "research/news/tests/test_discovery_campaign.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_discovery_campaign.py",
+      "sha256": "2e15b775604e9e7f078f2de8bb0ebb21f54152b20ce24a370c4a083e44aaa1d1"
+    },
+    {
+      "from": "research/news/tests/test_discovery_campaign_cli.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_discovery_campaign_cli.py",
+      "sha256": "2c406495655e7ba593275d5c19db3c3ee5f6f0c8b4d1391b09d2b0d50d8c2ce4"
+    },
+    {
+      "from": "research/news/tests/test_dispatch_context.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_dispatch_context.py",
+      "sha256": "761ba3cd88a351b78e269e9217b63b4540e6cd3ac217528a1cd26bc6beaa3879"
+    },
+    {
+      "from": "research/news/tests/test_dispatch_context_integration.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_dispatch_context_integration.py",
+      "sha256": "669a4644417f29384750a4a4689002e756cc67cbff8f2bae3878d418a72b0f50"
+    },
+    {
+      "from": "research/news/tests/test_dispatch_planning.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_dispatch_planning.py",
+      "sha256": "4976a865de0d74bc50d1aef20346ca6c76c4384a849f76ec6abb0a4a476ff6b8"
+    },
+    {
+      "from": "research/news/tests/test_dispatch_planning_validation.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_dispatch_planning_validation.py",
+      "sha256": "1a060fc6c43642421279d8ba80091ed76bfddedb7f287feea41ea990585f551c"
+    },
+    {
+      "from": "research/news/tests/test_dispatch_watchlist_queries.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_dispatch_watchlist_queries.py",
+      "sha256": "d6ce79194263b681ff4cefc2139a14985fdb0979194e4ebd4a8be2464e2a3403"
+    },
+    {
+      "from": "research/news/tests/test_harness_bridge.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_harness_bridge.py",
+      "sha256": "2f41900d6637d491710e992bb6cf3c64e307b2730e885c060e343462852b8092"
+    },
+    {
+      "from": "research/news/tests/test_harness_research_plan.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_harness_research_plan.py",
+      "sha256": "c3f3d0072fc0d81603e0d9aad30a2f068054e573253d93894f5e0c546bfdcf94"
+    },
+    {
+      "from": "research/news/tests/test_identity.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_identity.py",
+      "sha256": "6924a708fa32b95c583eb0410b92574ef8add778218bab014088e0f40a258316"
+    },
+    {
+      "from": "research/news/tests/test_inquiry_plan.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_inquiry_plan.py",
+      "sha256": "2347db36fa68ed5d9e02c9394d15a8e9c9583b25a49f765dcf48e91674dea7e0"
+    },
+    {
+      "from": "research/news/tests/test_internal_assessment.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_internal_assessment.py",
+      "sha256": "5905fbd568609bfce70f2ebcf48dc1301e899c97a0b3d6142d76988c2447b487"
+    },
+    {
+      "from": "research/news/tests/test_lanes.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_lanes.py",
+      "sha256": "3240fcc17eb96f091f1ffa3ad54d9444ae09ffa4496a53ede7da47f7e06d91a9"
+    },
+    {
+      "from": "research/news/tests/test_module_ownership.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_module_ownership.py",
+      "sha256": "ef7e85f90643bd9762a7746460ddd47ecdeff9461e2bed16d29cf5b13e79b2c2"
+    },
+    {
+      "from": "research/news/tests/test_na_cli.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_na_cli.py",
+      "sha256": "8c38684c0a4f36fa32f706a81b3a9cce07dc88a088363cd4c2231fe86a040c27"
+    },
+    {
+      "from": "research/news/tests/test_news.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_news.py",
+      "sha256": "d75f27be9162617306e1f26220e4d524fc3eab07144b0586e6f187dfac4016c7"
+    },
+    {
+      "from": "research/news/tests/test_operations_bridge.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_operations_bridge.py",
+      "sha256": "9e61e493da25968c72d8a9feadb1e2745064688260cf7cf3abb2c9cce1c4eb76"
+    },
+    {
+      "from": "research/news/tests/test_ops_sheets.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_ops_sheets.py",
+      "sha256": "b620304e67c394a870e9e115f20f0265238f11876c71774355feb06a0d7c61dd"
+    },
+    {
+      "from": "research/news/tests/test_packet_contract.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_packet_contract.py",
+      "sha256": "0945d84bd8ddebb8636daddc7d41ec68624ae7732604c4521a4f1f6e81805263"
+    },
+    {
+      "from": "research/news/tests/test_packet_store.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_packet_store.py",
+      "sha256": "9715ca67dde9165d9747ae799c7dbbf61db3a0d2912034ef6c8d967356f256ca"
+    },
+    {
+      "from": "research/news/tests/test_packets.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_packets.py",
+      "sha256": "49e56f2e101c7c7f0c0987f44a24c7834c89127e2bdf8503cff0eda4fdd097b9"
+    },
+    {
+      "from": "research/news/tests/test_prompt_week_examples.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_prompt_week_examples.py",
+      "sha256": "fa6ab3cdb58623c08abf24e8faeaf5fe47590ad5c4709a3bb26a11b7c3faf517"
+    },
+    {
+      "from": "research/news/tests/test_question_treatment.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_question_treatment.py",
+      "sha256": "09064e8f1e7d87ad61709b146de6f6b9e390a66241be6965072397897ac294fb"
+    },
+    {
+      "from": "research/news/tests/test_regional_evidence.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_regional_evidence.py",
+      "sha256": "3ea39ccfd90af6f3f75946753068e51aa19c5d8f9f8a65160047c7cb1955db21"
+    },
+    {
+      "from": "research/news/tests/test_regional_publication.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_regional_publication.py",
+      "sha256": "936688794add0c522153f9d53b44ba12ee6f9527b8163d105c39f73eb605b193"
+    },
+    {
+      "from": "research/news/tests/test_renumber_scan_ids.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_renumber_scan_ids.py",
+      "sha256": "d4793aa0eb5b8e78057946f2b040334f311afc19824834ac49216c017f02c0f3"
+    },
+    {
+      "from": "research/news/tests/test_research_harness.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_research_harness.py",
+      "sha256": "87c3e2d87543bf5586550c15576b83f4f9b1f84343e2418d3f713886e18871dc"
+    },
+    {
+      "from": "research/news/tests/test_reviewed_publication_date.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_reviewed_publication_date.py",
+      "sha256": "3174b97bad904e05e55d421d7105a60f85eb486693fb373018efe2ff30f3de86"
+    },
+    {
+      "from": "research/news/tests/test_routine_schedule.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_routine_schedule.py",
+      "sha256": "d337ebcad11c935f83baab95bc634f42beded75293339b7bef1375a91651e50a"
+    },
+    {
+      "from": "research/news/tests/test_run_with_agent.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_run_with_agent.py",
+      "sha256": "6539a83eb008fbc98f758e34e5edcd497343821d918599ed659b8f9761cc24e4"
+    },
+    {
+      "from": "research/news/tests/test_scan_adapters.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_scan_adapters.py",
+      "sha256": "b7fde7016e54b00db8bf4191a60fe3bc8f4a58b0614626ac0537a39ce97b1c72"
+    },
+    {
+      "from": "research/news/tests/test_scan_controls.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_scan_controls.py",
+      "sha256": "20124a362980d9f0c0fa838caab69e222122396101e5c7d9468c4ecd42e6cd50"
+    },
+    {
+      "from": "research/news/tests/test_scan_cycles.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_scan_cycles.py",
+      "sha256": "b890c56cc5b8ae9d187e28fe66eb09b7d95475f76f40d94e7ff584965b07c876"
+    },
+    {
+      "from": "research/news/tests/test_scan_doctor.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_scan_doctor.py",
+      "sha256": "4d3c9dc221342d6c0310eeadf38b5117e85a20cd57bbdc818ae4f8185a22f384"
+    },
+    {
+      "from": "research/news/tests/test_scan_gather.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_scan_gather.py",
+      "sha256": "6b1cda849dec0adcfcd3e0a85c17b1cb22ed601c3f529c068fe29a94b1161a98"
+    },
+    {
+      "from": "research/news/tests/test_scan_health.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_scan_health.py",
+      "sha256": "c3465bd4e692e4cfb5c0a8c0bf116be6f7daaebfb1dbef048fb880896c73bf9b"
+    },
+    {
+      "from": "research/news/tests/test_scan_merge.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_scan_merge.py",
+      "sha256": "665bd3d1893247878e5be1c88a8f937479f8ce7f118ebb0cd27379a3587417f0"
+    },
+    {
+      "from": "research/news/tests/test_scan_parse.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_scan_parse.py",
+      "sha256": "81fe67a490ce9887fa820123cd21c570f60d53ff5efe2e25c20ba504d2d8402d"
+    },
+    {
+      "from": "research/news/tests/test_scan_prompt.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_scan_prompt.py",
+      "sha256": "52d726adf28ae122dda598edbf4e7d3fa269e1dfa1416e998948dee2762c5e17"
+    },
+    {
+      "from": "research/news/tests/test_scan_publish.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_scan_publish.py",
+      "sha256": "035bfae9fccb5b29313ba495c72bcc1caf455003b4693485d3782cbf878cb9bc"
+    },
+    {
+      "from": "research/news/tests/test_scan_purpose.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_scan_purpose.py",
+      "sha256": "cd95e4143d5f720c4c69f690828947631c8363ffc058675260ba3c192db572f6"
+    },
+    {
+      "from": "research/news/tests/test_scan_runner.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_scan_runner.py",
+      "sha256": "a1ebbef81f2028198250206289c7136708dd9f8abe2197080a3cabe5df57e1f1"
+    },
+    {
+      "from": "research/news/tests/test_scan_runrecord.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_scan_runrecord.py",
+      "sha256": "494d01b4581def60c13824fa063089a37a17bf4c78ec9564ad19a8cc98107673"
+    },
+    {
+      "from": "research/news/tests/test_scan_schedule.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_scan_schedule.py",
+      "sha256": "322d13e4d0cceb8658c4406e8dac49c3773710663dcfc3a4601356ff764324bd"
+    },
+    {
+      "from": "research/news/tests/test_scan_shards.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_scan_shards.py",
+      "sha256": "7ca0dc48c4d3e63df1868654ad3717f3cf1e3743fb9acdc4e7f7a700ee4a1296"
+    },
+    {
+      "from": "research/news/tests/test_scan_sheets.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_scan_sheets.py",
+      "sha256": "3c9203b18ffc1b6ec33bb57817069c963f16e6f37b7a1a336c2f389a9c5ee9ef"
+    },
+    {
+      "from": "research/news/tests/test_seed_endpoints.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_seed_endpoints.py",
+      "sha256": "21100f373648dd6631812ffa727dff120abb4c0bf55e3262cbac94a7731df34a"
+    },
+    {
+      "from": "research/news/tests/test_service_commands.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_service_commands.py",
+      "sha256": "362f78900546291ac1e43628f7c60c398c27991ff51fa8052f828e6aa5fd604d"
+    },
+    {
+      "from": "research/news/tests/test_source_access.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_source_access.py",
+      "sha256": "b1014389e197feadd9bad2950062d9c5771f2ae0969974be3430ceba4e765762"
+    },
+    {
+      "from": "research/news/tests/test_stage_packets.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_stage_packets.py",
+      "sha256": "4c4b180cc3a792d9cfd0a2644a0511fc0d24515dd912b980c4080a897fa364c8"
+    },
+    {
+      "from": "research/news/tests/test_task_dependencies.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_task_dependencies.py",
+      "sha256": "930066b51428aec95ae7de5d7f784c32cef7a27e0cbd1d5087b8f2f563b6a2d1"
+    },
+    {
+      "from": "research/news/tests/test_temporal.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_temporal.py",
+      "sha256": "561be2d473ba67d666f51d8dad57cff6bfc346d261fa29a787ed841bde204f17"
+    },
+    {
+      "from": "research/news/tests/test_temporal_bridge.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_temporal_bridge.py",
+      "sha256": "260a0eebe1de481de9685ceab20bcb5107d7ba9ea451529b3cf8681d30b046dd"
+    },
+    {
+      "from": "research/news/tests/test_typed_evidence_bridge.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_typed_evidence_bridge.py",
+      "sha256": "8d135e1913001275574c82894de08cedbbb6df221e0abaa46698a42ecd867673"
+    },
+    {
+      "from": "research/news/tests/test_weeks.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_weeks.py",
+      "sha256": "5505dab649b39447d7c068247cb734f815d2d5b70a72e2719508bdbdfa22ce55"
+    },
+    {
+      "from": "research/news/tests/test_windows.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_windows.py",
+      "sha256": "9e893a0669325989e6b62b0569d5a87c7339fd7de4e76188c71cf467204aa4c1"
+    },
+    {
+      "from": "research/news/tests/test_wny_scope.py",
+      "owner": "make",
+      "to": "domains/regional_news/tests/test_wny_scope.py",
+      "sha256": "e4dfbfe22d6e5a000827bbad17e670ad6e5ee6dca0b96e3f3121a665f2e17b1a"
+    },
+    {
+      "from": "scripts/news/build_confirm_brief.py",
+      "owner": "make",
+      "to": "domains/regional_news/confirm_brief.py",
+      "sha256": "e0e0f3c5cbbf044ee14b6f4ad2e42957466d8ff0c121cecd0e70e4bd6a996ab7"
+    },
+    {
+      "from": "sectors/aerospace-defense/components-western-ny/build_research.py",
+      "owner": "make",
+      "to": "domains/sector_research/maintenance/aerospace-defense/components-western-ny/build_research.py",
+      "sha256": "12b0597199529bced4481253d7611963aa51a98fe49c6f1778e4ca085d07b731"
+    },
+    {
+      "from": "sectors/aerospace-defense/components-western-ny/deepening-2026-09-30/validate_deepening.py",
+      "owner": "make",
+      "to": "domains/sector_research/maintenance/aerospace-defense/components-western-ny/deepening-2026-09-30/validate_deepening.py",
+      "sha256": "201a0a25cf89779d889a2257f9d28e68923eec4255495480051d0367d3b57957"
+    },
+    {
+      "from": "sectors/aerospace-defense/components-western-ny/directory-pass-2026-09-30/validate.py",
+      "owner": "make",
+      "to": "domains/sector_research/maintenance/aerospace-defense/components-western-ny/directory-pass-2026-09-30/validate.py",
+      "sha256": "8fdf0f8195426064178994c41f22121dc1b15675a69a713d0d2b6671a21a654e"
+    },
+    {
+      "from": "sectors/aerospace-defense/components-western-ny/validate_slice.py",
+      "owner": "make",
+      "to": "domains/sector_research/maintenance/aerospace-defense/components-western-ny/validate_slice.py",
+      "sha256": "afbba20be0be4f72eac455ef2d9bf5db71dcee815dea4080391c9bd6a0234fb5"
+    },
+    {
+      "from": "sectors/aerospace-defense/validate_csvs.py",
+      "owner": "make",
+      "to": "domains/sector_research/maintenance/aerospace-defense/validate_csvs.py",
+      "sha256": "41af092fb14677bdd494fa16b9333513855a445d22cad9f9bfe2d025d6639feb"
+    },
+    {
+      "from": "sectors/electronics/ems-ontario/check_step5.py",
+      "owner": "make",
+      "to": "domains/sector_research/maintenance/electronics/ems-ontario/check_step5.py",
+      "sha256": "6b041ad265148bb1a46e9f964d43921833c528fa14d2922f3fad8a1027b737ae"
+    },
+    {
+      "from": "sectors/electronics/validate_csvs.py",
+      "owner": "make",
+      "to": "domains/sector_research/maintenance/electronics/validate_csvs.py",
+      "sha256": "b9a7d94465c93c45eb20c4ecfd351da4a70e6b04cae3c67d6616b6b10dee0882"
+    },
+    {
+      "from": "services/__init__.py",
+      "owner": "make",
+      "to": "services/__init__.py",
+      "sha256": "6f1691342b4c2b4fd0357e9edb8293a8c3193f5dd9b423805f0c4cce0f4fefee"
+    },
+    {
+      "from": "services/artifacts.py",
+      "owner": "make",
+      "to": "services/artifacts.py",
+      "sha256": "a62f16cd1c325f1ed86338ef16780e37437f42a904775547962e9b5a3b01d4ca"
+    },
+    {
+      "from": "services/join/__init__.py",
+      "owner": "make",
+      "to": "services/join/__init__.py",
+      "sha256": "6f1691342b4c2b4fd0357e9edb8293a8c3193f5dd9b423805f0c4cce0f4fefee"
+    },
+    {
+      "from": "services/join/cli.py",
+      "owner": "make",
+      "to": "services/join/cli.py",
+      "sha256": "0bc19bcc9ad4811d9c56230c285dc49f0ddbbd36b86733f09b23050d96ef37ad"
+    },
+    {
+      "from": "services/join/export.py",
+      "owner": "make",
+      "to": "services/join/export.py",
+      "sha256": "75aff7e26e7caaa9438c12715bf98d684d56f8c4398cfbc6d60eada0984cf60a"
+    },
+    {
+      "from": "services/join/ingest.py",
+      "owner": "make",
+      "to": "services/join/ingest.py",
+      "sha256": "425aac1a828886bfabacb7330d716e445400645d3f76abab4f658c1d02216930"
+    },
+    {
+      "from": "services/join/integration.py",
+      "owner": "make",
+      "to": "services/join/integration.py",
+      "sha256": "f5182f549b6082a3ab95cda8d85de7af3bf895345221bab780dbb397cabfabe5"
+    },
+    {
+      "from": "services/join/news_core.py",
+      "owner": "make",
+      "to": "services/join/news_core.py",
+      "sha256": "f08bce7fd9a8ab0d4379b9e44b7325bae627d650344e90cc9c4d5d0f00c5a087"
+    },
+    {
+      "from": "services/join/renumber_scan_ids.py",
+      "owner": "make",
+      "to": "services/join/renumber_scan_ids.py",
+      "sha256": "f900826b48a3e6780ac90a8bea97b6859c9fce82220ff8f69fa0223cd5f0a6cc"
+    },
+    {
+      "from": "services/join/resolve_scan_csv_merge.py",
+      "owner": "make",
+      "to": "services/join/resolve_scan_csv_merge.py",
+      "sha256": "443ec56d5fbaf63f29a374c5144d2f67301c5e3a2d7066fa187c0f212f055aad"
+    },
+    {
+      "from": "services/join/review_app.py",
+      "owner": "make",
+      "to": "services/join/review_app.py",
+      "sha256": "4c77dfb99d34b52d113466c95334f0b6818dadbc283444f1114ed90e4c11bd44"
+    },
+    {
+      "from": "services/join/stage_packets.py",
+      "owner": "make",
+      "to": "services/join/stage_packets.py",
+      "sha256": "91b40b3b67d7d80b9369f331c1c4663d35ed3ee36e63c3b75facc9f4e228aa65"
+    },
+    {
+      "from": "services/join/warehouse_cli.py",
+      "owner": "make",
+      "to": "services/join/warehouse_cli.py",
+      "sha256": "d457e15a33f9c766f6f713c5b681e2911845b3567d0ff12fa5e7fb75ebb4e180"
+    },
+    {
+      "from": "services/layout.py",
+      "owner": "make",
+      "to": "services/layout.py",
+      "sha256": "86f5858dde23491345b54439ac88ba6c380b4b907b2b4888d50ea140190e2b1b"
+    },
+    {
+      "from": "services/operations/__init__.py",
+      "owner": "make",
+      "to": "services/operations/__init__.py",
+      "sha256": "1b708051308a0ec79e1dfc8aafbc82fe79e5fbda970f6cd3177de078e5ee48be"
+    },
+    {
+      "from": "services/operations/operations_bridge.py",
+      "owner": "make",
+      "to": "services/operations/operations_bridge.py",
+      "sha256": "9759dabee0c9c6a9f1d93a4c33b872b982d7e1996a18f83075a029c67432e0df"
+    },
+    {
+      "from": "services/operations/research_outcomes.py",
+      "owner": "make",
+      "to": "services/operations/research_outcomes.py",
+      "sha256": "d3ef469efa859bd5a73789fb7c46ed552ea3acef0ff5dbcadd7f47d5a5086f1f"
+    },
+    {
+      "from": "services/regional_news/__init__.py",
+      "owner": "make",
+      "to": "domains/regional_news/__init__.py",
+      "sha256": "1b708051308a0ec79e1dfc8aafbc82fe79e5fbda970f6cd3177de078e5ee48be"
+    },
+    {
+      "from": "services/regional_news/calendar_events.py",
+      "owner": "make",
+      "to": "domains/regional_news/calendar_events.py",
+      "sha256": "c0f8e10923b74856cb48b5904b900d5c664ae62472d09efa6bd02ae24009da61"
+    },
+    {
+      "from": "services/regional_news/contracts.py",
+      "owner": "make",
+      "to": "domains/regional_news/contracts.py",
+      "sha256": "4328603e0b0e8744c560daaa6e4b6c27f3b935ef5d252af6b3515277523c7831"
+    },
+    {
+      "from": "services/regional_news/desk_health.py",
+      "owner": "make",
+      "to": "domains/regional_news/desk_health.py",
+      "sha256": "5b9bb26f971ab101ac809838fc9c56a68e11a6a133c1ae74c61be7826a73c3d9"
+    },
+    {
+      "from": "services/regional_news/discovery_campaign.py",
+      "owner": "make",
+      "to": "domains/regional_news/discovery_campaign.py",
+      "sha256": "5a6c06235b4f6157722275c57417646725dd85ca1436a30e5d378a4c7443b886"
+    },
+    {
+      "from": "services/regional_news/dispatch_context.py",
+      "owner": "make",
+      "to": "domains/regional_news/dispatch_context.py",
+      "sha256": "9963246d089ffc52d32adecec681d0d20c1e95d7d6188e28fddfaedacaa9e413"
+    },
+    {
+      "from": "services/regional_news/dispatch_planning.py",
+      "owner": "make",
+      "to": "domains/regional_news/dispatch_planning.py",
+      "sha256": "39f38efbdae29d66848072a360652f87c9be04f574b0f3237377caea46209e2a"
+    },
+    {
+      "from": "services/regional_news/geo/__init__.py",
+      "owner": "make",
+      "to": "domains/regional_news/geo/__init__.py",
+      "sha256": "8b0230075b4efca1a032565b708a3a69e0fbde536175c08ec42f9ca52c477421"
+    },
+    {
+      "from": "services/regional_news/identity.py",
+      "owner": "make",
+      "to": "domains/regional_news/identity.py",
+      "sha256": "a75918490fc6d1f14bd060040964f48040e97fb995327defcf7bf002d8cdda08"
+    },
+    {
+      "from": "services/regional_news/ids.py",
+      "owner": "make",
+      "to": "domains/regional_news/ids.py",
+      "sha256": "0892bb101eddc770370e0349ee507656d0908bdd6339e4ff066b9deed3c2e611"
+    },
+    {
+      "from": "services/regional_news/inquiry_plan.py",
+      "owner": "make",
+      "to": "domains/regional_news/inquiry_plan.py",
+      "sha256": "a99c39ef7fad25568f13dab1ccade487b84ec8f26544349fe5ee06037abbadbf"
+    },
+    {
+      "from": "services/regional_news/internal_assessment.py",
+      "owner": "make",
+      "to": "domains/regional_news/internal_assessment.py",
+      "sha256": "51482dacf3b576a2f9e26f08af16e163d8c46d56c40ed75f8f091f8e82705ea9"
+    },
+    {
+      "from": "services/regional_news/lanes.py",
+      "owner": "make",
+      "to": "domains/regional_news/lanes.py",
+      "sha256": "d71b3a1fb1c9e070ae8cc9b5bc66b9d00882560bbdd8e24850b8118cf213bc03"
+    },
+    {
+      "from": "services/regional_news/operator.py",
+      "owner": "make",
+      "to": "domains/regional_news/operator.py",
+      "sha256": "c7590cdbf9015cec802a82c384e096049b78cf8d70e3d8bd048a8d36b7d5bdcc"
+    },
+    {
+      "from": "services/regional_news/ops_sheets.py",
+      "owner": "make",
+      "to": "domains/regional_news/ops_sheets.py",
+      "sha256": "ae85f7fe2f33be328426f2243c5538b1d7e61f07fd9a26fda0fc8fc25c947589"
+    },
+    {
+      "from": "services/regional_news/overnight.py",
+      "owner": "make",
+      "to": "domains/regional_news/overnight.py",
+      "sha256": "194a9fdf2e405b3f3f87acde2aeee1762ee202dc795fe33e7569edf44663385f"
+    },
+    {
+      "from": "services/regional_news/packet_normalize.py",
+      "owner": "make",
+      "to": "domains/regional_news/packet_normalize.py",
+      "sha256": "e0934f5575421e0ce0707f9835287062c25a2d68ce9db30085bd33d2505c3cc3"
+    },
+    {
+      "from": "services/regional_news/packets.py",
+      "owner": "make",
+      "to": "domains/regional_news/packets.py",
+      "sha256": "8f883858cf56b56120ac715533d0d1e07561a26062a5f25c2e980ca4eb4486b4"
+    },
+    {
+      "from": "services/regional_news/question_treatment.py",
+      "owner": "make",
+      "to": "domains/regional_news/question_treatment.py",
+      "sha256": "63eb60311dc5fa892cdfe98d5234a46951f7f613d99423fc12fbb485a142592c"
+    },
+    {
+      "from": "services/regional_news/regional_evidence.py",
+      "owner": "make",
+      "to": "domains/regional_news/regional_evidence.py",
+      "sha256": "5d2054b325e1ec6190308943e5d6d57a92b2289016dbf68d933960eedff182c6"
+    },
+    {
+      "from": "services/regional_news/run_issues.py",
+      "owner": "make",
+      "to": "domains/regional_news/run_issues.py",
+      "sha256": "c7056aa9407e9eccf4d38b12578549685844cb58274321aecb18b56a73f7ca25"
+    },
+    {
+      "from": "services/regional_news/scan_cycles.py",
+      "owner": "make",
+      "to": "domains/regional_news/scan_cycles.py",
+      "sha256": "d50d37404748661c72c5dea0a5a22321054ac90e4463969a3d5f2f655105585a"
+    },
+    {
+      "from": "services/regional_news/scan_prompt.py",
+      "owner": "make",
+      "to": "domains/regional_news/scan_prompt.py",
+      "sha256": "8b076995df2498bde0b0f1e5bb37cda037d6f9677b26f4be895dc2a9dbcc5afe"
+    },
+    {
+      "from": "services/regional_news/scan_purpose.py",
+      "owner": "make",
+      "to": "domains/regional_news/scan_purpose.py",
+      "sha256": "eefeae19088803ae30c0631cccf571a7bbcfae033c24d472dd876ceca2be35b4"
+    },
+    {
+      "from": "services/regional_news/seed_endpoints.py",
+      "owner": "make",
+      "to": "domains/regional_news/seed_endpoints.py",
+      "sha256": "fab5b089bb115ae1bc4bea7c5583ff46acecadfc9e4ac2c01c37668633da5861"
+    },
+    {
+      "from": "services/regional_news/source_access.py",
+      "owner": "make",
+      "to": "domains/regional_news/source_access.py",
+      "sha256": "296b7e05243668a3246af0538e56be303d010e4b6ad771652727fe4ffb9e9bbf"
+    },
+    {
+      "from": "services/regional_news/stories.py",
+      "owner": "make",
+      "to": "domains/regional_news/stories.py",
+      "sha256": "2f1bd2682ab14ea8eb0a16594f29bc8960d47019194d97713ddb63bee1f5b415"
+    },
+    {
+      "from": "services/regional_news/temporal.py",
+      "owner": "make",
+      "to": "domains/regional_news/temporal.py",
+      "sha256": "4a61cc55532b947260efacd50d0b933dd814c0d5a595cd912c00facd693fff34"
+    },
+    {
+      "from": "services/regional_news/weeks.py",
+      "owner": "make",
+      "to": "domains/regional_news/weeks.py",
+      "sha256": "76a7b5265f2e39b86114fdfd8fdbbd4d5b2a029adb07bb3212cdf642d8c6d6e4"
+    },
+    {
+      "from": "services/regional_news/windows.py",
+      "owner": "make",
+      "to": "domains/regional_news/windows.py",
+      "sha256": "5c30251903d5f10d42ee4219fd07f00300c59a6edc95537133180c76ffc65d8f"
+    },
+    {
+      "from": "services/research_worker/__init__.py",
+      "owner": "make",
+      "to": "services/news_researcher/__init__.py",
+      "sha256": "6f1691342b4c2b4fd0357e9edb8293a8c3193f5dd9b423805f0c4cce0f4fefee"
+    },
+    {
+      "from": "services/research_worker/cli.py",
+      "owner": "make",
+      "to": "services/news_researcher/cli.py",
+      "sha256": "158262a789d308c74d0642cb9cba1d59065ec3b1ab17e6a61208f073f2ccca2f"
+    },
+    {
+      "from": "services/research_worker/discovery_campaign_cli.py",
+      "owner": "make",
+      "to": "services/news_researcher/discovery_campaign_cli.py",
+      "sha256": "24e3ec86053518505a1b52b2b1d39641e63dae62faa8f0be98bac456fb2ae596"
+    },
+    {
+      "from": "services/research_worker/harness.py",
+      "owner": "make",
+      "to": "services/news_researcher/harness.py",
+      "sha256": "2428cc5c2937f15e9e44276c57510ff87b051818555ff520ab76d5f29eba9c3e"
+    },
+    {
+      "from": "services/research_worker/log_runs.py",
+      "owner": "make",
+      "to": "services/news_researcher/log_runs.py",
+      "sha256": "d802164cea66679cbbe215c7b0f860c1d33d9962885dc0eef6dd59562171347b"
+    },
+    {
+      "from": "services/research_worker/returns.py",
+      "owner": "make",
+      "to": "services/news_researcher/returns.py",
+      "sha256": "2cc258729680f8fc8b8e8efdb14d01be9ccd7e69da90805a5560a820aabd9769"
+    },
+    {
+      "from": "services/research_worker/scanlib/__init__.py",
+      "owner": "make",
+      "to": "services/news_researcher/scanlib/__init__.py",
+      "sha256": "b10dd110d1516ba51e50714116d079dc25c9ed040417916a3b71cdd7c033995c"
+    },
+    {
+      "from": "services/research_worker/scanlib/adapters.py",
+      "owner": "make",
+      "to": "services/news_researcher/scanlib/adapters.py",
+      "sha256": "ce86e837e5442eecb0bc66fa5b13056c2fec8434686039394fafb66dc399c9ca"
+    },
+    {
+      "from": "services/research_worker/scanlib/archive.py",
+      "owner": "make",
+      "to": "services/news_researcher/scanlib/archive.py",
+      "sha256": "41adba95aa68be621ce89c4e8db7e81dabd26e4b7249ed8e1c5e8c3632435efa"
+    },
+    {
+      "from": "services/research_worker/scanlib/controls.py",
+      "owner": "make",
+      "to": "services/news_researcher/scanlib/controls.py",
+      "sha256": "e0aec802d4f1f50ddc68afee564005bed04378b6cd8396189a906d21830ba0f1"
+    },
+    {
+      "from": "services/research_worker/scanlib/doctor.py",
+      "owner": "make",
+      "to": "services/news_researcher/scanlib/doctor.py",
+      "sha256": "6a2d41a92d15e9d83356413ea4d1f17ca8381419bac019f2d0f7657eb0fa0d28"
+    },
+    {
+      "from": "services/research_worker/scanlib/fetch.py",
+      "owner": "make",
+      "to": "services/news_researcher/scanlib/fetch.py",
+      "sha256": "35a1e4a23991e0d3e82db0833fcb32a3c2f30fe487f6294b90b5cf1e21950bf4"
+    },
+    {
+      "from": "services/research_worker/scanlib/fragments.py",
+      "owner": "make",
+      "to": "services/news_researcher/scanlib/fragments.py",
+      "sha256": "d4dcb19048db329fe3f18ea04408401823fa98fb1564936f5b356d1910ff9f2f"
+    },
+    {
+      "from": "services/research_worker/scanlib/gather.py",
+      "owner": "make",
+      "to": "services/news_researcher/scanlib/gather.py",
+      "sha256": "abcee02bfc6aeb19ac335172a2d5e56f1994aba3f690a15dd942bdb2f6bcd9d2"
+    },
+    {
+      "from": "services/research_worker/scanlib/health.py",
+      "owner": "make",
+      "to": "services/news_researcher/scanlib/health.py",
+      "sha256": "7d10a831091da3ac0f6766fc5672b268c96fa31350bff14999441c1944ec6e1b"
+    },
+    {
+      "from": "services/research_worker/scanlib/merge.py",
+      "owner": "make",
+      "to": "services/news_researcher/scanlib/merge.py",
+      "sha256": "94879e9c88df87fd45a13fad92901eca9decb1cd61a8d02dc7637ff3cab048ff"
+    },
+    {
+      "from": "services/research_worker/scanlib/parse.py",
+      "owner": "make",
+      "to": "services/news_researcher/scanlib/parse.py",
+      "sha256": "2440b48a2d6e252a84d05194755127e1efa20448e323eb5f924da39f3ea70f70"
+    },
+    {
+      "from": "services/research_worker/scanlib/publish.py",
+      "owner": "make",
+      "to": "services/news_researcher/scanlib/publish.py",
+      "sha256": "09320768d9b4abcd3b15019186a3dbcad9b38ce659fcbba543ffe7cd55d3a90e"
+    },
+    {
+      "from": "services/research_worker/scanlib/routines.py",
+      "owner": "make",
+      "to": "services/news_researcher/scanlib/routines.py",
+      "sha256": "c283f105274603cd462472c04a1afb80994b484346258cca905b140139c39fb8"
+    },
+    {
+      "from": "services/research_worker/scanlib/runner.py",
+      "owner": "make",
+      "to": "services/news_researcher/scanlib/runner.py",
+      "sha256": "7ae678aa8137b62816a073e7383261a8a3fd562fe0c8b130e686b02a1eb9f88f"
+    },
+    {
+      "from": "services/research_worker/scanlib/runrecord.py",
+      "owner": "make",
+      "to": "services/news_researcher/scanlib/runrecord.py",
+      "sha256": "975e39da9714ae7964dbbdd6ce33bffc9c4d26c09ef573ed64ab0440ce05aedb"
+    },
+    {
+      "from": "services/research_worker/scanlib/schedule.py",
+      "owner": "make",
+      "to": "services/news_researcher/scanlib/schedule.py",
+      "sha256": "2c864a338c38db957cd8b8f1e0be7b5c006827bbaca4761114b878d9e37bb241"
+    },
+    {
+      "from": "services/research_worker/scanlib/shards.py",
+      "owner": "make",
+      "to": "services/news_researcher/scanlib/shards.py",
+      "sha256": "5afcd95e13a211987ed386b523f13e8e12809563a339c6956af45601b6bdd872"
+    },
+    {
+      "from": "services/research_worker/scanlib/sheets.py",
+      "owner": "make",
+      "to": "services/news_researcher/scanlib/sheets.py",
+      "sha256": "065d0c545c7db4b45dbeb7166b8f39573f870a45fdd501e2d98eb19baf725451"
+    },
+    {
+      "from": "services/research_worker/scanlib/slots.py",
+      "owner": "make",
+      "to": "services/news_researcher/scanlib/slots.py",
+      "sha256": "7ca0fedc4bfcbd4580fc006e15711ae275921880ff83d8f8a4a6ad9b359b0798"
+    },
+    {
+      "from": "services/research_worker/scanlib/windows.py",
+      "owner": "make",
+      "to": "services/news_researcher/scanlib/windows.py",
+      "sha256": "17db2ef7171eaeb5215071f8d4cbd1ed6d29a6f155ada999b29b8442d2010499"
+    },
+    {
+      "from": "services/runtime.py",
+      "owner": "make",
+      "to": "services/runtime.py",
+      "sha256": "8d049f65cec9e2ab07fd712efd43c14bc1dd29a6bb06e99973ecf68aefca9ba3"
+    },
+    {
+      "from": "site/.gitignore",
+      "owner": "publish",
+      "to": "references/research-site/site/.gitignore",
+      "sha256": "6feaded4e28ea86e001a6751b4e3d960e8b7c31b9616ff9936b79297086e809b"
+    },
+    {
+      "from": "site/README.md",
+      "owner": "publish",
+      "to": "references/research-site/site/README.md",
+      "sha256": "d84cd9a954a63149990a12150739b976cea1157b649da523dc01bcd74d285b3f"
+    },
+    {
+      "from": "site/build_data.py",
+      "owner": "publish",
+      "to": "references/research-site/site/build_data.py",
+      "sha256": "971355ccf9d88fd84d38ec8a3f861f7e95e2211d334fae75f3a31894fe30020d"
+    },
+    {
+      "from": "site/check_site.py",
+      "owner": "publish",
+      "to": "references/research-site/site/check_site.py",
+      "sha256": "0466364c83a1f8a7231ad23ef4887281770b44fb6a561df6f6e9073b14bcd493"
+    },
+    {
+      "from": "site/dev_server.py",
+      "owner": "publish",
+      "to": "references/research-site/site/dev_server.py",
+      "sha256": "9e0960476820fdd6347aedafb9c9fdb2bfa5721348c53d900b49cc5dda89de6c"
+    },
+    {
+      "from": "styles.css",
+      "owner": "publish",
+      "to": "references/research-site/styles.css",
+      "sha256": "c1e4146ff3b0022c5b908ed3b406b815629da13796b08674ca54acc046d80a27"
+    }
+  ],
+  "data_repository": "example-organization/service-data",
+  "originals": "originals/research",
+  "tests_run": false,
+  "verification": {
+    "verified_at": "2026-11-13",
+    "script": "scripts/check-dissolution.py",
+    "match": 42,
+    "mismatch": 105,
+    "missing": 9
+  }
+}

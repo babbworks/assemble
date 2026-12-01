@@ -1,0 +1,386 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "assemble-extension",
+  "resource": "component",
+  "data": {
+    "key": "assemble-extension",
+    "title": "Assemble Extension v1",
+    "kind": "specification-protocol",
+    "parent": "assemble-specs",
+    "children": [],
+    "purpose": "Define the universal registration, compatibility and lifecycle approach for extending Assemble.",
+    "implementation_state": "specification protocol",
+    "spec_owner": "assemble-specs",
+    "native_identity_policy": "Catalogue key only; native ABC and MAKE identities are preserved.",
+    "informational_dependencies": [],
+    "independent_installation": false,
+    "provider": "not a runtime implementation",
+    "placement": "component-local specification product folder",
+    "source_references": [
+      "owner:extension-direction-2026-11-09"
+    ],
+    "architecture": {
+      "scope": "general",
+      "responsibility": "Define the universal registration, compatibility and lifecycle approach for extending Assemble.",
+      "operating_model": "Declare all extension touchpoints, common contracts, consumer capabilities and explicit lineage. Compose reviewed specifications without executing domain tasks.",
+      "authority_and_failure_boundaries": "Specification registration grants no runtime permissions, native writer, factual approval or publication.",
+      "evolution_and_limits": "Spatial Work is a proposed worked example; general non-news runtime adapters remain implementation work."
+    },
+    "extension_protocol": {
+      "contract": "assemble-extension/v1",
+      "status": "v1 design specification; runtime extension registration is not implemented by these tools",
+      "purpose": "Allow alternate kinds of work through Assemble while preserving common service meaning, tools, local websites, data ownership and product interfaces.",
+      "universal_invariants": [
+        "Preserve native issuers and identities, frozen lineage and explicit revision/hash meanings.",
+        "Keep preparation, execution, digest, granular, exact integration, production and publication decisions distinct.",
+        "Retain domain-specific output and storage semantics behind common work and reference envelopes.",
+        "Keep declared, observed and qualified support distinguishable for every affected provider/consumer.",
+        "Treat the manifest and organization profile as descriptions; neither grants executable or native authority."
+      ],
+      "touchpoints": {
+        "identity": {
+          "base_owner": "abc",
+          "requirement": "Declare native issuers, reference kinds and namespace/version rules. Preserve IDs and distinguish descriptive keys from canonical identities.",
+          "allowed_dispositions": [
+            "inherits",
+            "extends",
+            "not-applicable"
+          ],
+          "required_fields": [
+            "disposition",
+            "behavior",
+            "contract_refs",
+            "producer",
+            "consumers",
+            "authority",
+            "implementation_state",
+            "acceptance"
+          ]
+        },
+        "preparation": {
+          "base_owner": "make.preparation",
+          "requirement": "Declare original-intention development, reusable recipes, context blocks, domain vocabularies and acceptance criteria.",
+          "allowed_dispositions": [
+            "inherits",
+            "extends",
+            "not-applicable"
+          ],
+          "required_fields": [
+            "disposition",
+            "behavior",
+            "contract_refs",
+            "producer",
+            "consumers",
+            "authority",
+            "implementation_state",
+            "acceptance"
+          ]
+        },
+        "dispatch": {
+          "base_owner": "make.dispatch",
+          "requirement": "Declare the frozen domain selector, work package, task/dependency model, resources, output contract and occurrence bindings.",
+          "allowed_dispositions": [
+            "inherits",
+            "extends",
+            "not-applicable"
+          ],
+          "required_fields": [
+            "disposition",
+            "behavior",
+            "contract_refs",
+            "producer",
+            "consumers",
+            "authority",
+            "implementation_state",
+            "acceptance"
+          ]
+        },
+        "execution": {
+          "base_owner": "mach",
+          "requirement": "Declare executor requirements, supported worker roles, actual run attribution, journal/checkpoint contract and execution gates.",
+          "allowed_dispositions": [
+            "inherits",
+            "extends",
+            "not-applicable"
+          ],
+          "required_fields": [
+            "disposition",
+            "behavior",
+            "contract_refs",
+            "producer",
+            "consumers",
+            "authority",
+            "implementation_state",
+            "acceptance"
+          ]
+        },
+        "outputs": {
+          "base_owner": "make.dispatch",
+          "requirement": "Declare output artifact classes, required manifests, complete artifact closure, lineage and return-envelope compatibility.",
+          "allowed_dispositions": [
+            "inherits",
+            "extends",
+            "not-applicable"
+          ],
+          "required_fields": [
+            "disposition",
+            "behavior",
+            "contract_refs",
+            "producer",
+            "consumers",
+            "authority",
+            "implementation_state",
+            "acceptance"
+          ]
+        },
+        "validation": {
+          "base_owner": "make.review",
+          "requirement": "Declare deterministic checks and explicit unknown/not-applicable results, separately from semantic or human acceptance.",
+          "allowed_dispositions": [
+            "inherits",
+            "extends",
+            "not-applicable"
+          ],
+          "required_fields": [
+            "disposition",
+            "behavior",
+            "contract_refs",
+            "producer",
+            "consumers",
+            "authority",
+            "implementation_state",
+            "acceptance"
+          ]
+        },
+        "review": {
+          "base_owner": "make.review",
+          "requirement": "Declare package, record/evidence, identity and domain-specific decisions with their exact targets and actors.",
+          "allowed_dispositions": [
+            "inherits",
+            "extends",
+            "not-applicable"
+          ],
+          "required_fields": [
+            "disposition",
+            "behavior",
+            "contract_refs",
+            "producer",
+            "consumers",
+            "authority",
+            "implementation_state",
+            "acceptance"
+          ]
+        },
+        "join": {
+          "base_owner": "make.join",
+          "requirement": "Declare target baselines, exact change proposals, staged state, replay behavior and separate production promotion.",
+          "allowed_dispositions": [
+            "inherits",
+            "extends",
+            "not-applicable"
+          ],
+          "required_fields": [
+            "disposition",
+            "behavior",
+            "contract_refs",
+            "producer",
+            "consumers",
+            "authority",
+            "implementation_state",
+            "acceptance"
+          ]
+        },
+        "storage": {
+          "base_owner": "target native service",
+          "requirement": "Declare the target native service and its state writer, object/record placement, reference resolution and retention. Service Data supports selected export/checkpoint packaging; transport and replication preserve the target owner's authority.",
+          "allowed_dispositions": [
+            "inherits",
+            "extends",
+            "not-applicable"
+          ],
+          "required_fields": [
+            "disposition",
+            "behavior",
+            "contract_refs",
+            "producer",
+            "consumers",
+            "authority",
+            "implementation_state",
+            "acceptance"
+          ],
+          "supporting_components": [
+            "service-data"
+          ]
+        },
+        "operator-index": {
+          "base_owner": "operator-index",
+          "requirement": "Declare the private work/index projection and native links, preserving independent states and visibility.",
+          "allowed_dispositions": [
+            "inherits",
+            "extends",
+            "not-applicable"
+          ],
+          "required_fields": [
+            "disposition",
+            "behavior",
+            "contract_refs",
+            "producer",
+            "consumers",
+            "authority",
+            "implementation_state",
+            "acceptance"
+          ]
+        },
+        "web-views": {
+          "base_owner": "operator",
+          "requirement": "Declare supported consumers, summary/detail schemas, actions and visibility; specify unavailable/unknown behavior.",
+          "allowed_dispositions": [
+            "inherits",
+            "extends",
+            "not-applicable"
+          ],
+          "required_fields": [
+            "disposition",
+            "behavior",
+            "contract_refs",
+            "producer",
+            "consumers",
+            "authority",
+            "implementation_state",
+            "acceptance"
+          ]
+        },
+        "publishing": {
+          "base_owner": "publish",
+          "requirement": "Declare selected product/channel contracts and reviewed lineage; leave rendering, release and delivery separate.",
+          "allowed_dispositions": [
+            "inherits",
+            "extends",
+            "not-applicable"
+          ],
+          "required_fields": [
+            "disposition",
+            "behavior",
+            "contract_refs",
+            "producer",
+            "consumers",
+            "authority",
+            "implementation_state",
+            "acceptance"
+          ]
+        },
+        "operations": {
+          "base_owner": "workwarrior.operations",
+          "requirement": "Declare scoped requests, observations, usage basis, actual actors and technical agreement checks.",
+          "allowed_dispositions": [
+            "inherits",
+            "extends",
+            "not-applicable"
+          ],
+          "required_fields": [
+            "disposition",
+            "behavior",
+            "contract_refs",
+            "producer",
+            "consumers",
+            "authority",
+            "implementation_state",
+            "acceptance"
+          ]
+        },
+        "reconstruction": {
+          "base_owner": "autos",
+          "requirement": "Reference owned package manifests, source pins, configuration templates, capability/data requirements and setup evidence.",
+          "allowed_dispositions": [
+            "inherits",
+            "extends",
+            "not-applicable"
+          ],
+          "required_fields": [
+            "disposition",
+            "behavior",
+            "contract_refs",
+            "producer",
+            "consumers",
+            "authority",
+            "implementation_state",
+            "acceptance"
+          ]
+        },
+        "compatibility": {
+          "base_owner": "assemble-specs",
+          "requirement": "Declare producer/consumer version support, migration/deprecation rules, coexistence with existing domains and qualification state.",
+          "allowed_dispositions": [
+            "inherits",
+            "extends",
+            "not-applicable"
+          ],
+          "required_fields": [
+            "disposition",
+            "behavior",
+            "contract_refs",
+            "producer",
+            "consumers",
+            "authority",
+            "implementation_state",
+            "acceptance"
+          ]
+        }
+      },
+      "standard_methods": [
+        {
+          "key": "define",
+          "title": "Define the domain and contribution",
+          "text": "Start with a concrete question or required outcome. Identify the common lifecycle already sufficient and the genuinely different inputs, methods, outputs, checks and users. Name each contribution and its owner; do not create a new service merely because a folder is useful."
+        },
+        {
+          "key": "specify",
+          "title": "Write the component and extension resources",
+          "text": "Maintain the common eight-resource bundle in the owning extension folder. Add extension.json using assemble-extension/v1, with every touchpoint inheriting, extending or explaining non-applicability. Contract schemas and examples belong beside their owning implementation; references replace copied definitions."
+        },
+        {
+          "key": "declare-compatibility",
+          "title": "Declare producers and consumers",
+          "text": "For every new artifact and interface, name its producer, versions, required consumers, read projection and allowed actions. Existing tools and websites must declare their supported types. Unsupported types remain visible as unsupported/not-configured; a proposed generic metadata view still needs implementation evidence."
+        },
+        {
+          "key": "plan-setup",
+          "title": "Plan source, configuration, storage and adapters",
+          "text": "Reference existing package manifests and exact source pins. Identify external runtime/configuration/data roles and needed native/store/view/publishing adapters. Produce a reviewable setup plan; do not execute prose, run arbitrary declared shell hooks or enable a second writer."
+        },
+        {
+          "key": "qualify",
+          "title": "Qualify a bounded end-to-end fixture",
+          "text": "Exercise one bounded representative case across preparation, frozen Dispatch, actual worker return, native intake/review, exact proposal and isolated staging. Check the selected local-view and publishing contracts and a retained existing-domain case. Preserve actual observations and gaps; document checks do not become runtime proof."
+        },
+        {
+          "key": "enable",
+          "title": "Enable through the native owners",
+          "text": "Enable only the capabilities their owners have actually implemented and qualified. Resolve required unsupported contracts before execution. Record migrations and permissions through native providers. Do not enable a runtime by changing this specification's status label."
+        },
+        {
+          "key": "evolve",
+          "title": "Evolve and retire compatibly",
+          "text": "Version incompatible contracts and keep frozen historical work interpretable. Deprecation can stop new assignments while retaining old schemas, evidence and read paths. Account for callers and data before removing compatibility resources; no automatic rewriting of sealed artifacts."
+        }
+      ],
+      "consumer_handshake": {
+        "required_concepts": [
+          "extension key and version",
+          "domain work type",
+          "artifact kind and schema version",
+          "producer and lineage",
+          "required versus optional consumer",
+          "supported read/actions",
+          "visibility",
+          "adapter version and qualification basis"
+        ],
+        "dispatch_rule": "A required unknown result/consumer contract prevents a claimed ready execution path.",
+        "view_rule": "Use only a declared supported projection. Do not infer news fields, execute untrusted assets or silently manufacture success.",
+        "publish_rule": "Select an explicit domain/product projection; retain common lineage and approval requirements. Existing news contracts remain versioned and unchanged."
+      },
+      "separation_from_organization_profile": "The extension defines a reusable domain capability. An organization profile records its selection, use cases, products, providers and explicit deviations. Most contracts and approval boundaries remain universal.",
+      "scope_limit": "This v1 codifies the approach and metadata. Generic non-news native returns, real spatial workers/Join adapters and website/rendering adapters remain implementation work."
+    }
+  }
+}

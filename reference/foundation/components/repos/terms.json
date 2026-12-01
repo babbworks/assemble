@@ -1,0 +1,21 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "repos",
+  "resource": "terms",
+  "data": {
+    "items": [
+      {
+        "key": "repos",
+        "name": "Repos",
+        "definition": "The top-level service for source hosting and review, currently provided by GitHub.",
+        "status": "owner-adopted-vocabulary",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "repos",
+        "source_references": [
+          "decision:owner-top-level-repos"
+        ]
+      }
+    ]
+  }
+}

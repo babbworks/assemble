@@ -1,0 +1,33 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "issues",
+  "resource": "component",
+  "data": {
+    "key": "issues",
+    "title": "Issues",
+    "kind": "top-level-service",
+    "parent": "assemble",
+    "children": [],
+    "purpose": "Track priorities and delivery issues; Linear is the current external provider.",
+    "implementation_state": "catalogued-boundary",
+    "spec_owner": "assemble-specs",
+    "native_identity_policy": "Catalogue key only; native ABC and MAKE identities are preserved.",
+    "informational_dependencies": [
+      "work"
+    ],
+    "independent_installation": false,
+    "provider": "Linear",
+    "placement": "interim named component folder; migrate alongside the owning implementation when identified",
+    "source_references": [
+      "decision:owner-top-level-issues"
+    ],
+    "architecture": {
+      "scope": "general",
+      "responsibility": "The top-level responsibility for issue-based priorities and delivery tracking.",
+      "operating_model": "Maintain assignments, status, acceptance, blockers and milestones through an adopted provider and field ownership. Cross-link source/native references rather than replicating all record bodies.",
+      "authority_and_failure_boundaries": "Issue completion does not approve facts or native integration. Access permissions and workflow customizations require explicit provider administration.",
+      "evolution_and_limits": "Current provider selection is an organization binding. Future custom microservices are possible and are not asserted implemented.",
+      "status": "working architectural account; implementation qualifications remain separate"
+    }
+  }
+}

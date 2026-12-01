@@ -1,0 +1,9 @@
+id,topic,status,decision,basis,updated
+ADR-001,Unified knowledge repository,accepted,Use babbworks/assemble for consolidated Assemble records; preserve original implementations,Owner request 2026-12-01,2026-12-01
+ADR-002,Excluded source collections,accepted,Exclude Stream and Mach source; Sitesical relevant documents only; exclude operator-site and service-data payloads,Owner request 2026-12-01,2026-12-01
+ADR-003,Tracking authority,accepted,WORK/Tasktivity and repo-owned registers; Linear optional,Owner decision 2026-11-21 supplied in session instructions,2026-12-01
+ADR-004,Generative semantic basis,proposed,Typed relations plus rules constraints authority and evidence; final primitive basis not affirmed,WORK synthesis 2026-11-29,2026-12-01
+ADR-005,Log topology and master record,open,Choose shared grouped service-local or hybrid layout and define master-record authority,Owner discussion; docs/CONTRACTS-LOGS-AND-VIEWS.md,2026-12-01
+ADR-006,Sitesical View Pack and Reader,proposed,Treat as candidate architecture pending model and Reader contracts,Owner discussion; no implementation acceptance claimed,2026-12-01
+ADR-007,Stream readiness,accepted,Keep Stream independent and defer inclusion while Alpha is not ready,Owner constraint in this conversation,2026-12-01
+ADR-008,Reader versus Autos installation responsibility,open,Distinguish kernel setup service installation model activation and authority assignment,Current synthesis of owner design question,2026-12-01

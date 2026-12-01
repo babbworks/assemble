@@ -1,0 +1,95 @@
+{
+  "kind": "unit",
+  "prefix": "U",
+  "description": "A pillar, service, product, publication, pipeline or event the company runs.",
+  "fields": [
+    {
+      "name": "name",
+      "type": "text",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "unit_kind",
+      "type": "enum",
+      "required": true,
+      "description": "",
+      "values": [
+        "pillar",
+        "service",
+        "product",
+        "publication",
+        "pipeline",
+        "event"
+      ]
+    },
+    {
+      "name": "repo",
+      "type": "link",
+      "required": false,
+      "description": "",
+      "target": "repo"
+    },
+    {
+      "name": "stage",
+      "type": "enum",
+      "required": false,
+      "description": "",
+      "values": [
+        "dispatch",
+        "scan",
+        "file",
+        "join",
+        "stores",
+        "bays",
+        "move",
+        "line"
+      ]
+    },
+    {
+      "name": "relies_on",
+      "type": "list",
+      "required": false,
+      "description": "IDs this unit depends on."
+    },
+    {
+      "name": "promises",
+      "type": "list",
+      "required": false,
+      "description": "",
+      "values": [
+        "view",
+        "read",
+        "make",
+        "save",
+        "acts"
+      ]
+    },
+    {
+      "name": "status_note",
+      "type": "text",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "parent",
+      "type": "link",
+      "required": false,
+      "target": "unit",
+      "description": "The unit this one sits under (for example a product under the Products pillar)."
+    },
+    {
+      "name": "folder",
+      "type": "text",
+      "required": false,
+      "description": "Folder inside the repo where the unit lives."
+    },
+    {
+      "name": "verified",
+      "type": "bool",
+      "required": false,
+      "description": "True once the owner has confirmed the repo and folder binding."
+    }
+  ],
+  "steps": []
+}

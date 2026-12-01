@@ -1,0 +1,8 @@
+id,title,status,owner,evidence,next_action,updated
+ASM-001,Consolidate Assemble knowledge with reviewed provenance,in_progress,Assemble,provenance/imports.json,Complete validation and initial private repository publication,2026-12-01
+ASM-002,Reconcile generative semantics and historical service contracts,open,Assemble,reference/work/docs/assemble-stream-generative-design-synthesis-2026-11-29.md,Prepare semantic coverage and conflict matrix for owner review,2026-12-01
+ASM-003,Compare shared and grouped log topologies with failure cases,open,Assemble,docs/CONTRACTS-LOGS-AND-VIEWS.md,Specify synthetic contract-to-view trace and acceptance conditions,2026-12-01
+ASM-004,Decide master-record and coordination-runtime authority,open,Owner,docs/CONTRACTS-LOGS-AND-VIEWS.md,Decide after topology experiment; preserve native writers meanwhile,2026-12-01
+ASM-005,Specify Reader and View Pack interface with Sitesical,open,Assemble / Sitesical,reference/sitesical-boundary/docs/assemble-projection-lineage.md,Define view compatibility and command routes after model decisions,2026-12-01
+ASM-006,Define versioned Stream adapter and Autos setup boundary,open,Assemble / Autos,docs/CONTRACTS-LOGS-AND-VIEWS.md,Record requirements; defer integration until compatible Stream version is ready,2026-12-01
+ASM-007,Check remote-only and other-machine records for later additions,open,Assemble,provenance/sources.json,Inventory additional sources without importing native or personal data,2026-12-01

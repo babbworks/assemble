@@ -1,0 +1,87 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "autos",
+  "resource": "terms",
+  "data": {
+    "items": [
+      {
+        "key": "source-repository",
+        "name": "Source repository",
+        "definition": "The maintained Git source used for development, separate from installed code and native state.",
+        "status": "working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "autos",
+        "source_references": [
+          "README.md",
+          "docs/installed-tools.md"
+        ]
+      },
+      {
+        "key": "installed-release",
+        "name": "Installed release",
+        "definition": "A versioned deployed code package identified by an explicit source revision and receipt.",
+        "status": "working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "autos",
+        "source_references": [
+          "README.md",
+          "docs/installed-tools.md"
+        ]
+      },
+      {
+        "key": "provenance",
+        "name": "Provenance",
+        "definition": "The source references, revisions and hashes allowing an artifact or observation to be traced.",
+        "status": "working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "autos",
+        "source_references": [
+          "README.md",
+          "docs/installed-tools.md"
+        ]
+      },
+      {
+        "key": "installation-receipt",
+        "name": "Installation receipt",
+        "definition": "Provenance describing an explicitly deployed code release and its source/artifact binding.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "autos",
+        "source_references": [
+          "README.md",
+          "docs/installed-tools.md"
+        ]
+      },
+      {
+        "key": "idempotent-replay",
+        "name": "Idempotent replay",
+        "definition": "Recognition of an already recorded identical request/effect, preserving its identity and refusing changed conflicting retries.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "autos",
+        "source_references": [
+          "README.md",
+          "docs/installed-tools.md"
+        ]
+      },
+      {
+        "key": "configuration",
+        "name": "Configuration",
+        "definition": "External provider or machine settings, separate from installed code, credentials and native data.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "autos",
+        "source_references": [
+          "README.md",
+          "docs/installed-tools.md"
+        ]
+      }
+    ]
+  }
+}

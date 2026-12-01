@@ -1,0 +1,23 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "assemble-specs",
+  "resource": "reconstruction",
+  "data": {
+    "mode": "describe-only",
+    "source_repository": null,
+    "installation": {
+      "provider": null,
+      "recipe": null,
+      "execution": "no independent installation recipe; inspect parent/provider contract"
+    },
+    "install_dependencies": [],
+    "configuration": "External, machine-bound, credential-free examples only; no automatic enrolment.",
+    "data": "Excluded from initial reconstruction.",
+    "native_writer": "disabled for reconstructed replicas; ownership requires a separate native decision",
+    "qualification": {
+      "status": "not-requalified",
+      "cloud": "not-qualified",
+      "scope": "Specification completeness and command inventory are not workflow qualification."
+    }
+  }
+}

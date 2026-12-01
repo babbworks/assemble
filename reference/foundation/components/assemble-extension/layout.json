@@ -1,0 +1,14 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "assemble-extension",
+  "resource": "layout",
+  "data": {
+    "items": [
+      {
+        "role": "specification-bundle",
+        "path": "components/assemble-extension",
+        "scope": "source"
+      }
+    ]
+  }
+}

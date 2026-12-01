@@ -1,0 +1,39 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "make",
+  "resource": "layout",
+  "data": {
+    "items": [
+      {
+        "role": "specification-bundle",
+        "path": "specs/assemble",
+        "scope": "source",
+        "syncthing": false
+      },
+      {
+        "role": "configuration",
+        "path": "provider-specific external configuration; see provider references",
+        "scope": "external",
+        "syncthing": "explicit selected configuration only"
+      },
+      {
+        "role": "maintained-source",
+        "path": "{home}/github/example-organization/make",
+        "scope": "source",
+        "syncthing": false
+      },
+      {
+        "role": "installed-code",
+        "path": "{home}/.local/opt/make/current",
+        "scope": "installed",
+        "syncthing": false
+      },
+      {
+        "role": "native-or-working-data",
+        "path": "{home}/na/local-data/assembly",
+        "scope": "external; do not initialize or replicate through this specification",
+        "syncthing": "selected immutable exports only"
+      }
+    ]
+  }
+}

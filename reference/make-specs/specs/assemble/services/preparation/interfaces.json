@@ -1,0 +1,18 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "make.preparation",
+  "resource": "interfaces",
+  "data": {
+    "items": [
+      {
+        "key": "make.preparation--prepares--make.dispatch",
+        "from": "make.preparation",
+        "to": "make.dispatch",
+        "relation": "prepares",
+        "contract": "MAKE native preparation/recipe contracts",
+        "authority_boundary": "A prepared bundle is not an approved execution or review decision.",
+        "status": "source-described; not requalified here"
+      }
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "make.sector-research",
+  "resource": "component",
+  "data": {
+    "key": "make.sector-research",
+    "title": "Sector Research",
+    "kind": "domain-adapter",
+    "parent": "make",
+    "children": [],
+    "purpose": "Retain reusable sector research maintenance code; original evidence stays external.",
+    "implementation_state": "observed-source",
+    "spec_owner": "make",
+    "native_identity_policy": "Catalogue key only; native ABC and MAKE identities are preserved.",
+    "informational_dependencies": [],
+    "independent_installation": false,
+    "provider": "make",
+    "placement": "owning source repository",
+    "source_references": [
+      "domains/sector_research/__init__.py"
+    ],
+    "architecture": {
+      "scope": "general",
+      "responsibility": "Reusable sector research maintenance capabilities.",
+      "operating_model": "Sector-specific maintenance and validators retain their source ownership. Evidence originals and runtime records remain external. Native methods, schemas and campaign context need to be referenced rather than flattened into a generic news table.",
+      "authority_and_failure_boundaries": "A maintenance module is not automatically an independently installed worker or approved campaign. Preserve domain review and original-evidence boundaries.",
+      "evolution_and_limits": "A complete typed sector work-package/output adapter is an explicit extension gap; current source presence is not a qualified end-to-end campaign.",
+      "status": "working architectural account; implementation qualifications remain separate"
+    }
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "make.regional-news",
+  "resource": "terms",
+  "data": {
+    "items": [
+      {
+        "key": "edition",
+        "name": "Edition",
+        "definition": "A region-specific editorial collection whose draft, review and release states remain distinct.",
+        "status": "working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "make.regional-news",
+        "source_references": [
+          "domains/regional_news/operator.py",
+          "assembly/regional_route.py"
+        ]
+      },
+      {
+        "key": "source",
+        "name": "Information source",
+        "definition": "An attributable origin or preserved source artifact supporting claims, with access and date roles retained.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "make.regional-news",
+        "source_references": [
+          "domains/regional_news/operator.py",
+          "assembly/regional_route.py"
+        ]
+      },
+      {
+        "key": "claim",
+        "name": "Claim",
+        "definition": "An attributable assertion whose support, interpretation, confidence and review remain explicit.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "make.regional-news",
+        "source_references": [
+          "domains/regional_news/operator.py",
+          "assembly/regional_route.py"
+        ]
+      },
+      {
+        "key": "field-evidence",
+        "name": "Field evidence",
+        "definition": "Support binding a proposed or reviewed field value to a source and locator.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "make.regional-news",
+        "source_references": [
+          "domains/regional_news/operator.py",
+          "assembly/regional_route.py"
+        ]
+      },
+      {
+        "key": "derived-assessment",
+        "name": "Derived assessment",
+        "definition": "A method-backed interpretation or metric retaining inputs, scope, units, uncertainty and relevant population/denominator.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "make.regional-news",
+        "source_references": [
+          "domains/regional_news/operator.py",
+          "assembly/regional_route.py"
+        ]
+      },
+      {
+        "key": "conflict",
+        "name": "Information conflict",
+        "definition": "An explicit disagreement between sources, observations, identities or interpretations requiring retained provenance.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "make.regional-news",
+        "source_references": [
+          "domains/regional_news/operator.py",
+          "assembly/regional_route.py"
+        ]
+      },
+      {
+        "key": "taxonomy",
+        "name": "Taxonomy",
+        "definition": "A versioned domain-owned classification vocabulary whose adoption and allowed values remain explicit.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "make.regional-news",
+        "source_references": [
+          "domains/regional_news/operator.py",
+          "assembly/regional_route.py"
+        ]
+      },
+      {
+        "key": "lens",
+        "name": "Inquiry lens",
+        "definition": "A declared perspective used to frame or classify inquiry without discarding separately retained aspects.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "make.regional-news",
+        "source_references": [
+          "domains/regional_news/operator.py",
+          "assembly/regional_route.py"
+        ]
+      },
+      {
+        "key": "time-plan",
+        "name": "Time plan",
+        "definition": "Explicit reporting/retrieval bounds, time zone, cutoff and related date roles for a work occurrence.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "make.regional-news",
+        "source_references": [
+          "domains/regional_news/operator.py",
+          "assembly/regional_route.py"
+        ]
+      }
+    ]
+  }
+}

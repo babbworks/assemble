@@ -1,0 +1,186 @@
+{
+  "contract": "assemble-architecture-proposal/v1",
+  "status": "working boundary map with installed local increments; not an Autos installation manifest",
+  "issue": "LEGACY-388",
+  "date": "2026-11-07",
+  "names": {
+    "system": "Assemble",
+    "integrator": "Autos",
+    "additional_assembly_cli": false,
+    "make_current_command": "assembly",
+    "make_command_rename": "requested; replacement undecided",
+    "company_and_repository_ids": "unchanged"
+  },
+  "authorities": {
+    "installation_manifest": "Autos",
+    "coordination": "WORK",
+    "native_integration_writer": "Example Host A",
+    "working_transport": "Inbox via Syncthing",
+    "source_and_version_history": "owning Git repository",
+    "snapshot": "company-data; not a second active writer"
+  },
+  "components": [
+    {
+      "id": "autos",
+      "repository": "example-organization/autos",
+      "owns": "setup and reviewed installation manifests"
+    },
+    {
+      "id": "abc",
+      "repository": "example-organization/abc",
+      "owns": "company intentions, contracts and requests"
+    },
+    {
+      "id": "make",
+      "repository": "example-organization/make",
+      "owns": "information production, evidence, review and typed integration"
+    },
+    {
+      "id": "work",
+      "repository": "example-organization/work",
+      "owns": "Tasktivity, Operations Service, coordination policy and reading hub"
+    },
+    {
+      "id": "operations",
+      "repository": "example-organization/work",
+      "owns": "execution assignments, attempts, outcomes, source activity intake and projections in its independent scoped store"
+    },
+    {
+      "id": "workwarrior",
+      "repository": "example-organization/workwarrior",
+      "owns": "optional task/time/journal tool and projection adapter that forwards Operations calls to WORK"
+    },
+    {
+      "id": "mach",
+      "repository": "example-organization/mach",
+      "owns": "machine execution and routing"
+    },
+    {
+      "id": "publish",
+      "repository": "example-organization/publish",
+      "owns": "reviewed-output presentation and edition builders"
+    },
+    {
+      "id": "heavymap",
+      "repository": "example-organization/heavymap",
+      "owns": "parcel/GIS product and domain contracts"
+    },
+    {
+      "id": "company-data",
+      "repository": "example-organization/service-data",
+      "owns": "private immutable data checkpoints and readable views"
+    }
+  ],
+  "transitional_component": {
+    "id": "research",
+    "repository": "example-organization/na-research",
+    "future": "Retire the legacy folder organization by rehoming coherent services/adapter implementations; MAKE coordinates production; no wholesale absorption into one coordinator process.",
+    "retirement": "after consumers and authority mappings are migrated"
+  },
+  "work_classes": [
+    "regional-news",
+    "sector-research",
+    "targeted-research",
+    "company-assessment",
+    "geospatial-dataset",
+    "parcel-context",
+    "derived-information-product"
+  ],
+  "stages": [
+    "capture",
+    "prepare",
+    "execute",
+    "inspect",
+    "review-and-typed-join",
+    "materialize"
+  ],
+  "data_roles": [
+    "source-definitions",
+    "external-native-state",
+    "immutable-evidence-and-dataset-versions",
+    "derived-views-and-products"
+  ],
+  "deferred": {
+    "gis_helper_source_home": "owner decision later",
+    "make_site": "work elsewhere; untouched",
+    "production_data_moves": false,
+    "new_approval_authority": false
+  },
+  "service_principles": [
+    "business-capability ownership",
+    "versioned process interfaces",
+    "independent installed code and lifecycle",
+    "explicit native data owner and one writer",
+    "API or declared read-only snapshot for consumers",
+    "domain-specific schemas and typed integration",
+    "idempotent effect recovery",
+    "operator UI as projection, not a second authority"
+  ],
+  "target_service_boundaries": [
+    {
+      "id": "company",
+      "status": "existing ABC application",
+      "owns": "intentions/contracts/company-native records"
+    },
+    {
+      "id": "production-coordination",
+      "status": "existing MAKE; read contract implemented",
+      "owns": "questions/preparation/Dispatch/control records"
+    },
+    {
+      "id": "news-researcher",
+      "status": "installed news-researcher/v1; legacy domain adapter dependencies retained",
+      "owns": "domain execution/evidence/result artifacts"
+    },
+    {
+      "id": "join-integration",
+      "status": "installed join-service/v1 command; shared research code bundle; MAKE owns native reviews",
+      "owns": "exact proposals/review/bay lineage; target stores keep their writers"
+    },
+    {
+      "id": "geospatial-processors",
+      "status": "existing domain code; private helper home deferred",
+      "owns": "spatial processing and domain dataset contracts"
+    },
+    {
+      "id": "operations",
+      "status": "installed WW service",
+      "owns": "scoped attempts/returns/observations"
+    },
+    {
+      "id": "execution",
+      "status": "installed Mach; final integration pending",
+      "owns": "machine routing and execution"
+    },
+    {
+      "id": "publication",
+      "status": "installed publish command with worker provider interface",
+      "owns": "reviewed-output builds"
+    }
+  ],
+  "implemented_service_increment": {
+    "repository": "example-organization/make",
+    "commit": "940b81f34d61333dd7a14d44ea3e6c597b69a06b",
+    "protocol": "make-service/v1",
+    "operations": [
+      "capabilities",
+      "record.list",
+      "record.get",
+      "dispatch.inspect"
+    ],
+    "pr": "https://example.invalid/source/make/pull/2",
+    "installed_on_deb": true,
+    "remote_service_or_join_split_implemented": false
+  },
+  "implemented_service_continuation": {
+    "research_commit": "760236855a0c14a50ec6f839e9fdeefd6bf7ade0",
+    "research_pr": "https://example.invalid/source/na-research/pull/183",
+    "publish_commit": "26b686a09fc6097ae038b8631772215b605ae39d",
+    "publish_pr": "https://example.invalid/source/publish/pull/2",
+    "autos_deployer_commit": "e282cfe2e235396cd1e7de27654ecfd11a0ff5de",
+    "autos_pr": "https://example.invalid/source/autos/pull/4",
+    "native_data_moved": false,
+    "actual_cloud_qualified": false,
+    "remaining": "legacy domain adapters, final Mach bridge, actual cloud setup and return integration; Muse returns/PR review deferred by owner"
+  }
+}

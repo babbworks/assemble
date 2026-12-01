@@ -1,0 +1,87 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "make",
+  "resource": "terms",
+  "data": {
+    "items": [
+      {
+        "key": "make",
+        "name": "MAKE",
+        "definition": "The shared preparation and realization service at the center of the information factory.",
+        "status": "working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "make",
+        "source_references": [
+          "README.md",
+          "services/README.md"
+        ]
+      },
+      {
+        "key": "question",
+        "name": "Question",
+        "definition": "A native registered intention for inquiry, retaining its own identity and revisions.",
+        "status": "working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "make",
+        "source_references": [
+          "README.md",
+          "services/README.md"
+        ]
+      },
+      {
+        "key": "native-store",
+        "name": "Native store",
+        "definition": "The authoritative service-managed persistence for records, histories and decisions.",
+        "status": "working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "make",
+        "source_references": [
+          "README.md",
+          "services/README.md"
+        ]
+      },
+      {
+        "key": "profile",
+        "name": "MAKE profile",
+        "definition": "A native typed control record holding identity, fields, pointers, hashes and history rather than copied foreign implementation or business content.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "make",
+        "source_references": [
+          "README.md",
+          "services/README.md"
+        ]
+      },
+      {
+        "key": "retirement",
+        "name": "Retirement",
+        "definition": "An explicit lifecycle change retaining history while preventing normal continued use under the owning service's rules.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "make",
+        "source_references": [
+          "README.md",
+          "services/README.md"
+        ]
+      },
+      {
+        "key": "output-family",
+        "name": "Output family",
+        "definition": "A declared group of domain outputs required from work; its schema and acceptance semantics belong to the domain contract.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "make",
+        "source_references": [
+          "README.md",
+          "services/README.md"
+        ]
+      }
+    ]
+  }
+}

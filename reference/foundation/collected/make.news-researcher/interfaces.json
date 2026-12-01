@@ -1,0 +1,18 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "make.news-researcher",
+  "resource": "interfaces",
+  "data": {
+    "items": [
+      {
+        "key": "make.news-researcher--returns--make.review",
+        "from": "make.news-researcher",
+        "to": "make.review",
+        "relation": "returns",
+        "contract": "news-researcher/v1; regional-harness/v1; native arrival schema 1",
+        "authority_boundary": "Validate typed returns before native intake; original material remains attributable.",
+        "status": "source-described; not requalified here"
+      }
+    ]
+  }
+}

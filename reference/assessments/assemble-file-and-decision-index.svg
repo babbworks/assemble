@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="2080" viewBox="0 0 1600 2080" role="img" aria-labelledby="title desc">
+  <title id="title">Assemble file, change, and decision index</title>
+  <desc id="desc">Vertical sequence from owner intent through Autos, WORK and Tasktivity, MAKE questions and preparation, Dispatch, Mach and Stream execution, return, digest, Join, Bay, issue package, Publish, and readers. Side columns identify human and agent decisions and indexed files.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      text { font-family: Inter, Arial, sans-serif; fill: #0f172a; }
+      .title { font-size: 31px; font-weight: 750; }
+      .subtitle { font-size: 16px; fill: #475569; }
+      .column { font-size: 14px; font-weight: 700; letter-spacing: 1.2px; fill: #475569; }
+      .layer { font-size: 15px; font-weight: 750; fill: #fff; }
+      .nodeTitle { font-size: 19px; font-weight: 750; }
+      .body { font-size: 14px; fill: #334155; }
+      .small { font-size: 13px; fill: #334155; }
+      .small[fill="#fff"] { fill: #fff; }
+      .micro { font-size: 12px; fill: #475569; }
+      .decision { font-size: 13px; font-weight: 650; }
+      .file { font-size: 13px; font-weight: 600; }
+      .foot { font-size: 14px; fill: #334155; }
+      .box { fill: #fff; stroke-width: 2; rx: 12; }
+      .panel { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.4; rx: 11; }
+      .decisionPanel { fill: #fff7ed; stroke: #fdba74; stroke-width: 1.4; rx: 10; }
+      .filePanel { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1.2; rx: 10; }
+      .arrowLine { stroke: #64748b; stroke-width: 2.5; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1600" height="2080" fill="#ffffff"/>
+  <text x="50" y="55" class="title">ASSEMBLE · FILE, CHANGE &amp; DECISION INDEX</text>
+  <text x="50" y="83" class="subtitle">Ordered lifecycle • native owners • agent proposals • human decisions • evidence files • versioned handoffs</text>
+  <text x="54" y="137" class="column">LAYER</text>
+  <text x="180" y="137" class="column">DECISIONS</text>
+  <text x="490" y="137" class="column">SERVICE / SEQUENCE</text>
+  <text x="1205" y="137" class="column">FILES &amp; RECORDS</text>
+  <line x1="470" y1="155" x2="470" y2="1770" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="1185" y1="155" x2="1185" y2="1770" stroke="#cbd5e1" stroke-width="1"/>
+
+  <!-- L00 -->
+  <rect x="35" y="174" width="115" height="112" rx="12" fill="#334155"/><text x="52" y="207" class="layer">L00</text><text x="52" y="232" class="small" fill="#fff">OWNER &amp;</text><text x="52" y="252" class="small" fill="#fff">CONTEXT</text>
+  <rect x="165" y="174" width="285" height="112" class="decisionPanel"/><text x="180" y="198" class="decision">H001–H003 · A001</text><text x="180" y="222" class="small">Intent, authority, profile, scope,</text><text x="180" y="242" class="small">private data and acceptance criteria.</text><text x="180" y="265" class="micro">Agents identify gaps; owners decide.</text>
+  <rect x="490" y="174" width="675" height="112" class="box" stroke="#334155"/><text x="515" y="205" class="nodeTitle">Owner intent · ABC/company context · BASICS selection</text><text x="515" y="231" class="body">Company, product, project, work profile, constraints and private store.</text><text x="515" y="254" class="body">BASICS: off / light / named profile; missing is not off.</text>
+  <rect x="1200" y="174" width="360" height="112" class="filePanel"/><text x="1217" y="200" class="file">F001–F004</text><text x="1217" y="223" class="small">Source pins · profile/scope · private</text><text x="1217" y="243" class="small">config refs · ABC-native intent</text><text x="1217" y="266" class="micro">Company-layer integration remains open.</text>
+  <line x1="825" y1="287" x2="825" y2="305" class="arrowLine"/>
+
+  <!-- L01 -->
+  <rect x="35" y="309" width="115" height="112" rx="12" fill="#0f766e"/><text x="52" y="342" class="layer">L01</text><text x="52" y="367" class="small" fill="#fff">SETUP</text><text x="52" y="387" class="small" fill="#fff">AUTOS</text>
+  <rect x="165" y="309" width="285" height="112" class="decisionPanel"/><text x="180" y="333" class="decision">H004–H005 · A002</text><text x="180" y="357" class="small">Choose options; inspect package</text><text x="180" y="377" class="small">effects; explicitly approve apply.</text><text x="180" y="400" class="micro">Install does not mean activate.</text>
+  <rect x="490" y="309" width="675" height="112" class="box" stroke="#0f766e"/><text x="515" y="340" class="nodeTitle">Autos · single setup front door [Partial]</text><text x="515" y="366" class="body">Profiles · services · private stores · Operator access · optional adapters.</text><text x="515" y="389" class="body">Exact code package and source revision → preview → apply receipt.</text>
+  <rect x="1200" y="309" width="360" height="112" class="filePanel"/><text x="1217" y="335" class="file">F005–F008 · C002</text><text x="1217" y="358" class="small">Package manifest · setup preview</text><text x="1217" y="378" class="small">· install/rollback receipt · config refs</text><text x="1217" y="401" class="micro">Service activation/schedules are separate.</text>
+  <line x1="825" y1="422" x2="825" y2="440" class="arrowLine"/>
+
+  <!-- L02 -->
+  <rect x="35" y="444" width="115" height="112" rx="12" fill="#2563eb"/><text x="52" y="477" class="layer">L02</text><text x="52" y="502" class="small" fill="#fff">WORK</text><text x="52" y="522" class="small" fill="#fff">RECORDS</text>
+  <rect x="165" y="444" width="285" height="112" class="decisionPanel"/><text x="180" y="468" class="decision">H006–H007 · A003–A005</text><text x="180" y="492" class="small">Tasks/suggestions; assignments,</text><text x="180" y="512" class="small">attempts, outcomes and receipts.</text><text x="180" y="535" class="micro">Tasktivity and Operations are distinct.</text>
+  <rect x="490" y="444" width="675" height="112" class="box" stroke="#2563eb"/><text x="515" y="475" class="nodeTitle">WORK · Tasktivity + Operations Service</text><text x="515" y="501" class="body">Tasktivity owns task state/provenance/suggestion review.</text><text x="515" y="524" class="body">Operations owns attempts/events/outcomes; Workwarrior is optional.</text>
+  <rect x="1200" y="444" width="360" height="112" class="filePanel"/><text x="1217" y="470" class="file">F009–F013 · C003–C006</text><text x="1217" y="493" class="small">SQLite stores · revisions · events</text><text x="1217" y="513" class="small">· outbox/receipts · optional WW view</text><text x="1217" y="536" class="micro">No Linear dependency.</text>
+  <line x1="825" y1="557" x2="825" y2="575" class="arrowLine"/>
+
+  <!-- L03 -->
+  <rect x="35" y="579" width="115" height="112" rx="12" fill="#7c3aed"/><text x="52" y="612" class="layer">L03</text><text x="52" y="637" class="small" fill="#fff">REQUEST &amp;</text><text x="52" y="657" class="small" fill="#fff">QUESTIONS</text>
+  <rect x="165" y="579" width="285" height="112" class="decisionPanel"/><text x="180" y="603" class="decision">H008 · A006–A007</text><text x="180" y="627" class="small">Owner accepts/rejects revisions.</text><text x="180" y="647" class="small">Agent refines and appends compact</text><text x="180" y="667" class="micro">context; never edits source in place.</text>
+  <rect x="490" y="579" width="675" height="112" class="box" stroke="#7c3aed"/><text x="515" y="610" class="nodeTitle">MAKE request intake · question banks · refinement</text><text x="515" y="636" class="body">Intent → exact question revisions → linked candidate + compact context.</text><text x="515" y="659" class="body">Hygiene report is on-demand; bank ownership/refresh remain open.</text>
+  <rect x="1200" y="579" width="360" height="112" class="filePanel"/><text x="1217" y="605" class="file">F014–F019 · C007–C009 · N001/N004</text><text x="1217" y="628" class="small">Request · question revisions/candidate</text><text x="1217" y="648" class="small">· context events · hygiene JSON/report</text><text x="1217" y="671" class="micro">Owner's question decision remains native.</text>
+  <line x1="825" y1="692" x2="825" y2="710" class="arrowLine"/>
+
+  <!-- L04 -->
+  <rect x="35" y="714" width="115" height="112" rx="12" fill="#6d28d9"/><text x="52" y="747" class="layer">L04</text><text x="52" y="772" class="small" fill="#fff">PREP &amp;</text><text x="52" y="792" class="small" fill="#fff">BASICS</text>
+  <rect x="165" y="714" width="285" height="112" class="decisionPanel"/><text x="180" y="738" class="decision">H009 · A008–A009</text><text x="180" y="762" class="small">Owner reviews readiness/selection.</text><text x="180" y="782" class="small">Agent selects only within guidance;</text><text x="180" y="802" class="micro">cannot weaken directed work.</text>
+  <rect x="490" y="714" width="675" height="112" class="box" stroke="#6d28d9"/><text x="515" y="745" class="nodeTitle">MAKE Preparation Bundle · selected BASICS evidence</text><text x="515" y="771" class="body">Exact questions/references/recipes/methods/budget/output criteria.</text><text x="515" y="794" class="body">Tasktivity selection hash + profile/rule version are frozen through prep.</text>
+  <rect x="1200" y="714" width="360" height="112" class="filePanel"/><text x="1217" y="740" class="file">F020–F025 · C010–C011 · N002</text><text x="1217" y="763" class="small">Bundle/snapshots/pins/review</text><text x="1217" y="783" class="small">· selection + assessment evidence</text><text x="1217" y="806" class="micro">Missing selection is never implicit off.</text>
+  <line x1="825" y1="827" x2="825" y2="845" class="arrowLine"/>
+
+  <!-- L05 -->
+  <rect x="35" y="849" width="115" height="112" rx="12" fill="#4f46e5"/><text x="52" y="882" class="layer">L05</text><text x="52" y="907" class="small" fill="#fff">DISPATCH</text><text x="52" y="927" class="small" fill="#fff">AUTHORITY</text>
+  <rect x="165" y="849" width="285" height="112" class="decisionPanel"/><text x="180" y="873" class="decision">H010 · A010</text><text x="180" y="897" class="small">Owner approves exact frozen inputs</text><text x="180" y="917" class="small">and executor; checks cannot grant</text><text x="180" y="940" class="micro">permission by themselves.</text>
+  <rect x="490" y="849" width="675" height="112" class="box" stroke="#4f46e5"/><text x="515" y="880" class="nodeTitle">Frozen MAKE Dispatch · reviewed execution contract</text><text x="515" y="906" class="body">Scope + hashes + method + budget + outputs + criteria + BASICS.</text><text x="515" y="929" class="body">Manifest/revision/hash; assignment and gates remain separate records.</text>
+  <rect x="1200" y="849" width="360" height="112" class="filePanel"/><text x="1217" y="875" class="file">F026–F029 · C012 · N003 · T006</text><text x="1217" y="898" class="small">DP profile · dispatch.json + SHA</text><text x="1217" y="918" class="small">· assignment/enrollment · gate history</text><text x="1217" y="941" class="micro">Manifest ≠ permission to execute.</text>
+  <line x1="825" y1="962" x2="825" y2="980" class="arrowLine"/>
+
+  <!-- L06 -->
+  <rect x="35" y="984" width="115" height="112" rx="12" fill="#d97706"/><text x="52" y="1017" class="layer">L06</text><text x="52" y="1042" class="small" fill="#fff">EXECUTE &amp;</text><text x="52" y="1062" class="small" fill="#fff">OBSERVE</text>
+  <rect x="165" y="984" width="285" height="112" class="decisionPanel"/><text x="180" y="1008" class="decision">H011 · A011–A013</text><text x="180" y="1032" class="small">Run/stop/redirect with lineage.</text><text x="180" y="1052" class="small">Record clocks and limits; no</text><text x="180" y="1075" class="micro">success/attention inference from gaps.</text>
+  <rect x="490" y="984" width="675" height="112" class="box" stroke="#d97706"/><text x="515" y="1015" class="nodeTitle">MAKE harness · Mach · Codex / Claude / Cursor / Grok · Stream</text><text x="515" y="1041" class="body">Fetch request/cache/attempt/retry/status/bytes + source refs.</text><text x="515" y="1064" class="body">Private URL map; bounded provider events; exact start/end evidence.</text>
+  <rect x="1200" y="984" width="360" height="112" class="filePanel"/><text x="1217" y="1010" class="file">F030–F037 · C013–C014 · T013</text><text x="1217" y="1033" class="small">activity.jsonl · run journal/report</text><text x="1217" y="1053" class="small">· fetch-events · private URL map</text><text x="1217" y="1076" class="micro">Mach events provisional; Ollama parked.</text>
+  <line x1="825" y1="1097" x2="825" y2="1115" class="arrowLine"/>
+
+  <!-- L07 -->
+  <rect x="35" y="1119" width="115" height="112" rx="12" fill="#0891b2"/><text x="52" y="1152" class="layer">L07</text><text x="52" y="1177" class="small" fill="#fff">RETURN &amp;</text><text x="52" y="1197" class="small" fill="#fff">DIGEST</text>
+  <rect x="165" y="1119" width="285" height="112" class="decisionPanel"/><text x="180" y="1143" class="decision">H012 · A014</text><text x="180" y="1167" class="small">Checks validate integrity/provenance.</text><text x="180" y="1187" class="small">Reviewer decides next-stage status;</text><text x="180" y="1210" class="micro">not factual truth or Join.</text>
+  <rect x="490" y="1119" width="675" height="112" class="box" stroke="#0891b2"/><text x="515" y="1150" class="nodeTitle">Sealed return · arrival receipt · exact-hash digest review</text><text x="515" y="1176" class="body">Files/hashes/coverage/usage basis/limitations → validated arrival.</text><text x="515" y="1199" class="body">Digest disposition is native; accept / rework / reject / review.</text>
+  <rect x="1200" y="1119" width="360" height="112" class="filePanel"/><text x="1217" y="1145" class="file">F038–F042 · C015–C016 · N005–N007</text><text x="1217" y="1168" class="small">result.json · file index/hashes · receipt</text><text x="1217" y="1188" class="small">· DG revision + reviewer event</text><text x="1217" y="1211" class="micro">Rework creates new linked work.</text>
+  <line x1="825" y1="1232" x2="825" y2="1250" class="arrowLine"/>
+
+  <!-- L08 -->
+  <rect x="35" y="1254" width="115" height="112" rx="12" fill="#db2777"/><text x="52" y="1287" class="layer">L08</text><text x="52" y="1312" class="small" fill="#fff">JOIN</text><text x="52" y="1332" class="small" fill="#fff">REVIEW</text>
+  <rect x="165" y="1254" width="285" height="112" class="decisionPanel"/><text x="180" y="1278" class="decision">H013–H014 · A015</text><text x="180" y="1302" class="small">Agent proposes/validates; owner</text><text x="180" y="1322" class="small">reviews exact hash and authorizes</text><text x="180" y="1345" class="micro">staging/merge separately.</text>
+  <rect x="490" y="1254" width="675" height="112" class="box" stroke="#db2777"/><text x="515" y="1285" class="nodeTitle">Typed Join proposal · native item decision · isolated stage</text><text x="515" y="1311" class="body">Target service remains its own writer; company admin adapter open.</text><text x="515" y="1334" class="body">Join review does not release a publication.</text>
+  <rect x="1200" y="1254" width="360" height="112" class="filePanel"/><text x="1217" y="1280" class="file">F043–F047 · C017 · N008</text><text x="1217" y="1303" class="small">JN · proposal/hash · validation report</text><text x="1217" y="1323" class="small">· decisions/authorization · receipt</text><text x="1217" y="1346" class="micro">No company admin target selected.</text>
+  <line x1="825" y1="1367" x2="825" y2="1385" class="arrowLine"/>
+
+  <!-- L09 -->
+  <rect x="35" y="1389" width="115" height="112" rx="12" fill="#c2410c"/><text x="52" y="1422" class="layer">L09</text><text x="52" y="1447" class="small" fill="#fff">BAY &amp;</text><text x="52" y="1467" class="small" fill="#fff">PACKAGE</text>
+  <rect x="165" y="1389" width="285" height="112" class="decisionPanel"/><text x="180" y="1413" class="decision">H015–H017 · A016</text><text x="180" y="1437" class="small">Per-item include/exclude/defer,</text><text x="180" y="1457" class="small">editorial edits, selective repair or</text><text x="180" y="1480" class="micro">new full rerun are distinguishable.</text>
+  <rect x="490" y="1389" width="675" height="112" class="box" stroke="#c2410c"/><text x="515" y="1420" class="nodeTitle">Purpose-matched shared Bay · immutable issue package</text><text x="515" y="1446" class="body">Accepted/pending Joins stay distinct; item decisions belong to issue.</text><text x="515" y="1469" class="body">Package revision pins prior package/index and source Bay head.</text>
+  <rect x="1200" y="1389" width="360" height="112" class="filePanel"/><text x="1217" y="1415" class="file">F048–F055 · C018–C019 · N009–N010</text><text x="1217" y="1438" class="small">Bay events/state · issue-package.json</text><text x="1217" y="1458" class="small">· artifact index · brief · item history</text><text x="1217" y="1481" class="micro">Generated package is not released.</text>
+  <line x1="825" y1="1502" x2="825" y2="1520" class="arrowLine"/>
+
+  <!-- L10 -->
+  <rect x="35" y="1524" width="115" height="112" rx="12" fill="#059669"/><text x="52" y="1557" class="layer">L10</text><text x="52" y="1582" class="small" fill="#fff">PUBLISH &amp;</text><text x="52" y="1602" class="small" fill="#fff">READ</text>
+  <rect x="165" y="1524" width="285" height="112" class="decisionPanel"/><text x="180" y="1548" class="decision">H018 · A017</text><text x="180" y="1572" class="small">Automation builds/checks. Owner</text><text x="180" y="1592" class="small">chooses release, target, send/deploy.</text><text x="180" y="1615" class="micro">Internal target still open.</text>
+  <rect x="490" y="1524" width="675" height="112" class="box" stroke="#059669"/><text x="515" y="1555" class="nodeTitle">Publish build → checks → release → destination receipt</text><text x="515" y="1581" class="body">File viewers and Operator surfaces read linked narrative/index outputs.</text><text x="515" y="1604" class="body">Every native decision remains in its owning service.</text>
+  <rect x="1200" y="1524" width="360" height="112" class="filePanel"/><text x="1217" y="1550" class="file">F056–F060 · C020 · N011/N012</text><text x="1217" y="1573" class="small">Build inputs/output · check report</text><text x="1217" y="1593" class="small">· release decision · delivery receipt</text><text x="1217" y="1616" class="micro">Arbitrary media types can be indexed.</text>
+
+  <!-- cross-cutting index rails -->
+  <rect x="35" y="1680" width="1530" height="67" rx="13" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="60" y="1708" class="nodeTitle" font-size="17">CROSS-CUTTING · LIFECYCLE INDEX &amp; EVIDENCE</text>
+  <text x="60" y="1732" class="body">Stream + Operations observations · BASICS selection/evidence · Tasktivity tasks · privacy and recovery · exact IDs/hashes</text>
+  <rect x="35" y="1760" width="1530" height="73" rx="13" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5"/>
+  <text x="60" y="1789" class="nodeTitle" font-size="17">COMMON ARTIFACT INDEX · make-artifact-index/v2</text>
+  <text x="60" y="1817" class="body">request · preparation · Dispatch · question-bank · execution · return · digest · Join · Bay/issue · publication · arbitrary outputs</text>
+  <rect x="35" y="1845" width="1530" height="76" rx="13" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="60" y="1874" class="nodeTitle" font-size="17">RECOVERY &amp; GOVERNANCE</text>
+  <text x="60" y="1902" class="body">Append, hash, preview/apply, stable receipts, conflict evidence, explicit authority · UI parked · Workwarrior personal telemetry parked · Ollama deferred</text>
+  <text x="45" y="1965" class="micro">Index IDs correspond to assemble-file-and-decision-index.md. Planned/open entries are not claims of deployed services.</text>
+  <text x="45" y="1990" class="micro">Source basis: architecture-freeflow-v2 · MAKE artifact lifecycle · Tasktivity/Operations gap map · Stream event map · MAKE contracts.</text>
+</svg>

@@ -1,0 +1,56 @@
+{
+  "kind": "bundle_request",
+  "prefix": "BR",
+  "description": "Preparation control record; original requests and revisioned composition content live at external artifact pointers.",
+  "fields": [
+    {
+      "name": "key",
+      "type": "text",
+      "required": true
+    },
+    {
+      "name": "input_sha256",
+      "type": "text",
+      "required": true
+    },
+    {
+      "name": "manifest",
+      "type": "text",
+      "required": true
+    },
+    {
+      "name": "sha256",
+      "type": "text",
+      "required": true
+    },
+    {
+      "name": "service_ref",
+      "type": "text",
+      "required": false,
+      "description": "Responsible technical service; ABC native URN, resolved by the architecture provider.",
+      "pattern": "urn:abc123:[0-9a-f-]{36}:[0-9a-f-]{36}"
+    },
+    {
+      "name": "work_type",
+      "type": "text",
+      "required": false,
+      "description": "Work classification independent of company product lines.",
+      "pattern": "[a-z][a-z0-9_-]*"
+    },
+    {
+      "name": "business_line_ref",
+      "type": "text",
+      "required": false,
+      "description": "Optional ABC business-line URN; shared upstream work need not choose one.",
+      "pattern": "urn:abc123:[0-9a-f-]{36}:[0-9a-f-]{36}"
+    },
+    {
+      "name": "system_ref",
+      "type": "text",
+      "required": false,
+      "description": "Optional registered ABC grouping; names and types are display metadata.",
+      "pattern": "urn:abc123:[0-9a-f-]{36}:[0-9a-f-]{36}"
+    }
+  ],
+  "steps": []
+}

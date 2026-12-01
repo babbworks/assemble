@@ -1,0 +1,87 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "work",
+  "resource": "terms",
+  "data": {
+    "items": [
+      {
+        "key": "handoff",
+        "name": "Handoff",
+        "definition": "A durable description of scope, evidence, state and remaining decisions for the next operator.",
+        "status": "working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "work",
+        "source_references": [
+          "README.md",
+          "docs/agent-pickup.md"
+        ]
+      },
+      {
+        "key": "acceptance-criteria",
+        "name": "Acceptance criteria",
+        "definition": "Stated conditions for accepting work or a proposed change, under the relevant decision owner.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "work",
+        "source_references": [
+          "README.md",
+          "docs/agent-pickup.md"
+        ]
+      },
+      {
+        "key": "blocker",
+        "name": "Blocker",
+        "definition": "An identified prerequisite or unresolved condition preventing intended progress.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "work",
+        "source_references": [
+          "README.md",
+          "docs/agent-pickup.md"
+        ]
+      },
+      {
+        "key": "decision-register",
+        "name": "Decision register",
+        "definition": "Attributable adopted/proposed decisions with reasons, scope, versions and supersession context.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "work",
+        "source_references": [
+          "README.md",
+          "docs/agent-pickup.md"
+        ]
+      },
+      {
+        "key": "runbook",
+        "name": "Runbook",
+        "definition": "A maintained operating procedure with prerequisites, actions, expected outcomes and recovery boundaries.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "work",
+        "source_references": [
+          "README.md",
+          "docs/agent-pickup.md"
+        ]
+      },
+      {
+        "key": "capability-state",
+        "name": "Capability state",
+        "definition": "An explicit distinction among proposed, specified, implemented, checked and operational support.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "work",
+        "source_references": [
+          "README.md",
+          "docs/agent-pickup.md"
+        ]
+      }
+    ]
+  }
+}

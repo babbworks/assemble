@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Assemble component resource v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract",
+    "component",
+    "resource",
+    "data"
+  ],
+  "properties": {
+    "contract": {
+      "const": "assemble-specs/resource/v1"
+    },
+    "component": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9.-]*$"
+    },
+    "resource": {
+      "enum": [
+        "component",
+        "terms",
+        "interfaces",
+        "commands",
+        "layout",
+        "reconstruction",
+        "evidence"
+      ]
+    },
+    "data": {
+      "type": "object"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "resource": {
+            "const": "component"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "required": [
+              "key",
+              "title",
+              "kind",
+              "parent",
+              "children",
+              "purpose",
+              "spec_owner",
+              "implementation_state"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "resource": {
+            "enum": [
+              "terms",
+              "interfaces",
+              "commands",
+              "layout"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "required": [
+              "items"
+            ],
+            "properties": {
+              "items": {
+                "type": "array"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "resource": {
+            "const": "reconstruction"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "required": [
+              "mode",
+              "installation",
+              "install_dependencies",
+              "native_writer",
+              "qualification"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "resource": {
+            "const": "evidence"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "required": [
+              "reviewed_on",
+              "sources",
+              "basis",
+              "gaps",
+              "coverage"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "description": "The stdlib tool performs resource identity, graph/reference and collection integrity checks; it does not implement a general JSON Schema engine."
+}

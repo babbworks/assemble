@@ -1,0 +1,32 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "abc",
+  "resource": "component",
+  "data": {
+    "key": "abc",
+    "title": "ABC",
+    "kind": "top-level-service",
+    "parent": "assemble",
+    "children": [],
+    "purpose": "Model company entities, arrangements and decisions; preserve originals and native company identities.",
+    "implementation_state": "observed-source",
+    "spec_owner": "abc",
+    "native_identity_policy": "Catalogue key only; native ABC and MAKE identities are preserved.",
+    "informational_dependencies": [],
+    "independent_installation": true,
+    "provider": "abc",
+    "placement": "owning source repository",
+    "source_references": [
+      "README.md",
+      "docs/architecture.md"
+    ],
+    "architecture": {
+      "scope": "general",
+      "responsibility": "Original intentions, typed organizational objects, arrangements and adopted decisions.",
+      "operating_model": "Capture preserves exact originals. Interpretation, relationship proposals, refinement, mandates, revocations and decisions retain their own records and revisions. Compilation selects explicit seeds, graph traversal and bounded context; it does not invent unrecorded relationships.",
+      "authority_and_failure_boundaries": "Native plan/apply binds current records, workspace identity and retry keys. Transactions preserve revisions, events and receipts. A replica does not gain issuer authority; drafted contracts do not acquire adoption from structural completeness.",
+      "evolution_and_limits": "Company requests can prepare MAKE work and inspect scoped operations through explicit provider adapters. Narrative Promises, technical obligations, units, services and business lines remain distinct. External counterpart acceptance and automated external-provider integration require their own evidence.",
+      "status": "working architectural account; implementation qualifications remain separate"
+    }
+  }
+}

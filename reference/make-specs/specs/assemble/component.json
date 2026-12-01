@@ -1,0 +1,43 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "make",
+  "resource": "component",
+  "data": {
+    "key": "make",
+    "title": "MAKE",
+    "kind": "top-level-service",
+    "parent": "assemble",
+    "children": [
+      "make.preparation",
+      "make.dispatch",
+      "make.news-researcher",
+      "make.join",
+      "make.review",
+      "make.regional-news",
+      "make.sector-research",
+      "spatial-work"
+    ],
+    "purpose": "Prepare and realize company work through typed native production workflows.",
+    "implementation_state": "observed-source",
+    "spec_owner": "make",
+    "native_identity_policy": "Catalogue key only; native ABC and MAKE identities are preserved.",
+    "informational_dependencies": [
+      "abc"
+    ],
+    "independent_installation": true,
+    "provider": "make",
+    "placement": "owning source repository",
+    "source_references": [
+      "README.md",
+      "services/README.md"
+    ],
+    "architecture": {
+      "scope": "general",
+      "responsibility": "Preparation and realization of contributions across domains and business lines.",
+      "operating_model": "The native front door manages typed profiles, changes, retirements and supersession. Content lives at external pointers with hashes. Questions and bundle requests develop through reviewed preparation into frozen Dispatches; returned work enters digest, granular review and exact Join pathways.",
+      "authority_and_failure_boundaries": "Native IDs, occurrence/retry meanings, exact source snapshots and review histories remain authoritative. Planning can report missing scope without inventing it. Code-source merges do not change approval state.",
+      "evolution_and_limits": "Common work envelopes should support new domain adapters. News, GIS and software outputs require different schemas and validators; the current news implementation is not a completed generic execution engine.",
+      "status": "working architectural account; implementation qualifications remain separate"
+    }
+  }
+}

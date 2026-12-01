@@ -1,0 +1,17 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "make.dispatch",
+  "resource": "commands",
+  "data": {
+    "items": [
+      {
+        "invocation": [
+          "assembly",
+          "pipeline"
+        ],
+        "effect_class": "consult provider contract; inventory does not authorize execution",
+        "inventory_basis": "source-described command; see dated command observations for parser coverage"
+      }
+    ]
+  }
+}

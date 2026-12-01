@@ -1,0 +1,3 @@
+id,file,sheet_name,title,description,owner,source,generated_by,updated,rows
+tasks,tasks.csv,Tasks,Assemble tasks,Current repository-owned backlog,Assemble,Repository source records,initial consolidation,2026-12-01,7
+decisions,decisions.csv,Decisions,Assemble decisions,Owner directions and unresolved design choices,Assemble,Owner instructions and attributed proposals,initial consolidation,2026-12-01,8

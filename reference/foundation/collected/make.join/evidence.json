@@ -1,0 +1,19 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "make.join",
+  "resource": "evidence",
+  "data": {
+    "reviewed_on": "2026-11-09",
+    "sources": [
+      "services/join/cli.py",
+      "services/join/integration.py"
+    ],
+    "source_base_commit": "a105e423ba0a141efc118d53dc9e608de1b7480c",
+    "basis": "observed-source",
+    "gaps": [
+      "The installed join-service CLI exposes propose and stage. Edition commands belong to regional-news/MAKE; older descriptions need correction."
+    ],
+    "runtime_testing": "Not performed at owner request.",
+    "coverage": "Initial bounded inventory; does not claim every existing script, native schema or product is catalogued."
+  }
+}

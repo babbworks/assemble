@@ -1,0 +1,3602 @@
+[
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "README.md",
+    "path": "reference/foundation/README.md",
+    "original_sha256": "12bc226eb7b2154b4bceee391c45c9d832d3966b5d580099067bf58669f9ca2a",
+    "export_sha256": "c2bf7361051dfd4bcaf71cf7793ca8c59284ede99063f3bdae7cd561013fc1f6",
+    "transformed": true
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "build/GENERAL-SPEC.md",
+    "path": "reference/foundation/build/GENERAL-SPEC.md",
+    "original_sha256": "8fbd33c48db2457c42881b35e033690e34c8815ef603f17773af9d490cc10a94",
+    "export_sha256": "02cc5239fbbef141a78f8a4279934101f73c1a1000fa7a795337a17489a308b6",
+    "transformed": true
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "build/GLOSSARY.md",
+    "path": "reference/foundation/build/GLOSSARY.md",
+    "original_sha256": "02295373ae3f663a71590b64ebef3046ec188aee691ef55c5f74039e2e073bfb",
+    "export_sha256": "69e859d34923acd7759306e9d2eec7a41007e126993d2cd8be30491930075893",
+    "transformed": true
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "build/REFERENCE.md",
+    "path": "reference/foundation/build/REFERENCE.md",
+    "original_sha256": "9999c33eb9813e3b6299484cdbfb5b55a24ec3a2efe5cbf61691e7758305ffc4",
+    "export_sha256": "2fbcc421de7e43a6230868dca71cc1c1b0a1c2432cbafa68aebc19d2cf48e326",
+    "transformed": true
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "build/SPATIAL-WORK-EXTENSION.md",
+    "path": "reference/foundation/build/SPATIAL-WORK-EXTENSION.md",
+    "original_sha256": "4f44a2b8e40ab3873bdaa540e6bd8d4e5ab602a2b4fe06a7f827d5042f6bc0c1",
+    "export_sha256": "89dcf30fdf86cd5e3fd4c17e68c006524dc9485d6e33e2227737bfb22334be34",
+    "transformed": true
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "build/general.spec.json",
+    "path": "reference/foundation/build/general.spec.json",
+    "original_sha256": "a25a6af42e5957a2e0ea0174a36917c6b82bda9c5708002bba3e9d430e9120a3",
+    "export_sha256": "d02affc08407478fa549d3a7684d64f9612c8a735dbc31ee6cf07f31c8500bcd",
+    "transformed": true
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "collected/make.join/README.md",
+    "path": "reference/foundation/collected/make.join/README.md",
+    "original_sha256": "1dc3b592c6d5eb6276b6425f46cf29eaaa2762159b127a0896452a74001da580",
+    "export_sha256": "bab989385783cf62bab009150f00607ad0a681c3bf8d2a37f6e2661e67f06424",
+    "transformed": true
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "collected/make.join/commands.json",
+    "path": "reference/foundation/collected/make.join/commands.json",
+    "original_sha256": "ae8c4de78fd2ef729061dda1b942c253bf9b1be471ae5fb69340edb527573371",
+    "export_sha256": "ae8c4de78fd2ef729061dda1b942c253bf9b1be471ae5fb69340edb527573371",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "collected/make.join/component.json",
+    "path": "reference/foundation/collected/make.join/component.json",
+    "original_sha256": "60ce94f41b555f597427b070bf0587241f1fd051ff0d4cc87ea36230f73e2c4c",
+    "export_sha256": "60ce94f41b555f597427b070bf0587241f1fd051ff0d4cc87ea36230f73e2c4c",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "collected/make.join/evidence.json",
+    "path": "reference/foundation/collected/make.join/evidence.json",
+    "original_sha256": "b6b68558ec78cf57cba8d96dc67fca05e0a743498618148f69f90c10391883d9",
+    "export_sha256": "b6b68558ec78cf57cba8d96dc67fca05e0a743498618148f69f90c10391883d9",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "collected/make.join/interfaces.json",
+    "path": "reference/foundation/collected/make.join/interfaces.json",
+    "original_sha256": "b1b720477db581da4196548b24bec357afa2929cb8987a773314380069d7a451",
+    "export_sha256": "b1b720477db581da4196548b24bec357afa2929cb8987a773314380069d7a451",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "collected/make.join/layout.json",
+    "path": "reference/foundation/collected/make.join/layout.json",
+    "original_sha256": "d8ad9bb01237b088970701a76f4d9e2f2121442c7c6565062835f218a110b0a2",
+    "export_sha256": "57f6a75321f012226f9be1740d5199d67aab8c91262a273ebfd87879a0b739d5",
+    "transformed": true
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "collected/make.join/reconstruction.json",
+    "path": "reference/foundation/collected/make.join/reconstruction.json",
+    "original_sha256": "da62e34fc0e43094500bea9f7b1adeef967245694792f1c564a64f2811ecccfa",
+    "export_sha256": "da62e34fc0e43094500bea9f7b1adeef967245694792f1c564a64f2811ecccfa",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "collected/make.join/terms.json",
+    "path": "reference/foundation/collected/make.join/terms.json",
+    "original_sha256": "f82e97b2c31c5283b5a6d47df41681366d83d50b2a50b564f0039e3d471afe7c",
+    "export_sha256": "f82e97b2c31c5283b5a6d47df41681366d83d50b2a50b564f0039e3d471afe7c",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "collected/make.news-researcher/README.md",
+    "path": "reference/foundation/collected/make.news-researcher/README.md",
+    "original_sha256": "7c282a4d89ce56af292f65afc65bfa38f35c78118dae0ea459a206d20e10fe92",
+    "export_sha256": "0dddfa19caceb2a4882696044d5ebb7ec620093c3128ca43480b51653cad036b",
+    "transformed": true
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "collected/make.news-researcher/commands.json",
+    "path": "reference/foundation/collected/make.news-researcher/commands.json",
+    "original_sha256": "f8cde013d6c2fc0d1d8b09933327283a81b9daa217d9d9745a6ba03272207be9",
+    "export_sha256": "f8cde013d6c2fc0d1d8b09933327283a81b9daa217d9d9745a6ba03272207be9",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "collected/make.news-researcher/component.json",
+    "path": "reference/foundation/collected/make.news-researcher/component.json",
+    "original_sha256": "2b797b2e6a57a369052e3b337bcfbde2ca673460a727e837cef0da929dcd764e",
+    "export_sha256": "2b797b2e6a57a369052e3b337bcfbde2ca673460a727e837cef0da929dcd764e",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "collected/make.news-researcher/evidence.json",
+    "path": "reference/foundation/collected/make.news-researcher/evidence.json",
+    "original_sha256": "0a14c94301c0c5ba03016424e867fa5290166f9e08a13bef600b69100a3cb671",
+    "export_sha256": "0a14c94301c0c5ba03016424e867fa5290166f9e08a13bef600b69100a3cb671",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "collected/make.news-researcher/interfaces.json",
+    "path": "reference/foundation/collected/make.news-researcher/interfaces.json",
+    "original_sha256": "4948189a3c043e73d17c1db7d68951d4bf29c690a472d6ecfa52dc9017198f55",
+    "export_sha256": "4948189a3c043e73d17c1db7d68951d4bf29c690a472d6ecfa52dc9017198f55",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "collected/make.news-researcher/layout.json",
+    "path": "reference/foundation/collected/make.news-researcher/layout.json",
+    "original_sha256": "e85921333908394c86496a690ceaa3912fa834b3c5b42572e26d8024c53d6032",
+    "export_sha256": "39a4826afc4b0930f1f072c23fc34c3aef05389a56ca25530045b8600fa6e8dc",
+    "transformed": true
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "collected/make.news-researcher/reconstruction.json",
+    "path": "reference/foundation/collected/make.news-researcher/reconstruction.json",
+    "original_sha256": "41df371f4b6834a4640c32d9e2380c9d0646f36acc996cf91941e82d8d649171",
+    "export_sha256": "41df371f4b6834a4640c32d9e2380c9d0646f36acc996cf91941e82d8d649171",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "collected/make.news-researcher/terms.json",
+    "path": "reference/foundation/collected/make.news-researcher/terms.json",
+    "original_sha256": "d4bb050324ed7a8bbaaf401cd8fd8b7cffd069450e372b396b45a3496ea656f8",
+    "export_sha256": "d4bb050324ed7a8bbaaf401cd8fd8b7cffd069450e372b396b45a3496ea656f8",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "collected/make.regional-news/README.md",
+    "path": "reference/foundation/collected/make.regional-news/README.md",
+    "original_sha256": "ecf6aecef6d5ae3ea78d3b5d23d17daa1c0f516d89b4f2d48e45aad13128f325",
+    "export_sha256": "215617965a58d41a38dfdc3371bad4b9154d983c5f7ae3082d49b00b6a7c9f06",
+    "transformed": true
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "collected/make.regional-news/commands.json",
+    "path": "reference/foundation/collected/make.regional-news/commands.json",
+    "original_sha256": "becb7641d9d2cd23b667b83b2a30e03edf5d80c99973cadcea46f17478170695",
+    "export_sha256": "becb7641d9d2cd23b667b83b2a30e03edf5d80c99973cadcea46f17478170695",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "collected/make.regional-news/component.json",
+    "path": "reference/foundation/collected/make.regional-news/component.json",
+    "original_sha256": "4b60f83c988764df05066a80a6bb0e020a1b43edf687efe35d5152846c619dc4",
+    "export_sha256": "4b60f83c988764df05066a80a6bb0e020a1b43edf687efe35d5152846c619dc4",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "collected/make.regional-news/evidence.json",
+    "path": "reference/foundation/collected/make.regional-news/evidence.json",
+    "original_sha256": "9023ccf083b21c58ab89a159e8294932695aa23815427ebd459cedd5fa90b995",
+    "export_sha256": "9023ccf083b21c58ab89a159e8294932695aa23815427ebd459cedd5fa90b995",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "collected/make.regional-news/interfaces.json",
+    "path": "reference/foundation/collected/make.regional-news/interfaces.json",
+    "original_sha256": "00f932d38df70741d12119aa5ef88b769135fcb6e7caa09c3dd85de7a7368bcc",
+    "export_sha256": "00f932d38df70741d12119aa5ef88b769135fcb6e7caa09c3dd85de7a7368bcc",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "collected/make.regional-news/layout.json",
+    "path": "reference/foundation/collected/make.regional-news/layout.json",
+    "original_sha256": "a0a96ca71cee7165d6fd9af6477cfc6ebd443368bfaaf64c3bf36ca961db93d2",
+    "export_sha256": "ff774c86d31a347a03e1cc9e7196e067784d27941fa3d1623f54f37704498f33",
+    "transformed": true
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "collected/make.regional-news/reconstruction.json",
+    "path": "reference/foundation/collected/make.regional-news/reconstruction.json",
+    "original_sha256": "3419d102c76d7114d1b497081dc5a1b768e0bd47332d0f3b3facce41fe2efa5e",
+    "export_sha256": "3419d102c76d7114d1b497081dc5a1b768e0bd47332d0f3b3facce41fe2efa5e",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "collected/make.regional-news/terms.json",
+    "path": "reference/foundation/collected/make.regional-news/terms.json",
+    "original_sha256": "bd4577bee68183814f09169ad769f53738b70280c1fff02b0ecb4f284e5c81c9",
+    "export_sha256": "bd4577bee68183814f09169ad769f53738b70280c1fff02b0ecb4f284e5c81c9",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "collected/make.sector-research/README.md",
+    "path": "reference/foundation/collected/make.sector-research/README.md",
+    "original_sha256": "7aeb42330c69a55ee73607fdc463c9a7a74dfad5f129cc5618ac1027ee2855ee",
+    "export_sha256": "ea8ff31756273500700d9bc24af75a1dba4db3d002b040c4fa701a4ab07090a4",
+    "transformed": true
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "collected/make.sector-research/commands.json",
+    "path": "reference/foundation/collected/make.sector-research/commands.json",
+    "original_sha256": "fd634fa1907ce410bc77e974cc31e0993d0aa5d9843c391fb4b52fbe4c126d50",
+    "export_sha256": "fd634fa1907ce410bc77e974cc31e0993d0aa5d9843c391fb4b52fbe4c126d50",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "collected/make.sector-research/component.json",
+    "path": "reference/foundation/collected/make.sector-research/component.json",
+    "original_sha256": "fa3ec163ee82b7339278e70aae578ca454ac376a35e9b96d0080b2d378a8ecd6",
+    "export_sha256": "fa3ec163ee82b7339278e70aae578ca454ac376a35e9b96d0080b2d378a8ecd6",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "collected/make.sector-research/evidence.json",
+    "path": "reference/foundation/collected/make.sector-research/evidence.json",
+    "original_sha256": "276e82f54cf10dc9ff5e196f346c5977cbec3c6fdd9ddc87b409c945e480f13d",
+    "export_sha256": "276e82f54cf10dc9ff5e196f346c5977cbec3c6fdd9ddc87b409c945e480f13d",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "collected/make.sector-research/interfaces.json",
+    "path": "reference/foundation/collected/make.sector-research/interfaces.json",
+    "original_sha256": "d1e6cb1f842ea0deb3393e944d112393901da72a412bb65429dc7aed0be6619b",
+    "export_sha256": "d1e6cb1f842ea0deb3393e944d112393901da72a412bb65429dc7aed0be6619b",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "collected/make.sector-research/layout.json",
+    "path": "reference/foundation/collected/make.sector-research/layout.json",
+    "original_sha256": "df238af909047c575d421bb5c9858f1fc1bc475d05f9c78ce7cda30616497332",
+    "export_sha256": "5a0329e83f3b3bf8166de8d32f65207cf19187ad08790d17e840ed9d2e91ade6",
+    "transformed": true
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "collected/make.sector-research/reconstruction.json",
+    "path": "reference/foundation/collected/make.sector-research/reconstruction.json",
+    "original_sha256": "1fad7d542ca41e45a6046b8646cabd3ac10ab96a65caadc10a350368309d0d0b",
+    "export_sha256": "1fad7d542ca41e45a6046b8646cabd3ac10ab96a65caadc10a350368309d0d0b",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "collected/make.sector-research/terms.json",
+    "path": "reference/foundation/collected/make.sector-research/terms.json",
+    "original_sha256": "236ab113f1ebc716f18bbaee3f9fb3cee1a7c803a5e441f14fcba7c720cff11f",
+    "export_sha256": "236ab113f1ebc716f18bbaee3f9fb3cee1a7c803a5e441f14fcba7c720cff11f",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "collected/work/README.md",
+    "path": "reference/foundation/collected/work/README.md",
+    "original_sha256": "2a4423f086b8449913863f55867f06046af812910dc56fa4c10607bb9d9c4b77",
+    "export_sha256": "1bf39c1d5283ad9d9b0c40fcc9ed3a1c8f46d9ee3fb80b1425d0312278b27878",
+    "transformed": true
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "collected/work/commands.json",
+    "path": "reference/foundation/collected/work/commands.json",
+    "original_sha256": "cbc4e82fc50c2442f63a4a65ac9c1a742ba1459ba3653267490d97ccde2a4654",
+    "export_sha256": "cbc4e82fc50c2442f63a4a65ac9c1a742ba1459ba3653267490d97ccde2a4654",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "collected/work/component.json",
+    "path": "reference/foundation/collected/work/component.json",
+    "original_sha256": "1a3289a3542884cba297860db2cb83373efc4b77e0b19cd9a758e24827a4f4e4",
+    "export_sha256": "1a3289a3542884cba297860db2cb83373efc4b77e0b19cd9a758e24827a4f4e4",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "collected/work/evidence.json",
+    "path": "reference/foundation/collected/work/evidence.json",
+    "original_sha256": "ced1bf8111ded6476eadf24b73ac0c02e8ef3bf69e1e5c5e09b2e9a6188f726a",
+    "export_sha256": "ced1bf8111ded6476eadf24b73ac0c02e8ef3bf69e1e5c5e09b2e9a6188f726a",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "collected/work/interfaces.json",
+    "path": "reference/foundation/collected/work/interfaces.json",
+    "original_sha256": "b1522d84170632befdeff811e88f679618bb6e7b124d700aa584af0859d0034d",
+    "export_sha256": "b1522d84170632befdeff811e88f679618bb6e7b124d700aa584af0859d0034d",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "collected/work/layout.json",
+    "path": "reference/foundation/collected/work/layout.json",
+    "original_sha256": "a47cadfff58d36d5b1b5db7228ad36542e2f3074e3f9cb334ae6eb0b91d74e65",
+    "export_sha256": "f55806f4886d2ce528e7b7454695d61b92d78e4ed7577909431bca30c9ff8b26",
+    "transformed": true
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "collected/work/reconstruction.json",
+    "path": "reference/foundation/collected/work/reconstruction.json",
+    "original_sha256": "8aafc448ca511c85b324e4b3d394199d053f8c72742731d6e2c3b44bf0036f4d",
+    "export_sha256": "8aafc448ca511c85b324e4b3d394199d053f8c72742731d6e2c3b44bf0036f4d",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "collected/work/terms.json",
+    "path": "reference/foundation/collected/work/terms.json",
+    "original_sha256": "79e65ff77d4ac08c69d1cf71fa15163234e72d628b192ab42b55605e4176f2cd",
+    "export_sha256": "79e65ff77d4ac08c69d1cf71fa15163234e72d628b192ab42b55605e4176f2cd",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "components/assemble-extension/README.md",
+    "path": "reference/foundation/components/assemble-extension/README.md",
+    "original_sha256": "1d606e8c8aa86d202184fd7e9f6074739165439319c56a2cb2b1b03f19ce3b47",
+    "export_sha256": "871a779e772899572c11cfc2f3cdd3287103ad3d7e3ccb5fd0012f676ed8afc1",
+    "transformed": true
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "components/assemble-extension/commands.json",
+    "path": "reference/foundation/components/assemble-extension/commands.json",
+    "original_sha256": "240ed7d6a20f8e2c09c28fbbd70d7678ab1516561ab2f08aa675ddfb700ee20e",
+    "export_sha256": "240ed7d6a20f8e2c09c28fbbd70d7678ab1516561ab2f08aa675ddfb700ee20e",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "components/assemble-extension/component.json",
+    "path": "reference/foundation/components/assemble-extension/component.json",
+    "original_sha256": "67c139dd6464e171d7d54f92182a7c1c6243da5d9060275fd15c8e85151614d2",
+    "export_sha256": "67c139dd6464e171d7d54f92182a7c1c6243da5d9060275fd15c8e85151614d2",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "components/assemble-extension/evidence.json",
+    "path": "reference/foundation/components/assemble-extension/evidence.json",
+    "original_sha256": "ed5a4622fc3fc0ddf9051ada7b06c43cb0e6969f62314d6851c464155c58533b",
+    "export_sha256": "ed5a4622fc3fc0ddf9051ada7b06c43cb0e6969f62314d6851c464155c58533b",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "components/assemble-extension/interfaces.json",
+    "path": "reference/foundation/components/assemble-extension/interfaces.json",
+    "original_sha256": "4eb552a3e4a7f23d86a7d5a3a26edbe747d440937339ad8a0d98819035522ef1",
+    "export_sha256": "4eb552a3e4a7f23d86a7d5a3a26edbe747d440937339ad8a0d98819035522ef1",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "components/assemble-extension/layout.json",
+    "path": "reference/foundation/components/assemble-extension/layout.json",
+    "original_sha256": "5366f463a04722af2530340cf12ee10178b33b1099f3f214b891e2c443575c6a",
+    "export_sha256": "5366f463a04722af2530340cf12ee10178b33b1099f3f214b891e2c443575c6a",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "components/assemble-extension/reconstruction.json",
+    "path": "reference/foundation/components/assemble-extension/reconstruction.json",
+    "original_sha256": "ca51a66f1e0e2555a570918e672e4cbece84d24455650294a4a7d1fddb89c5f4",
+    "export_sha256": "ca51a66f1e0e2555a570918e672e4cbece84d24455650294a4a7d1fddb89c5f4",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "components/assemble-extension/terms.json",
+    "path": "reference/foundation/components/assemble-extension/terms.json",
+    "original_sha256": "33b6d76f891b7b9123d934f83cf84f42c0c3e00fd7d5d242c9d32ca2260daf1b",
+    "export_sha256": "33b6d76f891b7b9123d934f83cf84f42c0c3e00fd7d5d242c9d32ca2260daf1b",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "components/assemble/README.md",
+    "path": "reference/foundation/components/assemble/README.md",
+    "original_sha256": "6f9e9b01ac6a4a21719160071a8ef0eec5919c0010b23ca738750a357bfdcab4",
+    "export_sha256": "4532bb5a4fffd7c3b94c3579e0e25b2741e56ebd62b665026df2451421cc6795",
+    "transformed": true
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "components/assemble/commands.json",
+    "path": "reference/foundation/components/assemble/commands.json",
+    "original_sha256": "381fac3a80d8cb9fef95ca7561bc0785a1f224fd117f861e3075d877b17b6eaa",
+    "export_sha256": "381fac3a80d8cb9fef95ca7561bc0785a1f224fd117f861e3075d877b17b6eaa",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "components/assemble/component.json",
+    "path": "reference/foundation/components/assemble/component.json",
+    "original_sha256": "20f353135c9f2d6bff1402d8b21305489d601dfce1777552b78fa58f08fc9f5d",
+    "export_sha256": "db8d671f34fe82f5c05fdf9ff775cbcd98bbc1d51949a348b341654a1c40165e",
+    "transformed": true
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "components/assemble/evidence.json",
+    "path": "reference/foundation/components/assemble/evidence.json",
+    "original_sha256": "a820ac65bca659bf9278bd7989e402c967b3f25f83c625b47495d0f40f52ea95",
+    "export_sha256": "a820ac65bca659bf9278bd7989e402c967b3f25f83c625b47495d0f40f52ea95",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "components/assemble/interfaces.json",
+    "path": "reference/foundation/components/assemble/interfaces.json",
+    "original_sha256": "118472a6ef93c470245954b267c04ce9b0adafe47cc644ce41a2d3b1e5d63c9b",
+    "export_sha256": "118472a6ef93c470245954b267c04ce9b0adafe47cc644ce41a2d3b1e5d63c9b",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "components/assemble/layout.json",
+    "path": "reference/foundation/components/assemble/layout.json",
+    "original_sha256": "33688728da7e441c2e81e2a72bd4aa9bd96bf1578a1d7b4467f033b76b7c5216",
+    "export_sha256": "33688728da7e441c2e81e2a72bd4aa9bd96bf1578a1d7b4467f033b76b7c5216",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "components/assemble/reconstruction.json",
+    "path": "reference/foundation/components/assemble/reconstruction.json",
+    "original_sha256": "a77d9f3ea93551e7477b0e9c4bcb7eb35770c4c8391f8d5391f882f3f0808c0f",
+    "export_sha256": "a77d9f3ea93551e7477b0e9c4bcb7eb35770c4c8391f8d5391f882f3f0808c0f",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "components/assemble/terms.json",
+    "path": "reference/foundation/components/assemble/terms.json",
+    "original_sha256": "2bc441dc1683353111af9427e97c7056c98e5c331c40a40999c773f1596e4a4c",
+    "export_sha256": "2bc441dc1683353111af9427e97c7056c98e5c331c40a40999c773f1596e4a4c",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "components/explore/README.md",
+    "path": "reference/foundation/components/explore/README.md",
+    "original_sha256": "2d0c9b4dea8ecadb5a47f389602e0f545b38a439a42d03732ac1583ec7ca2eff",
+    "export_sha256": "1b6adf28ac0c8e58c08875afe9ead431bf78afedbca1f2bd390b5621678023d3",
+    "transformed": true
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "components/explore/commands.json",
+    "path": "reference/foundation/components/explore/commands.json",
+    "original_sha256": "8d51cdf7c7eba05d94398d1ec19975cba044ba7049e15e54db4d892a2a5ae721",
+    "export_sha256": "8d51cdf7c7eba05d94398d1ec19975cba044ba7049e15e54db4d892a2a5ae721",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "components/explore/component.json",
+    "path": "reference/foundation/components/explore/component.json",
+    "original_sha256": "7915249b3243ce3f5c334edf4abca6146fbf15b02b3d4ac4560e3e37f9d7bfff",
+    "export_sha256": "7915249b3243ce3f5c334edf4abca6146fbf15b02b3d4ac4560e3e37f9d7bfff",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "components/explore/evidence.json",
+    "path": "reference/foundation/components/explore/evidence.json",
+    "original_sha256": "2f83b2260642a1686b1a2accce1603dd785d496939140a3494eb557c0084f381",
+    "export_sha256": "2f83b2260642a1686b1a2accce1603dd785d496939140a3494eb557c0084f381",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "components/explore/interfaces.json",
+    "path": "reference/foundation/components/explore/interfaces.json",
+    "original_sha256": "f86238fdd6d350c7230d590502cd6f0ab01b2e6b229fffb2e9413b9b201519ae",
+    "export_sha256": "f86238fdd6d350c7230d590502cd6f0ab01b2e6b229fffb2e9413b9b201519ae",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "components/explore/layout.json",
+    "path": "reference/foundation/components/explore/layout.json",
+    "original_sha256": "2f3e5be804a6311cc4b16be8f40ca4b6a251b91635cc586ca5c40da427a6f452",
+    "export_sha256": "2f3e5be804a6311cc4b16be8f40ca4b6a251b91635cc586ca5c40da427a6f452",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "components/explore/reconstruction.json",
+    "path": "reference/foundation/components/explore/reconstruction.json",
+    "original_sha256": "90647cfe549524edaa2ba4c8ca62bd53f7f9c820da1a7357207c70ec8e51d25b",
+    "export_sha256": "90647cfe549524edaa2ba4c8ca62bd53f7f9c820da1a7357207c70ec8e51d25b",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "components/explore/terms.json",
+    "path": "reference/foundation/components/explore/terms.json",
+    "original_sha256": "24f61e819b9b3c479c2d4df2c41e6d81d878b8eb13d800419ddcc2ebae3ff608",
+    "export_sha256": "24f61e819b9b3c479c2d4df2c41e6d81d878b8eb13d800419ddcc2ebae3ff608",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "components/issues/README.md",
+    "path": "reference/foundation/components/issues/README.md",
+    "original_sha256": "c141bf224406617ff71fce2f90061c968749ea5bc8d558a70404b29399c5a1eb",
+    "export_sha256": "8f5b860d4646cca3af6d12fe3bd162cba277f3cce692289eab3389f10813c4dc",
+    "transformed": true
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "components/issues/commands.json",
+    "path": "reference/foundation/components/issues/commands.json",
+    "original_sha256": "9563168d49137c26bd9d9230cf95e755358c776d0fe380d6b953d59a00f5e51e",
+    "export_sha256": "9563168d49137c26bd9d9230cf95e755358c776d0fe380d6b953d59a00f5e51e",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "components/issues/component.json",
+    "path": "reference/foundation/components/issues/component.json",
+    "original_sha256": "44d3d6f3796cd14d6988f0a742ac145ff324bb1cd0483910109ebdf0668fd446",
+    "export_sha256": "44d3d6f3796cd14d6988f0a742ac145ff324bb1cd0483910109ebdf0668fd446",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "components/issues/evidence.json",
+    "path": "reference/foundation/components/issues/evidence.json",
+    "original_sha256": "c80b0fd22ae4a53e9774552f5d73d8829bd1ecc575c808966bc2e222adc68861",
+    "export_sha256": "c80b0fd22ae4a53e9774552f5d73d8829bd1ecc575c808966bc2e222adc68861",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "components/issues/interfaces.json",
+    "path": "reference/foundation/components/issues/interfaces.json",
+    "original_sha256": "d12938056404213a81c29119e167a5f5c453102b2fe52eefb96ed8dde3a76252",
+    "export_sha256": "d12938056404213a81c29119e167a5f5c453102b2fe52eefb96ed8dde3a76252",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "components/issues/layout.json",
+    "path": "reference/foundation/components/issues/layout.json",
+    "original_sha256": "10f6a3d6bf1e1ea6e3b3f2ff917500379e063aa6f90d0c9fcca6552e9f4745fc",
+    "export_sha256": "10f6a3d6bf1e1ea6e3b3f2ff917500379e063aa6f90d0c9fcca6552e9f4745fc",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "components/issues/reconstruction.json",
+    "path": "reference/foundation/components/issues/reconstruction.json",
+    "original_sha256": "0ecec669355877439a2b491e5be3cae1d8e88e64a70faa308927da24a00dc4f0",
+    "export_sha256": "0ecec669355877439a2b491e5be3cae1d8e88e64a70faa308927da24a00dc4f0",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "components/issues/terms.json",
+    "path": "reference/foundation/components/issues/terms.json",
+    "original_sha256": "58ce5a8602f8a3ee90cfa3ce5d64bb6f4af0207781e20a8df9d54f8ea37f4a9c",
+    "export_sha256": "58ce5a8602f8a3ee90cfa3ce5d64bb6f4af0207781e20a8df9d54f8ea37f4a9c",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "components/records/README.md",
+    "path": "reference/foundation/components/records/README.md",
+    "original_sha256": "1341b7be27e78ce8ba712a15b9a87ea52f94c1d8f615b9523dbaf2a8bb774391",
+    "export_sha256": "7adcd76f5213936c32673a61dde03c61340d2c3b1550ca101669147dd57bcc92",
+    "transformed": true
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "components/records/commands.json",
+    "path": "reference/foundation/components/records/commands.json",
+    "original_sha256": "0e288ebe5d7002213f2e351260d8c302ccb076dd9ac03a7669e94c08d96806ba",
+    "export_sha256": "0e288ebe5d7002213f2e351260d8c302ccb076dd9ac03a7669e94c08d96806ba",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "components/records/component.json",
+    "path": "reference/foundation/components/records/component.json",
+    "original_sha256": "cb95bb9b91542766caee453c9099b1e0ad1615639d095faf0aaa41a822a05d62",
+    "export_sha256": "cb95bb9b91542766caee453c9099b1e0ad1615639d095faf0aaa41a822a05d62",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "components/records/evidence.json",
+    "path": "reference/foundation/components/records/evidence.json",
+    "original_sha256": "808cf595cfd4aea8f8c395eeda6bd116b8cbec4116f104a050045a6bdb2bface",
+    "export_sha256": "808cf595cfd4aea8f8c395eeda6bd116b8cbec4116f104a050045a6bdb2bface",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "components/records/interfaces.json",
+    "path": "reference/foundation/components/records/interfaces.json",
+    "original_sha256": "655f8d88ea3e693fa2ba589c27f6cfca7c9b52d1d83afb591ab1248c2b2461bb",
+    "export_sha256": "655f8d88ea3e693fa2ba589c27f6cfca7c9b52d1d83afb591ab1248c2b2461bb",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "components/records/layout.json",
+    "path": "reference/foundation/components/records/layout.json",
+    "original_sha256": "6f11c764aac9978ca4c1b8918c3f063a6708fa4abcadda5dee10ebbbc5e3e613",
+    "export_sha256": "6f11c764aac9978ca4c1b8918c3f063a6708fa4abcadda5dee10ebbbc5e3e613",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "components/records/reconstruction.json",
+    "path": "reference/foundation/components/records/reconstruction.json",
+    "original_sha256": "1ed1fc84755a3088e28c32c2c4aed6e2140fb29f514e9727e27bca6292fb191d",
+    "export_sha256": "1ed1fc84755a3088e28c32c2c4aed6e2140fb29f514e9727e27bca6292fb191d",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "components/records/terms.json",
+    "path": "reference/foundation/components/records/terms.json",
+    "original_sha256": "98017fa5c313c3afe38e4324db15172fd8b282b2bc2d1b1bcad188dd6e872f4e",
+    "export_sha256": "98017fa5c313c3afe38e4324db15172fd8b282b2bc2d1b1bcad188dd6e872f4e",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "components/repos/README.md",
+    "path": "reference/foundation/components/repos/README.md",
+    "original_sha256": "f4bc0595cf39e266f486dd7f080f5fc71005631d5ec0b639473a889df1d23473",
+    "export_sha256": "0ec29635dd4a80d0e9317b79cffeaf71769110d9034c90ea4148540b004bc3a1",
+    "transformed": true
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "components/repos/commands.json",
+    "path": "reference/foundation/components/repos/commands.json",
+    "original_sha256": "325dab10d3e3bd1d835a6387e6daf4888c5057bc7562ceb72b73bfa5dc6d59f0",
+    "export_sha256": "325dab10d3e3bd1d835a6387e6daf4888c5057bc7562ceb72b73bfa5dc6d59f0",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "components/repos/component.json",
+    "path": "reference/foundation/components/repos/component.json",
+    "original_sha256": "01374a771dbc48e6827ba26cd00a97ecdaa16f3afbfe52cd855b40ca039e4a1f",
+    "export_sha256": "01374a771dbc48e6827ba26cd00a97ecdaa16f3afbfe52cd855b40ca039e4a1f",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "components/repos/evidence.json",
+    "path": "reference/foundation/components/repos/evidence.json",
+    "original_sha256": "8d3e312a2ed200817f3101efd51a014a1a11b1016e5c08641dfb2a2cace6e005",
+    "export_sha256": "8d3e312a2ed200817f3101efd51a014a1a11b1016e5c08641dfb2a2cace6e005",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "components/repos/interfaces.json",
+    "path": "reference/foundation/components/repos/interfaces.json",
+    "original_sha256": "5aafd9c0083034b567c5188ef69c5050b09d009d3ce79ad79a329dc0d6c704e3",
+    "export_sha256": "5aafd9c0083034b567c5188ef69c5050b09d009d3ce79ad79a329dc0d6c704e3",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "components/repos/layout.json",
+    "path": "reference/foundation/components/repos/layout.json",
+    "original_sha256": "b933ac3acbc6d98afb7d355096dcd433bbd909d961632528c22e4faca8109b0d",
+    "export_sha256": "b933ac3acbc6d98afb7d355096dcd433bbd909d961632528c22e4faca8109b0d",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "components/repos/reconstruction.json",
+    "path": "reference/foundation/components/repos/reconstruction.json",
+    "original_sha256": "ebb8494ac0fabe06d511b213e639c51ff09ef54ed05925dd4789091b631babad",
+    "export_sha256": "ebb8494ac0fabe06d511b213e639c51ff09ef54ed05925dd4789091b631babad",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "components/repos/terms.json",
+    "path": "reference/foundation/components/repos/terms.json",
+    "original_sha256": "1a46c642e91124debd6e60868b0cd7983b3f7a1f52cc76d7763aa400c7407b3f",
+    "export_sha256": "1a46c642e91124debd6e60868b0cd7983b3f7a1f52cc76d7763aa400c7407b3f",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "docs/ASSEMBLE-EXTENSION-V1.md",
+    "path": "reference/foundation/docs/ASSEMBLE-EXTENSION-V1.md",
+    "original_sha256": "673c219f7b4f746cf2263b375ec44948b5ffbf1760e3f624eb6f50723539fcf4",
+    "export_sha256": "c9dba1c8f8b7ce02c8b6d5a0dd07152ffd442ab64b119ba6087b83878b184a5e",
+    "transformed": true
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "docs/COVERAGE.md",
+    "path": "reference/foundation/docs/COVERAGE.md",
+    "original_sha256": "4f2b927573fc935ba76f92cc58772882b7570b4923e246428855a1a33e72f8ca",
+    "export_sha256": "ad4c4ff8bb709dca3593fddb00468acd5c488b926c8143fccd4abfee2dea1566",
+    "transformed": true
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "docs/DECISIONS.md",
+    "path": "reference/foundation/docs/DECISIONS.md",
+    "original_sha256": "fda6b87676d7f43f9127c52a9f872b927e980e6f4e60fb7d79f91394a3df3af1",
+    "export_sha256": "b4024fb39a64fc9162ffa5b3c960e0860a046be1bb883b1cbf9dd14c91867655",
+    "transformed": true
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "docs/GENERAL-AND-PROFILES.md",
+    "path": "reference/foundation/docs/GENERAL-AND-PROFILES.md",
+    "original_sha256": "ee5b4a7d30f511edeae791e6a4e99bcea15d7d3ea5069e219a148d763b82ea8a",
+    "export_sha256": "0fd317d215007519daf264577af66e60e15dc479ad21ced841039f145694e923",
+    "transformed": true
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "docs/MAINTENANCE.md",
+    "path": "reference/foundation/docs/MAINTENANCE.md",
+    "original_sha256": "633fb09c0eeb50177a0b1e6704c2a1c29a38d87c6ea324975c5451679964613c",
+    "export_sha256": "cb5b63a2393a47b7a66de78597b47b4a73916eef8cd84897ae52c286aa90463e",
+    "transformed": true
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "docs/REVIEW-GUIDE.md",
+    "path": "reference/foundation/docs/REVIEW-GUIDE.md",
+    "original_sha256": "e926db99cdd1ca57c613b8f0085dbd7280713e718649925c74bb0c1e80428311",
+    "export_sha256": "645c74cd1b4de82d90cc52b279a7fbe0c4377b1b9637826767e0f81c933f0859",
+    "transformed": true
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "docs/SELF-ASSEMBLY.md",
+    "path": "reference/foundation/docs/SELF-ASSEMBLY.md",
+    "original_sha256": "048ebb1cb3dd56f0ef4db37d8c76be3b82487564a4de26a268f416c40c31a4b1",
+    "export_sha256": "022fc0b4c15ca6948f09e38bb8b0922e9418b2778f62271ed17c6c06b2f22e07",
+    "transformed": true
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "docs/STORY-BRIEF.md",
+    "path": "reference/foundation/docs/STORY-BRIEF.md",
+    "original_sha256": "f088e0a6246f5205e91df074b1e2e6951e9b695caf57d2cc3082fa3bb235bc50",
+    "export_sha256": "01e41ce63ce5559a952a34e08559fb47383a111fd36876a75b95ae98fe52b502",
+    "transformed": true
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "extensions/spatial-work/README.md",
+    "path": "reference/foundation/extensions/spatial-work/README.md",
+    "original_sha256": "dc4014420994864148ddeb73a3cb0ad69773652d507af37eabf30ebc779be87a",
+    "export_sha256": "f88d9bf52ab699fb67af0d3213235d59b8641ad8e224a3beecb6cd209960fd28",
+    "transformed": true
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "extensions/spatial-work/commands.json",
+    "path": "reference/foundation/extensions/spatial-work/commands.json",
+    "original_sha256": "6ae55c85ffd6b85072f75108f60f478cfc239c91909f29a1f18efa6983466b01",
+    "export_sha256": "6ae55c85ffd6b85072f75108f60f478cfc239c91909f29a1f18efa6983466b01",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "extensions/spatial-work/component.json",
+    "path": "reference/foundation/extensions/spatial-work/component.json",
+    "original_sha256": "8cfa37e9a0efef8c71fa9df31aa60d3e35c01730252e720c4ec9494bc6481f8d",
+    "export_sha256": "8cfa37e9a0efef8c71fa9df31aa60d3e35c01730252e720c4ec9494bc6481f8d",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "extensions/spatial-work/evidence.json",
+    "path": "reference/foundation/extensions/spatial-work/evidence.json",
+    "original_sha256": "7b92e5dbdb78e328ec4d33e11debb91634accf4f83e867c71bc067e6b882804d",
+    "export_sha256": "7b92e5dbdb78e328ec4d33e11debb91634accf4f83e867c71bc067e6b882804d",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "extensions/spatial-work/extension.json",
+    "path": "reference/foundation/extensions/spatial-work/extension.json",
+    "original_sha256": "9ae637f58718f7e4089c2af871d7f9667c53b16ed6b790cff5ca8db532f4d4b2",
+    "export_sha256": "9ae637f58718f7e4089c2af871d7f9667c53b16ed6b790cff5ca8db532f4d4b2",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "extensions/spatial-work/interfaces.json",
+    "path": "reference/foundation/extensions/spatial-work/interfaces.json",
+    "original_sha256": "45f682f113e94bfd1e4112a5fed68d9313bc191e4ae6185f20c5bf7a7b16bd6f",
+    "export_sha256": "45f682f113e94bfd1e4112a5fed68d9313bc191e4ae6185f20c5bf7a7b16bd6f",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "extensions/spatial-work/layout.json",
+    "path": "reference/foundation/extensions/spatial-work/layout.json",
+    "original_sha256": "229ce1fa97323db6c287e4f2fc42b7acb5ec975fa3253fc2f62fddcc1264946b",
+    "export_sha256": "229ce1fa97323db6c287e4f2fc42b7acb5ec975fa3253fc2f62fddcc1264946b",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "extensions/spatial-work/reconstruction.json",
+    "path": "reference/foundation/extensions/spatial-work/reconstruction.json",
+    "original_sha256": "0d62af6a65e721d80b407d4455f48478939a7b4f738707e879b390557497f818",
+    "export_sha256": "0d62af6a65e721d80b407d4455f48478939a7b4f738707e879b390557497f818",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "extensions/spatial-work/terms.json",
+    "path": "reference/foundation/extensions/spatial-work/terms.json",
+    "original_sha256": "c4c03a5462b70df91e7940838977da29e8e9a90bb8d92b8e053d993e48a41fed",
+    "export_sha256": "c4c03a5462b70df91e7940838977da29e8e9a90bb8d92b8e053d993e48a41fed",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "schemas/extension.schema.json",
+    "path": "reference/foundation/schemas/extension.schema.json",
+    "original_sha256": "1e26eb45ecfe9ae6db005fdda74da361172373502598bafe1feccb2f8387aab9",
+    "export_sha256": "1e26eb45ecfe9ae6db005fdda74da361172373502598bafe1feccb2f8387aab9",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "schemas/organization-profile.schema.json",
+    "path": "reference/foundation/schemas/organization-profile.schema.json",
+    "original_sha256": "238b5e7ef0e57ca3bba64648f3dae42c188b24a4a063ac965d6097938f626e95",
+    "export_sha256": "238b5e7ef0e57ca3bba64648f3dae42c188b24a4a063ac965d6097938f626e95",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "schemas/resource.schema.json",
+    "path": "reference/foundation/schemas/resource.schema.json",
+    "original_sha256": "8a9f97a6c14a2e61f021899315fbf3f2734fb7d9a9c52b09d7655cada5e7e62b",
+    "export_sha256": "8a9f97a6c14a2e61f021899315fbf3f2734fb7d9a9c52b09d7655cada5e7e62b",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/README.md",
+    "path": "reference/foundation/specs/assemble/README.md",
+    "original_sha256": "5a1cd4afad6cf624ec8fa8d30b6175703c5a21c012fccd3a10220884bb4e721a",
+    "export_sha256": "a815c3f5fd30bbadf72a0ecf20bca9528fd415a7c24f2cee97c98527b26abbdb",
+    "transformed": true
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/commands.json",
+    "path": "reference/foundation/specs/assemble/commands.json",
+    "original_sha256": "e0e8056a5fe056cd497a1ff58842e9da8494ceafcec9818681ad4f617a75763b",
+    "export_sha256": "e0e8056a5fe056cd497a1ff58842e9da8494ceafcec9818681ad4f617a75763b",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/component.json",
+    "path": "reference/foundation/specs/assemble/component.json",
+    "original_sha256": "0b2f30bc7cf551cb3de852ee513b544cac8689d3a88260235be184a770437a1c",
+    "export_sha256": "0b2f30bc7cf551cb3de852ee513b544cac8689d3a88260235be184a770437a1c",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/evidence.json",
+    "path": "reference/foundation/specs/assemble/evidence.json",
+    "original_sha256": "5be37bb7ee6803362270078a84dff98b58165757b2a84c560aab86b7a43cfec6",
+    "export_sha256": "5be37bb7ee6803362270078a84dff98b58165757b2a84c560aab86b7a43cfec6",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/interfaces.json",
+    "path": "reference/foundation/specs/assemble/interfaces.json",
+    "original_sha256": "1058b1c0fea42067d29895d45a695b86b0038e87e3b90aba52ff09d9e5cd9dca",
+    "export_sha256": "1058b1c0fea42067d29895d45a695b86b0038e87e3b90aba52ff09d9e5cd9dca",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/layout.json",
+    "path": "reference/foundation/specs/assemble/layout.json",
+    "original_sha256": "beabb4829f5493200d76405c4a87519d88b3e6675090e2f7370aa11ab28717d7",
+    "export_sha256": "beabb4829f5493200d76405c4a87519d88b3e6675090e2f7370aa11ab28717d7",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/reconstruction.json",
+    "path": "reference/foundation/specs/assemble/reconstruction.json",
+    "original_sha256": "f7089c84b55804cd71562e6e43983c8bb683834aa71bbeb07865c54a3225f6bd",
+    "export_sha256": "f7089c84b55804cd71562e6e43983c8bb683834aa71bbeb07865c54a3225f6bd",
+    "transformed": false
+  },
+  {
+    "source": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/terms.json",
+    "path": "reference/foundation/specs/assemble/terms.json",
+    "original_sha256": "a9fa3ae7c06501f41801e635f2d37177d0c24f7ebb049e0ddf53f8b8dbb3df18",
+    "export_sha256": "a9fa3ae7c06501f41801e635f2d37177d0c24f7ebb049e0ddf53f8b8dbb3df18",
+    "transformed": false
+  },
+  {
+    "source": "work",
+    "revision": "6ac642b85158d533045fa3765e40394d5236127e",
+    "state": "committed-snapshot",
+    "source_path": "README.md",
+    "path": "reference/work/README.md",
+    "original_sha256": "ff9e433494276c95d0d118178b0f8eb804605dcc9eeb4e3739162dde8c163484",
+    "export_sha256": "1a23688cfc028f6d07845b7b33ea18139b4145ef060908f9b049744e531a5dd6",
+    "transformed": true
+  },
+  {
+    "source": "work",
+    "revision": "6ac642b85158d533045fa3765e40394d5236127e",
+    "state": "committed-snapshot",
+    "source_path": "docs/abc-contracts-and-cmr-proposal.md",
+    "path": "reference/work/docs/abc-contracts-and-cmr-proposal.md",
+    "original_sha256": "cd2d58404bdf091d402900a80cfe8099c0c280f404654743bb5c1c74a604c314",
+    "export_sha256": "633e513bf4efd76a3ad254e714b5139a359007c9e2308020c9879edbd2de3a07",
+    "transformed": true
+  },
+  {
+    "source": "work",
+    "revision": "6ac642b85158d533045fa3765e40394d5236127e",
+    "state": "committed-snapshot",
+    "source_path": "docs/agent-pickup.md",
+    "path": "reference/work/docs/agent-pickup.md",
+    "original_sha256": "6ad635ae3e136f36e7aa30bbc4b57748df78daa9021a32eee6b24bb2df9ce793",
+    "export_sha256": "78edbc9056dc879f5629472446db53d87861f2cf3dd8c251a63caf88a25c91cf",
+    "transformed": true
+  },
+  {
+    "source": "work",
+    "revision": "6ac642b85158d533045fa3765e40394d5236127e",
+    "state": "committed-snapshot",
+    "source_path": "docs/agent-references/basics-make-handoff.md",
+    "path": "reference/work/docs/agent-references/basics-make-handoff.md",
+    "original_sha256": "697118531f27baddb475fe402251d9bc7d1413775639ad4c61c0c6bfe2763116",
+    "export_sha256": "f385c8d0231f0a83cbfe066387d2f81728c9eea46e8d063eb395d61b4f943c5b",
+    "transformed": true
+  },
+  {
+    "source": "work",
+    "revision": "6ac642b85158d533045fa3765e40394d5236127e",
+    "state": "committed-snapshot",
+    "source_path": "docs/agent-references/basics-work-selection.md",
+    "path": "reference/work/docs/agent-references/basics-work-selection.md",
+    "original_sha256": "0229c5422f3750b31800234c6abe1ac8e7297a5dbb2e101fee07fd9cf52d329d",
+    "export_sha256": "5a9cacc341d09f7d66ad8c7253e7b88b280d79b3ce18ba26c548ab88bef9436b",
+    "transformed": true
+  },
+  {
+    "source": "work",
+    "revision": "6ac642b85158d533045fa3765e40394d5236127e",
+    "state": "committed-snapshot",
+    "source_path": "docs/assemble-architecture-freeflow-v2.md",
+    "path": "reference/work/docs/assemble-architecture-freeflow-v2.md",
+    "original_sha256": "5f1ff0cc5840b49b4f327d2fac7fdf240fc1a46d2a486e5760a149539c33154a",
+    "export_sha256": "6218c8eccc4ad74ddca5e4356041503ff1580a9e14caec78c4e01b155890f69e",
+    "transformed": true
+  },
+  {
+    "source": "work",
+    "revision": "6ac642b85158d533045fa3765e40394d5236127e",
+    "state": "committed-snapshot",
+    "source_path": "docs/assemble-architecture.proposed.json",
+    "path": "reference/work/docs/assemble-architecture.proposed.json",
+    "original_sha256": "fd0b05c95af2cd62772e5182095117f29046fc4cffa53bbb81690e22b252ff91",
+    "export_sha256": "6bc3ff7583f5c4709cfcb9c85418aa6bcb9cf8a3fae972ae1c043711d2720c7d",
+    "transformed": true
+  },
+  {
+    "source": "work",
+    "revision": "6ac642b85158d533045fa3765e40394d5236127e",
+    "state": "committed-snapshot",
+    "source_path": "docs/assemble-generative-model-design-pass.md",
+    "path": "reference/work/docs/assemble-generative-model-design-pass.md",
+    "original_sha256": "f13d8a471649d0720f1a59d40a3dd8cc3bd7376bb0dc5aaf86c76b2fd571170a",
+    "export_sha256": "cc77798a357408b4cd18940612fb8816458164fda1052d09c9bf87dc4d1ee9db",
+    "transformed": true
+  },
+  {
+    "source": "work",
+    "revision": "6ac642b85158d533045fa3765e40394d5236127e",
+    "state": "committed-snapshot",
+    "source_path": "docs/assemble-generative-model-worked-example.md",
+    "path": "reference/work/docs/assemble-generative-model-worked-example.md",
+    "original_sha256": "b36cfb736af2c744a4a9c04eeae7e3194261fe44c0bda37ff69d1f2f99397293",
+    "export_sha256": "06ee8d221c2dfcd0cd1508d285b7a12bc16f5782713076856cb7b738e76c6f2d",
+    "transformed": true
+  },
+  {
+    "source": "work",
+    "revision": "6ac642b85158d533045fa3765e40394d5236127e",
+    "state": "committed-snapshot",
+    "source_path": "docs/assemble-information-factory.md",
+    "path": "reference/work/docs/assemble-information-factory.md",
+    "original_sha256": "18c767b4d3b961c39f3bf3192544aad681c8250c95bbeda11930efd6283633e1",
+    "export_sha256": "87f4ce63a78f1b78e2ee176ce31d2482d53fe9d90451b68816d195f8045788d4",
+    "transformed": true
+  },
+  {
+    "source": "work",
+    "revision": "6ac642b85158d533045fa3765e40394d5236127e",
+    "state": "committed-snapshot",
+    "source_path": "docs/assemble-next-agent-handoff-2026-11-22.md",
+    "path": "reference/work/docs/assemble-next-agent-handoff-2026-11-22.md",
+    "original_sha256": "5a61bf63304087e981a38a739a43185c2b7d4818bcfc11009f189c196af5d847",
+    "export_sha256": "67e01f5aff59bbab90435291296b239a8f5ae5d0a26a0b4b762ad7d1f570affb",
+    "transformed": true
+  },
+  {
+    "source": "work",
+    "revision": "6ac642b85158d533045fa3765e40394d5236127e",
+    "state": "committed-snapshot",
+    "source_path": "docs/assemble-stream-generative-design-synthesis-2026-11-29.md",
+    "path": "reference/work/docs/assemble-stream-generative-design-synthesis-2026-11-29.md",
+    "original_sha256": "0d3c98e1de253cae1224dd2daf84f43a62647cf3557d1f3e35601003ad0d2d76",
+    "export_sha256": "b73e4565bfd0ac7750960242c8c7c6f1d2af592e63ce4b777d1278d667da2aef",
+    "transformed": true
+  },
+  {
+    "source": "work",
+    "revision": "6ac642b85158d533045fa3765e40394d5236127e",
+    "state": "committed-snapshot",
+    "source_path": "docs/assemble-stream-question-first-foundation.md",
+    "path": "reference/work/docs/assemble-stream-question-first-foundation.md",
+    "original_sha256": "bf6c6dff6cada294a83e9bd93bca64764f332ad6aa4db22754d24f4469573337",
+    "export_sha256": "c3f02802ec488cd291a94423a09ee9011c012f42ae7e89d115666070ae79f2cb",
+    "transformed": true
+  },
+  {
+    "source": "work",
+    "revision": "6ac642b85158d533045fa3765e40394d5236127e",
+    "state": "committed-snapshot",
+    "source_path": "docs/assemble-stream-source-register.csv",
+    "path": "reference/work/docs/assemble-stream-source-register.csv",
+    "original_sha256": "100aa6387c288623a9138cf687e6756177574205f68070341117f935b0c4d3dd",
+    "export_sha256": "5419eef64fdeb97edbf8f9b1e95a8ecc8b27d4751dcd08f64d2784b6e562f807",
+    "transformed": true
+  },
+  {
+    "source": "work",
+    "revision": "6ac642b85158d533045fa3765e40394d5236127e",
+    "state": "committed-snapshot",
+    "source_path": "docs/assemble-system-diagram.svg",
+    "path": "reference/work/docs/assemble-system-diagram.svg",
+    "original_sha256": "b97bacd55fb360dda31d23f41c965993bbbe4e706e8a3b6a031aba893b523523",
+    "export_sha256": "b97bacd55fb360dda31d23f41c965993bbbe4e706e8a3b6a031aba893b523523",
+    "transformed": false
+  },
+  {
+    "source": "work",
+    "revision": "6ac642b85158d533045fa3765e40394d5236127e",
+    "state": "committed-snapshot",
+    "source_path": "docs/autos-setup-flow-proposal.md",
+    "path": "reference/work/docs/autos-setup-flow-proposal.md",
+    "original_sha256": "ca6a98e52677bfeb799d56748a749c286788d1449efd90428ab0e9ce83666ef5",
+    "export_sha256": "e2f0827ecb0cad1b7c220c06e9a3f8afbb52867561777ce9fed49344e5c10968",
+    "transformed": true
+  },
+  {
+    "source": "work",
+    "revision": "6ac642b85158d533045fa3765e40394d5236127e",
+    "state": "committed-snapshot",
+    "source_path": "docs/basics-work-selection.md",
+    "path": "reference/work/docs/basics-work-selection.md",
+    "original_sha256": "b1d5906a396653586fed0ebd044ac4b0003b9611e14d8d087fdaec98282ec69f",
+    "export_sha256": "f8e00d27fec17816baa876e1500f8e3a8c4b89dc2af293989f82cfd73caf38da",
+    "transformed": true
+  },
+  {
+    "source": "work",
+    "revision": "6ac642b85158d533045fa3765e40394d5236127e",
+    "state": "committed-snapshot",
+    "source_path": "docs/bay-package-history-and-telemetry-proposal.md",
+    "path": "reference/work/docs/bay-package-history-and-telemetry-proposal.md",
+    "original_sha256": "170a373932f99bb6b1a70af2e1d7bfbc1f7e236671986b5c68a38352fe57e115",
+    "export_sha256": "2a184af6b83fb6385adcf77b4b977a667abe4bdb5d0b347ae48b7b5eed0f5f10",
+    "transformed": true
+  },
+  {
+    "source": "work",
+    "revision": "6ac642b85158d533045fa3765e40394d5236127e",
+    "state": "committed-snapshot",
+    "source_path": "docs/current-handoff.md",
+    "path": "reference/work/docs/current-handoff.md",
+    "original_sha256": "c35361330fee539d5d0acb181d7838305cbbe1ff6406c5238b064010b23113f0",
+    "export_sha256": "3b9ba986663cc04dcac30b17f3782683e7732b76db7c6ea2b4a59ac518b2d3af",
+    "transformed": true
+  },
+  {
+    "source": "work",
+    "revision": "6ac642b85158d533045fa3765e40394d5236127e",
+    "state": "committed-snapshot",
+    "source_path": "docs/dependencies.csv",
+    "path": "reference/work/docs/dependencies.csv",
+    "original_sha256": "357a3ef721a9a8bb2e69f518ab6173e6eeb938d3b4de8b283af118ecf55adf66",
+    "export_sha256": "357a3ef721a9a8bb2e69f518ab6173e6eeb938d3b4de8b283af118ecf55adf66",
+    "transformed": false
+  },
+  {
+    "source": "work",
+    "revision": "6ac642b85158d533045fa3765e40394d5236127e",
+    "state": "committed-snapshot",
+    "source_path": "docs/make-artifact-lifecycle-map.md",
+    "path": "reference/work/docs/make-artifact-lifecycle-map.md",
+    "original_sha256": "41385d3f4e7ff481e030940035b2cc907be20037da8abc79df5b0126c9ecfcc8",
+    "export_sha256": "7fcdfecd72a23b8dead44685462da16467c4526c96139068a42898a24e97d91a",
+    "transformed": true
+  },
+  {
+    "source": "work",
+    "revision": "6ac642b85158d533045fa3765e40394d5236127e",
+    "state": "committed-snapshot",
+    "source_path": "docs/make-bay-isolated-edition-qualification.md",
+    "path": "reference/work/docs/make-bay-isolated-edition-qualification.md",
+    "original_sha256": "ed329730a630c17d97d0264c2d6d5117cabc29e38a7e262693bcad5c43898c08",
+    "export_sha256": "dc3311d93a4c191e1f0db08df6331ad20c951cc444b5b100f04e44226a32dfd8",
+    "transformed": true
+  },
+  {
+    "source": "work",
+    "revision": "6ac642b85158d533045fa3765e40394d5236127e",
+    "state": "committed-snapshot",
+    "source_path": "docs/make-shared-bay-hash-binding-defect.md",
+    "path": "reference/work/docs/make-shared-bay-hash-binding-defect.md",
+    "original_sha256": "652e792b2d9b7d360aabb75936b6e4c4a7ec0a3c4dc1c13062d3429c0d632f35",
+    "export_sha256": "5db44ef78f12126d1499b42c41d559ec90105425445147a0a6734fe00292fa66",
+    "transformed": true
+  },
+  {
+    "source": "work",
+    "revision": "6ac642b85158d533045fa3765e40394d5236127e",
+    "state": "committed-snapshot",
+    "source_path": "docs/make-stream-event-map.md",
+    "path": "reference/work/docs/make-stream-event-map.md",
+    "original_sha256": "fe687e8980c5ad5ea0684d1c357bbb68e0dd919d5f971858e70da029b452270d",
+    "export_sha256": "ace5ee3c74cc1364315d54d5949b3ac80be29eecc1926a7b28860f2c23f524bb",
+    "transformed": true
+  },
+  {
+    "source": "work",
+    "revision": "6ac642b85158d533045fa3765e40394d5236127e",
+    "state": "committed-snapshot",
+    "source_path": "docs/module-ownership.json",
+    "path": "reference/work/docs/module-ownership.json",
+    "original_sha256": "337c823d7fff86f77eebaaed2a2d50afe1528f2a8d2d7bdf901f3ec6bd318afa",
+    "export_sha256": "03260a94417e1d354273e61d1b64bf4802384b5ee4e2293ef01242201794f3e4",
+    "transformed": true
+  },
+  {
+    "source": "work",
+    "revision": "6ac642b85158d533045fa3765e40394d5236127e",
+    "state": "committed-snapshot",
+    "source_path": "docs/na-research-retirement.md",
+    "path": "reference/work/docs/na-research-retirement.md",
+    "original_sha256": "c9a846badf546845d55fea2f19f8b5b5d63963bc79c65bed5480132adffbfe7e",
+    "export_sha256": "b0046e119d66ab97dbf2de8f4bb65808b609306b64c6a5d9656877328e485294",
+    "transformed": true
+  },
+  {
+    "source": "work",
+    "revision": "6ac642b85158d533045fa3765e40394d5236127e",
+    "state": "committed-snapshot",
+    "source_path": "docs/operations-history-map.csv",
+    "path": "reference/work/docs/operations-history-map.csv",
+    "original_sha256": "4986e25a8cc19e6bfd6804f4cc9c28a83461cdd4ec23b434e39b41733869629c",
+    "export_sha256": "56f9fa3705abe6a26e4efb406e17c62dfb87c4bce873ca6455171463bd8e6e99",
+    "transformed": true
+  },
+  {
+    "source": "work",
+    "revision": "6ac642b85158d533045fa3765e40394d5236127e",
+    "state": "committed-snapshot",
+    "source_path": "docs/operations-service-adoption.md",
+    "path": "reference/work/docs/operations-service-adoption.md",
+    "original_sha256": "dec726828900db7b19b6a3ef052bd28f172d2c1fa54c4f59c2efb3d8e5740e13",
+    "export_sha256": "c5b9a8c922a84c4ede27bd664c2c741f9e3d90b2c56cb0e2f512ff4eb9e1b1b8",
+    "transformed": true
+  },
+  {
+    "source": "work",
+    "revision": "6ac642b85158d533045fa3765e40394d5236127e",
+    "state": "committed-snapshot",
+    "source_path": "docs/operations-source-pause-resume.md",
+    "path": "reference/work/docs/operations-source-pause-resume.md",
+    "original_sha256": "f0567e05c4d05fae48dc711b149fef1445c1bea2aa80f58fcd853e56079ea6e3",
+    "export_sha256": "7a08e637c50bc677bc30a97a633e924e5e1b26d88a3e2eb936ccf32d8ed958a6",
+    "transformed": true
+  },
+  {
+    "source": "work",
+    "revision": "6ac642b85158d533045fa3765e40394d5236127e",
+    "state": "committed-snapshot",
+    "source_path": "docs/operations-source-transfer-plan.md",
+    "path": "reference/work/docs/operations-source-transfer-plan.md",
+    "original_sha256": "68ebac002828e0f92a625ec29613a3fd6c3e941232133a806010002b84585f21",
+    "export_sha256": "2bcaeba2988f6c9b9afdf22f78c94e1b78d2b2c617dbd5b671180b228b2f9ca7",
+    "transformed": true
+  },
+  {
+    "source": "work",
+    "revision": "6ac642b85158d533045fa3765e40394d5236127e",
+    "state": "committed-snapshot",
+    "source_path": "docs/operations-transfer-receipt.md",
+    "path": "reference/work/docs/operations-transfer-receipt.md",
+    "original_sha256": "b6bce83364adf1e49d9dabc2c7529505b721761bb88349bfdf966f2538a8ea42",
+    "export_sha256": "b6340882dc953a0e9bb7c3468815a4b0b1b2a2af912b684cec50eb063ae9af22",
+    "transformed": true
+  },
+  {
+    "source": "work",
+    "revision": "6ac642b85158d533045fa3765e40394d5236127e",
+    "state": "committed-snapshot",
+    "source_path": "docs/operations-v1.md",
+    "path": "reference/work/docs/operations-v1.md",
+    "original_sha256": "b8a7c5800a69332a89a82c2f13989df14f7ef8db2472c849aa6a4f748805632a",
+    "export_sha256": "4fbe6338f79a026d2d283db661f45da4db3493b8c62829ea2f176a41045d1f6f",
+    "transformed": true
+  },
+  {
+    "source": "work",
+    "revision": "6ac642b85158d533045fa3765e40394d5236127e",
+    "state": "committed-snapshot",
+    "source_path": "docs/public-history-scan.md",
+    "path": "reference/work/docs/public-history-scan.md",
+    "original_sha256": "8f9281db16d7276101a7c2a2a62329f49c7e38ce76ddac60b93170f4f27066a2",
+    "export_sha256": "074564a791a9c724da4b2afaa15486b4ffe9b1cb18404ca901bb2e9f86a593ab",
+    "transformed": true
+  },
+  {
+    "source": "work",
+    "revision": "6ac642b85158d533045fa3765e40394d5236127e",
+    "state": "committed-snapshot",
+    "source_path": "docs/public-source-export.md",
+    "path": "reference/work/docs/public-source-export.md",
+    "original_sha256": "e33c3c968df558c9143ad8853035f4a42051f39f0e3fd6ee33f71026cd97bdb4",
+    "export_sha256": "28790375a5cf05f94a31f8c3d3bcc6685eb0b09397e9934ce2e3bc5842953352",
+    "transformed": true
+  },
+  {
+    "source": "work",
+    "revision": "6ac642b85158d533045fa3765e40394d5236127e",
+    "state": "committed-snapshot",
+    "source_path": "docs/question-bank-ownership-proposal.md",
+    "path": "reference/work/docs/question-bank-ownership-proposal.md",
+    "original_sha256": "fd959be11aa8c481013e73abd417b39b9cc764187126c1d7ddd7dc31294c8354",
+    "export_sha256": "76aad4ca3b71aca38bc08d790b96b01736975db20c2333a382a1bb3846674a05",
+    "transformed": true
+  },
+  {
+    "source": "work",
+    "revision": "6ac642b85158d533045fa3765e40394d5236127e",
+    "state": "committed-snapshot",
+    "source_path": "docs/question-refinement-guidance-proposal.md",
+    "path": "reference/work/docs/question-refinement-guidance-proposal.md",
+    "original_sha256": "534bcc0dde9cb55b15d67f444317446699374ce42ee29d681ce618775b4ba18f",
+    "export_sha256": "d530a319a0214f2adea67c94cc55beb106909422b9c0c68e8ebac0037f181027",
+    "transformed": true
+  },
+  {
+    "source": "work",
+    "revision": "6ac642b85158d533045fa3765e40394d5236127e",
+    "state": "committed-snapshot",
+    "source_path": "docs/question-review-queue-proposal.md",
+    "path": "reference/work/docs/question-review-queue-proposal.md",
+    "original_sha256": "c412dd8cd22307aaf8c132c5303bd986370dcfb477d69c34d296ee2818745ab4",
+    "export_sha256": "54e5812e1874ea727c6dc0557de51bdea2db7d9ed962558ce732527b4c7b4b25",
+    "transformed": true
+  },
+  {
+    "source": "work",
+    "revision": "6ac642b85158d533045fa3765e40394d5236127e",
+    "state": "committed-snapshot",
+    "source_path": "docs/reference/provenance.json",
+    "path": "reference/work/docs/reference/provenance.json",
+    "original_sha256": "7d0e79d8c8ef1ea502e2189a2c9abcee377e73f9c052df999d618673915bd276",
+    "export_sha256": "214f30da3d486157628d42199bba5de95d0eaeb58f0cb87c81aa2c512f8e9007",
+    "transformed": true
+  },
+  {
+    "source": "work",
+    "revision": "6ac642b85158d533045fa3765e40394d5236127e",
+    "state": "committed-snapshot",
+    "source_path": "docs/reference/work-system/README.md",
+    "path": "reference/work/docs/reference/work-system/README.md",
+    "original_sha256": "4209af313f6141692a7d112617163d92c05237df0da603d0c889a3d25105072a",
+    "export_sha256": "14cb10d41e1273d84d1085526df22cccd5199fd3224861a52121169f413dc6db",
+    "transformed": true
+  },
+  {
+    "source": "work",
+    "revision": "6ac642b85158d533045fa3765e40394d5236127e",
+    "state": "committed-snapshot",
+    "source_path": "docs/reference/work-system/abc123-contract-architecture.md",
+    "path": "reference/work/docs/reference/work-system/abc123-contract-architecture.md",
+    "original_sha256": "fb1f03c5d6ed4e9de0efdcb7d8920ccdc53668796ce37fc842b5ede6071236d0",
+    "export_sha256": "006c436c48a6411097c2de3fd92413b18efed8a98e1167738e4710ffe3e9c269",
+    "transformed": true
+  },
+  {
+    "source": "work",
+    "revision": "6ac642b85158d533045fa3765e40394d5236127e",
+    "state": "committed-snapshot",
+    "source_path": "docs/reference/work-system/company-cli-and-workspace-proposal.md",
+    "path": "reference/work/docs/reference/work-system/company-cli-and-workspace-proposal.md",
+    "original_sha256": "8ace993105a03b176aa32edfaa9cfc44f871e344d044949ed8bc69dc4abe3338",
+    "export_sha256": "565b1998bc887a3719656363dd2de73468181505e6addede445285d907f0df02",
+    "transformed": true
+  },
+  {
+    "source": "work",
+    "revision": "6ac642b85158d533045fa3765e40394d5236127e",
+    "state": "committed-snapshot",
+    "source_path": "docs/reference/work-system/index.csv",
+    "path": "reference/work/docs/reference/work-system/index.csv",
+    "original_sha256": "f05e1ba3ece4b2d33ad04d5497a9ca6e98ff122b206b11931dcc60c24cd94a77",
+    "export_sha256": "f05e1ba3ece4b2d33ad04d5497a9ca6e98ff122b206b11931dcc60c24cd94a77",
+    "transformed": false
+  },
+  {
+    "source": "work",
+    "revision": "6ac642b85158d533045fa3765e40394d5236127e",
+    "state": "committed-snapshot",
+    "source_path": "docs/reference/work-system/original-role-matrix.csv",
+    "path": "reference/work/docs/reference/work-system/original-role-matrix.csv",
+    "original_sha256": "cf50ad16db90919e62a0f09d9e045426aa22fde8664d0228e8d67d9635c3b7e5",
+    "export_sha256": "cf50ad16db90919e62a0f09d9e045426aa22fde8664d0228e8d67d9635c3b7e5",
+    "transformed": false
+  },
+  {
+    "source": "work",
+    "revision": "6ac642b85158d533045fa3765e40394d5236127e",
+    "state": "committed-snapshot",
+    "source_path": "docs/reference/work-system/reference/manifest.json",
+    "path": "reference/work/docs/reference/work-system/reference/manifest.json",
+    "original_sha256": "4b6c96752f093bfef9de9edd4246f51e97ed0b74db9fcd03b448aef1b08eea9f",
+    "export_sha256": "4b6c96752f093bfef9de9edd4246f51e97ed0b74db9fcd03b448aef1b08eea9f",
+    "transformed": false
+  },
+  {
+    "source": "work",
+    "revision": "6ac642b85158d533045fa3765e40394d5236127e",
+    "state": "committed-snapshot",
+    "source_path": "docs/reference/work-system/reference/three-surface-responsibility-matrix-v1.md",
+    "path": "reference/work/docs/reference/work-system/reference/three-surface-responsibility-matrix-v1.md",
+    "original_sha256": "33be9d1e7a174dd3f27eeb3f6cae2bf775cb7af784d679b9489ac0e97899325e",
+    "export_sha256": "4040bbb877dca8ecfff5f2ff64bd48cf71037d1803ae64816c357d077d07efdd",
+    "transformed": true
+  },
+  {
+    "source": "work",
+    "revision": "6ac642b85158d533045fa3765e40394d5236127e",
+    "state": "committed-snapshot",
+    "source_path": "docs/reference/work-system/role-coverage.csv",
+    "path": "reference/work/docs/reference/work-system/role-coverage.csv",
+    "original_sha256": "f2cfc0d72efebbfb7480f009fc1f86f1c6e76faa90e8fe70865f543e19e9d668",
+    "export_sha256": "f2cfc0d72efebbfb7480f009fc1f86f1c6e76faa90e8fe70865f543e19e9d668",
+    "transformed": false
+  },
+  {
+    "source": "work",
+    "revision": "6ac642b85158d533045fa3765e40394d5236127e",
+    "state": "committed-snapshot",
+    "source_path": "docs/reference/work-system/work-and-assembly-options.md",
+    "path": "reference/work/docs/reference/work-system/work-and-assembly-options.md",
+    "original_sha256": "15add2cecf2e3163fe7427488194bbd056476619025924873b9212309e2013ba",
+    "export_sha256": "65df8f60a4f2471f9d43d45c7024732985953ded729621a9ce4cd5050e919943",
+    "transformed": true
+  },
+  {
+    "source": "work",
+    "revision": "6ac642b85158d533045fa3765e40394d5236127e",
+    "state": "committed-snapshot",
+    "source_path": "docs/regional-news-handover.md",
+    "path": "reference/work/docs/regional-news-handover.md",
+    "original_sha256": "408cf53b0dbbfdf0091cc980ab274a06b555b2a349f110e54c18152e24b1fc8c",
+    "export_sha256": "54735e2a232bce9e09c3e0984e735fdf347216e0d90478aaeacaffbcd748cfea",
+    "transformed": true
+  },
+  {
+    "source": "work",
+    "revision": "6ac642b85158d533045fa3765e40394d5236127e",
+    "state": "committed-snapshot",
+    "source_path": "docs/repositories.md",
+    "path": "reference/work/docs/repositories.md",
+    "original_sha256": "7b9e16e71fd0338afa487177c7be8ce3aca9e6a6b94d252d80175e8e03641fdf",
+    "export_sha256": "ac98bb3e3360b3c8f1b69f163f76390ae3775fad79368ed0c8a0eb1f3eabb0d2",
+    "transformed": true
+  },
+  {
+    "source": "work",
+    "revision": "6ac642b85158d533045fa3765e40394d5236127e",
+    "state": "committed-snapshot",
+    "source_path": "docs/research-file-map.json",
+    "path": "reference/work/docs/research-file-map.json",
+    "original_sha256": "f7390b220e513af4178d63b6d1c785b15e53037eba89cdd423b4bc23e32f402d",
+    "export_sha256": "4b9235a1b402215ad16db462b5019b252687a881defb7acb243448b80701d78c",
+    "transformed": true
+  },
+  {
+    "source": "work",
+    "revision": "6ac642b85158d533045fa3765e40394d5236127e",
+    "state": "committed-snapshot",
+    "source_path": "docs/service-boundaries.md",
+    "path": "reference/work/docs/service-boundaries.md",
+    "original_sha256": "9d9fadc7170e1974468b250e6973be0b7f8a531408ea5536e047b1f4244309b8",
+    "export_sha256": "6dd21365af60d5972bd5d06ba184954a02dd2f8ed5a6c802219c1475fe64c1dd",
+    "transformed": true
+  },
+  {
+    "source": "work",
+    "revision": "6ac642b85158d533045fa3765e40394d5236127e",
+    "state": "committed-snapshot",
+    "source_path": "docs/service-hierarchy.json",
+    "path": "reference/work/docs/service-hierarchy.json",
+    "original_sha256": "2381c15725adff068f82d991c25e8fae0694d88b1c024fb10faa66357d1561aa",
+    "export_sha256": "bb1f4f839b8dc9117b1d089c0eb8ff26d2ca0febe2235e9895f01c3cced2d593",
+    "transformed": true
+  },
+  {
+    "source": "work",
+    "revision": "6ac642b85158d533045fa3765e40394d5236127e",
+    "state": "committed-snapshot",
+    "source_path": "docs/sync-policy.md",
+    "path": "reference/work/docs/sync-policy.md",
+    "original_sha256": "03dd042a14483007b833a81dfbaa34ec48ad77f7fce80622de1ad8b5f8c8d9cb",
+    "export_sha256": "8a3857ac1d5736f61755bd297ded1ba9a0883e4bb75d10ce1ef10afb20fbfeb1",
+    "transformed": true
+  },
+  {
+    "source": "work",
+    "revision": "6ac642b85158d533045fa3765e40394d5236127e",
+    "state": "committed-snapshot",
+    "source_path": "docs/tasktivity-operations-contract.md",
+    "path": "reference/work/docs/tasktivity-operations-contract.md",
+    "original_sha256": "66cd605af492d3c240398e7317374038eb8549cdb8ead539b6ba791fa528a64b",
+    "export_sha256": "84729483eeecc3c12ac0f63c9677681ff08e962257764ff8dcf5d02b403a7853",
+    "transformed": true
+  },
+  {
+    "source": "work",
+    "revision": "6ac642b85158d533045fa3765e40394d5236127e",
+    "state": "committed-snapshot",
+    "source_path": "docs/tasktivity-operations-gap-map.md",
+    "path": "reference/work/docs/tasktivity-operations-gap-map.md",
+    "original_sha256": "3851089546d4d574863f25ecd8b646dbe0f40dea3023e2ec5873b9f2faf30b3c",
+    "export_sha256": "4cdaf93d7b155079cabfeb9af478ee4421c53db967128bab9cc1573098c399bd",
+    "transformed": true
+  },
+  {
+    "source": "work",
+    "revision": "6ac642b85158d533045fa3765e40394d5236127e",
+    "state": "committed-snapshot",
+    "source_path": "registers/company-layer-gaps/company-layer-gaps.csv",
+    "path": "reference/work/registers/company-layer-gaps/company-layer-gaps.csv",
+    "original_sha256": "d3e429e5265c34f14193abb33573b2f62fa1ce5d53708604c0f04a0c38228e13",
+    "export_sha256": "d3e429e5265c34f14193abb33573b2f62fa1ce5d53708604c0f04a0c38228e13",
+    "transformed": false
+  },
+  {
+    "source": "work",
+    "revision": "6ac642b85158d533045fa3765e40394d5236127e",
+    "state": "committed-snapshot",
+    "source_path": "registers/company-layer-gaps/index.csv",
+    "path": "reference/work/registers/company-layer-gaps/index.csv",
+    "original_sha256": "01b8c58af9536faa881b64192d38198e17b0c515927f6c9b9c889a55e2b4f044",
+    "export_sha256": "01b8c58af9536faa881b64192d38198e17b0c515927f6c9b9c889a55e2b4f044",
+    "transformed": false
+  },
+  {
+    "source": "work",
+    "revision": "6ac642b85158d533045fa3765e40394d5236127e",
+    "state": "committed-snapshot",
+    "source_path": "tasks/2026-11-19-initial-make-and-work-items.md",
+    "path": "reference/work/tasks/2026-11-19-initial-make-and-work-items.md",
+    "original_sha256": "57a7de1a8987353941ba2af133ba54673ccd7cd2ceaa3d42f3de1586d3150806",
+    "export_sha256": "e36ef9028b99df3f4aa506f96b703bf4b7571a2fe288f7cedd7acc40617bbfb3",
+    "transformed": true
+  },
+  {
+    "source": "work",
+    "revision": "6ac642b85158d533045fa3765e40394d5236127e",
+    "state": "committed-snapshot",
+    "source_path": "tasks/cards/TASK-OPS-002.md",
+    "path": "reference/work/tasks/cards/TASK-OPS-002.md",
+    "original_sha256": "508cf627cd47a0a071b2dafcac73da248f4882f3402dfb6c14947df885859ccd",
+    "export_sha256": "c57604238a6cbcfc0fed21595abe1375476af8eb0795e66802422b2d692be42d",
+    "transformed": true
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "README.md",
+    "path": "reference/make/README.md",
+    "original_sha256": "9b63c384e5c36c088784126167a2e9da194f10be86eb8694a06095b771a8e3ac",
+    "export_sha256": "21e7776f722ad7b11ce7d6bbaa102717a9f6a09eec9d0e6d464e37e76efbdfc8",
+    "transformed": true
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "docs/agent-references/basics-make-handoff.md",
+    "path": "reference/make/docs/agent-references/basics-make-handoff.md",
+    "original_sha256": "8ecce09d3b1ac644962c56a6627a047f7567c6f48c7e00c8a40bc546862535b0",
+    "export_sha256": "b55536c46c7056e1fcfb2ced281ce7a012e5cbc84010956d57405fe9350ceee0",
+    "transformed": true
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "docs/agent-references/issue-package-editing.md",
+    "path": "reference/make/docs/agent-references/issue-package-editing.md",
+    "original_sha256": "3b057a01c5674030be24d4fd0f349de9a9876a658e55b840fa12045d0878751e",
+    "export_sha256": "3bab417a845b39a32b5885546f2a23cab4a8519603b8f2d8237e0e10ba044550",
+    "transformed": true
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "docs/agent-references/question-refinement.md",
+    "path": "reference/make/docs/agent-references/question-refinement.md",
+    "original_sha256": "b29fd42b4ca34c0eddac04c8ca996dc418a617f491e6754a65b11d8eca473c08",
+    "export_sha256": "d88baf847a9a932e452c50f260e0cb5aa5d3242d5892f680691f99a14c623ed3",
+    "transformed": true
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "docs/api.md",
+    "path": "reference/make/docs/api.md",
+    "original_sha256": "eff52f41b4f34f8f2be4c234af1c313f7b13cc6dea450f0f461e32e0094a597d",
+    "export_sha256": "d91e0ddf8a889a4f4fae059f1daaeaa52743d0c0548214fbc605aef7c56eb0e3",
+    "transformed": true
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "docs/architecture/activity-observation-contract.md",
+    "path": "reference/make/docs/architecture/activity-observation-contract.md",
+    "original_sha256": "67d504d01ab365fb60eca133642a0a91212982d6e82247fa4428189208432fff",
+    "export_sha256": "f9e6bdff3afccf4a5bfdef2f91afe081fe4c71744500a58e88de50f80c65f79f",
+    "transformed": true
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "docs/architecture/scan-purpose-contract-preview.md",
+    "path": "reference/make/docs/architecture/scan-purpose-contract-preview.md",
+    "original_sha256": "3f840b0b5b5cfbc7b5052940a2ac55bd9961ff570d239f540e2857fdb116d78c",
+    "export_sha256": "15c9d4c5f7efef9be0b02b48f93ae3233d1e1b20ae8ab423905c8ffb28184cd5",
+    "transformed": true
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "docs/backlog/27-tracker/README.md",
+    "path": "reference/make/docs/backlog/27-tracker/README.md",
+    "original_sha256": "6d0c565d6bdb5ada0b35575ee03c580a01d7b3f563aa8bcfab238a940b3e3d1a",
+    "export_sha256": "21401129d033bf89e8a234e9d46485065c2ebd750e41f49b10e6dd0c8eb0cb13",
+    "transformed": true
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "docs/backlog/27-tracker/artifacts.csv",
+    "path": "reference/make/docs/backlog/27-tracker/artifacts.csv",
+    "original_sha256": "72df6566a324cf07cf1a46653fb4f7a04a1bb1e3c5e544da048dc0e86c2f3d83",
+    "export_sha256": "795a1548e4201ed8e5d03d6a1fefecc43c87328c9cab162b9ea643010de39894",
+    "transformed": true
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "docs/backlog/27-tracker/decisions.csv",
+    "path": "reference/make/docs/backlog/27-tracker/decisions.csv",
+    "original_sha256": "46cb707572f54d24c6cd46dbb92b312dc6a552c3062ad7f752048a59b28850af",
+    "export_sha256": "4dbd00b84b8f942d7b404ec7dad8175b396aff92d5063f1cc39e03725dc35238",
+    "transformed": true
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "docs/backlog/27-tracker/index.csv",
+    "path": "reference/make/docs/backlog/27-tracker/index.csv",
+    "original_sha256": "cc69f244ad6602c41f015039ca5f8ba49f4076b9cb7b62f6fd8f0040f5b25b43",
+    "export_sha256": "cc69f244ad6602c41f015039ca5f8ba49f4076b9cb7b62f6fd8f0040f5b25b43",
+    "transformed": false
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "docs/backlog/27-tracker/items.csv",
+    "path": "reference/make/docs/backlog/27-tracker/items.csv",
+    "original_sha256": "1e05677ef17911b85a894e5273c266fa74703a99c990f013393f98b22e5e1d7e",
+    "export_sha256": "ca3cebcc7b3216c9d23cb26eb3e7fe5c6ae6fc24ccea5e36c5d7c7e0b1dc2d90",
+    "transformed": true
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "docs/backlog/27-tracker/log.csv",
+    "path": "reference/make/docs/backlog/27-tracker/log.csv",
+    "original_sha256": "eba9d7f2ef2491391b6f3d2ab3d9fc79e5bfd15f889e14b21835f3df1c8fe0ce",
+    "export_sha256": "18d9e8ca86001bae503ead9864cdcb8bbbc390ea3b185c58ab4a683885372964",
+    "transformed": true
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "docs/backlog/README.md",
+    "path": "reference/make/docs/backlog/README.md",
+    "original_sha256": "817dfa96eb31377d7ef66aa0095422516e1bb59060c898909f86f4d62cc5ee8c",
+    "export_sha256": "0b98354b28eec23c81264c92b59e1c3ebd7937a2fdeaaa856a5553b32d71b2e6",
+    "transformed": true
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "docs/bay-event-log.md",
+    "path": "reference/make/docs/bay-event-log.md",
+    "original_sha256": "81d57db9309cc8a22d0422882a446bcef16993c76cf9fbeb3ac2e33d0ae223d4",
+    "export_sha256": "fef7d12f3aef8e4610125240764cb9a8b22cdc88d378ac5e7bb72710d3f194a2",
+    "transformed": true
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "docs/bay-grouping-guidance.md",
+    "path": "reference/make/docs/bay-grouping-guidance.md",
+    "original_sha256": "09683436c9310d42a001a616da531a0d1eb5a91a239552ea7d601f5bce143689",
+    "export_sha256": "ad0d5f5ced544db125630e2318f31ee3db1c89d2c6337bbf142d0971b5b72d89",
+    "transformed": true
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "docs/design.md",
+    "path": "reference/make/docs/design.md",
+    "original_sha256": "20af15ba0755a933e94426a4d66c1ae1906bd505942c0587f2dbe3283f788db7",
+    "export_sha256": "255558350550adb681f7d07c15f1c3f5f8c1dc89757a0e45603abd28fc616215",
+    "transformed": true
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "docs/dispatch-console.md",
+    "path": "reference/make/docs/dispatch-console.md",
+    "original_sha256": "9faba4273b8cea77eeea4ca8734e7c85581870f33972dc78c5a326edc5fa6947",
+    "export_sha256": "1e1abcc5a0c0ed8be6ac55af96f50630dd08a45d592a286a2fb90a2a41d0ee23",
+    "transformed": true
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "docs/doctor.md",
+    "path": "reference/make/docs/doctor.md",
+    "original_sha256": "3a207775e674d01170bcfae900f0ca3dd7de2b23b5289d94a9b049080e157aa5",
+    "export_sha256": "967644f175edecb56db8373c217ae7b6b98a6eac1ca8c79d0305eb9432b7484d",
+    "transformed": true
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "docs/gaps.md",
+    "path": "reference/make/docs/gaps.md",
+    "original_sha256": "70c0fb9adb4bcbea47afe0d2983296403899d41f9da16882e1d608a1fbaeb1ed",
+    "export_sha256": "f5cb8ce7acad44ed8d14147a3b25f3c6920ffdedc1d7f883fcf768d03b13a738",
+    "transformed": true
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "docs/glossary.md",
+    "path": "reference/make/docs/glossary.md",
+    "original_sha256": "c4b906d2134df6c416cf9e08cea0809d953c95ce0027087a88f0faff97aae2aa",
+    "export_sha256": "c166abbab2b10f48e3ed83f4016c27e62b55dbea100cca2a80c739d13c426a30",
+    "transformed": true
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "docs/handoff-2026-11-12.md",
+    "path": "reference/make/docs/handoff-2026-11-12.md",
+    "original_sha256": "25dee931234665b41ada1e0e5fa925096d5aa279a7dae68d380ec9db9e24bf4d",
+    "export_sha256": "60b3f7a749a47751222da1387b2860cb05ebb46a5fb3bc908321a49a440a112f",
+    "transformed": true
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "docs/handoff-v0.md",
+    "path": "reference/make/docs/handoff-v0.md",
+    "original_sha256": "521cca948a659b3a15435b0be3d0986c720d1833191888fa65e6c1f61d22184a",
+    "export_sha256": "4b0be5f95419be1b5c4cc71991d4a7baebf82971d25b6ff51404b9c1f8a2e7ae",
+    "transformed": true
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "docs/issue-item-review-contract.md",
+    "path": "reference/make/docs/issue-item-review-contract.md",
+    "original_sha256": "fa5d875d6b110bc388ff7f857840fe5e5250b5495e0bb3373a3a1c1d5f90bbb8",
+    "export_sha256": "6e9f18f668e0cd4696187cbac9dd8db85905a6eb709a5cd8ddd29fb860f79a6b",
+    "transformed": true
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "docs/ledger.md",
+    "path": "reference/make/docs/ledger.md",
+    "original_sha256": "5ecfb26a4b17250c87e327b2364b3e3dff6cf890c752049ddf9eb9b50064db65",
+    "export_sha256": "007a90bd7ed7392b536c0a66ad7067c02051ac909820ed92a730cf4d62aac83a",
+    "transformed": true
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "docs/local-pipeline.md",
+    "path": "reference/make/docs/local-pipeline.md",
+    "original_sha256": "ac2e8617ee8944def8f78ddfdd573bd170254a8b071d55741a50f10050ab9445",
+    "export_sha256": "51ce4a584c315e85333e5c0f47a40c5b829fb82a684c423b29538b021b950306",
+    "transformed": true
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "docs/narrative-artifact-contract-draft.md",
+    "path": "reference/make/docs/narrative-artifact-contract-draft.md",
+    "original_sha256": "721118b7f1b6e846c37e25505ae74ce356156815a57eceecc35af264bdfbd3c9",
+    "export_sha256": "5ae6b4c2fdb6e63c6f95b95a404e2df70e71c5b2078b690178557af9f0894d6d",
+    "transformed": true
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "docs/native-question-requests.md",
+    "path": "reference/make/docs/native-question-requests.md",
+    "original_sha256": "f84b86db7a2b70558b5a8482be1cc7eaa20ea2174b9fe5b2227ab3281f8172b0",
+    "export_sha256": "522c8617a86f86e4a081edc226db4a39de1d262258ea4831be32a45ec4f401f3",
+    "transformed": true
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "docs/operator-export.md",
+    "path": "reference/make/docs/operator-export.md",
+    "original_sha256": "ad0b5495afc4fcedf9afdf114467577bc928611299cfa242eaa4191e65610eac",
+    "export_sha256": "3774e20b1c0f8ad0cc55c6d579ce33db427e3ac3fc0062feb3f7c168dba188a1",
+    "transformed": true
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "docs/operator-preparation.md",
+    "path": "reference/make/docs/operator-preparation.md",
+    "original_sha256": "4fc08d2781a96796dc5547d8ee0dccb9dbeb2c049767bb0c0242d621b3b96426",
+    "export_sha256": "288bfddf86de68ce9a73988ba9afb9c2b1904ad3c9d9a0d8d1a1c0d5d0dc081c",
+    "transformed": true
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "docs/operator-review.md",
+    "path": "reference/make/docs/operator-review.md",
+    "original_sha256": "931d1932c4d3a8ac78964b66b71aa2cced46d708532207a38826d3a0b989baf3",
+    "export_sha256": "e2b286bbf493d73d881f50494c6bba5fa9bde11978fc8849d98bf7c4e97e7541",
+    "transformed": true
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "docs/preparation-bundles.md",
+    "path": "reference/make/docs/preparation-bundles.md",
+    "original_sha256": "f9f4ef5d3af6f643331184b015a3d0acda762e72947c0430c735579cfe05c2e7",
+    "export_sha256": "74ba897f37d88fbf97aac84e1da8bd3d8a70fc4231b91492392b7aed76d22604",
+    "transformed": true
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "docs/question-adjustment-context.md",
+    "path": "reference/make/docs/question-adjustment-context.md",
+    "original_sha256": "86981af6ea321642557339c86fbd602b84265bd8e264942a702cbeffd7b2c2e9",
+    "export_sha256": "d2ec41e4f259e04d7ccf6386f4f05d4684ccf699b7bf37c9a1f4ae56b3b42f98",
+    "transformed": true
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "docs/question-bank-hygiene.md",
+    "path": "reference/make/docs/question-bank-hygiene.md",
+    "original_sha256": "befcefbb6d2c7c828e6b3dcf25722ef1ff69f0968b907bb7d9d7f5566bd4be5f",
+    "export_sha256": "b0f466d254bb74b26dd93256b1bce1af36652c9fef860e15c5e2d3352f83a960",
+    "transformed": true
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "docs/regional-routing.md",
+    "path": "reference/make/docs/regional-routing.md",
+    "original_sha256": "161f7f72e8eaabef583d9f6f89866e29251de12171ff3a60f70be340e2b6ec85",
+    "export_sha256": "94f8de89cf8c4e6965d2f09bd5142877ff8725bc5c2bba9d0e3e8f70c88fb837",
+    "transformed": true
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "docs/research-dissolution.json",
+    "path": "reference/make/docs/research-dissolution.json",
+    "original_sha256": "858b4b5f96e6050e78b4f576cb86e53bec41235dad83de025b4f27bce409f1d9",
+    "export_sha256": "4bb69822270b6efd925253f35d32eaa3b1b926c157faaabcad3121fffbe0a712",
+    "transformed": true
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "docs/returns-console.md",
+    "path": "reference/make/docs/returns-console.md",
+    "original_sha256": "988876a7d865e784a0de78d16689c553265b151d73ccf66fa03fed9fff85d242",
+    "export_sha256": "38b6649e4aad58456c71d93314a70661f4bf7ac1d6e91b6a5cd97f5ab3eed378",
+    "transformed": true
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "docs/service-interface.md",
+    "path": "reference/make/docs/service-interface.md",
+    "original_sha256": "b53bbcbbd28df3296327bee9e85027031f89b4b6e6535f6a39548e432fd4315b",
+    "export_sha256": "a33735e0574c6c5507bb4d8227e31078d1b9258a93126088cafca6c10740a10f",
+    "transformed": true
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "docs/stage-commands.md",
+    "path": "reference/make/docs/stage-commands.md",
+    "original_sha256": "632beee96b9340346700be619ee50379a0a4d4a34a2c45bb204ec9cd7a46181d",
+    "export_sha256": "5f9a74634d40e1cca47e39fde45d588c2b4b90fdfd50cfc95f0a8ebdfb0f89e1",
+    "transformed": true
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "docs/state.md",
+    "path": "reference/make/docs/state.md",
+    "original_sha256": "833784675c6515f06dd8ce3c7b2c13b1435b4da33b07705a68c3c94944045c1e",
+    "export_sha256": "81b690e882a3a1119b54e24a637d183c4f095436302bc6393cbba6db4855df50",
+    "transformed": true
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "docs/store.md",
+    "path": "reference/make/docs/store.md",
+    "original_sha256": "234a192941c7677a6c2ae634e692a7d11e935a3ca9719202743bd13fe3233e51",
+    "export_sha256": "03e643682f3f56f4f7f3d2dc9a289342e9f177b6b36b90e5247a2cb2ab34d794",
+    "transformed": true
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "docs/superpowers/plans/2026-10-27-assembly-system-v0.md",
+    "path": "reference/make/docs/superpowers/plans/2026-10-27-assembly-system-v0.md",
+    "original_sha256": "9bb3a0491db57bce07aa7182fcba9ff109da114ee7568bd927b57075f98b0f96",
+    "export_sha256": "5d3d7ab4f6ae36f33493d048ed5ed1f28719960c1c4a872fa500dc1138bb01cc",
+    "transformed": true
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "docs/superpowers/plans/2026-10-27-dispatch-briefing-and-plan-1.md",
+    "path": "reference/make/docs/superpowers/plans/2026-10-27-dispatch-briefing-and-plan-1.md",
+    "original_sha256": "aa6552abaac785d18e7a0d6a5df3bace29864f09df5fba00fbe9ae8ce0da3306",
+    "export_sha256": "8c099eb19589df8d2b057380160e3fe9598740c366cf9f35597143dc80cc4172",
+    "transformed": true
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "docs/superpowers/specs/scan-batches/README.md",
+    "path": "reference/make/docs/superpowers/specs/scan-batches/README.md",
+    "original_sha256": "21c427c4b4f7af9bb937a500f3c4ea55dc7c94753a223b22fbc7b10e80f78441",
+    "export_sha256": "98d172b1c24559f9263034aa1c48af0d451828203b6a39d7b0d18cb2fd0eb3b3",
+    "transformed": true
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "docs/superpowers/specs/scan-batches/batch-0-shared-foundation.md",
+    "path": "reference/make/docs/superpowers/specs/scan-batches/batch-0-shared-foundation.md",
+    "original_sha256": "3040081086d60071edbfa1456a15952bde76c101bc86be8b8a2a33db923522a0",
+    "export_sha256": "afd8fdac09d9dcf4b9ee3f7b25fa42297c355066644eade46fbdba1109a73096",
+    "transformed": true
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "docs/superpowers/specs/scan-batches/batch-1-identity-and-place.md",
+    "path": "reference/make/docs/superpowers/specs/scan-batches/batch-1-identity-and-place.md",
+    "original_sha256": "4b4a3f034d12a9f8558daa13e9498752aad5e86a5f7bb161f44dad6c4981f0c6",
+    "export_sha256": "d599fe20499557d5456e5c6900e8d09dea05564c88a59c423b0902a401be36aa",
+    "transformed": true
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "docs/superpowers/specs/scan-batches/batch-2-inputs.md",
+    "path": "reference/make/docs/superpowers/specs/scan-batches/batch-2-inputs.md",
+    "original_sha256": "e9ad02f7265e5180853d9da4b0bfe1aab5ae644f4b0bc30a2006d5ccdf61133b",
+    "export_sha256": "16cef0e2273174505f986daff2edebe27649ec61419f27866ccce1a53b2d1808",
+    "transformed": true
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "docs/superpowers/specs/scan-batches/batch-3-judgment-and-memory.md",
+    "path": "reference/make/docs/superpowers/specs/scan-batches/batch-3-judgment-and-memory.md",
+    "original_sha256": "840806b814ef7be97a336ac48988162940e05d7ab6037b9d6921b85ff2906188",
+    "export_sha256": "920073d3658d76439be83126fb06291b6404ea8af52ce8386f8ea51aabb226fd",
+    "transformed": true
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "docs/superpowers/specs/scan-batches/batch-4-cost-and-safety.md",
+    "path": "reference/make/docs/superpowers/specs/scan-batches/batch-4-cost-and-safety.md",
+    "original_sha256": "7ee5fee9e573ff6f48d9dbf450b419e1556ef7bd94ec191ba8cec992c6791cdb",
+    "export_sha256": "a34b14c0e4b8808e2e832cb6ecabf1c8b566a5ab443e8797c7fbf7abb67346eb",
+    "transformed": true
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "docs/superpowers/specs/scan-batches/batch-5-outputs.md",
+    "path": "reference/make/docs/superpowers/specs/scan-batches/batch-5-outputs.md",
+    "original_sha256": "9d45cff1b8dc7d5b80a705721ede02bbe6640aff07142ac34508d7da06d7ce93",
+    "export_sha256": "bcef5dc4cb63fc1a77497b77ace818a773c9f38722d4068a48244d1d9cd8e434",
+    "transformed": true
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "docs/superpowers/specs/scan-batches/batch-tier1-review.md",
+    "path": "reference/make/docs/superpowers/specs/scan-batches/batch-tier1-review.md",
+    "original_sha256": "f7498075085c00dc51e573ce35041cc07f9f5d7a04d33bf9dadc8b66703de5a5",
+    "export_sha256": "fdb3260c6ea589c5ed2e36860eb1b80f9dd955063903b866cd703c515bfaae0b",
+    "transformed": true
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "docs/trace.md",
+    "path": "reference/make/docs/trace.md",
+    "original_sha256": "715bae2014c6d9b3c19d77a0319744978978b1bc3f58c7774393978ae873ecb3",
+    "export_sha256": "1a9bebfd6a6b60b52eb938ac5c13e251d384596b8e8c14d31a39a03e539f8e2a",
+    "transformed": true
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "docs/work-system/README.md",
+    "path": "reference/make/docs/work-system/README.md",
+    "original_sha256": "96140597d0635b7c0eede8e4ec8b8ee8af13303a29a295d389d526d8ad61ad65",
+    "export_sha256": "7c8021b2553ad14e2e697abf7c9213f320d73bec45013d3b77ead2a3c4dd0906",
+    "transformed": true
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "docs/work-system/abc123-contract-architecture.md",
+    "path": "reference/make/docs/work-system/abc123-contract-architecture.md",
+    "original_sha256": "fb1f03c5d6ed4e9de0efdcb7d8920ccdc53668796ce37fc842b5ede6071236d0",
+    "export_sha256": "cb4563a23b3307754102fac4805348cb0212aa8a10cb2bc36638a5df240e3f9c",
+    "transformed": true
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "docs/work-system/company-cli-and-workspace-proposal.md",
+    "path": "reference/make/docs/work-system/company-cli-and-workspace-proposal.md",
+    "original_sha256": "0b7a845530d91580328f42b084d84186f31c45905a569df69ca191684e221c44",
+    "export_sha256": "de6fe324b5a35141cb19d9e56b9b0780617391838fa74724518d44c37f0d1cb8",
+    "transformed": true
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "docs/work-system/index.csv",
+    "path": "reference/make/docs/work-system/index.csv",
+    "original_sha256": "f05e1ba3ece4b2d33ad04d5497a9ca6e98ff122b206b11931dcc60c24cd94a77",
+    "export_sha256": "f05e1ba3ece4b2d33ad04d5497a9ca6e98ff122b206b11931dcc60c24cd94a77",
+    "transformed": false
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "docs/work-system/original-role-matrix.csv",
+    "path": "reference/make/docs/work-system/original-role-matrix.csv",
+    "original_sha256": "cf50ad16db90919e62a0f09d9e045426aa22fde8664d0228e8d67d9635c3b7e5",
+    "export_sha256": "cf50ad16db90919e62a0f09d9e045426aa22fde8664d0228e8d67d9635c3b7e5",
+    "transformed": false
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "docs/work-system/reference/manifest.json",
+    "path": "reference/make/docs/work-system/reference/manifest.json",
+    "original_sha256": "4b6c96752f093bfef9de9edd4246f51e97ed0b74db9fcd03b448aef1b08eea9f",
+    "export_sha256": "4b6c96752f093bfef9de9edd4246f51e97ed0b74db9fcd03b448aef1b08eea9f",
+    "transformed": false
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "docs/work-system/reference/three-surface-responsibility-matrix-v1.md",
+    "path": "reference/make/docs/work-system/reference/three-surface-responsibility-matrix-v1.md",
+    "original_sha256": "3a3ab24e87abcd121522452f5864d6708534396cfd06d2139a965dfb96358e22",
+    "export_sha256": "ed26291f8a21c9396867495e7275d372dc786909542ecc45a64ee2ede093e059",
+    "transformed": true
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "docs/work-system/role-coverage.csv",
+    "path": "reference/make/docs/work-system/role-coverage.csv",
+    "original_sha256": "f2cfc0d72efebbfb7480f009fc1f86f1c6e76faa90e8fe70865f543e19e9d668",
+    "export_sha256": "f2cfc0d72efebbfb7480f009fc1f86f1c6e76faa90e8fe70865f543e19e9d668",
+    "transformed": false
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "docs/work-system/work-and-assembly-options.md",
+    "path": "reference/make/docs/work-system/work-and-assembly-options.md",
+    "original_sha256": "883d314faa357a77747e76b1f2bf93bbca0a76118ab6f95dc3709a4db3b47bba",
+    "export_sha256": "0766b7650619483f7bfe5a6e80d5cf6d81363dd9f0a734b5b2f0631027106c55",
+    "transformed": true
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "kinds/bay.json",
+    "path": "reference/make/kinds/bay.json",
+    "original_sha256": "99d7019084d358cb3a34c70b84948461de06eb2f5e81fb2171efab1d6fb95e66",
+    "export_sha256": "99d7019084d358cb3a34c70b84948461de06eb2f5e81fb2171efab1d6fb95e66",
+    "transformed": false
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "kinds/bundle_request.json",
+    "path": "reference/make/kinds/bundle_request.json",
+    "original_sha256": "00fc08f15912a5436042ab617313703ca51f1783b56472365d7fb4f31fdf4a15",
+    "export_sha256": "00fc08f15912a5436042ab617313703ca51f1783b56472365d7fb4f31fdf4a15",
+    "transformed": false
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "kinds/dataset.json",
+    "path": "reference/make/kinds/dataset.json",
+    "original_sha256": "b66f4dadcc2e28dc746d69ac280035491893a4c316252d6dd7ec05e596cbd843",
+    "export_sha256": "b66f4dadcc2e28dc746d69ac280035491893a4c316252d6dd7ec05e596cbd843",
+    "transformed": false
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "kinds/digest.json",
+    "path": "reference/make/kinds/digest.json",
+    "original_sha256": "8461eb461a96081c143647a0a5ea8f0cf30eb3377bab767999505472e8b65c84",
+    "export_sha256": "8461eb461a96081c143647a0a5ea8f0cf30eb3377bab767999505472e8b65c84",
+    "transformed": false
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "kinds/dispatch.json",
+    "path": "reference/make/kinds/dispatch.json",
+    "original_sha256": "2700d02d8168f44e183b01f7b0a2da183096c07399bc156273d33fba71d17106",
+    "export_sha256": "2700d02d8168f44e183b01f7b0a2da183096c07399bc156273d33fba71d17106",
+    "transformed": false
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "kinds/goal.json",
+    "path": "reference/make/kinds/goal.json",
+    "original_sha256": "ec77b50aa9857d67ccda6cda63d485429d1816b28aac051e210cee2c0e005290",
+    "export_sha256": "ec77b50aa9857d67ccda6cda63d485429d1816b28aac051e210cee2c0e005290",
+    "transformed": false
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "kinds/join.json",
+    "path": "reference/make/kinds/join.json",
+    "original_sha256": "fc2188ef701b56abe05d34f5d30ac5586ff73af8552b6ba4cca7b014c3f7699f",
+    "export_sha256": "fc2188ef701b56abe05d34f5d30ac5586ff73af8552b6ba4cca7b014c3f7699f",
+    "transformed": false
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "kinds/preparation_bundle.json",
+    "path": "reference/make/kinds/preparation_bundle.json",
+    "original_sha256": "0d6f70a93bb29e90b3dd5427592307f1433d5a29a835eeb1ad58c8d98129a492",
+    "export_sha256": "0d6f70a93bb29e90b3dd5427592307f1433d5a29a835eeb1ad58c8d98129a492",
+    "transformed": false
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "kinds/question.json",
+    "path": "reference/make/kinds/question.json",
+    "original_sha256": "c4edb9664db3fcbc57392dd9dad8c5af64664b470b93fbd255b5641b3bf17e16",
+    "export_sha256": "c4edb9664db3fcbc57392dd9dad8c5af64664b470b93fbd255b5641b3bf17e16",
+    "transformed": false
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "kinds/repo.json",
+    "path": "reference/make/kinds/repo.json",
+    "original_sha256": "fefcad8e120cb57dad402c63fc4b22745aa834330d9d050616d76bc92728fd06",
+    "export_sha256": "fefcad8e120cb57dad402c63fc4b22745aa834330d9d050616d76bc92728fd06",
+    "transformed": false
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "kinds/service.json",
+    "path": "reference/make/kinds/service.json",
+    "original_sha256": "45293036a5d958b91342bce1aa31b5497965dad50c9093c7d7e3c662364b6274",
+    "export_sha256": "45293036a5d958b91342bce1aa31b5497965dad50c9093c7d7e3c662364b6274",
+    "transformed": false
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "kinds/unit.json",
+    "path": "reference/make/kinds/unit.json",
+    "original_sha256": "e5c22618e1d217f70fdd450a1e9e96194458169e8c7264e14e5bb3eb83fb0dea",
+    "export_sha256": "e5c22618e1d217f70fdd450a1e9e96194458169e8c7264e14e5bb3eb83fb0dea",
+    "transformed": false
+  },
+  {
+    "source": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "state": "committed-snapshot",
+    "source_path": "services/README.md",
+    "path": "reference/make/services/README.md",
+    "original_sha256": "e99387adb9cc6def392c303ef688056b7b0b0fce72b869a7d2ab6babc256ffa0",
+    "export_sha256": "fed68d0817763ca87f7cb8a446a4b2707916ca3c433e00093890dbbc36874805",
+    "transformed": true
+  },
+  {
+    "source": "make-specs",
+    "revision": "d2588caebe1784d46185e4ee0bcaeaa1b4a5900a",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/README.md",
+    "path": "reference/make-specs/specs/assemble/README.md",
+    "original_sha256": "03182615b6d34dafa3fa97667139a42b7082f318c378db228dfc91bab8db16a8",
+    "export_sha256": "c639c616f7db6f639ac768b8c9c5879e452f9eb7339a9a019013344b426c71ee",
+    "transformed": true
+  },
+  {
+    "source": "make-specs",
+    "revision": "d2588caebe1784d46185e4ee0bcaeaa1b4a5900a",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/commands.json",
+    "path": "reference/make-specs/specs/assemble/commands.json",
+    "original_sha256": "6a47574a90327200a9611e80e0e1596ffad1a69889950f9a9ef02bf95fe98a7e",
+    "export_sha256": "6a47574a90327200a9611e80e0e1596ffad1a69889950f9a9ef02bf95fe98a7e",
+    "transformed": false
+  },
+  {
+    "source": "make-specs",
+    "revision": "d2588caebe1784d46185e4ee0bcaeaa1b4a5900a",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/component.json",
+    "path": "reference/make-specs/specs/assemble/component.json",
+    "original_sha256": "58294e479c1c9e6f7912697f0b03f1d1d0bfe59f5773b913ac8316735f7d1f6e",
+    "export_sha256": "58294e479c1c9e6f7912697f0b03f1d1d0bfe59f5773b913ac8316735f7d1f6e",
+    "transformed": false
+  },
+  {
+    "source": "make-specs",
+    "revision": "d2588caebe1784d46185e4ee0bcaeaa1b4a5900a",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/evidence.json",
+    "path": "reference/make-specs/specs/assemble/evidence.json",
+    "original_sha256": "379741b7f5aba90fd596491b71a3d51a019471fbc7cf8ab00f138ca2c142641f",
+    "export_sha256": "379741b7f5aba90fd596491b71a3d51a019471fbc7cf8ab00f138ca2c142641f",
+    "transformed": false
+  },
+  {
+    "source": "make-specs",
+    "revision": "d2588caebe1784d46185e4ee0bcaeaa1b4a5900a",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/interfaces.json",
+    "path": "reference/make-specs/specs/assemble/interfaces.json",
+    "original_sha256": "814f3237d696c576702259adfe8a591350858e46b86355d4786ae2b62e815493",
+    "export_sha256": "814f3237d696c576702259adfe8a591350858e46b86355d4786ae2b62e815493",
+    "transformed": false
+  },
+  {
+    "source": "make-specs",
+    "revision": "d2588caebe1784d46185e4ee0bcaeaa1b4a5900a",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/layout.json",
+    "path": "reference/make-specs/specs/assemble/layout.json",
+    "original_sha256": "b3e95132291755ae2797bf2f4296a6dc0b33c882b90799ea3e96ce8c734b0311",
+    "export_sha256": "9a33c0263870a6b9c04481457c186fa2472e31939af969c78ab454ca47af3764",
+    "transformed": true
+  },
+  {
+    "source": "make-specs",
+    "revision": "d2588caebe1784d46185e4ee0bcaeaa1b4a5900a",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/reconstruction.json",
+    "path": "reference/make-specs/specs/assemble/reconstruction.json",
+    "original_sha256": "da7e3c61def360fadf53518e43759d97f09c674ab3998dfe45ec21b095068d17",
+    "export_sha256": "da7e3c61def360fadf53518e43759d97f09c674ab3998dfe45ec21b095068d17",
+    "transformed": false
+  },
+  {
+    "source": "make-specs",
+    "revision": "d2588caebe1784d46185e4ee0bcaeaa1b4a5900a",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/services/dispatch/README.md",
+    "path": "reference/make-specs/specs/assemble/services/dispatch/README.md",
+    "original_sha256": "46802773082b90408e2c9d2874a833f70bcc556279c4c9fd17364c348dddca7e",
+    "export_sha256": "38833e0a704d27358a7c28d9d23152c7751ce954adfa44468519ab06dad7ed0d",
+    "transformed": true
+  },
+  {
+    "source": "make-specs",
+    "revision": "d2588caebe1784d46185e4ee0bcaeaa1b4a5900a",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/services/dispatch/commands.json",
+    "path": "reference/make-specs/specs/assemble/services/dispatch/commands.json",
+    "original_sha256": "8f17640d86227c6a3c2f4137d034b201e5569a181494db4d5640e6c970a2591b",
+    "export_sha256": "8f17640d86227c6a3c2f4137d034b201e5569a181494db4d5640e6c970a2591b",
+    "transformed": false
+  },
+  {
+    "source": "make-specs",
+    "revision": "d2588caebe1784d46185e4ee0bcaeaa1b4a5900a",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/services/dispatch/component.json",
+    "path": "reference/make-specs/specs/assemble/services/dispatch/component.json",
+    "original_sha256": "3a2eee4284bd174e5768c730fe6ad78f71d75653eedca43b4c1b7b6b5b72ca97",
+    "export_sha256": "3a2eee4284bd174e5768c730fe6ad78f71d75653eedca43b4c1b7b6b5b72ca97",
+    "transformed": false
+  },
+  {
+    "source": "make-specs",
+    "revision": "d2588caebe1784d46185e4ee0bcaeaa1b4a5900a",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/services/dispatch/evidence.json",
+    "path": "reference/make-specs/specs/assemble/services/dispatch/evidence.json",
+    "original_sha256": "f345a0141e2528f411413a209ff68fcae0d1d1be10508950b29b6d744d21e3a6",
+    "export_sha256": "f345a0141e2528f411413a209ff68fcae0d1d1be10508950b29b6d744d21e3a6",
+    "transformed": false
+  },
+  {
+    "source": "make-specs",
+    "revision": "d2588caebe1784d46185e4ee0bcaeaa1b4a5900a",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/services/dispatch/interfaces.json",
+    "path": "reference/make-specs/specs/assemble/services/dispatch/interfaces.json",
+    "original_sha256": "bc2fee818f56f1ec6cf3e23088f574769d75af260e66eb9ba41b93c9024a379f",
+    "export_sha256": "bc2fee818f56f1ec6cf3e23088f574769d75af260e66eb9ba41b93c9024a379f",
+    "transformed": false
+  },
+  {
+    "source": "make-specs",
+    "revision": "d2588caebe1784d46185e4ee0bcaeaa1b4a5900a",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/services/dispatch/layout.json",
+    "path": "reference/make-specs/specs/assemble/services/dispatch/layout.json",
+    "original_sha256": "5bcafc1069767f02705d8caed84ad1dff7e1b6db536ac5ac48849b6eb36ec0fe",
+    "export_sha256": "92f8110ee6243cb4755afaf505c5af6927803780a6c209404cfeb3c94e0d78b2",
+    "transformed": true
+  },
+  {
+    "source": "make-specs",
+    "revision": "d2588caebe1784d46185e4ee0bcaeaa1b4a5900a",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/services/dispatch/reconstruction.json",
+    "path": "reference/make-specs/specs/assemble/services/dispatch/reconstruction.json",
+    "original_sha256": "949f1d169a422464eb048fd69b10e225d296e3120bdfa468168c6deac686ee6d",
+    "export_sha256": "949f1d169a422464eb048fd69b10e225d296e3120bdfa468168c6deac686ee6d",
+    "transformed": false
+  },
+  {
+    "source": "make-specs",
+    "revision": "d2588caebe1784d46185e4ee0bcaeaa1b4a5900a",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/services/dispatch/terms.json",
+    "path": "reference/make-specs/specs/assemble/services/dispatch/terms.json",
+    "original_sha256": "b38955e2d25d9206b3a1247436c457abaf156ae0075debec7a13544255cc5591",
+    "export_sha256": "b38955e2d25d9206b3a1247436c457abaf156ae0075debec7a13544255cc5591",
+    "transformed": false
+  },
+  {
+    "source": "make-specs",
+    "revision": "d2588caebe1784d46185e4ee0bcaeaa1b4a5900a",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/services/preparation/README.md",
+    "path": "reference/make-specs/specs/assemble/services/preparation/README.md",
+    "original_sha256": "117c968d9bb7da5cc5b27b485d360664ae953c2cb1ec2f5801326a4f91205bf7",
+    "export_sha256": "babe73561f27a579900663b88e4fce1f5ff68df7f95b5e50c2c8d52dd97f93fa",
+    "transformed": true
+  },
+  {
+    "source": "make-specs",
+    "revision": "d2588caebe1784d46185e4ee0bcaeaa1b4a5900a",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/services/preparation/commands.json",
+    "path": "reference/make-specs/specs/assemble/services/preparation/commands.json",
+    "original_sha256": "6d89d552be652f3c566fd60f61cf5c9ad387d988cc66c7b5ee04d90cce1b65e2",
+    "export_sha256": "6d89d552be652f3c566fd60f61cf5c9ad387d988cc66c7b5ee04d90cce1b65e2",
+    "transformed": false
+  },
+  {
+    "source": "make-specs",
+    "revision": "d2588caebe1784d46185e4ee0bcaeaa1b4a5900a",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/services/preparation/component.json",
+    "path": "reference/make-specs/specs/assemble/services/preparation/component.json",
+    "original_sha256": "104fd8dcb60dae6b1743998bd9dbac33783abd241727ba13cf5d519749a41808",
+    "export_sha256": "104fd8dcb60dae6b1743998bd9dbac33783abd241727ba13cf5d519749a41808",
+    "transformed": false
+  },
+  {
+    "source": "make-specs",
+    "revision": "d2588caebe1784d46185e4ee0bcaeaa1b4a5900a",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/services/preparation/evidence.json",
+    "path": "reference/make-specs/specs/assemble/services/preparation/evidence.json",
+    "original_sha256": "aca900d991b3b732b7d38d9cabf59202dbcbc777a5bd62c108489135e7b78649",
+    "export_sha256": "aca900d991b3b732b7d38d9cabf59202dbcbc777a5bd62c108489135e7b78649",
+    "transformed": false
+  },
+  {
+    "source": "make-specs",
+    "revision": "d2588caebe1784d46185e4ee0bcaeaa1b4a5900a",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/services/preparation/interfaces.json",
+    "path": "reference/make-specs/specs/assemble/services/preparation/interfaces.json",
+    "original_sha256": "7a76d037ab409d1916a625660d3f11a994242bce2547d648c6dd1ad82d2bac5b",
+    "export_sha256": "7a76d037ab409d1916a625660d3f11a994242bce2547d648c6dd1ad82d2bac5b",
+    "transformed": false
+  },
+  {
+    "source": "make-specs",
+    "revision": "d2588caebe1784d46185e4ee0bcaeaa1b4a5900a",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/services/preparation/layout.json",
+    "path": "reference/make-specs/specs/assemble/services/preparation/layout.json",
+    "original_sha256": "1ab841c81d7d817063aaeb4e769cebc2fbf965094f976f39340b4499bde4254e",
+    "export_sha256": "f7dee9bcce30cf52e880c3bfc927f95258124f1b762e241787be50b30a7c875a",
+    "transformed": true
+  },
+  {
+    "source": "make-specs",
+    "revision": "d2588caebe1784d46185e4ee0bcaeaa1b4a5900a",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/services/preparation/reconstruction.json",
+    "path": "reference/make-specs/specs/assemble/services/preparation/reconstruction.json",
+    "original_sha256": "205935bd61b2c062442fc25f5742d3a15af01bfd23e84b24abedbdf4027f082c",
+    "export_sha256": "205935bd61b2c062442fc25f5742d3a15af01bfd23e84b24abedbdf4027f082c",
+    "transformed": false
+  },
+  {
+    "source": "make-specs",
+    "revision": "d2588caebe1784d46185e4ee0bcaeaa1b4a5900a",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/services/preparation/terms.json",
+    "path": "reference/make-specs/specs/assemble/services/preparation/terms.json",
+    "original_sha256": "c301299912be11ed4cbfbd5cbffe496c9795244e2f1e4c92711dc60141a8c874",
+    "export_sha256": "c301299912be11ed4cbfbd5cbffe496c9795244e2f1e4c92711dc60141a8c874",
+    "transformed": false
+  },
+  {
+    "source": "make-specs",
+    "revision": "d2588caebe1784d46185e4ee0bcaeaa1b4a5900a",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/services/review/README.md",
+    "path": "reference/make-specs/specs/assemble/services/review/README.md",
+    "original_sha256": "a6830a106104e5ffd8193078fadc6dba3a8621d0f9a6aa6c1438235569653ddd",
+    "export_sha256": "040f8a231c6a9e84aa7852dc8a12a676990870c4165e88f139193749b6a18a6f",
+    "transformed": true
+  },
+  {
+    "source": "make-specs",
+    "revision": "d2588caebe1784d46185e4ee0bcaeaa1b4a5900a",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/services/review/commands.json",
+    "path": "reference/make-specs/specs/assemble/services/review/commands.json",
+    "original_sha256": "37ccaa906bfedb0459d1712dc6fe154906e924d31216f497632d700ec7433b3e",
+    "export_sha256": "37ccaa906bfedb0459d1712dc6fe154906e924d31216f497632d700ec7433b3e",
+    "transformed": false
+  },
+  {
+    "source": "make-specs",
+    "revision": "d2588caebe1784d46185e4ee0bcaeaa1b4a5900a",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/services/review/component.json",
+    "path": "reference/make-specs/specs/assemble/services/review/component.json",
+    "original_sha256": "80918e205e80f0f02b5897bdb3f90ad0fd46fc43df885e5f7e50283db7d7138b",
+    "export_sha256": "80918e205e80f0f02b5897bdb3f90ad0fd46fc43df885e5f7e50283db7d7138b",
+    "transformed": false
+  },
+  {
+    "source": "make-specs",
+    "revision": "d2588caebe1784d46185e4ee0bcaeaa1b4a5900a",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/services/review/evidence.json",
+    "path": "reference/make-specs/specs/assemble/services/review/evidence.json",
+    "original_sha256": "f9243ab9edcfb28e142554a8a63f71041795c0cdc7192f1bbc2b51da56ea1b54",
+    "export_sha256": "f9243ab9edcfb28e142554a8a63f71041795c0cdc7192f1bbc2b51da56ea1b54",
+    "transformed": false
+  },
+  {
+    "source": "make-specs",
+    "revision": "d2588caebe1784d46185e4ee0bcaeaa1b4a5900a",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/services/review/interfaces.json",
+    "path": "reference/make-specs/specs/assemble/services/review/interfaces.json",
+    "original_sha256": "260f37ed3768807e996af7bce8b4ae98e9f2f3fe6c652c6015ae01771b3970dc",
+    "export_sha256": "260f37ed3768807e996af7bce8b4ae98e9f2f3fe6c652c6015ae01771b3970dc",
+    "transformed": false
+  },
+  {
+    "source": "make-specs",
+    "revision": "d2588caebe1784d46185e4ee0bcaeaa1b4a5900a",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/services/review/layout.json",
+    "path": "reference/make-specs/specs/assemble/services/review/layout.json",
+    "original_sha256": "eadb2390327000b2c9bf98f683c40d23555fc052ca3422cef19709b21a0a3378",
+    "export_sha256": "a43b5de0aa5bc71440547bf30ea758dce72acd956798295eaac8b5d37c90f87d",
+    "transformed": true
+  },
+  {
+    "source": "make-specs",
+    "revision": "d2588caebe1784d46185e4ee0bcaeaa1b4a5900a",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/services/review/reconstruction.json",
+    "path": "reference/make-specs/specs/assemble/services/review/reconstruction.json",
+    "original_sha256": "b86ae60191a065fb9c337c547a979c2dea0feea61b05739f7b8a468ebbb7517f",
+    "export_sha256": "b86ae60191a065fb9c337c547a979c2dea0feea61b05739f7b8a468ebbb7517f",
+    "transformed": false
+  },
+  {
+    "source": "make-specs",
+    "revision": "d2588caebe1784d46185e4ee0bcaeaa1b4a5900a",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/services/review/terms.json",
+    "path": "reference/make-specs/specs/assemble/services/review/terms.json",
+    "original_sha256": "095a61e79579a1f85fba7359a46ace1836a55b16702c228b7c6c6079903ac4da",
+    "export_sha256": "095a61e79579a1f85fba7359a46ace1836a55b16702c228b7c6c6079903ac4da",
+    "transformed": false
+  },
+  {
+    "source": "make-specs",
+    "revision": "d2588caebe1784d46185e4ee0bcaeaa1b4a5900a",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/terms.json",
+    "path": "reference/make-specs/specs/assemble/terms.json",
+    "original_sha256": "c5d1687003111f15552984ac82155c9b230527f3343326e0a03f884e912fbd2a",
+    "export_sha256": "c5d1687003111f15552984ac82155c9b230527f3343326e0a03f884e912fbd2a",
+    "transformed": false
+  },
+  {
+    "source": "abc",
+    "revision": "63035fa7997fdb1d86d3292928ae37c514fa8256",
+    "state": "committed-snapshot",
+    "source_path": "README.md",
+    "path": "reference/abc/README.md",
+    "original_sha256": "30c55982d5d70779eff372b4740d2180eac934a863d5629dfe67c82f18e2304a",
+    "export_sha256": "4e7572f375c6a594ed7b35892f5de121721f8a55695e4f7b460cb0ecf7f9070b",
+    "transformed": true
+  },
+  {
+    "source": "abc",
+    "revision": "63035fa7997fdb1d86d3292928ae37c514fa8256",
+    "state": "committed-snapshot",
+    "source_path": "docs/agent-protocol.md",
+    "path": "reference/abc/docs/agent-protocol.md",
+    "original_sha256": "5f8265aa724afe751658deb132ce08065f94703e947dae4ff238828fe7ef0195",
+    "export_sha256": "eadae65445767b25ad46e0ba7f881dbe90b66370cd617148089cf9c95df3396b",
+    "transformed": true
+  },
+  {
+    "source": "abc",
+    "revision": "63035fa7997fdb1d86d3292928ae37c514fa8256",
+    "state": "committed-snapshot",
+    "source_path": "docs/architecture.md",
+    "path": "reference/abc/docs/architecture.md",
+    "original_sha256": "20612b9424895d508f950aeedc7c8241937177f752f3fe9dae716cbeb1558687",
+    "export_sha256": "c013468e4ba833380a6e7ec9138edf13fdca8a9c4ba705fab70a33ff7d4ac474",
+    "transformed": true
+  },
+  {
+    "source": "abc",
+    "revision": "63035fa7997fdb1d86d3292928ae37c514fa8256",
+    "state": "committed-snapshot",
+    "source_path": "docs/development-sequence.md",
+    "path": "reference/abc/docs/development-sequence.md",
+    "original_sha256": "28339c881ff472136d7a02a33c15a9dd40c6e4c5357f667ca13bcb89d6f7bfea",
+    "export_sha256": "220134e691c84c54e5af593f5d019be268b7defae2cbadeb3641bc20d0fb946e",
+    "transformed": true
+  },
+  {
+    "source": "abc",
+    "revision": "63035fa7997fdb1d86d3292928ae37c514fa8256",
+    "state": "committed-snapshot",
+    "source_path": "docs/implementation-status.md",
+    "path": "reference/abc/docs/implementation-status.md",
+    "original_sha256": "27918ab2f9b553e6c8d6c79db589d6cfd76ed8636ec24168c84fd9810786d1b4",
+    "export_sha256": "b882d1caa4f305cc53cda2165d2a76fc5fce34655430709c0d9fa8d0ed2b9c6f",
+    "transformed": true
+  },
+  {
+    "source": "abc",
+    "revision": "63035fa7997fdb1d86d3292928ae37c514fa8256",
+    "state": "committed-snapshot",
+    "source_path": "docs/operational-providers.md",
+    "path": "reference/abc/docs/operational-providers.md",
+    "original_sha256": "760da040b01b010924048f69ff39bbcd91c2c6d006adf213848590301a3239ce",
+    "export_sha256": "929511ca6cb7a55fc0a95f3d7fd9d9f41617efbb27d59b47f0b30730e19e82bc",
+    "transformed": true
+  },
+  {
+    "source": "abc",
+    "revision": "63035fa7997fdb1d86d3292928ae37c514fa8256",
+    "state": "committed-snapshot",
+    "source_path": "docs/operational-roadmap.md",
+    "path": "reference/abc/docs/operational-roadmap.md",
+    "original_sha256": "fe9496d3135548fd6ae32f0fcac40c642308a89d4e07c009df14cfd3c1f17b06",
+    "export_sha256": "d4f728b8efc355202da8476fd97df434a8dad029b67a9989e54a7357cab21980",
+    "transformed": true
+  },
+  {
+    "source": "abc",
+    "revision": "63035fa7997fdb1d86d3292928ae37c514fa8256",
+    "state": "committed-snapshot",
+    "source_path": "docs/operator-exchange.md",
+    "path": "reference/abc/docs/operator-exchange.md",
+    "original_sha256": "60b5f2519db2e6685d6ee2b468ffbfae61d0695bd48ddf9f59e0153640362b44",
+    "export_sha256": "72209cd2544f78cc77e67e71a4f24a4c9b95adb0172bc7dad6531742e6c22c84",
+    "transformed": true
+  },
+  {
+    "source": "abc",
+    "revision": "63035fa7997fdb1d86d3292928ae37c514fa8256",
+    "state": "committed-snapshot",
+    "source_path": "docs/preparation-and-lifecycle.md",
+    "path": "reference/abc/docs/preparation-and-lifecycle.md",
+    "original_sha256": "419378eada2a0524fed0a6ee3e0abe6278504d754368b23ee948101cc566a766",
+    "export_sha256": "a83ed91d52fa5a2948a8b91bfdebbc5a419dd5a3b0b04ce5aa14b602a4025c6e",
+    "transformed": true
+  },
+  {
+    "source": "abc",
+    "revision": "63035fa7997fdb1d86d3292928ae37c514fa8256",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/README.md",
+    "path": "reference/abc/specs/assemble/README.md",
+    "original_sha256": "6dd0f2c4263845e693f97f16b6b50425ec0be2391091f7b222d2d1cb47b5f1a2",
+    "export_sha256": "cf021eccc3da4c3f4b37495aa50849c97eb6a7ad1d9ef8d40a46a3b381e71575",
+    "transformed": true
+  },
+  {
+    "source": "abc",
+    "revision": "63035fa7997fdb1d86d3292928ae37c514fa8256",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/commands.json",
+    "path": "reference/abc/specs/assemble/commands.json",
+    "original_sha256": "0fe230777f181f92df58bbc0cd679e06e7347b0b541d9e65b45a309fc9f46316",
+    "export_sha256": "0fe230777f181f92df58bbc0cd679e06e7347b0b541d9e65b45a309fc9f46316",
+    "transformed": false
+  },
+  {
+    "source": "abc",
+    "revision": "63035fa7997fdb1d86d3292928ae37c514fa8256",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/component.json",
+    "path": "reference/abc/specs/assemble/component.json",
+    "original_sha256": "c66acfb96667ff10ae9ea027fee199ca1d71c4d8296100e6dd451e4050b9356a",
+    "export_sha256": "c66acfb96667ff10ae9ea027fee199ca1d71c4d8296100e6dd451e4050b9356a",
+    "transformed": false
+  },
+  {
+    "source": "abc",
+    "revision": "63035fa7997fdb1d86d3292928ae37c514fa8256",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/evidence.json",
+    "path": "reference/abc/specs/assemble/evidence.json",
+    "original_sha256": "f8040166ab38bc194cbbf09ce66d0c543e5d5ad6b52d5c16d4818ad5acb23963",
+    "export_sha256": "f8040166ab38bc194cbbf09ce66d0c543e5d5ad6b52d5c16d4818ad5acb23963",
+    "transformed": false
+  },
+  {
+    "source": "abc",
+    "revision": "63035fa7997fdb1d86d3292928ae37c514fa8256",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/interfaces.json",
+    "path": "reference/abc/specs/assemble/interfaces.json",
+    "original_sha256": "62c8ce4641732d75f87ce8ee119372122677b3a66fae7057898afc1c48937355",
+    "export_sha256": "62c8ce4641732d75f87ce8ee119372122677b3a66fae7057898afc1c48937355",
+    "transformed": false
+  },
+  {
+    "source": "abc",
+    "revision": "63035fa7997fdb1d86d3292928ae37c514fa8256",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/layout.json",
+    "path": "reference/abc/specs/assemble/layout.json",
+    "original_sha256": "fb7708f2860b5a450983854a35aa21bb527fb45adf31eee20e0a1778a9b14799",
+    "export_sha256": "2dc0f4346dc1dc33367738df7603e17c38d5469afa13c9423ad9dd025e6b9fdf",
+    "transformed": true
+  },
+  {
+    "source": "abc",
+    "revision": "63035fa7997fdb1d86d3292928ae37c514fa8256",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/reconstruction.json",
+    "path": "reference/abc/specs/assemble/reconstruction.json",
+    "original_sha256": "4432cad6ed59d4b595abd650de32854ccc28d07e505f0ef84b9580bdbee055d9",
+    "export_sha256": "4432cad6ed59d4b595abd650de32854ccc28d07e505f0ef84b9580bdbee055d9",
+    "transformed": false
+  },
+  {
+    "source": "abc",
+    "revision": "63035fa7997fdb1d86d3292928ae37c514fa8256",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/terms.json",
+    "path": "reference/abc/specs/assemble/terms.json",
+    "original_sha256": "67d4fe5f02e37b7b9e1f9534863019f2d2e98227e3cf9f78177cac67048dc730",
+    "export_sha256": "67d4fe5f02e37b7b9e1f9534863019f2d2e98227e3cf9f78177cac67048dc730",
+    "transformed": false
+  },
+  {
+    "source": "autos",
+    "revision": "be4ac96ef98f114cfd7193eb19f84d1129966279",
+    "state": "committed-snapshot",
+    "source_path": "README.md",
+    "path": "reference/autos/README.md",
+    "original_sha256": "78973bd969ee7124613191729bffd833b6624281febbaabcd748b7b8919aa50b",
+    "export_sha256": "373084016600d3f438f83fa62694a1a13d91ae5a403c80c65db93f4e12215831",
+    "transformed": true
+  },
+  {
+    "source": "autos",
+    "revision": "be4ac96ef98f114cfd7193eb19f84d1129966279",
+    "state": "committed-snapshot",
+    "source_path": "docs/dispatch-transfer.md",
+    "path": "reference/autos/docs/dispatch-transfer.md",
+    "original_sha256": "5c1391f260fc49477d33eccf0f938f3eaa092c33787cad7ea83a78516ee9f906",
+    "export_sha256": "a14782f5630aa3889247640960bc116dc003f344a458ebec7a511ef142e81646",
+    "transformed": true
+  },
+  {
+    "source": "autos",
+    "revision": "be4ac96ef98f114cfd7193eb19f84d1129966279",
+    "state": "committed-snapshot",
+    "source_path": "docs/distributed-scan-boundary.md",
+    "path": "reference/autos/docs/distributed-scan-boundary.md",
+    "original_sha256": "056ee913b11e2ae6c3bd10ed4db56c631df441fb9301b40ffa5bf2bf0de8c573",
+    "export_sha256": "d71c61bb2c16c7a774019a2ad49fd451b78cf2f7ed6e72972df74a3df3c2bb1a",
+    "transformed": true
+  },
+  {
+    "source": "autos",
+    "revision": "be4ac96ef98f114cfd7193eb19f84d1129966279",
+    "state": "committed-snapshot",
+    "source_path": "docs/operator-exchange.md",
+    "path": "reference/autos/docs/operator-exchange.md",
+    "original_sha256": "4a3dd917f8d0f39df112081bb4361cdecd0ca061858210e0a1f769e05c1a275f",
+    "export_sha256": "82c6774d2cbc4d21dbf61445ea52580f73131578cead0a3c40c0a7ffd8df5b73",
+    "transformed": true
+  },
+  {
+    "source": "autos",
+    "revision": "be4ac96ef98f114cfd7193eb19f84d1129966279",
+    "state": "committed-snapshot",
+    "source_path": "docs/organ-contract.md",
+    "path": "reference/autos/docs/organ-contract.md",
+    "original_sha256": "4a9b4d27c3183701c58ea3aaf3c42fb6386a26abc255b29a01daccf4207d0389",
+    "export_sha256": "c38b447d4c97b8fcd4d17a14ad1ab69ea344612972d468f0de68706f8e1ec751",
+    "transformed": true
+  },
+  {
+    "source": "autos",
+    "revision": "be4ac96ef98f114cfd7193eb19f84d1129966279",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/README.md",
+    "path": "reference/autos/specs/assemble/README.md",
+    "original_sha256": "a237ffa80233931573ffa54b5e818c0733b84843270f7f8e15030841a5dc3c14",
+    "export_sha256": "f5ded756d9dad7b490137c3adef3ea0d29185200b3a4809746582a7556736918",
+    "transformed": true
+  },
+  {
+    "source": "autos",
+    "revision": "be4ac96ef98f114cfd7193eb19f84d1129966279",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/commands.json",
+    "path": "reference/autos/specs/assemble/commands.json",
+    "original_sha256": "9d2b8bfb0fe9ed1dcb921056446535e4bf9bc70d7aab2a619b679a8994d4bd83",
+    "export_sha256": "9d2b8bfb0fe9ed1dcb921056446535e4bf9bc70d7aab2a619b679a8994d4bd83",
+    "transformed": false
+  },
+  {
+    "source": "autos",
+    "revision": "be4ac96ef98f114cfd7193eb19f84d1129966279",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/component.json",
+    "path": "reference/autos/specs/assemble/component.json",
+    "original_sha256": "153ff3d22e46e27bf93396156a1d97a18b6e07f7fd7ccb765f59e861805ff316",
+    "export_sha256": "153ff3d22e46e27bf93396156a1d97a18b6e07f7fd7ccb765f59e861805ff316",
+    "transformed": false
+  },
+  {
+    "source": "autos",
+    "revision": "be4ac96ef98f114cfd7193eb19f84d1129966279",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/evidence.json",
+    "path": "reference/autos/specs/assemble/evidence.json",
+    "original_sha256": "3b321ea18970fcf6f42d4e03d8bf4de36f971391a98459f2fca3912bf77594b4",
+    "export_sha256": "3b321ea18970fcf6f42d4e03d8bf4de36f971391a98459f2fca3912bf77594b4",
+    "transformed": false
+  },
+  {
+    "source": "autos",
+    "revision": "be4ac96ef98f114cfd7193eb19f84d1129966279",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/interfaces.json",
+    "path": "reference/autos/specs/assemble/interfaces.json",
+    "original_sha256": "ac7f31c8b0c67e55d4105bca02da4555de6ece654edca05aba053358733e4dad",
+    "export_sha256": "ac7f31c8b0c67e55d4105bca02da4555de6ece654edca05aba053358733e4dad",
+    "transformed": false
+  },
+  {
+    "source": "autos",
+    "revision": "be4ac96ef98f114cfd7193eb19f84d1129966279",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/layout.json",
+    "path": "reference/autos/specs/assemble/layout.json",
+    "original_sha256": "06fc58a8e652cf0ecf24f7006faa1a642f4030264593c022c8f2484d580512c2",
+    "export_sha256": "b14d89e9746242147054dd3c6070dc912e931e8b05b9db9000e1a5b3ec61b4a8",
+    "transformed": true
+  },
+  {
+    "source": "autos",
+    "revision": "be4ac96ef98f114cfd7193eb19f84d1129966279",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/reconstruction.json",
+    "path": "reference/autos/specs/assemble/reconstruction.json",
+    "original_sha256": "7bf1b18ce02d37015ebb4b6a3c9a5f020ab2ba0b7a14b7b6d1630052454dcf2b",
+    "export_sha256": "7bf1b18ce02d37015ebb4b6a3c9a5f020ab2ba0b7a14b7b6d1630052454dcf2b",
+    "transformed": false
+  },
+  {
+    "source": "autos",
+    "revision": "be4ac96ef98f114cfd7193eb19f84d1129966279",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/terms.json",
+    "path": "reference/autos/specs/assemble/terms.json",
+    "original_sha256": "cea622b192c0e53e9872b248e521efab03a3fb7199e4a7769912f486094a03ce",
+    "export_sha256": "cea622b192c0e53e9872b248e521efab03a3fb7199e4a7769912f486094a03ce",
+    "transformed": false
+  },
+  {
+    "source": "publish",
+    "revision": "ca69c00d584ada3592d902644f141653be6575d4",
+    "state": "committed-snapshot",
+    "source_path": "README.md",
+    "path": "reference/publish/README.md",
+    "original_sha256": "40349717652e6c6694c11800c78cf5fa209104b33b4cc35e17e1fe9441ec44af",
+    "export_sha256": "f0d3666386ff4a8da764d39bb3345be82cd1d6e37e406f3c5f8ff4241489890b",
+    "transformed": true
+  },
+  {
+    "source": "publish",
+    "revision": "ca69c00d584ada3592d902644f141653be6575d4",
+    "state": "committed-snapshot",
+    "source_path": "docs/desk-edition-v1.md",
+    "path": "reference/publish/docs/desk-edition-v1.md",
+    "original_sha256": "7ed057cc5ebb9ac6c77d0cc6053660650f4e712d4767275cb1caad3fd325e8bf",
+    "export_sha256": "13200bf57965e7fe136f52e92e36a53ea311a83555c939901987238c5e65e1c3",
+    "transformed": true
+  },
+  {
+    "source": "publish",
+    "revision": "ca69c00d584ada3592d902644f141653be6575d4",
+    "state": "committed-snapshot",
+    "source_path": "docs/extraction.md",
+    "path": "reference/publish/docs/extraction.md",
+    "original_sha256": "40684728055d6ee5030fb39a825b35783bf8d6241c060e9de9fb3fe0d3b257b7",
+    "export_sha256": "0128473480221eafb654eaf68f57a95a8d9ccefece021d0683c361550c7e6191",
+    "transformed": true
+  },
+  {
+    "source": "publish",
+    "revision": "ca69c00d584ada3592d902644f141653be6575d4",
+    "state": "committed-snapshot",
+    "source_path": "docs/verification.md",
+    "path": "reference/publish/docs/verification.md",
+    "original_sha256": "a74f03462f6b271c34cceb833b2c145cb2be64d01985a63e38138cc89007182d",
+    "export_sha256": "054ab6508441b207d5d09b9c97079ac4b444bb322d9768579d914d8aa1c003c3",
+    "transformed": true
+  },
+  {
+    "source": "publish",
+    "revision": "ca69c00d584ada3592d902644f141653be6575d4",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/README.md",
+    "path": "reference/publish/specs/assemble/README.md",
+    "original_sha256": "7df6c4d37780ce6c15d486ed986f2dd236e8e1d8f8b28fac72e86a9ed3267d97",
+    "export_sha256": "4ba53465139f5779d420eba6277cf3f186ca5dfc5a18d5536e6769f635649966",
+    "transformed": true
+  },
+  {
+    "source": "publish",
+    "revision": "ca69c00d584ada3592d902644f141653be6575d4",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/commands.json",
+    "path": "reference/publish/specs/assemble/commands.json",
+    "original_sha256": "6e93616dd0e46e189c7a0bcb93bbdbb22cd18757e174106f9322678ec3d49b46",
+    "export_sha256": "6e93616dd0e46e189c7a0bcb93bbdbb22cd18757e174106f9322678ec3d49b46",
+    "transformed": false
+  },
+  {
+    "source": "publish",
+    "revision": "ca69c00d584ada3592d902644f141653be6575d4",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/component.json",
+    "path": "reference/publish/specs/assemble/component.json",
+    "original_sha256": "1d3412a2e96ecc0e005c9a154263eede32646c42b24a3188b566fcc502a31516",
+    "export_sha256": "1d3412a2e96ecc0e005c9a154263eede32646c42b24a3188b566fcc502a31516",
+    "transformed": false
+  },
+  {
+    "source": "publish",
+    "revision": "ca69c00d584ada3592d902644f141653be6575d4",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/evidence.json",
+    "path": "reference/publish/specs/assemble/evidence.json",
+    "original_sha256": "1233d1c7e207c0c22aa1145318a8ffbfb9f7c52c6d8208d84203e3ceaaee3414",
+    "export_sha256": "1233d1c7e207c0c22aa1145318a8ffbfb9f7c52c6d8208d84203e3ceaaee3414",
+    "transformed": false
+  },
+  {
+    "source": "publish",
+    "revision": "ca69c00d584ada3592d902644f141653be6575d4",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/interfaces.json",
+    "path": "reference/publish/specs/assemble/interfaces.json",
+    "original_sha256": "c75289a5e0762247e0bcfc16c39a9e328b92f469f6995d076bdfb0ea63e14c14",
+    "export_sha256": "c75289a5e0762247e0bcfc16c39a9e328b92f469f6995d076bdfb0ea63e14c14",
+    "transformed": false
+  },
+  {
+    "source": "publish",
+    "revision": "ca69c00d584ada3592d902644f141653be6575d4",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/layout.json",
+    "path": "reference/publish/specs/assemble/layout.json",
+    "original_sha256": "c4eaeef2c707af1dce8c8742bc1a794441f6ff8d4fa0c65fbf33fd5c90e2b8df",
+    "export_sha256": "58402cb21f66f2f0bed450ebe1b519c19a2840822d73fbc5ed5a761579789cfe",
+    "transformed": true
+  },
+  {
+    "source": "publish",
+    "revision": "ca69c00d584ada3592d902644f141653be6575d4",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/reconstruction.json",
+    "path": "reference/publish/specs/assemble/reconstruction.json",
+    "original_sha256": "37c1a47e9e0d4125e045da816dcc35cb429282f994b69cb5f8c65442a65dd6a8",
+    "export_sha256": "37c1a47e9e0d4125e045da816dcc35cb429282f994b69cb5f8c65442a65dd6a8",
+    "transformed": false
+  },
+  {
+    "source": "publish",
+    "revision": "ca69c00d584ada3592d902644f141653be6575d4",
+    "state": "committed-snapshot",
+    "source_path": "specs/assemble/terms.json",
+    "path": "reference/publish/specs/assemble/terms.json",
+    "original_sha256": "56621c67deb18a8dd7c29c2c1fd687b3d2a2432bb875d89497b4275b1b51d0dd",
+    "export_sha256": "56621c67deb18a8dd7c29c2c1fd687b3d2a2432bb875d89497b4275b1b51d0dd",
+    "transformed": false
+  },
+  {
+    "source": "autos-current",
+    "revision": "b5204cc9e6c2a460f141235a17d1e401261aaac8",
+    "state": "committed-snapshot",
+    "source_path": "README.md",
+    "path": "reference/autos-current/README.md",
+    "original_sha256": "d505b1d0fe54fedc965e9786556ce51ffe4ba7dd7d415f7a7a24d9285cda3ff3",
+    "export_sha256": "e88bafafabda6e65380c4d7ec9a4bb22fa09a96f60d32075880d5276d0544eba",
+    "transformed": true
+  },
+  {
+    "source": "autos-current",
+    "revision": "b5204cc9e6c2a460f141235a17d1e401261aaac8",
+    "state": "committed-snapshot",
+    "source_path": "docs/dispatch-transfer.md",
+    "path": "reference/autos-current/docs/dispatch-transfer.md",
+    "original_sha256": "5c1391f260fc49477d33eccf0f938f3eaa092c33787cad7ea83a78516ee9f906",
+    "export_sha256": "a14782f5630aa3889247640960bc116dc003f344a458ebec7a511ef142e81646",
+    "transformed": true
+  },
+  {
+    "source": "autos-current",
+    "revision": "b5204cc9e6c2a460f141235a17d1e401261aaac8",
+    "state": "committed-snapshot",
+    "source_path": "docs/distributed-scan-boundary.md",
+    "path": "reference/autos-current/docs/distributed-scan-boundary.md",
+    "original_sha256": "056ee913b11e2ae6c3bd10ed4db56c631df441fb9301b40ffa5bf2bf0de8c573",
+    "export_sha256": "d71c61bb2c16c7a774019a2ad49fd451b78cf2f7ed6e72972df74a3df3c2bb1a",
+    "transformed": true
+  },
+  {
+    "source": "autos-current",
+    "revision": "b5204cc9e6c2a460f141235a17d1e401261aaac8",
+    "state": "committed-snapshot",
+    "source_path": "docs/organ-contract.md",
+    "path": "reference/autos-current/docs/organ-contract.md",
+    "original_sha256": "4a9b4d27c3183701c58ea3aaf3c42fb6386a26abc255b29a01daccf4207d0389",
+    "export_sha256": "c38b447d4c97b8fcd4d17a14ad1ab69ea344612972d468f0de68706f8e1ec751",
+    "transformed": true
+  },
+  {
+    "source": "workwarrior",
+    "revision": "b70e308c1e98553fad5d3ddcc98b0dca0a7bf141",
+    "state": "committed-snapshot",
+    "source_path": "docs/guides/architecture.md",
+    "path": "reference/workwarrior/docs/guides/architecture.md",
+    "original_sha256": "60583d231f46c252ea85139127249d2c1478e5e79ad42446c632c5ea1a02b09c",
+    "export_sha256": "42c680c0093949f881a42ad634e34ba485760f454d1113070ce627e63f0ae245",
+    "transformed": true
+  },
+  {
+    "source": "workwarrior",
+    "revision": "b70e308c1e98553fad5d3ddcc98b0dca0a7bf141",
+    "state": "committed-snapshot",
+    "source_path": "docs/guides/services/service-development.md",
+    "path": "reference/workwarrior/docs/guides/services/service-development.md",
+    "original_sha256": "1ac50ffc94e2e34dbde7afd9697a61defc2fba6428c7f4c9519b97458c1a023e",
+    "export_sha256": "db14d9a9b24bf25a9302bf890be8d83c38ec3da7c832484afc454733e6fb028e",
+    "transformed": true
+  },
+  {
+    "source": "workwarrior",
+    "revision": "b70e308c1e98553fad5d3ddcc98b0dca0a7bf141",
+    "state": "committed-snapshot",
+    "source_path": "docs/guides/services/services.md",
+    "path": "reference/workwarrior/docs/guides/services/services.md",
+    "original_sha256": "0e23f9cf7907e08b475b36aebad7278282b9565f4223182e8b25fc6bcc4bd904",
+    "export_sha256": "7cb25def0fdd6d173ece39afe416363c5ec598495bc16fca994106b4d7f2c0f1",
+    "transformed": true
+  },
+  {
+    "source": "workwarrior",
+    "revision": "b70e308c1e98553fad5d3ddcc98b0dca0a7bf141",
+    "state": "committed-snapshot",
+    "source_path": "docs/overviews/cross-cutting/sync-engine/overview.md",
+    "path": "reference/workwarrior/docs/overviews/cross-cutting/sync-engine/overview.md",
+    "original_sha256": "215c87b249cedf40b40ee31c06c9c5c873653dff64072e49375fd73fe60b1eac",
+    "export_sha256": "092fc7f0c4fc7d194353d4e2fe1c8e16597820edd2b2f46395212716505a882f",
+    "transformed": true
+  },
+  {
+    "source": "workwarrior",
+    "revision": "b70e308c1e98553fad5d3ddcc98b0dca0a7bf141",
+    "state": "committed-snapshot",
+    "source_path": "docs/overviews/services/groups/groups.md",
+    "path": "reference/workwarrior/docs/overviews/services/groups/groups.md",
+    "original_sha256": "e315fe87d7598fd9395d6c7260712108851d7570b85f4cc344ec9ef24f6e4f92",
+    "export_sha256": "4f15612976c143dc5d35d0f651c122d4734bc2ac110c678b50780847aefbdfef",
+    "transformed": true
+  },
+  {
+    "source": "workwarrior",
+    "revision": "b70e308c1e98553fad5d3ddcc98b0dca0a7bf141",
+    "state": "committed-snapshot",
+    "source_path": "docs/overviews/services/models/models.md",
+    "path": "reference/workwarrior/docs/overviews/services/models/models.md",
+    "original_sha256": "c5bc2dbafedfa8b7fcd34fd8bea745fde01da5cd485a1b4b3ea021adda39bc1a",
+    "export_sha256": "066d85a6af199589db9947520a3309738359b606b235627be76b5a32afe423e8",
+    "transformed": true
+  },
+  {
+    "source": "workwarrior",
+    "revision": "b70e308c1e98553fad5d3ddcc98b0dca0a7bf141",
+    "state": "committed-snapshot",
+    "source_path": "docs/overviews/services/questions.md",
+    "path": "reference/workwarrior/docs/overviews/services/questions.md",
+    "original_sha256": "59054a25809fc6b2ea1af06021f3d0e24856d45cc1836d668ed4d65b0bedbd80",
+    "export_sha256": "947b1c6ed7cd997560f41e1fcd675ac06f4b6a2dedc46bccbb311dab77f868f9",
+    "transformed": true
+  },
+  {
+    "source": "sitesical-boundary",
+    "revision": "8c95dc441314dbdbfb408e4861044f02ce6075b9",
+    "state": "committed-snapshot",
+    "source_path": "docs/assemble-projection-lineage.md",
+    "path": "reference/sitesical-boundary/docs/assemble-projection-lineage.md",
+    "original_sha256": "3afff207c1185676249420f96722bf801f7511ea701472c283dd96ec5db87a22",
+    "export_sha256": "7bab3fe3daedf2a931a1a2dc128809c036da0bc58dc8513d7a3c322de3b25c72",
+    "transformed": true
+  },
+  {
+    "source": "sitesical-boundary",
+    "revision": "8c95dc441314dbdbfb408e4861044f02ce6075b9",
+    "state": "committed-snapshot",
+    "source_path": "docs/design-assemble-profile-groups.md",
+    "path": "reference/sitesical-boundary/docs/design-assemble-profile-groups.md",
+    "original_sha256": "6fa67e073c4d18316b42b2851312d450512f00a99f00ab631ae3b390ba4cbd64",
+    "export_sha256": "47089b706b9dd0feb1efac7311d9d75e2125907e81a0cbb6e13dca226d429f0e",
+    "transformed": true
+  },
+  {
+    "source": "sitesical-boundary",
+    "revision": "8c95dc441314dbdbfb408e4861044f02ce6075b9",
+    "state": "committed-snapshot",
+    "source_path": "docs/design-zako-projection.md",
+    "path": "reference/sitesical-boundary/docs/design-zako-projection.md",
+    "original_sha256": "945f9e8223b49c2e739eb96d873e7279c8e4958b647a57055c3d3c8ca6a8eef0",
+    "export_sha256": "fa2402b3a3f06aa5164eff1fe21f412412ed857eefb9b841c2c1bc6da49e548d",
+    "transformed": true
+  },
+  {
+    "source": "assessments",
+    "revision": "working-file-2026-12-01",
+    "state": "working-file-snapshot",
+    "source_path": "assemble-file-and-decision-index.md",
+    "path": "reference/assessments/assemble-file-and-decision-index.md",
+    "original_sha256": "ff9a8650ed3288a929745f98d486c9639713ed5fcafa1c92ba993ed2b1389a9a",
+    "export_sha256": "54c3a757f4062d86170a5e35504710caf7ba7735022f03d0d7b0c5710c5274b4",
+    "transformed": true
+  },
+  {
+    "source": "assessments",
+    "revision": "working-file-2026-12-01",
+    "state": "working-file-snapshot",
+    "source_path": "assemble-file-and-decision-index.svg",
+    "path": "reference/assessments/assemble-file-and-decision-index.svg",
+    "original_sha256": "652b55524c11c2637989340621c7f1dfc2fbdb17ae11b7b2b0a598f7f4bc13b6",
+    "export_sha256": "652b55524c11c2637989340621c7f1dfc2fbdb17ae11b7b2b0a598f7f4bc13b6",
+    "transformed": false
+  },
+  {
+    "source": "assessments",
+    "revision": "working-file-2026-12-01",
+    "state": "working-file-snapshot",
+    "source_path": "sitesical-assemble-projection-crosswalk.md",
+    "path": "reference/assessments/sitesical-assemble-projection-crosswalk.md",
+    "original_sha256": "5f8fc4497b9469fc50fd4af04d47666ef55eaaf53604e20f893a3f2c7d45ad10",
+    "export_sha256": "c85bc3b5e22eef1b6c4ce2b4b5585d5fd57bf65bf35a5882787b48519b33d055",
+    "transformed": true
+  },
+  {
+    "source": "assessments",
+    "revision": "working-file-2026-12-01",
+    "state": "working-file-snapshot",
+    "source_path": "github-issue-exchange-map.md",
+    "path": "reference/assessments/github-issue-exchange-map.md",
+    "original_sha256": "472f19da08f7b7ccd55f7bac1bc8c68095e9c5e05cfa6dac05946f4b2accb6fd",
+    "export_sha256": "6674ae430e0d55f1de4b728b4cc94883a2b7571424204bdff0886b6e13e15cb2",
+    "transformed": true
+  },
+  {
+    "source": "assessments",
+    "revision": "working-file-2026-12-01",
+    "state": "working-file-snapshot",
+    "source_path": "workwarrior-service-core-tool-index.md",
+    "path": "reference/assessments/workwarrior-service-core-tool-index.md",
+    "original_sha256": "e1d0df7927b946dbb63a28eff0a9981a1e4dde0487e490b4f4b06cf4ae608ca7",
+    "export_sha256": "ec0eb5d67ac34a67d7de122f8df1f329e4e8e45963d370d80eda134fc17e6d08",
+    "transformed": true
+  },
+  {
+    "source": "assessments",
+    "revision": "working-file-2026-12-01",
+    "state": "working-file-snapshot",
+    "source_path": "work-map-reconciliation-proposal.md",
+    "path": "reference/assessments/work-map-reconciliation-proposal.md",
+    "original_sha256": "6edf8760c9abe60ce17b67266473358f8119a06dd7d21acb70500dbd2ea4a5d3",
+    "export_sha256": "69b7ef96de789c6306b98afd0ffe66a9ef57afc40caa415f4925386c02a35076",
+    "transformed": true
+  },
+  {
+    "source": "assessments",
+    "revision": "working-file-2026-12-01",
+    "state": "working-file-snapshot",
+    "source_path": "stream-methods-and-sitesical-implications-2026-11-29.md",
+    "path": "reference/assessments/stream-methods-and-sitesical-implications-2026-11-29.md",
+    "original_sha256": "362fd2feacb82aa83cbbebcfea7b6480e3eff32a08c74630dcc0ffdc059e80e8",
+    "export_sha256": "f23547730aa7dde69b3f7a4ff7623cd8d1f5ce37df8363d078dfbd4c0d85a0a4",
+    "transformed": true
+  },
+  {
+    "source": "assessments",
+    "revision": "working-file-2026-12-01",
+    "state": "working-file-snapshot",
+    "source_path": "sitesical-state-assessment-2026-11-29.md",
+    "path": "reference/assessments/sitesical-state-assessment-2026-11-29.md",
+    "original_sha256": "47dc93d043911744981a49563e66a543d635898df7ad28380be8cd66a42c2869",
+    "export_sha256": "779a14ccc52949d531b7a9fe742065d2c4467a242c4e526fda48b2ed738e0d4f",
+    "transformed": true
+  },
+  {
+    "source": "assessments",
+    "revision": "working-file-2026-12-01",
+    "state": "working-file-snapshot",
+    "source_path": "sitesical-next-agent-handoff-2026-11-29.md",
+    "path": "reference/assessments/sitesical-next-agent-handoff-2026-11-29.md",
+    "original_sha256": "9002d2f6960f5520cbb3f310d4a5780e525538beb6327c2974786c75269ffefc",
+    "export_sha256": "d397abba0582f8385393d7ae497cc48128a2b2219c4081d05a2b314654a0a514",
+    "transformed": true
+  },
+  {
+    "source": "work-drafts",
+    "revision": "working-file-2026-12-01",
+    "state": "working-file-snapshot",
+    "source_path": "docs/assemble-system-copy/README.md",
+    "path": "reference/work-drafts/docs/assemble-system-copy/README.md",
+    "original_sha256": "0923f843347414febda016199545c31d171b5ee26dadda400d7934ded526914d",
+    "export_sha256": "13c8da6d26325f77f792c125b48680d1f7b16b6366c8bea31976846fc5c00f60",
+    "transformed": true
+  },
+  {
+    "source": "work-drafts",
+    "revision": "working-file-2026-12-01",
+    "state": "working-file-snapshot",
+    "source_path": "docs/assemble-system-copy/01-assemble-system-overview.md",
+    "path": "reference/work-drafts/docs/assemble-system-copy/01-assemble-system-overview.md",
+    "original_sha256": "b8385e41b947e87303eb5df874a5c9afb64d83e8033b9e791feab64650768c69",
+    "export_sha256": "bb4731de6eaa9a794b225334809f068a05161ae8a5b876aee40935e715e2c328",
+    "transformed": true
+  },
+  {
+    "source": "work-drafts",
+    "revision": "working-file-2026-12-01",
+    "state": "working-file-snapshot",
+    "source_path": "docs/assemble-system-copy/02-work-tasktivity-operations.md",
+    "path": "reference/work-drafts/docs/assemble-system-copy/02-work-tasktivity-operations.md",
+    "original_sha256": "1328a2aef551761647bdec2f019c77dc24f5b3fcd5f8d62dc6abddd09b2a1e39",
+    "export_sha256": "846718d4e75251dc1fee250732ead1fdf925fbad987b5fc07f01ce24fd9d49dd",
+    "transformed": true
+  },
+  {
+    "source": "machine-plans",
+    "revision": "working-file-2026-12-01",
+    "state": "working-file-snapshot",
+    "source_path": "plans/27-make-scale-up-and-intel-store.md",
+    "path": "reference/machine-plans/plans/27-make-scale-up-and-intel-store.md",
+    "original_sha256": "d6200093a6636b84e2c3b1f052d3a52ae74a7cfbb265acc9db1df7e7e5f9809c",
+    "export_sha256": "1d72b221d8cbf148a356c68d64f13b36953708ddf0cb7acc7269b7dcca3d408c",
+    "transformed": true
+  },
+  {
+    "source": "machine-plans",
+    "revision": "working-file-2026-12-01",
+    "state": "working-file-snapshot",
+    "source_path": "plans/28-make-dispatch-and-scanning-specs.md",
+    "path": "reference/machine-plans/plans/28-make-dispatch-and-scanning-specs.md",
+    "original_sha256": "ccefa1d17147cfec21c4261cac5f00b78c6355b6286d4adca846b126bfe5aee4",
+    "export_sha256": "8a31786ee9abb07e115fdac2d3706673282e432f88a8480644fda5620b4c672b",
+    "transformed": true
+  },
+  {
+    "source": "machine-plans",
+    "revision": "working-file-2026-12-01",
+    "state": "working-file-snapshot",
+    "source_path": "plans/29-store-promote-design.md",
+    "path": "reference/machine-plans/plans/29-store-promote-design.md",
+    "original_sha256": "546b48ea762568b11e3e9750c670db73e332342f2e9c2a629e205796b190ba28",
+    "export_sha256": "9966d20584fde60751670adc29f0d56e9feefc29c9e6b35cba3c498c54f6640b",
+    "transformed": true
+  },
+  {
+    "source": "machine-plans",
+    "revision": "working-file-2026-12-01",
+    "state": "working-file-snapshot",
+    "source_path": "plans/30-analysis-levels.md",
+    "path": "reference/machine-plans/plans/30-analysis-levels.md",
+    "original_sha256": "09e10cd31cb936ab389a079c135841301d069019333b4eab7ffdc64b546cd415",
+    "export_sha256": "651e3517232c56ecf211a0e28e899c793ecd37be3ca2dfc5f08e7c79e09c63f2",
+    "transformed": true
+  },
+  {
+    "source": "machine-plans",
+    "revision": "working-file-2026-12-01",
+    "state": "working-file-snapshot",
+    "source_path": "files/inbox/prompts/20261119-assemble-autos-and-universal-make.md",
+    "path": "reference/machine-plans/files/inbox/prompts/20261119-assemble-autos-and-universal-make.md",
+    "original_sha256": "f741fc68583a361f0aefbe2224eb3c103c32821df0694204a10f3ac23a0f252e",
+    "export_sha256": "08e531939f360d4f999ad27559abc1d081989d0ed00a91f1bed8d0d14a1998fe",
+    "transformed": true
+  }
+]

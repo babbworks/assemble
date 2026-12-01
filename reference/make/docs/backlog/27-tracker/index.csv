@@ -1,0 +1,5 @@
+id,file,sheet_name,title,description,owner,source,generated_by,updated,rows
+items,items.csv,Items,Work items,"Every item from plan 27 batches A to D plus extra pickup items (X-nn): status, owner, dependencies, next step and where to pick up. Source of truth for status.",machine-flows,plan 27; generated 2026-11-11,agent (claude) 2026-11-11,2026-11-12,121
+decisions,decisions.csv,Decisions,Owner decisions,Open and answered decisions with the agent recommendation and what each affects.,machine-flows,session 2026-11-10/11,agent (claude) 2026-11-11,2026-11-12,31
+artifacts,artifacts.csv,Artifacts,Artifacts and locations,"Branches, installs, proposals, worksheets, backups and rollback notes.",machine-flows,session 2026-11-10/11,agent (claude) 2026-11-11,2026-11-12,28
+log,log.csv,Log,Append-only work log,Dated events tied to items. Append only; never edit or delete a row.,machine-flows,session 2026-11-10/11,agent (claude) 2026-11-11,2026-11-12,100

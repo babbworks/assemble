@@ -1,0 +1,397 @@
+{
+  "contract": "assemble-extension/v1",
+  "key": "spatial-work",
+  "version": "1.0.0-design",
+  "status": "proposed design; no runtime implementation",
+  "runtime_enabled": false,
+  "base_specification": "Assemble general 0.2.0-draft",
+  "summary": "Spatial Work demonstrates how GIS system development can extend the common questions → preparation → Dispatch → return → review → Join lifecycle while preserving native contracts and product interfaces.",
+  "touchpoints": {
+    "identity": {
+      "disposition": "inherits",
+      "behavior": "Preserve native question/Dispatch/digest/Join IDs and source dataset/parcel/software revision references.",
+      "producer": "ABC and MAKE",
+      "consumers": [
+        "all extension adapters"
+      ],
+      "contract_refs": [
+        "native identity contracts",
+        "spatial-work-package/v1 (proposed)"
+      ],
+      "authority": "Only the native issuer creates native IDs; dataset suggestions remain candidates.",
+      "implementation_state": "proposed; adapter/runtime qualification required",
+      "acceptance": [
+        "No native IDs minted by a worker",
+        "Exact input/source revisions retained"
+      ]
+    },
+    "preparation": {
+      "disposition": "extends",
+      "behavior": "Develop a GIS development question into a scoped package covering software and/or spatial-data outcomes.",
+      "producer": "MAKE preparation plus Spatial Work recipe",
+      "consumers": [
+        "Dispatch"
+      ],
+      "contract_refs": [
+        "spatial-work-recipe/v1 (proposed)"
+      ],
+      "authority": "Question and composition reviews remain separate.",
+      "implementation_state": "proposed; adapter/runtime qualification required",
+      "acceptance": [
+        "Original intent retained",
+        "Requested output classes, constraints, unresolved inputs and acceptance checks explicit"
+      ]
+    },
+    "dispatch": {
+      "disposition": "extends",
+      "behavior": "Freeze domain selector, source manifests, task dependencies, output contracts, resources and return requirements.",
+      "producer": "MAKE Dispatch adapter",
+      "consumers": [
+        "assigned spatial/software worker",
+        "native receipt adapter"
+      ],
+      "contract_refs": [
+        "spatial-work-package/v1 (proposed)",
+        "existing native Dispatch lineage"
+      ],
+      "authority": "Freezing is not execution permission.",
+      "implementation_state": "proposed; adapter/runtime qualification required",
+      "acceptance": [
+        "Frozen hashes and input provenance survive transfer",
+        "News-only fields are not synthesized for spatial results"
+      ]
+    },
+    "execution": {
+      "disposition": "extends",
+      "behavior": "Run declared spatial processing or software-development tasks with accountable actions and separate outputs.",
+      "producer": "assigned worker roles",
+      "consumers": [
+        "operations",
+        "receipt adapter"
+      ],
+      "contract_refs": [
+        "assemble-work-result/v1 (proposed generic envelope)",
+        "spatial-work-result/v1 (proposed)"
+      ],
+      "authority": "Worker execution grants no canonical data, identity or publication approval.",
+      "implementation_state": "proposed; adapter/runtime qualification required",
+      "acceptance": [
+        "Actual producer and execution identity recorded",
+        "Reservations, attempts, failures and usage basis retained"
+      ]
+    },
+    "outputs": {
+      "disposition": "extends",
+      "behavior": "Return typed dataset profiles, spatial artifacts, software change references and validation reports under a content manifest.",
+      "producer": "Spatial Work worker",
+      "consumers": [
+        "validation",
+        "review",
+        "Join adapters"
+      ],
+      "contract_refs": [
+        "spatial-work-result/v1 (proposed)"
+      ],
+      "authority": "Return artifacts are candidates until their appropriate review.",
+      "implementation_state": "proposed; adapter/runtime qualification required",
+      "acceptance": [
+        "Artifact closure and content hashes complete",
+        "Software and dataset changes have separate types and target baselines"
+      ]
+    },
+    "validation": {
+      "disposition": "extends",
+      "behavior": "Check declared schemas, dataset metadata, coordinate-reference declarations, geometry/identity expectations, software checks and output lineage as applicable.",
+      "producer": "domain validators",
+      "consumers": [
+        "review",
+        "operations"
+      ],
+      "contract_refs": [
+        "spatial-validation-report/v1 (proposed)"
+      ],
+      "authority": "Passing checks is evidence; reviewers retain acceptance authority.",
+      "implementation_state": "proposed; adapter/runtime qualification required",
+      "acceptance": [
+        "Each required check has pass/fail/unknown/not-applicable with reasons",
+        "Input/output revisions and limitations retained"
+      ]
+    },
+    "review": {
+      "disposition": "inherits",
+      "behavior": "Review the returned package, domain candidates, identity effects and exact proposed writes as distinct decisions.",
+      "producer": "MAKE review plus domain review interface",
+      "consumers": [
+        "Join",
+        "Operator"
+      ],
+      "contract_refs": [
+        "native digest and exact Join review",
+        "domain review definitions (proposed)"
+      ],
+      "authority": "No bulk acceptance follows from a successful task or source PR.",
+      "implementation_state": "proposed; adapter/runtime qualification required",
+      "acceptance": [
+        "Digest and granular decisions remain separately inspectable",
+        "Deferred and failed material remains visible"
+      ]
+    },
+    "join": {
+      "disposition": "extends",
+      "behavior": "Use typed proposal adapters for spatial-data promotion; link software PR review separately with explicit build/release dependencies.",
+      "producer": "domain Join proposal adapter",
+      "consumers": [
+        "native Join review",
+        "staged spatial bay"
+      ],
+      "contract_refs": [
+        "spatial-change-proposal/v1 (proposed)",
+        "native exact authorization boundary"
+      ],
+      "authority": "Production promotion and deployment remain separate from staging.",
+      "implementation_state": "proposed; adapter/runtime qualification required",
+      "acceptance": [
+        "Unchanged target baseline required",
+        "Exact deltas/manifests reviewable",
+        "Software merge is not dataset acceptance"
+      ]
+    },
+    "storage": {
+      "disposition": "extends",
+      "behavior": "Retain bulk objects externally and exchange manifests, catalogue entries, previews and selected immutable working packs.",
+      "producer": "domain store owner",
+      "consumers": [
+        "worker",
+        "Join",
+        "views",
+        "reconstruction"
+      ],
+      "contract_refs": [
+        "spatial-artifact-manifest/v1 (proposed)"
+      ],
+      "authority": "Object availability does not transfer native ownership.",
+      "implementation_state": "proposed; adapter/runtime qualification required",
+      "acceptance": [
+        "Missing bulk objects identified before execution",
+        "Unique evidence preserved",
+        "Portable references distinguish local possession from catalogue presence"
+      ]
+    },
+    "operator-index": {
+      "disposition": "extends",
+      "behavior": "Expose generic work lineage and status plus links to spatial artifacts and checks through a declared projection adapter.",
+      "producer": "MAKE/ABC native export adapters",
+      "consumers": [
+        "Operator Index",
+        "Operator"
+      ],
+      "contract_refs": [
+        "existing private index contracts",
+        "spatial-operator-projection/v1 (proposed)"
+      ],
+      "authority": "Read projection grants no write authority.",
+      "implementation_state": "proposed; adapter/runtime qualification required",
+      "acceptance": [
+        "Unknown kinds remain explicit",
+        "Actual consumer compatibility checked",
+        "Native IDs and independent state dimensions retained"
+      ]
+    },
+    "web-views": {
+      "disposition": "extends",
+      "behavior": "Provide a metadata/detail presentation for spatial work and optional map previews through versioned adapters.",
+      "producer": "Operator/Explore view adapters",
+      "consumers": [
+        "private local websites",
+        "approved public views"
+      ],
+      "contract_refs": [
+        "spatial-view-projection/v1 (proposed)"
+      ],
+      "authority": "Private/public visibility and supported actions remain separate.",
+      "implementation_state": "proposed; adapter/runtime qualification required",
+      "acceptance": [
+        "Unsupported artifacts show an explicit unavailable state",
+        "No requirement to masquerade as a news story",
+        "Fixture read/view paths demonstrated before enablement"
+      ]
+    },
+    "publishing": {
+      "disposition": "extends",
+      "behavior": "Offer a report/map/catalogue/software-release product adapter where required; let unaffected news products retain their existing input contract.",
+      "producer": "Publish domain/product adapter",
+      "consumers": [
+        "web",
+        "PDF/report",
+        "email if selected"
+      ],
+      "contract_refs": [
+        "spatial-publication-input/v1 (proposed)"
+      ],
+      "authority": "Rendering does not authorize disclosure, deployment or sending.",
+      "implementation_state": "proposed; adapter/runtime qualification required",
+      "acceptance": [
+        "Product membership and source qualifications explicit",
+        "Domain projection verifies reviewed lineage",
+        "News edition contract remains unchanged"
+      ]
+    },
+    "operations": {
+      "disposition": "inherits",
+      "behavior": "Record scoped assignments, attempts, returns and technical agreement observations with actual producer attribution.",
+      "producer": "WW operations and Mach adapters",
+      "consumers": [
+        "Operator",
+        "technical agreement checks"
+      ],
+      "contract_refs": [
+        "existing scoped operations contracts"
+      ],
+      "authority": "Historical imports do not create live timers or claimed execution.",
+      "implementation_state": "proposed; adapter/runtime qualification required",
+      "acceptance": [
+        "Scope and usage basis explicit",
+        "Readiness and unavailable adapters visible"
+      ]
+    },
+    "reconstruction": {
+      "disposition": "extends",
+      "behavior": "Declare source/runtime dependencies, optional GIS capabilities, configuration templates and data-pack requirements.",
+      "producer": "extension/package maintainers",
+      "consumers": [
+        "Autos",
+        "Mach",
+        "spec collector"
+      ],
+      "contract_refs": [
+        "assemble-extension/v1",
+        "component reconstruction resources"
+      ],
+      "authority": "Installing an extension grants no native writer or publication authority.",
+      "implementation_state": "proposed; adapter/runtime qualification required",
+      "acceptance": [
+        "Existing manifests reused for package dependencies",
+        "Source, install, config and state separation preserved",
+        "Code-only/fixture-only setup stated independently of bulk-data availability"
+      ]
+    },
+    "compatibility": {
+      "disposition": "inherits",
+      "behavior": "Declare consumer support by artifact and contract version, migration rules, qualification scenarios and explicit not-applicable reasons.",
+      "producer": "extension maintainer and affected consumers",
+      "consumers": [
+        "all tools and sites"
+      ],
+      "contract_refs": [
+        "assemble-extension/v1"
+      ],
+      "authority": "A manifest declaration is not proof that a consumer already supports the extension.",
+      "implementation_state": "proposed; adapter/runtime qualification required",
+      "acceptance": [
+        "Every touchpoint has an owner and disposition",
+        "Unknown required contract versions fail preflight",
+        "Existing news paths remain testable under their unchanged contracts"
+      ]
+    }
+  },
+  "compatibility_policy": {
+    "principle": "Every affected producer and consumer declares supported artifact types, schema versions, actions and display behavior. A new output type is not forced through a news-only contract.",
+    "required_consumers": [
+      "MAKE receipt/review",
+      "domain Join",
+      "Operator Index",
+      "selected local website adapters",
+      "selected Publish adapter"
+    ],
+    "current_support": "Existing news/operations contracts remain as observed. Spatial adapters and generic non-news return protocol are proposed and unqualified.",
+    "unsupported_behavior": "Explicit unsupported/not-configured state and no consequential effect; a future generic metadata view requires its own fixture proof."
+  },
+  "migration_policy": {
+    "frozen_work": "Keep existing frozen Dispatches and sealed returns on their original contracts.",
+    "versioning": "Register new domain contracts and capability selectors; incompatible changes need explicit versions and consumer migration.",
+    "data": "No automatic warehouse, parcel ID, schema or dataset migration.",
+    "activation": "Enable only after affected native providers accept the contracts and bounded end-to-end qualification succeeds; no activation through this JSON compiler."
+  },
+  "narrative": [
+    {
+      "title": "The motivating question",
+      "text": "A GIS assignment might ask: improve a parcel-context service for a jurisdiction, add a new dataset or implement an overlay feature. Preparation preserves the original question and separates desired system behavior from assumptions about available data, source rights, identity stability and deployment."
+    },
+    {
+      "title": "Preparation and frozen work",
+      "text": "A Spatial Work recipe could develop the question into dataset discovery/profile tasks, code changes, transformations, validation and a demonstration. Dispatch would freeze explicit source manifests, software revisions, task dependencies, coordinate-reference expectations, target output contracts, resource limits and required evidence. These resources are proposed extensions rather than news tasks renamed as GIS."
+    },
+    {
+      "title": "Two related result paths",
+      "text": "Software changes return a source-branch/commit or PR reference with focused checks and interface implications. Spatial-data changes return content-addressed artifact manifests, provenance, dataset/schema declarations, validation reports and proposed target deltas. They can share an assignment while retaining distinct review, integration and release states."
+    },
+    {
+      "title": "Review, Bays and Join",
+      "text": "Native receipt first checks the common identity/return integrity. Domain review examines the actual spatial and software claims. A spatial Join adapter would produce exact baseline-bound data changes and an isolated candidate Bay; a source PR remains a separate code review. A product needing both can declare the dependency without claiming one approval grants the other."
+    },
+    {
+      "title": "Tools, local sites and products",
+      "text": "Operator can index the common work lineage while a spatial adapter supplies dataset metadata and previews. Explore can consume a reviewed spatial Records projection. Publish can render an explicitly selected map/report/catalogue product. Each path needs a declared consumer contract and capability state; this design does not claim current news renderers or local sites already implement those adapters."
+    },
+    {
+      "title": "Names and definitions",
+      "text": "Spatial Work names the optional domain extension. A spatial work recipe develops questions; a spatial work package freezes the assignment; a spatial artifact manifest inventories outputs; a spatial validation report records checks; a spatial change proposal requests reviewed integration. GIS worker and software worker are proposed executor roles, not newly installed tools. HeavyMap/Industrial Atlas is an organization-specific product use of these general capabilities."
+    }
+  ],
+  "output_contracts": {
+    "spatial-work-result/v1": {
+      "status": "proposed",
+      "required_concepts": [
+        "native assignment binding",
+        "execution identity and producer",
+        "source/software baselines",
+        "typed artifact manifest",
+        "validation results",
+        "usage basis",
+        "coverage and limitations"
+      ],
+      "output_classes": [
+        "dataset-profile",
+        "spatial-layer-candidate",
+        "spatial-validation-report",
+        "software-change-reference",
+        "spatial-change-proposal"
+      ],
+      "native_receipt_adapter": "requires implementation"
+    },
+    "spatial-change-proposal/v1": {
+      "status": "proposed",
+      "required_concepts": [
+        "target store/dataset baseline",
+        "exact artifact or delta hashes",
+        "identity/schema implications",
+        "review lineage",
+        "deferred changes",
+        "staged target manifest"
+      ],
+      "native_join_adapter": "requires implementation"
+    }
+  },
+  "qualification_scenarios": [
+    {
+      "key": "dataset-fixture",
+      "scope": "A synthetic/approved small spatial dataset crosses preparation, frozen assignment, typed return, review and an isolated Bay.",
+      "state": "not run"
+    },
+    {
+      "key": "software-and-data",
+      "scope": "A source change and dataset candidate retain separate review states and explicit dependency links.",
+      "state": "not run"
+    },
+    {
+      "key": "consumer-compatibility",
+      "scope": "Operator can read work metadata, a selected view handles its declared projection, and Publish either renders its supported product or reports an unsupported contract.",
+      "state": "not run"
+    },
+    {
+      "key": "existing-news",
+      "scope": "Existing frozen news work and edition contracts retain their prior interpretation under the new registration.",
+      "state": "not run"
+    }
+  ]
+}

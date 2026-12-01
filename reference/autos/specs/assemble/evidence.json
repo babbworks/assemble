@@ -1,0 +1,17 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "autos",
+  "resource": "evidence",
+  "data": {
+    "reviewed_on": "2026-11-09",
+    "sources": [
+      "README.md",
+      "docs/installed-tools.md"
+    ],
+    "source_base_commit": "a57f8768f14453056a130ad9d5824d189416e04c",
+    "basis": "observed-source",
+    "gaps": [],
+    "runtime_testing": "Not performed at owner request.",
+    "coverage": "Initial bounded inventory; does not claim every existing script, native schema or product is catalogued."
+  }
+}

@@ -1,0 +1,14 @@
+consumer,provider,contract,purpose,authority
+abc,make,native CLI,inspect frozen Dispatch,MAKE owns IDs and review
+abc,workwarrior,ww-operations-v1,assignments and receipts,no factual approval
+make-site,make,native Python core,operator actions,no copied core
+na-research,make,frozen Dispatch and arrival,execution and evidence return,no direct native-store edits
+na-research,workwarrior,ww-source-observation/v1,source telemetry,no factual acceptance
+publish,na-research,reviewed edition export,render Desk channels,read-only review boundary
+all,mach,v0 with final v1 pending,machine execution,permissions not publication
+work,all,work-integration-lock/v1,repeatable source pickup,no second task master
+make,abc,question-bank contract (proposed),GAP: organization or product owners retain question banks; MAKE reads questions and returns reviewed changes,Question-bank owner controls adoption and writeback; MAKE does not own the bank
+make,work,admin-register Join adapter (proposed),GAP: Join changes to decisions backlog ownership rulings and role coverage need exact reviewable CSV diffs,Register owner reviews each exact change; Join output is not acceptance
+publish,work,internal publication target (proposed),GAP: publish approved registers docs and operator views for internal administration,Internal approval remains explicit; existing Publish output is for public products
+make,abc,company-question request path (proposed),GAP: establish a routine route from ABC company questions into MAKE preparation,ABC records intent; MAKE retains question Dispatch review and Join authority
+work,autos,adopt-and-activate path (proposed),GAP: Autos becomes the single front door for adopting and activating the composed system,Autos previews pinned installation and activation; no native authority is inferred

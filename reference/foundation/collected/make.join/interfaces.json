@@ -1,0 +1,18 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "make.join",
+  "resource": "interfaces",
+  "data": {
+    "items": [
+      {
+        "key": "make.join--exports-reviewed-input--publish",
+        "from": "make.join",
+        "to": "publish",
+        "relation": "exports-reviewed-input",
+        "contract": "Reviewed regional edition export",
+        "authority_boundary": "A staged bay or draft export does not authorize public release.",
+        "status": "source-described; not requalified here"
+      }
+    ]
+  }
+}

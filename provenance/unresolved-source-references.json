@@ -1,0 +1,422 @@
+[
+  {
+    "document": "reference/foundation/README.md",
+    "source_reference": "build/EXAMPLE-ORGANIZATION.md"
+  },
+  {
+    "document": "reference/foundation/README.md",
+    "source_reference": "build/assemble.json"
+  },
+  {
+    "document": "reference/foundation/README.md",
+    "source_reference": "build/reconstruction-plan.json"
+  },
+  {
+    "document": "reference/foundation/README.md",
+    "source_reference": "registry.json"
+  },
+  {
+    "document": "reference/foundation/README.md",
+    "source_reference": "collection-lock.json"
+  },
+  {
+    "document": "reference/foundation/docs/STORY-BRIEF.md",
+    "source_reference": "../build/EXAMPLE-ORGANIZATION.md"
+  },
+  {
+    "document": "reference/foundation/docs/STORY-BRIEF.md",
+    "source_reference": "../build/general-provenance.json"
+  },
+  {
+    "document": "reference/foundation/docs/STORY-BRIEF.md",
+    "source_reference": "../observations/deb.json"
+  },
+  {
+    "document": "reference/work/README.md",
+    "source_reference": "docs/deb-inventory.md"
+  },
+  {
+    "document": "reference/work/README.md",
+    "source_reference": "docs/machine-flows/ai-authored/routines/work-make-abc.md"
+  },
+  {
+    "document": "reference/work/README.md",
+    "source_reference": "OPERATOR-START-HERE.md"
+  },
+  {
+    "document": "reference/work/docs/agent-pickup.md",
+    "source_reference": "assemble-stream-generative-model-synthesis-2026-11-29.md"
+  },
+  {
+    "document": "reference/work/docs/assemble-architecture-freeflow-v2.md",
+    "source_reference": "assemble-system-diagram.png"
+  },
+  {
+    "document": "reference/work/docs/assemble-architecture-freeflow-v2.md",
+    "source_reference": "assemble-system-diagram.png"
+  },
+  {
+    "document": "reference/work/docs/assemble-next-agent-handoff-2026-11-22.md",
+    "source_reference": "../AGENTS.md"
+  },
+  {
+    "document": "reference/work/docs/assemble-next-agent-handoff-2026-11-22.md",
+    "source_reference": "/example/home/main-disk-work/make/AGENTS.md"
+  },
+  {
+    "document": "reference/work/docs/assemble-next-agent-handoff-2026-11-22.md",
+    "source_reference": "/example/home/main-disk-work/make/services/README.md"
+  },
+  {
+    "document": "reference/work/docs/assemble-next-agent-handoff-2026-11-22.md",
+    "source_reference": "../integration-lock.json"
+  },
+  {
+    "document": "reference/work/docs/assemble-next-agent-handoff-2026-11-22.md",
+    "source_reference": "../environments/assemble-source.json"
+  },
+  {
+    "document": "reference/work/docs/assemble-next-agent-handoff-2026-11-22.md",
+    "source_reference": "/example/home/main-disk-work/make/docs/agent-references/basics-make-handoff.md"
+  },
+  {
+    "document": "reference/work/docs/assemble-next-agent-handoff-2026-11-22.md",
+    "source_reference": "stream-provider-fixture-coverage.md"
+  },
+  {
+    "document": "reference/work/docs/assemble-next-agent-handoff-2026-11-22.md",
+    "source_reference": "stream-mach-transcript-bound.md"
+  },
+  {
+    "document": "reference/work/docs/current-handoff.md",
+    "source_reference": "stream-provider-fixture-coverage.md"
+  },
+  {
+    "document": "reference/work/docs/current-handoff.md",
+    "source_reference": "ww-stream-id-scan-profile.md"
+  },
+  {
+    "document": "reference/work/docs/operations-v1.md",
+    "source_reference": "lens-mathematics-v1.md"
+  },
+  {
+    "document": "reference/work/docs/reference/work-system/README.md",
+    "source_reference": "../preparation-bundles.md"
+  },
+  {
+    "document": "reference/work/docs/reference/work-system/README.md",
+    "source_reference": "../local-pipeline.md"
+  },
+  {
+    "document": "reference/work/docs/reference/work-system/README.md",
+    "source_reference": "../operator-workspace-proposal.md"
+  },
+  {
+    "document": "reference/work/docs/reference/work-system/README.md",
+    "source_reference": "../superpowers/plans/2026-10-27-dispatch-briefing-and-plan-1.md"
+  },
+  {
+    "document": "reference/work/docs/service-boundaries.md",
+    "source_reference": "../environments/README.md"
+  },
+  {
+    "document": "reference/work/docs/tasktivity-operations-gap-map.md",
+    "source_reference": "../../make/docs/agent-references/question-refinement.md"
+  },
+  {
+    "document": "reference/work/docs/tasktivity-operations-gap-map.md",
+    "source_reference": "public-source-export.md)"
+  },
+  {
+    "document": "reference/work/docs/tasktivity-operations-gap-map.md",
+    "source_reference": "stream-provider-fixture-coverage.md"
+  },
+  {
+    "document": "reference/work/docs/tasktivity-operations-gap-map.md",
+    "source_reference": "stream-mach-transcript-bound.md)"
+  },
+  {
+    "document": "reference/work/docs/tasktivity-operations-gap-map.md",
+    "source_reference": "ww-stream-reliability-round1.md"
+  },
+  {
+    "document": "reference/work/docs/tasktivity-operations-gap-map.md",
+    "source_reference": "ww-stream-reliability-round2.md"
+  },
+  {
+    "document": "reference/work/docs/tasktivity-operations-gap-map.md",
+    "source_reference": "ww-stream-reliability-round3.md"
+  },
+  {
+    "document": "reference/work/docs/tasktivity-operations-gap-map.md",
+    "source_reference": "ww-stream-reliability-round4.md"
+  },
+  {
+    "document": "reference/work/docs/tasktivity-operations-gap-map.md",
+    "source_reference": "ww-stream-reliability-round5.md"
+  },
+  {
+    "document": "reference/work/docs/tasktivity-operations-gap-map.md",
+    "source_reference": "ww-stream-reliability-round6.md"
+  },
+  {
+    "document": "reference/work/docs/tasktivity-operations-gap-map.md",
+    "source_reference": "ww-stream-reliability-round7.md"
+  },
+  {
+    "document": "reference/work/docs/tasktivity-operations-gap-map.md",
+    "source_reference": "../../make/docs/agent-references/basics-make-handoff.md"
+  },
+  {
+    "document": "reference/work/docs/tasktivity-operations-gap-map.md",
+    "source_reference": "ww-stream-reliability-round7.md"
+  },
+  {
+    "document": "reference/work/docs/tasktivity-operations-gap-map.md",
+    "source_reference": "stream-mach-transcript-bound.md"
+  },
+  {
+    "document": "reference/work/docs/tasktivity-operations-gap-map.md",
+    "source_reference": "stream-provider-fixture-coverage.md"
+  },
+  {
+    "document": "reference/work/docs/tasktivity-operations-gap-map.md",
+    "source_reference": "stream-provider-fixture-coverage.md"
+  },
+  {
+    "document": "reference/work/docs/tasktivity-operations-gap-map.md",
+    "source_reference": "ww-stream-reliability-round2.md"
+  },
+  {
+    "document": "reference/work/docs/tasktivity-operations-gap-map.md",
+    "source_reference": "ww-stream-reliability-round3.md"
+  },
+  {
+    "document": "reference/work/docs/tasktivity-operations-gap-map.md",
+    "source_reference": "ww-stream-reliability-round4.md"
+  },
+  {
+    "document": "reference/work/docs/tasktivity-operations-gap-map.md",
+    "source_reference": "ww-stream-reliability-round5.md"
+  },
+  {
+    "document": "reference/work/docs/tasktivity-operations-gap-map.md",
+    "source_reference": "ww-stream-reliability-round6.md"
+  },
+  {
+    "document": "reference/work/docs/tasktivity-operations-gap-map.md",
+    "source_reference": "stream-provider-fixture-coverage.md"
+  },
+  {
+    "document": "reference/work/docs/tasktivity-operations-gap-map.md",
+    "source_reference": "ww-stream-reliability-round6.md"
+  },
+  {
+    "document": "reference/work/docs/tasktivity-operations-gap-map.md",
+    "source_reference": "ww-stream-reliability-round7.md"
+  },
+  {
+    "document": "reference/work/docs/tasktivity-operations-gap-map.md",
+    "source_reference": "ww-stream-id-scan-profile.md"
+  },
+  {
+    "document": "reference/work/docs/tasktivity-operations-gap-map.md",
+    "source_reference": "../../make/docs/architecture/activity-observation-contract.md"
+  },
+  {
+    "document": "reference/work/docs/tasktivity-operations-gap-map.md",
+    "source_reference": "stream-provider-fixture-coverage.md"
+  },
+  {
+    "document": "reference/work/docs/tasktivity-operations-gap-map.md",
+    "source_reference": "stream-provider-fixture-coverage.md"
+  },
+  {
+    "document": "reference/work/docs/tasktivity-operations-gap-map.md",
+    "source_reference": "stream-provider-fixture-coverage.md"
+  },
+  {
+    "document": "reference/work/docs/tasktivity-operations-gap-map.md",
+    "source_reference": "stream-provider-fixture-coverage.md"
+  },
+  {
+    "document": "reference/work/tasks/2026-11-19-initial-make-and-work-items.md",
+    "source_reference": "../../make/docs/bay-grouping-guidance.md"
+  },
+  {
+    "document": "reference/make/README.md",
+    "source_reference": "docs/operator-interaction-map.md"
+  },
+  {
+    "document": "reference/make/docs/architecture/scan-purpose-contract-preview.md",
+    "source_reference": "scan-and-analysis-system.md"
+  },
+  {
+    "document": "reference/make/docs/architecture/scan-purpose-contract-preview.md",
+    "source_reference": "scan-inputs-map.md"
+  },
+  {
+    "document": "reference/make/docs/local-pipeline.md",
+    "source_reference": "operator-workspace-proposal.md"
+  },
+  {
+    "document": "reference/make/docs/native-question-requests.md",
+    "source_reference": "operator-interaction-map.md"
+  },
+  {
+    "document": "reference/make/docs/preparation-bundles.md",
+    "source_reference": "operator-workspace-proposal.md"
+  },
+  {
+    "document": "reference/make/docs/superpowers/specs/scan-batches/README.md",
+    "source_reference": "../../../../research/ops/scan_improvements.csv"
+  },
+  {
+    "document": "reference/make/docs/superpowers/specs/scan-batches/README.md",
+    "source_reference": "../2026-10-16-scan-system-technical-vision.md"
+  },
+  {
+    "document": "reference/make/docs/superpowers/specs/scan-batches/batch-0-shared-foundation.md",
+    "source_reference": "../../../../research/ops/scan_improvements.csv"
+  },
+  {
+    "document": "reference/make/docs/superpowers/specs/scan-batches/batch-0-shared-foundation.md",
+    "source_reference": "../2026-10-16-scan-system-technical-vision.md"
+  },
+  {
+    "document": "reference/make/docs/work-system/README.md",
+    "source_reference": "../operator-workspace-proposal.md"
+  },
+  {
+    "document": "reference/abc/README.md",
+    "source_reference": "examples/company-proposal.json"
+  },
+  {
+    "document": "reference/autos/README.md",
+    "source_reference": "docs/muse-handoff.md"
+  },
+  {
+    "document": "reference/autos/README.md",
+    "source_reference": "docs/installed-tools.md"
+  },
+  {
+    "document": "reference/autos-current/README.md",
+    "source_reference": "docs/muse-handoff.md"
+  },
+  {
+    "document": "reference/autos-current/README.md",
+    "source_reference": "docs/installed-tools.md"
+  },
+  {
+    "document": "reference/assessments/stream-methods-and-sitesical-implications-2026-11-29.md",
+    "source_reference": "/example/home/make/stream/design/README.md"
+  },
+  {
+    "document": "reference/assessments/stream-methods-and-sitesical-implications-2026-11-29.md",
+    "source_reference": "/example/home/make/stream/docs/creation/analysis/01-origin.md"
+  },
+  {
+    "document": "reference/assessments/stream-methods-and-sitesical-implications-2026-11-29.md",
+    "source_reference": "/example/home/make/stream/docs/creation/analysis/02-journal-draft-and-trial.md"
+  },
+  {
+    "document": "reference/assessments/stream-methods-and-sitesical-implications-2026-11-29.md",
+    "source_reference": "/example/home/make/stream/docs/overview/current-design-vision.md"
+  },
+  {
+    "document": "reference/assessments/stream-methods-and-sitesical-implications-2026-11-29.md",
+    "source_reference": "/example/home/make/stream/docs/loom/README.md"
+  },
+  {
+    "document": "reference/assessments/stream-methods-and-sitesical-implications-2026-11-29.md",
+    "source_reference": "/example/home/make/stream/design/stream/entry-grammar.md"
+  },
+  {
+    "document": "reference/assessments/stream-methods-and-sitesical-implications-2026-11-29.md",
+    "source_reference": "/example/home/make/stream/design/stream/authority-and-packs.md"
+  },
+  {
+    "document": "reference/assessments/stream-methods-and-sitesical-implications-2026-11-29.md",
+    "source_reference": "/example/home/make/stream/design/stream/integrity-and-replay.md"
+  },
+  {
+    "document": "reference/assessments/stream-methods-and-sitesical-implications-2026-11-29.md",
+    "source_reference": "/example/home/make/stream/crates/stream-log/src/lib.rs"
+  },
+  {
+    "document": "reference/assessments/stream-methods-and-sitesical-implications-2026-11-29.md",
+    "source_reference": "/example/home/make/stream/docs/creation/process/2026-11-26-seed-boundary.md"
+  },
+  {
+    "document": "reference/assessments/stream-methods-and-sitesical-implications-2026-11-29.md",
+    "source_reference": "/example/home/make/stream/design/stream/verbs-and-phases.md"
+  },
+  {
+    "document": "reference/assessments/stream-methods-and-sitesical-implications-2026-11-29.md",
+    "source_reference": "/example/home/make/stream/design/stream/the-books.md"
+  },
+  {
+    "document": "reference/assessments/stream-methods-and-sitesical-implications-2026-11-29.md",
+    "source_reference": "/example/home/make/stream/design/stream/relations-and-matrix.md"
+  },
+  {
+    "document": "reference/assessments/stream-methods-and-sitesical-implications-2026-11-29.md",
+    "source_reference": "/example/home/make/stream/docs/creation/review/15-candidate-seed-language-and-activation.md"
+  },
+  {
+    "document": "reference/assessments/stream-methods-and-sitesical-implications-2026-11-29.md",
+    "source_reference": "/example/home/make/stream/docs/creation/review/18-seed-reduction-against-the-transcript.md"
+  },
+  {
+    "document": "reference/assessments/stream-methods-and-sitesical-implications-2026-11-29.md",
+    "source_reference": "/example/home/make/stream/docs/compact-header/bitpack-header-draft-v0.1.md"
+  },
+  {
+    "document": "reference/assessments/stream-methods-and-sitesical-implications-2026-11-29.md",
+    "source_reference": "/example/home/make/stream/docs/labs/v0.2-exploration.md"
+  },
+  {
+    "document": "reference/assessments/stream-methods-and-sitesical-implications-2026-11-29.md",
+    "source_reference": "/example/home/make/stream/design/README.md"
+  },
+  {
+    "document": "reference/assessments/stream-methods-and-sitesical-implications-2026-11-29.md",
+    "source_reference": "/example/home/make/stream/design/specs/2026-11-29-labs-and-releases-design.md"
+  },
+  {
+    "document": "reference/assessments/stream-methods-and-sitesical-implications-2026-11-29.md",
+    "source_reference": "/example/workspace/work/stream--na-0-lab-tooling/design/README.md"
+  },
+  {
+    "document": "reference/assessments/stream-methods-and-sitesical-implications-2026-11-29.md",
+    "source_reference": "/example/home/main-disk-work/worktrees/work--na-388-operations-transfer/docs/assemble-stream-question-first-foundation.md"
+  },
+  {
+    "document": "reference/assessments/stream-methods-and-sitesical-implications-2026-11-29.md",
+    "source_reference": "docs-index-recovery-2026-11-29.md"
+  },
+  {
+    "document": "reference/assessments/sitesical-state-assessment-2026-11-29.md",
+    "source_reference": "sitesical-corpus-exposure-note.md"
+  },
+  {
+    "document": "reference/assessments/sitesical-state-assessment-2026-11-29.md",
+    "source_reference": "docs-index-recovery-2026-11-29.md"
+  },
+  {
+    "document": "reference/work-drafts/docs/assemble-system-copy/01-assemble-system-overview.md",
+    "source_reference": "/example/home/main-disk-work/work/docs/assemble-architecture-freeflow-v2.md"
+  },
+  {
+    "document": "reference/work-drafts/docs/assemble-system-copy/01-assemble-system-overview.md",
+    "source_reference": "/example/home/main-disk-work/work/docs/tasktivity-operations-gap-map.md"
+  },
+  {
+    "document": "reference/work-drafts/docs/assemble-system-copy/02-work-tasktivity-operations.md",
+    "source_reference": "/example/home/main-disk-work/make/docs/preparation-bundles.md"
+  },
+  {
+    "document": "reference/work-drafts/docs/assemble-system-copy/02-work-tasktivity-operations.md",
+    "source_reference": "/example/home/main-disk-work/make/docs/local-pipeline.md"
+  }
+]

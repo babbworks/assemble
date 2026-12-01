@@ -1,0 +1,16 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "assemble-extension",
+  "resource": "evidence",
+  "data": {
+    "reviewed_on": "2026-11-09",
+    "sources": [
+      "owner:extension-direction-2026-11-09"
+    ],
+    "basis": "owner-directed design",
+    "gaps": [
+      "Runtime registration/adapters and consumer qualification remain unimplemented."
+    ],
+    "coverage": "Complete v1 touchpoint map; no claim of complete runtime support."
+  }
+}

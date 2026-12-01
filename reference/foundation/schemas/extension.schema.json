@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Assemble Extension v1",
+  "type": "object",
+  "required": [
+    "contract",
+    "key",
+    "version",
+    "status",
+    "runtime_enabled",
+    "touchpoints",
+    "compatibility_policy",
+    "migration_policy"
+  ],
+  "properties": {
+    "contract": {
+      "const": "assemble-extension/v1"
+    },
+    "key": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "runtime_enabled": {
+      "type": "boolean"
+    },
+    "touchpoints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "identity",
+        "preparation",
+        "dispatch",
+        "execution",
+        "outputs",
+        "validation",
+        "review",
+        "join",
+        "storage",
+        "operator-index",
+        "web-views",
+        "publishing",
+        "operations",
+        "reconstruction",
+        "compatibility"
+      ],
+      "properties": {
+        "identity": {
+          "$ref": "#/$defs/touchpoint"
+        },
+        "preparation": {
+          "$ref": "#/$defs/touchpoint"
+        },
+        "dispatch": {
+          "$ref": "#/$defs/touchpoint"
+        },
+        "execution": {
+          "$ref": "#/$defs/touchpoint"
+        },
+        "outputs": {
+          "$ref": "#/$defs/touchpoint"
+        },
+        "validation": {
+          "$ref": "#/$defs/touchpoint"
+        },
+        "review": {
+          "$ref": "#/$defs/touchpoint"
+        },
+        "join": {
+          "$ref": "#/$defs/touchpoint"
+        },
+        "storage": {
+          "$ref": "#/$defs/touchpoint"
+        },
+        "operator-index": {
+          "$ref": "#/$defs/touchpoint"
+        },
+        "web-views": {
+          "$ref": "#/$defs/touchpoint"
+        },
+        "publishing": {
+          "$ref": "#/$defs/touchpoint"
+        },
+        "operations": {
+          "$ref": "#/$defs/touchpoint"
+        },
+        "reconstruction": {
+          "$ref": "#/$defs/touchpoint"
+        },
+        "compatibility": {
+          "$ref": "#/$defs/touchpoint"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "touchpoint": {
+      "type": "object",
+      "required": [
+        "disposition",
+        "behavior",
+        "contract_refs",
+        "producer",
+        "consumers",
+        "authority",
+        "implementation_state",
+        "acceptance"
+      ],
+      "properties": {
+        "disposition": {
+          "enum": [
+            "inherits",
+            "extends",
+            "not-applicable"
+          ]
+        },
+        "behavior": {
+          "type": "string"
+        },
+        "contract_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "producer": {
+          "type": "string"
+        },
+        "consumers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "authority": {
+          "type": "string"
+        },
+        "implementation_state": {
+          "type": "string"
+        },
+        "acceptance": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

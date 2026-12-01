@@ -1,0 +1,100 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "abc",
+  "resource": "terms",
+  "data": {
+    "items": [
+      {
+        "key": "native-identity",
+        "name": "Native identity",
+        "definition": "An identity issued only by its authoritative native service; descriptive catalogue keys are not native IDs.",
+        "status": "working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "abc",
+        "source_references": [
+          "README.md",
+          "docs/architecture.md"
+        ]
+      },
+      {
+        "key": "native-writer",
+        "name": "Native writer",
+        "definition": "The sole authorized process or machine mutating a native store. Restoring a checkpoint does not grant this role.",
+        "status": "working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "abc",
+        "source_references": [
+          "README.md",
+          "docs/architecture.md"
+        ]
+      },
+      {
+        "key": "original-capture",
+        "name": "Original capture",
+        "definition": "Preserved original submission text and attribution, kept separate from drafted interpretation.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "abc",
+        "source_references": [
+          "README.md",
+          "docs/architecture.md"
+        ]
+      },
+      {
+        "key": "contract",
+        "name": "Contract",
+        "definition": "A described arrangement with participants, roles, scope, exchanges, acceptance, exceptions and evolution; adoption remains a separate decision.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "abc",
+        "source_references": [
+          "README.md",
+          "docs/architecture.md"
+        ]
+      },
+      {
+        "key": "mandate",
+        "name": "Mandate",
+        "definition": "A native scoped authorization recorded through the owning company service, subject to its actual actor and revision boundary.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "abc",
+        "source_references": [
+          "README.md",
+          "docs/architecture.md"
+        ]
+      },
+      {
+        "key": "comment-anchor",
+        "name": "Comment anchor",
+        "definition": "An exact record revision/hash and path or verified span to which commentary refers.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "abc",
+        "source_references": [
+          "README.md",
+          "docs/architecture.md"
+        ]
+      },
+      {
+        "key": "supersession",
+        "name": "Supersession",
+        "definition": "An explicit relationship that an element replaces another under stated conditions; the assertion alone need not establish the adopted organizational position.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "abc",
+        "source_references": [
+          "README.md",
+          "docs/architecture.md"
+        ]
+      }
+    ]
+  }
+}

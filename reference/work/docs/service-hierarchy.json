@@ -1,0 +1,99 @@
+{
+  "contract": "assemble-service-hierarchy/v1",
+  "identity_owner": "ABC",
+  "services": [
+    {
+      "key": "abc",
+      "title": "ABC",
+      "level": "top-level",
+      "provider": "ABC"
+    },
+    {
+      "key": "make",
+      "title": "MAKE",
+      "level": "top-level",
+      "provider": "MAKE"
+    },
+    {
+      "key": "work",
+      "title": "WORK",
+      "level": "top-level",
+      "provider": "WORK"
+    },
+    {
+      "key": "autos",
+      "title": "Autos",
+      "level": "top-level",
+      "provider": "Autos"
+    },
+    {
+      "key": "mach",
+      "title": "Mach",
+      "level": "top-level",
+      "provider": "Mach"
+    },
+    {
+      "key": "publish",
+      "title": "Publish",
+      "level": "top-level",
+      "provider": "Publish"
+    },
+    {
+      "key": "workwarrior",
+      "title": "Workwarrior",
+      "level": "top-level",
+      "provider": "Workwarrior"
+    },
+    {
+      "key": "issues",
+      "title": "Issues",
+      "level": "top-level",
+      "provider": "Linear"
+    },
+    {
+      "key": "repos",
+      "title": "Repos",
+      "level": "top-level",
+      "provider": "GitHub"
+    },
+    {
+      "key": "make.news-researcher",
+      "title": "News Researcher",
+      "level": "microservice",
+      "parent": "make",
+      "technical_contracts": "news-researcher/v1; regional-harness/v1; native arrival schema 1"
+    },
+    {
+      "key": "make.join",
+      "title": "Join",
+      "level": "microservice",
+      "parent": "make",
+      "technical_contracts": "join-service/v1; native exact Join request/authorization schema 1"
+    },
+    {
+      "key": "make.dispatch",
+      "title": "Dispatch",
+      "level": "microservice",
+      "parent": "make",
+      "technical_contracts": "make-service/v1; native frozen Dispatch schema 1"
+    },
+    {
+      "key": "make.preparation",
+      "title": "Preparation Bundles",
+      "level": "microservice",
+      "parent": "make",
+      "technical_contracts": "MAKE native preparation/recipe contracts"
+    },
+    {
+      "key": "make.review",
+      "title": "Digest and granular review",
+      "level": "microservice",
+      "parent": "make",
+      "technical_contracts": "MAKE native digest review and exact Join decision contracts"
+    }
+  ],
+  "data_products": "example-organization/service-data exports/",
+  "issues_provider": "Linear",
+  "repos_provider": "GitHub",
+  "future": "Issues and Repos custom microservices to be documented later"
+}

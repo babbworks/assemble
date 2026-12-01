@@ -1,0 +1,113 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "make.preparation",
+  "resource": "terms",
+  "data": {
+    "items": [
+      {
+        "key": "preparation-bundle",
+        "name": "Preparation bundle",
+        "definition": "A bounded collection of intention, recipe, inputs and acceptance criteria used to prepare work.",
+        "status": "working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "make.preparation",
+        "source_references": [
+          "assembly/preparation.py",
+          "assembly/preparation_cli.py"
+        ]
+      },
+      {
+        "key": "bundle-request",
+        "name": "Bundle Request",
+        "definition": "The native BR request preserving original text and actor at an immutable external artifact.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "make.preparation",
+        "source_references": [
+          "assembly/preparation.py",
+          "assembly/preparation_cli.py"
+        ]
+      },
+      {
+        "key": "question-bank",
+        "name": "Question bank",
+        "definition": "The authoritative native collection of questions and exact-content review states reused by preparation.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "make.preparation",
+        "source_references": [
+          "assembly/preparation.py",
+          "assembly/preparation_cli.py"
+        ]
+      },
+      {
+        "key": "question-review",
+        "name": "Question review",
+        "definition": "Acceptance, rework or rejection of exact question content, independent of bundle composition review.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "make.preparation",
+        "source_references": [
+          "assembly/preparation.py",
+          "assembly/preparation_cli.py"
+        ]
+      },
+      {
+        "key": "bundle-review",
+        "name": "Bundle review",
+        "definition": "A decision against exact preparation composition, independent of the selected questions' review decisions.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "make.preparation",
+        "source_references": [
+          "assembly/preparation.py",
+          "assembly/preparation_cli.py"
+        ]
+      },
+      {
+        "key": "supporting-library",
+        "name": "Supporting library",
+        "definition": "A versioned external catalogue of selectable reference, taxonomy, framing and rule blocks.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "make.preparation",
+        "source_references": [
+          "assembly/preparation.py",
+          "assembly/preparation_cli.py"
+        ]
+      },
+      {
+        "key": "readiness",
+        "name": "Preparation readiness",
+        "definition": "Current acceptance of a composition and its selected question snapshots; it does not prove complete execution metadata or coverage.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "make.preparation",
+        "source_references": [
+          "assembly/preparation.py",
+          "assembly/preparation_cli.py"
+        ]
+      },
+      {
+        "key": "finalization",
+        "name": "Finalization",
+        "definition": "Previewed binding of reviewed preparation, recipe, time plan and attempt into a frozen Dispatch.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "make.preparation",
+        "source_references": [
+          "assembly/preparation.py",
+          "assembly/preparation_cli.py"
+        ]
+      }
+    ]
+  }
+}

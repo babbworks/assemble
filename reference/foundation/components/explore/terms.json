@@ -1,0 +1,22 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "explore",
+  "resource": "terms",
+  "data": {
+    "items": [
+      {
+        "key": "explore",
+        "name": "Explore",
+        "definition": "The application intended to provide a unified view across aggregated databases of assets and entities relevant to different parties, with distinct internal-company and public views retaining native ownership, provenance and visibility rules.",
+        "status": "owner-adopted-vocabulary",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "explore",
+        "source_references": [
+          "decision:owner-records-explore",
+          "owner:explore-scope-2026-11-09"
+        ]
+      }
+    ]
+  }
+}

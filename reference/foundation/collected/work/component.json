@@ -1,0 +1,32 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "work",
+  "resource": "component",
+  "data": {
+    "key": "work",
+    "title": "WORK",
+    "kind": "top-level-service",
+    "parent": "assemble",
+    "children": [],
+    "purpose": "Coordinate people, providers, repository checkpoints, priorities and handovers.",
+    "implementation_state": "observed-source",
+    "spec_owner": "work",
+    "native_identity_policy": "Catalogue key only; native ABC and MAKE identities are preserved.",
+    "informational_dependencies": [],
+    "independent_installation": false,
+    "provider": "work",
+    "placement": "owning source repository",
+    "source_references": [
+      "README.md",
+      "docs/agent-pickup.md"
+    ],
+    "architecture": {
+      "scope": "general",
+      "responsibility": "Coordination and continuity across services, people and providers.",
+      "operating_model": "Maintain scope, priorities, milestones, assignments, dates, acceptance, blockers, source checkpoints, handovers and decisions. Link provider-native records under declared field ownership and publish only chosen projections.",
+      "authority_and_failure_boundaries": "WORK does not own native company IDs, production facts, Join approvals or executable installation manifests. Priority, technical completion, factual approval and public release keep distinct meanings.",
+      "evolution_and_limits": "The maintained responsibility model covers direction, planning, implementation evidence, operations, communication and synchronization. Its 66 roles are design responsibilities to account for, not 66 implemented services.",
+      "status": "working architectural account; implementation qualifications remain separate"
+    }
+  }
+}

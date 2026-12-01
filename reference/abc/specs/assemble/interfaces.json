@@ -1,0 +1,27 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "abc",
+  "resource": "interfaces",
+  "data": {
+    "items": [
+      {
+        "key": "abc--prepares-work--make",
+        "from": "abc",
+        "to": "make",
+        "relation": "prepares-work",
+        "contract": "ABC/MAKE native work request and preparation contracts",
+        "authority_boundary": "ABC company identities and MAKE production IDs stay distinct.",
+        "status": "source-described; not requalified here"
+      },
+      {
+        "key": "abc--exports-read-model--operator-index",
+        "from": "abc",
+        "to": "operator-index",
+        "relation": "exports-read-model",
+        "contract": "abc-export/v1",
+        "authority_boundary": "Read projection preserves native ownership.",
+        "status": "source-described; not requalified here"
+      }
+    ]
+  }
+}

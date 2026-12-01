@@ -1,0 +1,34 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "make.join",
+  "resource": "component",
+  "data": {
+    "key": "make.join",
+    "title": "Join",
+    "kind": "microservice",
+    "parent": "make",
+    "children": [],
+    "purpose": "Propose and stage reviewed information integration against exact native authorizations.",
+    "implementation_state": "observed-source",
+    "spec_owner": "make",
+    "native_identity_policy": "Catalogue key only; native ABC and MAKE identities are preserved.",
+    "informational_dependencies": [
+      "make.review"
+    ],
+    "independent_installation": true,
+    "provider": "make",
+    "placement": "owning source repository",
+    "source_references": [
+      "services/join/cli.py",
+      "services/join/integration.py"
+    ],
+    "architecture": {
+      "scope": "general",
+      "responsibility": "Typed, baseline-bound integration proposals and isolated staging.",
+      "operating_model": "Join reads the accepted request and reviewed workspace, computes exact changes and emits machine-readable writes plus a readable review. Deferred output pools remain explicit when no approved adapter exists. Authorization binds the reviewed proposal and its lineage.",
+      "authority_and_failure_boundaries": "Stage requires accepted exact hashes, unchanged source tables and a separate destination. It creates an isolated bay with receipts and staged data; replay checks ownership and output hashes. Production promotion is a separate action.",
+      "evolution_and_limits": "The general Bay profile models an accumulation branch; the implemented information bay can be a filesystem store rather than a Git branch. Future spatial and software changes need domain-specific proposal and integration contracts.",
+      "status": "working architectural account; implementation qualifications remain separate"
+    }
+  }
+}

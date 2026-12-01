@@ -1,0 +1,67 @@
+[
+  {
+    "key": "foundation",
+    "revision": "733822bccca20428dbd38e2861ca1c96a92f78c5",
+    "selection": "Selected committed documentation and schemas; implementation and native state excluded."
+  },
+  {
+    "key": "work",
+    "revision": "6ac642b85158d533045fa3765e40394d5236127e",
+    "selection": "Selected committed documentation and schemas; implementation and native state excluded."
+  },
+  {
+    "key": "make",
+    "revision": "3532f6afd257f58b9f10f5d9f6b166c8c1fdde2b",
+    "selection": "Selected committed documentation and schemas; implementation and native state excluded."
+  },
+  {
+    "key": "make-specs",
+    "revision": "d2588caebe1784d46185e4ee0bcaeaa1b4a5900a",
+    "selection": "Selected committed documentation and schemas; implementation and native state excluded."
+  },
+  {
+    "key": "abc",
+    "revision": "63035fa7997fdb1d86d3292928ae37c514fa8256",
+    "selection": "Selected committed documentation and schemas; implementation and native state excluded."
+  },
+  {
+    "key": "autos",
+    "revision": "be4ac96ef98f114cfd7193eb19f84d1129966279",
+    "selection": "Selected committed documentation and schemas; implementation and native state excluded."
+  },
+  {
+    "key": "publish",
+    "revision": "ca69c00d584ada3592d902644f141653be6575d4",
+    "selection": "Selected committed documentation and schemas; implementation and native state excluded."
+  },
+  {
+    "key": "autos-current",
+    "revision": "b5204cc9e6c2a460f141235a17d1e401261aaac8",
+    "selection": "Selected committed documentation and schemas; implementation and native state excluded."
+  },
+  {
+    "key": "workwarrior",
+    "revision": "b70e308c1e98553fad5d3ddcc98b0dca0a7bf141",
+    "selection": "Selected committed documentation and schemas; implementation and native state excluded."
+  },
+  {
+    "key": "sitesical-boundary",
+    "revision": "8c95dc441314dbdbfb408e4861044f02ce6075b9",
+    "selection": "Selected committed documentation and schemas; implementation and native state excluded."
+  },
+  {
+    "key": "assessments",
+    "revision": null,
+    "selection": "Selected working files captured 2026-12-01; not a committed-source assertion."
+  },
+  {
+    "key": "work-drafts",
+    "revision": null,
+    "selection": "Selected working files captured 2026-12-01; not a committed-source assertion."
+  },
+  {
+    "key": "machine-plans",
+    "revision": null,
+    "selection": "Selected working files captured 2026-12-01; not a committed-source assertion."
+  }
+]

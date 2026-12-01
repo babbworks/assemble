@@ -1,0 +1,8 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "assemble",
+  "resource": "commands",
+  "data": {
+    "items": []
+  }
+}

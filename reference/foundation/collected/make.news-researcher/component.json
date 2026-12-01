@@ -1,0 +1,34 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "make.news-researcher",
+  "resource": "component",
+  "data": {
+    "key": "make.news-researcher",
+    "title": "News Researcher",
+    "kind": "microservice",
+    "parent": "make",
+    "children": [],
+    "purpose": "Run news research harnesses and produce attributable, typed candidate returns.",
+    "implementation_state": "observed-source",
+    "spec_owner": "make",
+    "native_identity_policy": "Catalogue key only; native ABC and MAKE identities are preserved.",
+    "informational_dependencies": [
+      "make.dispatch"
+    ],
+    "independent_installation": true,
+    "provider": "make",
+    "placement": "owning source repository",
+    "source_references": [
+      "services/news_researcher/cli.py",
+      "services/news_researcher/returns.py"
+    ],
+    "architecture": {
+      "scope": "general",
+      "responsibility": "The optional domain-specific news research worker.",
+      "operating_model": "The harness reserves resources, journals task attempts/actions, projects focused context, handles checked dependencies, records inquiry outcomes, performs bounded repair and seals a report. Arrival packaging binds exact Dispatch and returned packet/evidence hashes.",
+      "authority_and_failure_boundaries": "Usage basis distinguishes measured, reported and estimated. Provider activity outside a direct adapter is not independently metered by logging it. Seal and schema checks validate integrity and accountability, not every claim.",
+      "evolution_and_limits": "This worker remains named News Researcher. Other domains can use additional workers behind the common Dispatch lifecycle; no generic-worker claim is made for this implementation.",
+      "status": "working architectural account; implementation qualifications remain separate"
+    }
+  }
+}

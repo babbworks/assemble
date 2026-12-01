@@ -1,0 +1,27 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "make",
+  "resource": "interfaces",
+  "data": {
+    "items": [
+      {
+        "key": "make--exports-read-model--operator-index",
+        "from": "make",
+        "to": "operator-index",
+        "relation": "exports-read-model",
+        "contract": "make-export/v1",
+        "authority_boundary": "Read projection does not approve questions or facts.",
+        "status": "source-described; not requalified here"
+      },
+      {
+        "key": "make--requests-work--workwarrior.operations",
+        "from": "make",
+        "to": "workwarrior.operations",
+        "relation": "requests-work",
+        "contract": "Scoped operations request/receipt contracts",
+        "authority_boundary": "Work completion is distinct from information review and factual approval.",
+        "status": "source-described; not requalified here"
+      }
+    ]
+  }
+}

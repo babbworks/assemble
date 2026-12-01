@@ -1,0 +1,632 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "assemble",
+  "resource": "component",
+  "data": {
+    "key": "assemble",
+    "title": "Assemble",
+    "kind": "system",
+    "parent": null,
+    "children": [
+      "assemble-specs",
+      "abc",
+      "make",
+      "work",
+      "autos",
+      "mach",
+      "workwarrior",
+      "publish",
+      "service-data",
+      "heavymap",
+      "issues",
+      "repos",
+      "operator",
+      "records",
+      "explore",
+      "syncthing"
+    ],
+    "purpose": "The company work system: intentions and evidence enter MAKE, then feed distinct products and business lines.",
+    "implementation_state": "declared",
+    "spec_owner": "assemble-specs",
+    "native_identity_policy": "Catalogue key only; native ABC and MAKE identities are preserved.",
+    "informational_dependencies": [],
+    "independent_installation": false,
+    "provider": "not-yet-audited",
+    "placement": "owning source repository",
+    "source_references": [
+      "decision:owner-2026-11-09"
+    ],
+    "architecture_chapters": {
+      "purpose": {
+        "title": "Purpose, intentions and the common factory",
+        "summary": "Assemble is a general system for describing, coordinating, realizing, reviewing and maintaining work across business lines.",
+        "paragraphs": [
+          "Work can begin with a human intention, a question, an operational problem, a proposed product, an existing service description or an external submission. Preserve the original meaning before deriving tasks or interpretations. A capture can remain incomplete while its unresolved scope, authority or desired outcome is made explicit.",
+          "ABC describes the organization and its arrangements; MAKE prepares and realizes contributions; WORK coordinates continuity and priorities. Execution and integration are separate responsibilities. The same underlying work may serve several products or business lines without being assigned an artificial primary commercial destination.",
+          "The system is open to new kinds of work. News research is one domain adapter, not the definition of MAKE or Dispatch. Software development, spatial processing, operational improvement and physical production can use the common lifecycle through appropriate input, output, validation and review contracts.",
+          "The architecture is both textual and machine-readable. Terms explain meaning; service specifications explain behavior and boundaries; interfaces describe exchanges; reconstruction resources describe setup. Architecture completeness and implementation completeness are assessed separately."
+        ],
+        "requirements": [
+          {
+            "key": "purpose.1",
+            "text": "Preserve original submissions separately from interpretations.",
+            "status": "working-specification"
+          },
+          {
+            "key": "purpose.2",
+            "text": "Treat the common work lifecycle as domain-independent.",
+            "status": "working-specification"
+          },
+          {
+            "key": "purpose.3",
+            "text": "Retain unresolved choices instead of inventing missing intentions or results.",
+            "status": "working-specification"
+          }
+        ],
+        "components": [
+          "abc",
+          "make",
+          "work"
+        ],
+        "source_references": [
+          "abc:docs/preparation-and-lifecycle.md",
+          "make:services/README.md",
+          "owner:universal-system-2026-11-09"
+        ],
+        "status": "working-specification; implementation assessed separately"
+      },
+      "composition": {
+        "title": "Systems, services, microservices and dependency ownership",
+        "summary": "Compose capabilities through explicit responsibilities and interfaces, with consistent resources at every level.",
+        "paragraphs": [
+          "A top-level service owns a major responsibility. Its microservices or subsystems carry narrower responsibilities, which may share a source repository or process. Record deployment and state ownership explicitly; a folder, descriptive name or microservice label does not prove independent operation.",
+          "Each registered component maintains component, terms, interfaces, commands, layout, reconstruction and evidence resources plus a human introduction. Shared terms have one defining owner. Consumers reference definitions and contracts; they do not maintain competing interpretations under the same key.",
+          "Architecture dependencies describe responsibilities, information flows and authority. Package dependencies describe the code, runtime, versions and prerequisites required to run an implementation. Reuse authoritative package manifests and lockfiles rather than manually recreating their dependency graphs in prose.",
+          "The independent assemble-specs product collects committed bundles upward, assembles parent and whole-system views, and explains relationships crossing service boundaries. Source pins and content hashes identify a collected snapshot. Local bindings locate sources; they are not part of universal service meaning."
+        ],
+        "requirements": [
+          {
+            "key": "composition.1",
+            "text": "Separate containment, information flow and installation dependencies.",
+            "status": "working-specification"
+          },
+          {
+            "key": "composition.2",
+            "text": "Keep a single editable owner for each definition and contract.",
+            "status": "working-specification"
+          },
+          {
+            "key": "composition.3",
+            "text": "Generate aggregate copies and retain their provenance.",
+            "status": "working-specification"
+          }
+        ],
+        "components": [
+          "assemble-specs",
+          "autos",
+          "repos"
+        ],
+        "source_references": [
+          "work:docs/service-boundaries.md",
+          "assemble-specs:docs/MAINTENANCE.md"
+        ],
+        "status": "working-specification; implementation assessed separately"
+      },
+      "identity": {
+        "title": "Native identity, organization and classification",
+        "summary": "Keep identities, organizational relationships, work classifications and display names distinct.",
+        "paragraphs": [
+          "ABC native identities identify organizational objects and arrangements. MAKE preserves its own native question, Dispatch, digest and Join identities. Provider references bind existing identities without replacing or reminting them. Descriptive specification keys and catalogue anchors are vocabulary, not native company identities.",
+          "An organizational unit expresses responsibility or structure; a business line expresses a line of value or commercial output. A service reference identifies the responsible technical capability. Work type classifies the work independently of those commercial and organizational groupings.",
+          "A system reference can identify an adopted grouping. System name and type can provide display and administrative metadata, but labels do not prove identity, ownership or executable authority. Shared upstream work can retain several downstream relationships without an invented primary business-line assignment.",
+          "For projections, preserve provider, native kind and native identifier together. Native revisions, record hashes, artifact hashes and observed timestamps have different meanings. A source key suggesting a company, place or event is not a reviewed canonical identity."
+        ],
+        "requirements": [
+          {
+            "key": "identity.1",
+            "text": "Only the authoritative native issuer allocates its identities.",
+            "status": "working-specification"
+          },
+          {
+            "key": "identity.2",
+            "text": "Preserve existing provider IDs and revision meanings.",
+            "status": "working-specification"
+          },
+          {
+            "key": "identity.3",
+            "text": "Do not infer authority or organizational identity from display labels.",
+            "status": "working-specification"
+          }
+        ],
+        "components": [
+          "abc",
+          "make",
+          "operator-index"
+        ],
+        "source_references": [
+          "abc:docs/architecture.md",
+          "work:docs/records-display-contract.json",
+          "make:kinds/bundle_request.json"
+        ],
+        "status": "working-specification; implementation assessed separately"
+      },
+      "contracts": {
+        "title": "Contracts, technical agreements and human Promises",
+        "summary": "Describe obligations precisely while preserving their participants, adoption state and evidence.",
+        "paragraphs": [
+          "A contract describes participants, roles, purpose, scope, exchanges, acceptance conditions, exceptions and evolution. Structural completeness can make an arrangement reviewable; it does not by itself adopt the arrangement, establish counterpart acceptance or authorize an effect.",
+          "Technical agreements express observable obligations of tools, infrastructure and interfaces. An observation identifies the exact agreement revision and check, then states met, partially met, unmet or not observable with supporting evidence and limitations. Operational telemetry can supply evidence without becoming an agreement decision.",
+          "Human-facing Promises express value to operators, customers and purchasers. A tool meeting a technical check may support a Promise, but does not prove the human outcome. Preserve both layers and their relationship rather than using a successful infrastructure measurement as customer acceptance.",
+          "Contract changes must identify affected producers and consumers, compatibility requirements and migration decisions. Preserve old frozen work and sealed records under their original contracts. Changed live source or configuration does not retroactively alter a completed agreement observation or Dispatch."
+        ],
+        "requirements": [
+          {
+            "key": "contracts.1",
+            "text": "Distinguish draft, adopted and active arrangements.",
+            "status": "working-specification"
+          },
+          {
+            "key": "contracts.2",
+            "text": "Bind consequential reviews and technical observations to exact versions.",
+            "status": "working-specification"
+          },
+          {
+            "key": "contracts.3",
+            "text": "Retain exceptions and not-observable outcomes.",
+            "status": "working-specification"
+          },
+          {
+            "key": "contracts.4",
+            "text": "Keep technical compliance and human benefit as separate claims.",
+            "status": "working-specification"
+          }
+        ],
+        "components": [
+          "abc",
+          "work",
+          "workwarrior.telemetry"
+        ],
+        "source_references": [
+          "abc:docs/architecture.md",
+          "abc:docs/preparation-and-lifecycle.md",
+          "work:docs/records-display-contract.json"
+        ],
+        "status": "working-specification; implementation assessed separately"
+      },
+      "authority": {
+        "title": "Approval boundaries and consequential effects",
+        "summary": "Carry permissions through explicit native decisions; success at one stage does not approve later effects.",
+        "paragraphs": [
+          "Capture, interpretation, question review, composition review, execution permission, digest review, granular information review, exact Join approval, production promotion and external publication are distinct decisions. Each decision identifies its actor, scope, current inputs and evidence.",
+          "Preparation can freeze an assignment without approving its execution. Execution can complete without accepting its findings. A valid return can enter review without factual approval. Digest acceptance permits a propose-only Join request, while granular decisions determine which candidate records can contribute to exact writes.",
+          "An accepted exact Join proposal can authorize an isolated staged bay. Production promotion, edition selection, public disclosure and delivery to recipients retain their own boundaries. Source-code PR approval or a clean Git merge does not substitute for native information approval.",
+          "For native mutations, use the owning service's preview/apply protocol and exact revision or plan binding where supported. Failed or stale previews need fresh inspection. Never manufacture a named human review, transfer writer ownership through a snapshot, or treat an organization profile as executable permission."
+        ],
+        "requirements": [
+          {
+            "key": "authority.1",
+            "text": "Keep decision kinds separate even if one operator performs several.",
+            "status": "working-specification"
+          },
+          {
+            "key": "authority.2",
+            "text": "Record the exact inputs and scope of each consequential authorization.",
+            "status": "working-specification"
+          },
+          {
+            "key": "authority.3",
+            "text": "Invalidate affected approvals when their bound inputs change.",
+            "status": "working-specification"
+          }
+        ],
+        "components": [
+          "abc",
+          "make",
+          "make.review",
+          "make.join",
+          "publish",
+          "mach"
+        ],
+        "source_references": [
+          "make:docs/preparation-bundles.md",
+          "make:docs/local-pipeline.md",
+          "make:services/join/integration.py",
+          "publish:docs/desk-edition-v1.md"
+        ],
+        "status": "working-specification; implementation assessed separately"
+      },
+      "preparation": {
+        "title": "Questions, requests, composition and finalization",
+        "summary": "Develop intentions into bounded, reviewable work while preserving originals and commentary.",
+        "paragraphs": [
+          "A Bundle Request preserves the original request and attribution. A Preparation Bundle composes selected question snapshots, framing, reasons, supporting references, outcomes and anchored commentary. Native profiles hold pointers, hashes and control state; content remains in external artifact storage.",
+          "Question review concerns exact question content. Bundle review concerns exact composition. Accepting one does not accept the other. Substantive edits expose stale snapshots or reviews, while retiring a composition does not delete its questions. Readiness at this stage means current composition/question acceptance, not completed execution metadata or guaranteed coverage.",
+          "Supporting libraries supply explicitly selected, versioned reference, taxonomy, framing or rule blocks. Retrieval and ranking help operators find existing material; they do not interpret arbitrary intentions or establish factual truth. Comments retain the exact target version and their disposition rather than being silently absorbed.",
+          "Finalization binds reviewed composition, original question mapping, recipe, time plan, output location and attempt into a previewed execution occurrence. The emitted Dispatch and work package retain preparation lineage. Direct authored recipe preparation and richer future refinement remain identifiable paths."
+        ],
+        "requirements": [
+          {
+            "key": "preparation.1",
+            "text": "Keep question review and composition review independent.",
+            "status": "working-specification"
+          },
+          {
+            "key": "preparation.2",
+            "text": "Freeze exact source material and recipe/support versions.",
+            "status": "working-specification"
+          },
+          {
+            "key": "preparation.3",
+            "text": "Preserve commentary, unresolved choices and stale-state visibility.",
+            "status": "working-specification"
+          }
+        ],
+        "components": [
+          "make",
+          "make.preparation",
+          "make.dispatch"
+        ],
+        "source_references": [
+          "make:docs/preparation-bundles.md",
+          "make:assembly/preparation.py",
+          "make:assembly/preparation_library.py"
+        ],
+        "status": "working-specification; implementation assessed separately"
+      },
+      "dispatch": {
+        "title": "Dispatch, domain work packages and routing",
+        "summary": "Dispatch freezes an accountable unit of work; domain adapters define what that work produces.",
+        "paragraphs": [
+          "A Dispatch binds native identity, selected scope, original-question development, immutable inputs, support hashes, tasks, budgets, time framing and the required return contract. It describes an execution occurrence. Replaying compatible identical preparation reuses its identity; changed occurrence inputs require an explicit new attempt.",
+          "A domain work package supplies the specialized task vocabulary, contextual inputs, output families and acceptance checks. Dispatch should carry references to that domain contract rather than treating an article or event as the universal work item. Common identifiers, lineage, evidence and accountability remain available across domains.",
+          "Routing binds an already frozen assignment to an executor and machine. Transport and local adoption preserve frozen bytes while rebinding permitted local tool/artifact paths through explicit configuration. An actual execution gateway can require its own before-run approval and return an actual run identity.",
+          "Ambiguous submission must be reconciled before retry. A routing packet, worker receipt or installation does not prove the task ran. Additional non-news work packages and adapters are proposed extension work; the existing news-specific harness is not asserted to execute arbitrary GIS or software tasks."
+        ],
+        "requirements": [
+          {
+            "key": "dispatch.1",
+            "text": "Keep domain task semantics separate from the common Dispatch envelope.",
+            "status": "working-specification"
+          },
+          {
+            "key": "dispatch.2",
+            "text": "Preserve frozen identity, hashes and occurrence lineage across machines.",
+            "status": "working-specification"
+          },
+          {
+            "key": "dispatch.3",
+            "text": "Record actual execution identities and distinguish planned, submitted and observed work.",
+            "status": "working-specification"
+          }
+        ],
+        "components": [
+          "make.dispatch",
+          "make.regional-news",
+          "mach",
+          "autos"
+        ],
+        "source_references": [
+          "make:assembly/pipeline.py",
+          "make:assembly/execution.py",
+          "make:docs/regional-routing.md",
+          "owner:non-news-extension-2026-11-09"
+        ],
+        "status": "working-specification; implementation assessed separately"
+      },
+      "execution": {
+        "title": "Workers, journals, resources and returns",
+        "summary": "A worker executes bounded work and reports what happened, with explicit evidence and limitations.",
+        "paragraphs": [
+          "Workers consume frozen assignments through a versioned domain contract. Journals and checkpoints retain task attempts, actions, input context, outcomes, dependency readiness, resource reservations and actual/reported usage. Missing, inaccessible, unsearched or contradicted evidence remains visible.",
+          "The research harness distinguishes positive research work from skeptical verification of claims. Reservations, bounded repairs, stopping reasons and usage basis make execution accountable. Logging an externally reported action does not independently meter or verify that provider.",
+          "A sealed return carries the assignment identity/hash, execution lineage, result status, artifact manifest, counts, coverage and limitations. Receipt checks contained paths, hashes, required artifact closure and contract compatibility before native intake. Integrity validation is distinct from semantic truth.",
+          "Workers do not become native issuers by receiving a restored store. Separate outputs and unique execution identities permit parallel collection; shared canonical mutation, assignment ownership and conflict reconciliation retain their native boundaries. A future generic worker protocol must declare which existing news-specific rules are retained or adapted."
+        ],
+        "requirements": [
+          {
+            "key": "execution.1",
+            "text": "Preserve actual producer attribution and measured/reported/estimated usage basis.",
+            "status": "working-specification"
+          },
+          {
+            "key": "execution.2",
+            "text": "Return complete required artifacts rather than an untraceable summary alone.",
+            "status": "working-specification"
+          },
+          {
+            "key": "execution.3",
+            "text": "Keep worker completion and factual acceptance independent.",
+            "status": "working-specification"
+          }
+        ],
+        "components": [
+          "make.news-researcher",
+          "make.dispatch",
+          "workwarrior.operations",
+          "mach"
+        ],
+        "source_references": [
+          "make:services/news_researcher/harness.py",
+          "make:services/news_researcher/returns.py",
+          "autos:docs/distributed-scan-boundary.md"
+        ],
+        "status": "working-specification; implementation assessed separately"
+      },
+      "integration": {
+        "title": "Digest, granular review, Join and Bays",
+        "summary": "Integration is a reviewed change process with exact baselines and separate staged outcomes.",
+        "paragraphs": [
+          "A digest is the native receipt/review grouping for a returned package. Its counts and coverage report what was submitted; they do not establish recall, truth or regional vitality. Digest acceptance, rework and rejection remain distinct from individual record, evidence and identity decisions.",
+          "Join names a bounded integration capability and an integration operation. The native Join review record points to an exact change proposal. The proposal binds its request, Dispatch/digest lineage, source baseline, proposed rows or domain outputs, before/after hashes and deferred material. Approval concerns those exact bytes.",
+          "A Bay is a bounded accumulation or staged integration workspace. MAKE's general Bay profile describes a time-limited accumulation branch; the current information Join implementation creates a separate filesystem bay containing staged CSVs, a local SQLite mirror, provenance and receipts. Do not assume every staged bay is a Git branch or automatically has a native Bay profile.",
+          "Staging verifies exact authorization and baseline, then creates a separate resulting state. A changed baseline requires renewed proposal and review. Production promotion is a separate integration action. The data-PR analogy is useful: proposal, review and staged state are explicit, while native information decisions are not replaced by Git PR state."
+        ],
+        "requirements": [
+          {
+            "key": "integration.1",
+            "text": "Review exact proposed changes against an identified baseline.",
+            "status": "working-specification"
+          },
+          {
+            "key": "integration.2",
+            "text": "Keep staging separate from production promotion.",
+            "status": "working-specification"
+          },
+          {
+            "key": "integration.3",
+            "text": "Preserve replays, deferred pools, conflicts and changed-baseline failures.",
+            "status": "working-specification"
+          }
+        ],
+        "components": [
+          "make.review",
+          "make.join",
+          "make"
+        ],
+        "source_references": [
+          "make:kinds/bay.json",
+          "make:kinds/join.json",
+          "make:services/join/integration.py",
+          "make:docs/local-pipeline.md"
+        ],
+        "status": "working-specification; implementation assessed separately"
+      },
+      "records": {
+        "title": "Records, evidence, taxonomy and read models",
+        "summary": "Preserve domain-specific information and uncertainty while offering useful, bounded projections.",
+        "paragraphs": [
+          "Records encompasses substantive entities, products, processes, places, sources, observations, news and assessments. These retain different native schemas and review semantics. A common lineage/reference envelope can connect them without forcing all information into a news schema.",
+          "Source access, exact preserved content, publication date, occurrence date, observation time and effective time are distinct. Claims should retain field-level support, attribution, uncertainty, source independence and conflicts. A concise summary is an interpretation of evidence, not a replacement for its provenance.",
+          "Taxonomies, regional scope, lenses, output families and matching methods belong to their domain owners and adopted versions. Identity suggestions remain candidates until reviewed. Derived assessments need their inputs, method, population/denominator where relevant, units and caveats.",
+          "Operator Index is the private index of company structure and work, linking to substantive Records and their context. Explore is intended as a unified view across databases of relevant assets and entities, with distinct internal-company and public views. The views retain native source ownership and use explicit supported projections and visibility/editorial rules. Aggregation does not merge write authority or automatically make private material public."
+        ],
+        "requirements": [
+          {
+            "key": "records.1",
+            "text": "Keep evidence, identity, workflow, editorial and visibility states separate.",
+            "status": "working-specification"
+          },
+          {
+            "key": "records.2",
+            "text": "Preserve domain schemas, uncertainty and contradictory evidence.",
+            "status": "working-specification"
+          },
+          {
+            "key": "records.3",
+            "text": "Give each read model a source owner, version and visibility boundary.",
+            "status": "working-specification"
+          }
+        ],
+        "components": [
+          "records",
+          "operator-index",
+          "explore",
+          "make.regional-news"
+        ],
+        "source_references": [
+          "work:docs/records-display-contract.json",
+          "make:domains/regional_news/regional_evidence.py",
+          "publish:docs/desk-edition-v1.md"
+        ],
+        "status": "working-specification; implementation assessed separately"
+      },
+      "coordination": {
+        "title": "WORK, Issues, Repos and operator continuity",
+        "summary": "Coordinate priorities and changes through explicit providers while preserving native operating authority.",
+        "paragraphs": [
+          "WORK maintains undertaking continuity: goals, priorities, milestones, assignments, dates, blockers, acceptance, review follow-up, handovers and decisions. Issues and Repos are top-level service responsibilities. Their chosen external providers are organization bindings rather than universal requirements.",
+          "Repos owns source versioning, branches, code review and implementation evidence. Issues owns delivery coordination under adopted field ownership. Native company and production services retain their runtime records and review decisions. Cross-link identities and generate selected views instead of independently editing the same field in several systems.",
+          "Agents begin with a bounded assignment, current source instructions, necessary context and explicit approval limits. They return changed source, evidence, actual checks, unresolved work and a durable handoff. Reusable lessons and documented decisions improve later operation without turning historical notes into current executable instructions.",
+          "Readiness must distinguish proposed, specified, implemented, checked and operational. A broad capability label, complete issue table or successful unit check does not establish full product operation. Compatibility, migrations, deprecations and retirement require recorded decisions and caller/state accounting."
+        ],
+        "requirements": [
+          {
+            "key": "coordination.1",
+            "text": "Declare field and decision ownership across providers.",
+            "status": "working-specification"
+          },
+          {
+            "key": "coordination.2",
+            "text": "Keep source changes, delivery acceptance and native fact approval distinct.",
+            "status": "working-specification"
+          },
+          {
+            "key": "coordination.3",
+            "text": "Preserve concise handovers and unresolved work.",
+            "status": "working-specification"
+          }
+        ],
+        "components": [
+          "work",
+          "issues",
+          "repos",
+          "abc"
+        ],
+        "source_references": [
+          "work:docs/sync-policy.md",
+          "work:docs/reference/work-system/original-role-matrix.csv",
+          "abc:docs/implementation-status.md"
+        ],
+        "status": "working-specification; implementation assessed separately"
+      },
+      "operations": {
+        "title": "Workwarrior, streams, telemetry and technical observations",
+        "summary": "Observe scoped execution and operational resources without manufacturing business acceptance.",
+        "paragraphs": [
+          "Workwarrior combines scoped profiles and underlying work/time/journal/accounting resources. Operations records organization, instance and profile explicitly, with requests, assignments, attempts, events and receipts. Personal profiles and historical runs are not silently enrolled into a new organization scope.",
+          "Stream records append-only actor events; lenses derive views under declared interpretation and weighting. Reconstructed observations are labeled as such. Importing historical evidence does not create live or historical timers by implication.",
+          "Telemetry retains actual producer, time, source binding and usage basis. Agreement observations reference exact technical obligations and identify what can or cannot be observed. Heartbeats, counters and an available event file do not establish a working distributed live feed.",
+          "Operational failures need durable diagnostics, ownership and reconciliation. An ambiguous already-committed business effect is reconciled before retry. Incidents, defects, unmet obligations and recovery steps remain traceable to their source, not collapsed into a single green/red completion flag."
+        ],
+        "requirements": [
+          {
+            "key": "operations.1",
+            "text": "Keep organization, instance, profile and actor explicit.",
+            "status": "working-specification"
+          },
+          {
+            "key": "operations.2",
+            "text": "Distinguish reconstructed evidence from live observation.",
+            "status": "working-specification"
+          },
+          {
+            "key": "operations.3",
+            "text": "Keep operational completion separate from information approval and human Promise fulfillment.",
+            "status": "working-specification"
+          }
+        ],
+        "components": [
+          "workwarrior",
+          "workwarrior.operations",
+          "workwarrior.stream",
+          "workwarrior.telemetry"
+        ],
+        "source_references": [
+          "workwarrior:README.md",
+          "workwarrior:services/operations/ww_ops/contracts.py",
+          "workwarrior:services/operations/ww_ops/source_observations.py"
+        ],
+        "status": "working-specification; implementation assessed separately"
+      },
+      "publishing": {
+        "title": "Product composition, editorial decisions and publication",
+        "summary": "Compose reviewed outputs for distinct products and channels with reproducible selection and honest presentation.",
+        "paragraphs": [
+          "Publish consumes verified, reviewed projections rather than mutating source evidence or accepting facts. An edition defines explicit membership, ordering, scope, lineage, issue identity and editorial state. An empty or limited draft can be valid without proving coverage or publication readiness.",
+          "Renderers preserve reviewed qualifications, original flags and safe public notes. Source quantities retain their stated meanings; unknown values remain unknown. Channel-specific layouts may differ while consuming the same selected membership and accepted interpretation.",
+          "Web, reader, PDF/print and email are different output channels. A prepared build is not a sent email, deployed website or approved public release. Recipient lists, public access, subscriber data and credentials remain outside general source specifications and unpublished build inputs.",
+          "Corrections and release versions should preserve the original inputs, interpretation, approval and changed evidence. This is a general architectural requirement; a specification must distinguish it from a claim that a complete release/correction subsystem is already implemented."
+        ],
+        "requirements": [
+          {
+            "key": "publishing.1",
+            "text": "Use explicit reviewed membership and preserve editorial labels.",
+            "status": "working-specification"
+          },
+          {
+            "key": "publishing.2",
+            "text": "Separate rendering, release approval and external delivery.",
+            "status": "working-specification"
+          },
+          {
+            "key": "publishing.3",
+            "text": "Keep private review notes and unsafe runtime paths out of public projections.",
+            "status": "working-specification"
+          }
+        ],
+        "components": [
+          "publish",
+          "make.join",
+          "records"
+        ],
+        "source_references": [
+          "publish:docs/desk-edition-v1.md",
+          "publish:products/desk/contract.py"
+        ],
+        "status": "working-specification; implementation assessed separately"
+      },
+      "machines": {
+        "title": "Machines, installation, storage and transport",
+        "summary": "Reconstruct tools and connect machines without conflating source, installation, configuration and state.",
+        "paragraphs": [
+          "Maintained repositories hold source; feature worktrees isolate development. Installed releases live separately, pinned to identified source revisions with provenance receipts. Configuration, credentials, live stores, unique evidence, generated artifacts and caches each have an explicit role outside operational source code.",
+          "Autos owns reviewed installation data and code deployment; Mach owns machine configuration and execution permissions. Setup requirements name capabilities and parameterized locations rather than requiring a particular user, hostname, disk or provider. Existing launchers and native ownership require explicit migration decisions.",
+          "The working transport exchanges assignments, returns, handoffs and selected immutable read projections. A transport copy does not grant write authority or prove browser refresh. Native live databases and Git worktrees require their appropriate storage and source protocols rather than indiscriminate folder replication.",
+          "Data volume can require complete lightweight catalogues, compact previews and selected immutable working packs while a designated host retains bulk originals. Backups, snapshots and restores preserve provenance and consistency. A restored inspection replica remains inactive as a native writer until ownership is explicitly resolved."
+        ],
+        "requirements": [
+          {
+            "key": "machines.1",
+            "text": "Keep operational installations independent of development checkouts.",
+            "status": "working-specification"
+          },
+          {
+            "key": "machines.2",
+            "text": "Preserve one declared native writer per authoritative store.",
+            "status": "working-specification"
+          },
+          {
+            "key": "machines.3",
+            "text": "Record storage, schedule and configuration changes in their owning inventory.",
+            "status": "working-specification"
+          },
+          {
+            "key": "machines.4",
+            "text": "Choose replication by data role and machine capacity.",
+            "status": "working-specification"
+          }
+        ],
+        "components": [
+          "autos",
+          "mach",
+          "machine-flows",
+          "service-data"
+        ],
+        "source_references": [
+          "autos:docs/installed-tools.md",
+          "autos:docs/distributed-scan-boundary.md",
+          "machine-flows:inventory/storage/atlas-data.json",
+          "owner:universal-system-2026-11-09"
+        ],
+        "status": "working-specification; implementation assessed separately"
+      },
+      "evolution": {
+        "title": "Reconstruction, qualification, customization and extension",
+        "summary": "Maintain a general specification and explicit organization profiles with traceable differences.",
+        "paragraphs": [
+          "General service meaning, contract approach, approval boundaries, native identities, provenance and lifecycle principles belong to Assemble. Organizations describe what they use it for, their products, adopted methods, chosen provider bindings, machines and departures from the baseline in a separate profile.",
+          "A profile names the exact general version and content hash, then records additions or replacements by stable dictionary paths. Each difference carries its reason, decision basis and implementation status. Composition produces an effective specification and a difference ledger while preserving the unchanged base. A profile is descriptive and grants no runtime permission.",
+          "Reconstruction is an ordered, reviewed setup plan derived from declared capabilities, sources and dependencies. Actual qualification needs a named scenario, environment, source revisions, input class, expected and observed outcomes and limitations. Source-only setup, fixture success and real remote workflow qualification are separate milestones.",
+          "Full architecture maintenance requires coverage accounting: original responsibilities, known record types, command surfaces, interfaces and domain catalogs should each map to a specification location or an explicit gap. Counts alone do not establish depth. New adapters and taxonomies enter through reviewed definitions and contracts; they are not assumed implemented because their names appear in a proposal."
+        ],
+        "requirements": [
+          {
+            "key": "evolution.1",
+            "text": "Keep the general baseline immutable during profile composition.",
+            "status": "working-specification"
+          },
+          {
+            "key": "evolution.2",
+            "text": "Require explicit reasons and exact base binding for local differences.",
+            "status": "working-specification"
+          },
+          {
+            "key": "evolution.3",
+            "text": "Track documentary coverage separately from implementation qualification.",
+            "status": "working-specification"
+          }
+        ],
+        "components": [
+          "assemble-specs",
+          "autos",
+          "work"
+        ],
+        "source_references": [
+          "assemble-specs:docs/SELF-ASSEMBLY.md",
+          "owner:general-plus-example-region-profile-2026-11-09"
+        ],
+        "status": "working-specification; implementation assessed separately"
+      }
+    }
+  }
+}

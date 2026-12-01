@@ -1,0 +1,57 @@
+{
+  "kind": "preparation_bundle",
+  "prefix": "PB",
+  "description": "Preparation control record; original requests and revisioned composition content live at external artifact pointers.",
+  "fields": [
+    {
+      "name": "key",
+      "type": "text",
+      "required": true
+    },
+    {
+      "name": "input_sha256",
+      "type": "text",
+      "required": true
+    },
+    {
+      "name": "manifest",
+      "type": "text",
+      "required": true
+    },
+    {
+      "name": "sha256",
+      "type": "text",
+      "required": true
+    },
+    {
+      "name": "request",
+      "type": "link",
+      "target": "bundle_request",
+      "required": true
+    },
+    {
+      "name": "review_decision",
+      "type": "enum",
+      "values": [
+        "accept",
+        "reject",
+        "rework"
+      ]
+    },
+    {
+      "name": "review_sha256",
+      "type": "text"
+    },
+    {
+      "name": "review_actor",
+      "type": "text"
+    },
+    {
+      "name": "review_note",
+      "type": "text",
+      "required": false,
+      "description": "Reason or rework instructions for the latest review; review metadata is excluded from question content."
+    }
+  ],
+  "steps": []
+}

@@ -1,0 +1,156 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "make.join",
+  "resource": "terms",
+  "data": {
+    "items": [
+      {
+        "key": "join",
+        "name": "Join",
+        "definition": "The reviewed integration process from a bound request through exact proposed changes, approval and isolated staging; service, native Join record and production promotion have distinct meanings.",
+        "status": "working-definition",
+        "aliases": [
+          "Joining"
+        ],
+        "scope": "general",
+        "defining_component": "make.join",
+        "source_references": [
+          "services/join/cli.py",
+          "services/join/integration.py"
+        ]
+      },
+      {
+        "key": "bay",
+        "name": "Bay",
+        "definition": "A bounded accumulation or staged integration workspace. The general MAKE Bay profile describes a time-limited accumulation branch; the current Join bay is an isolated filesystem data state. Neither implies production promotion.",
+        "status": "working-definition",
+        "aliases": [
+          "Bays"
+        ],
+        "scope": "general",
+        "defining_component": "make.join",
+        "source_references": [
+          "services/join/cli.py",
+          "services/join/integration.py"
+        ]
+      },
+      {
+        "key": "join-service",
+        "name": "Join service",
+        "definition": "The bounded MAKE integration implementation with explicit proposal and staging interfaces.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "make.join",
+        "source_references": [
+          "services/join/cli.py",
+          "services/join/integration.py"
+        ]
+      },
+      {
+        "key": "join-record",
+        "name": "Join review record",
+        "definition": "The native JN control/review record pointing to an exact proposed integration change-set.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "make.join",
+        "source_references": [
+          "services/join/cli.py",
+          "services/join/integration.py"
+        ]
+      },
+      {
+        "key": "join-request",
+        "name": "Join request",
+        "definition": "The propose-only request derived from an accepted digest and bound to its native lineage.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "make.join",
+        "source_references": [
+          "services/join/cli.py",
+          "services/join/integration.py"
+        ]
+      },
+      {
+        "key": "join-proposal",
+        "name": "Join proposal",
+        "definition": "Exact proposed typed changes, baseline and before/after hashes together with supporting lineage and deferred material.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "make.join",
+        "source_references": [
+          "services/join/cli.py",
+          "services/join/integration.py"
+        ]
+      },
+      {
+        "key": "join-authorization",
+        "name": "Join authorization",
+        "definition": "A native release artifact binding acceptance of an exact proposal to staged-bay-only permission.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "make.join",
+        "source_references": [
+          "services/join/cli.py",
+          "services/join/integration.py"
+        ]
+      },
+      {
+        "key": "bay-profile",
+        "name": "Bay profile",
+        "definition": "The native MAKE B kind describing a time-limited accumulation branch and related period/store; not automatically every staged filesystem bay.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "make.join",
+        "source_references": [
+          "services/join/cli.py",
+          "services/join/integration.py"
+        ]
+      },
+      {
+        "key": "bay-staging",
+        "name": "Bay staging",
+        "definition": "Creation of a separate authorized resulting state after revalidating exact proposal, source baseline and hashes.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "make.join",
+        "source_references": [
+          "services/join/cli.py",
+          "services/join/integration.py"
+        ]
+      },
+      {
+        "key": "production-promotion",
+        "name": "Production promotion",
+        "definition": "A separate authorized action moving reviewed staged changes into the designated production state.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "make.join",
+        "source_references": [
+          "services/join/cli.py",
+          "services/join/integration.py"
+        ]
+      },
+      {
+        "key": "baseline",
+        "name": "Integration baseline",
+        "definition": "The exact source state against which a proposal was computed and reviewed; changed baselines require renewed consideration.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "make.join",
+        "source_references": [
+          "services/join/cli.py",
+          "services/join/integration.py"
+        ]
+      }
+    ]
+  }
+}

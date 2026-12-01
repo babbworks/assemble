@@ -1,0 +1,310 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2320" height="2640" viewBox="0 0 2320 2640">
+<defs>
+  <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#55677f"/></marker>
+  <marker id="arrow-soft" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#8493a8"/></marker>
+  <style>
+    text { font-family: Inter, 'Segoe UI', Arial, sans-serif; fill: #15253b; }
+    .title { font-size: 40px; font-weight: 750; letter-spacing: .5px; }
+    .subtitle { font-size: 20px; fill: #52637b; }
+    .section { font-size: 23px; font-weight: 750; letter-spacing: .3px; }
+    .cardtitle { font-size: 19px; font-weight: 720; }
+    .body { font-size: 15px; fill: #3e5067; }
+    .small { font-size: 13px; fill: #65758a; }
+    .status { font-size: 12px; font-weight: 700; letter-spacing: .5px; }
+    .edge { stroke: #55677f; stroke-width: 3; fill: none; marker-end: url(#arrow); }
+    .softedge { stroke: #8493a8; stroke-width: 2.5; fill: none; marker-end: url(#arrow-soft); }
+    .dashed { stroke-dasharray: 10 8; }
+  </style>
+</defs>
+<rect width="100%" height="100%" fill="#f4f7fb"/>
+
+<text x="88" y="76" class="title">ASSEMBLE  /  TOTAL SYSTEM ARCHITECTURE</text>
+<text x="90" y="116" class="subtitle">Vertical freeflow view • capability services, production lifecycle, evidence, review and release boundaries</text>
+<rect x="92" y="145" width="130" height="30" rx="15" fill="#258354" opacity=".13"/>
+<circle cx="108" cy="160" r="5" fill="#258354"/>
+<text x="121" y="165" class="status" fill="#258354">NOW</text>
+<rect x="236" y="145" width="150" height="30" rx="15" fill="#2877b5" opacity=".13"/>
+<circle cx="252" cy="160" r="5" fill="#2877b5"/>
+<text x="265" y="165" class="status" fill="#2877b5">PARTIAL</text>
+<rect x="400" y="145" width="130" height="30" rx="15" fill="#b7791f" opacity=".13"/>
+<circle cx="416" cy="160" r="5" fill="#b7791f"/>
+<text x="429" y="165" class="status" fill="#b7791f">PLANNED</text>
+<rect x="544" y="145" width="130" height="30" rx="15" fill="#bb5c4a" opacity=".13"/>
+<circle cx="560" cy="160" r="5" fill="#bb5c4a"/>
+<text x="573" y="165" class="status" fill="#bb5c4a">OPEN</text>
+<rect x="688" y="145" width="130" height="30" rx="15" fill="#65758a" opacity=".13"/>
+<circle cx="704" cy="160" r="5" fill="#65758a"/>
+<text x="717" y="165" class="status" fill="#65758a">PARKED</text>
+<text x="1370" y="165" class="small">Status describes audited implementation; “now” does not mean production-wide qualification.</text>
+<rect x="70" y="205" width="2180" height="260" rx="22" fill="#ffffff" stroke="#d8e0ea" stroke-width="2"/>
+<text x="98" y="242" class="section">1  CONTEXT, OWNERSHIP AND WORK POLICY</text>
+<text x="98" y="265" class="small">Who is asking, what the work is for, and which rules apply</text>
+<rect x="95" y="280" width="500" height="150" rx="15" fill="#f3fbf7" stroke="#b7d8c4" stroke-width="2"/>
+<rect x="95" y="280" width="7" height="150" rx="3" fill="#258354"/>
+<text x="115" y="311" class="cardtitle">Owners and participants</text>
+<rect x="519" y="292" width="64" height="23" rx="11" fill="#258354" opacity=".12"/>
+<text x="551.0" y="308" text-anchor="middle" class="status" fill="#258354">NOW</text>
+<text x="115" y="339" class="body">Human owners / reviewers • users • operators • agents</text>
+<text x="115" y="361" class="body">Authority stays with the named reviewer at each gate</text>
+<rect x="625" y="280" width="500" height="150" rx="15" fill="#fff9ed" stroke="#ead5a5" stroke-width="2"/>
+<rect x="625" y="280" width="7" height="150" rx="3" fill="#b7791f"/>
+<text x="645" y="311" class="cardtitle">ABC / company, product and project context</text>
+<rect x="1025" y="292" width="88" height="23" rx="11" fill="#b7791f" opacity=".12"/>
+<text x="1069.0" y="308" text-anchor="middle" class="status" fill="#b7791f">PLANNED</text>
+<text x="645" y="339" class="body">Provides context for WORK and MAKE routing</text>
+<text x="645" y="361" class="body">Company-layer implementation remains a separate slate</text>
+<rect x="1155" y="280" width="500" height="150" rx="15" fill="#ffffff" stroke="#c9d5e4" stroke-width="2"/>
+<rect x="1155" y="280" width="7" height="150" rx="3" fill="#2877b5"/>
+<text x="1175" y="311" class="cardtitle">Work profile and selection</text>
+<rect x="1555" y="292" width="88" height="23" rx="11" fill="#2877b5" opacity=".12"/>
+<text x="1599.0" y="308" text-anchor="middle" class="status" fill="#2877b5">PARTIAL</text>
+<text x="1175" y="339" class="body">Purpose • scope • inputs • outputs • constraints</text>
+<text x="1175" y="361" class="body">BASICS: off / light / named profile, per work item</text>
+<rect x="1685" y="280" width="500" height="150" rx="15" fill="#fff4f2" stroke="#e8c0b7" stroke-width="2"/>
+<rect x="1685" y="280" width="7" height="150" rx="3" fill="#bb5c4a"/>
+<text x="1705" y="311" class="cardtitle">Private company and service data</text>
+<rect x="2109" y="292" width="64" height="23" rx="11" fill="#bb5c4a" opacity=".12"/>
+<text x="2141.0" y="308" text-anchor="middle" class="status" fill="#bb5c4a">OPEN</text>
+<text x="1705" y="339" class="body">Configured owner stores; not public-repo content</text>
+<text x="1705" y="361" class="body">Storage choice is setup guidance, not a public payload</text>
+<path d="M345,432 L345,478" class="edge"/>
+<path d="M875,432 L875,478" class="edge"/>
+<path d="M1405,432 L1405,478" class="edge"/>
+<path d="M1935,432 L1935,478" class="softedge dashed"/>
+<rect x="70" y="480" width="2180" height="320" rx="22" fill="#ffffff" stroke="#d8e0ea" stroke-width="2"/>
+<text x="98" y="517" class="section">2  SETUP, ENTRY AND WORK COORDINATION</text>
+<text x="98" y="540" class="small">Autos is intended as the front door; WORK coordinates while Operations and Tasktivity keep separate stores</text>
+<rect x="95" y="565" width="500" height="105" rx="15" fill="#ffffff" stroke="#c9d5e4" stroke-width="2"/>
+<rect x="95" y="565" width="7" height="105" rx="3" fill="#2877b5"/>
+<text x="115" y="596" class="cardtitle">Autos setup and service discovery</text>
+<rect x="495" y="577" width="88" height="23" rx="11" fill="#2877b5" opacity=".12"/>
+<text x="539.0" y="593" text-anchor="middle" class="status" fill="#2877b5">PARTIAL</text>
+<text x="115" y="624" class="body">Profiles • company/project choices • install and use guidance</text>
+<rect x="625" y="565" width="500" height="105" rx="15" fill="#ffffff" stroke="#c9d5e4" stroke-width="2"/>
+<rect x="625" y="565" width="7" height="105" rx="3" fill="#2877b5"/>
+<text x="645" y="596" class="cardtitle">Mach routing and execution record</text>
+<rect x="1025" y="577" width="88" height="23" rx="11" fill="#2877b5" opacity=".12"/>
+<text x="1069.0" y="593" text-anchor="middle" class="status" fill="#2877b5">PARTIAL</text>
+<text x="645" y="624" class="body">Capability • permission • approval • provider run receipt</text>
+<rect x="1155" y="565" width="500" height="105" rx="15" fill="#ffffff" stroke="#c9d5e4" stroke-width="2"/>
+<rect x="1155" y="565" width="7" height="105" rx="3" fill="#2877b5"/>
+<text x="1175" y="596" class="cardtitle">WORK intake and owner intent</text>
+<rect x="1555" y="577" width="88" height="23" rx="11" fill="#2877b5" opacity=".12"/>
+<text x="1599.0" y="593" text-anchor="middle" class="status" fill="#2877b5">PARTIAL</text>
+<text x="1175" y="624" class="body">Creates the bounded request; forwards attribution and constraints</text>
+<rect x="1685" y="565" width="500" height="105" rx="15" fill="#f1f4f7" stroke="#ccd4dd" stroke-width="2"/>
+<rect x="1685" y="565" width="7" height="105" rx="3" fill="#65758a"/>
+<text x="1705" y="596" class="cardtitle">Optional integrations</text>
+<rect x="2095" y="577" width="78" height="23" rx="11" fill="#65758a" opacity=".12"/>
+<text x="2134.0" y="593" text-anchor="middle" class="status" fill="#65758a">PARKED</text>
+<text x="1705" y="624" class="body">Linear task sync • WW Operations resource/task bridge</text>
+<path d="M595,617 L618,617" class="edge"/>
+<path d="M1125,617 L1148,617" class="edge"/>
+<rect x="225" y="700" width="850" height="78" rx="15" fill="#f7f5ff" stroke="#d0c5ee" stroke-width="2"/>
+<rect x="225" y="700" width="7" height="78" rx="3" fill="#7154b8"/>
+<text x="245" y="731" class="cardtitle">Operations Service</text>
+<rect x="975" y="712" width="88" height="23" rx="11" fill="#7154b8" opacity=".12"/>
+<text x="1019.0" y="728" text-anchor="middle" class="status" fill="#7154b8">PARTIAL</text>
+<text x="245" y="759" class="body">Assignments • attempts • outcomes • usage • durable receipts</text>
+<rect x="1205" y="700" width="850" height="78" rx="15" fill="#f7f5ff" stroke="#d0c5ee" stroke-width="2"/>
+<rect x="1205" y="700" width="7" height="78" rx="3" fill="#7154b8"/>
+<text x="1225" y="731" class="cardtitle">Tasktivity</text>
+<rect x="1955" y="712" width="88" height="23" rx="11" fill="#7154b8" opacity=".12"/>
+<text x="1999.0" y="728" text-anchor="middle" class="status" fill="#7154b8">PARTIAL</text>
+<text x="1225" y="759" class="body">Tasks • commitments • provenance • human review • suggested status</text>
+<path d="M1655,670 L1655,694" class="edge"/>
+<path d="M1075,739 L1198,739" class="softedge dashed"/>
+<rect x="70" y="825" width="2180" height="675" rx="22" fill="#ffffff" stroke="#d8e0ea" stroke-width="2"/>
+<text x="98" y="862" class="section">3  MAKE — BOUNDED PRODUCTION LIFECYCLE</text>
+<text x="98" y="885" class="small">Each room receives exact IDs, revisions and hashes; completing a stage does not authorize the next</text>
+<rect x="95" y="910" width="210" height="222" rx="15" fill="#f3fbf7" stroke="#b7d8c4" stroke-width="2"/>
+<rect x="95" y="910" width="7" height="222" rx="3" fill="#258354"/>
+<text x="115" y="936" class="cardtitlecompact">Question banks</text>
+<rect x="115" y="949" width="88" height="23" rx="11" fill="#258354" opacity=".12"/>
+<text x="159" y="965" text-anchor="middle" class="status" fill="#258354">PARTIAL</text>
+<text x="115" y="1002" class="body">Versioned questions</text>
+<text x="115" y="1024" class="body">Compact refinement</text>
+<text x="115" y="1046" class="body">Hygiene + owner review</text>
+<path d="M305,1021 L313,1021" class="edge"/>
+<rect x="321" y="910" width="210" height="222" rx="15" fill="#fff9ed" stroke="#ead5a5" stroke-width="2"/>
+<rect x="321" y="910" width="7" height="222" rx="3" fill="#b7791f"/>
+<text x="341" y="936" class="cardtitlecompact">Preparation</text>
+<rect x="341" y="949" width="88" height="23" rx="11" fill="#b7791f" opacity=".12"/>
+<text x="385" y="965" text-anchor="middle" class="status" fill="#b7791f">PARTIAL</text>
+<text x="341" y="1002" class="body">Scope • selected questions</text>
+<text x="341" y="1024" class="body">Method • budget • outputs</text>
+<text x="341" y="1046" class="body">BASICS choice frozen</text>
+<path d="M531,1021 L539,1021" class="edge"/>
+<rect x="547" y="910" width="210" height="222" rx="15" fill="#f3fbf7" stroke="#b7d8c4" stroke-width="2"/>
+<rect x="547" y="910" width="7" height="222" rx="3" fill="#258354"/>
+<text x="567" y="936" class="cardtitlecompact">Frozen Dispatch</text>
+<rect x="567" y="949" width="64" height="23" rx="11" fill="#258354" opacity=".12"/>
+<text x="599" y="965" text-anchor="middle" class="status" fill="#258354">NOW</text>
+<text x="567" y="1002" class="body">Exact inputs + hashes</text>
+<text x="567" y="1024" class="body">Assignment • gate • budget</text>
+<text x="567" y="1046" class="body">Completion contract</text>
+<path d="M757,1021 L765,1021" class="edge"/>
+<rect x="773" y="910" width="210" height="222" rx="15" fill="#f3fbf7" stroke="#b7d8c4" stroke-width="2"/>
+<rect x="773" y="910" width="7" height="222" rx="3" fill="#258354"/>
+<text x="793" y="936" class="cardtitlecompact">Execution</text>
+<rect x="793" y="949" width="64" height="23" rx="11" fill="#258354" opacity=".12"/>
+<text x="825" y="965" text-anchor="middle" class="status" fill="#258354">NOW</text>
+<text x="793" y="1002" class="body">Worker / script / agent</text>
+<text x="793" y="1024" class="body">Process attempt + outcome</text>
+<text x="793" y="1046" class="body">Mach routes provider CLI</text>
+<path d="M983,1021 L991,1021" class="edge"/>
+<rect x="999" y="910" width="210" height="222" rx="15" fill="#f3fbf7" stroke="#b7d8c4" stroke-width="2"/>
+<rect x="999" y="910" width="7" height="222" rx="3" fill="#258354"/>
+<text x="1019" y="936" class="cardtitlecompact">Return</text>
+<rect x="1019" y="949" width="88" height="23" rx="11" fill="#258354" opacity=".12"/>
+<text x="1063" y="965" text-anchor="middle" class="status" fill="#258354">PARTIAL</text>
+<text x="1019" y="1002" class="body">Sealed report + files</text>
+<text x="1019" y="1024" class="body">Lineage • coverage limits</text>
+<text x="1019" y="1046" class="body">Arrival receipt</text>
+<path d="M1209,1021 L1217,1021" class="edge"/>
+<rect x="1225" y="910" width="210" height="222" rx="15" fill="#ffffff" stroke="#c9d5e4" stroke-width="2"/>
+<rect x="1225" y="910" width="7" height="222" rx="3" fill="#2877b5"/>
+<text x="1245" y="936" class="cardtitlecompact">Digest</text>
+<rect x="1245" y="949" width="88" height="23" rx="11" fill="#2877b5" opacity=".12"/>
+<text x="1289" y="965" text-anchor="middle" class="status" fill="#2877b5">PARTIAL</text>
+<text x="1245" y="1002" class="body">Disposition: accept,</text>
+<text x="1245" y="1024" class="body">rework or reject</text>
+<text x="1245" y="1046" class="body">Not factual acceptance</text>
+<path d="M1435,1021 L1443,1021" class="edge"/>
+<rect x="1451" y="910" width="210" height="222" rx="15" fill="#ffffff" stroke="#c9d5e4" stroke-width="2"/>
+<rect x="1451" y="910" width="7" height="222" rx="3" fill="#2877b5"/>
+<text x="1471" y="936" class="cardtitlecompact">Join</text>
+<rect x="1471" y="949" width="88" height="23" rx="11" fill="#2877b5" opacity=".12"/>
+<text x="1515" y="965" text-anchor="middle" class="status" fill="#2877b5">PARTIAL</text>
+<text x="1471" y="1002" class="body">Typed change proposal</text>
+<text x="1471" y="1024" class="body">Validation • review</text>
+<text x="1471" y="1046" class="body">Native authorization</text>
+<rect x="95" y="1164" width="1566" height="92" rx="14" fill="#f7f9fc" stroke="#d8e0ea"/>
+<text x="116" y="1195" class="status">REVIEW GATES</text>
+<text x="116" y="1225" class="body">Preparation readiness  →  Dispatch authorization  →  Return validation  →  Digest disposition  →  Join review / authorization</text>
+<rect x="1690" y="910" width="495" height="346" rx="16" fill="#eef5fc" stroke="#b9cfe5" stroke-width="2"/>
+<text x="1712" y="944" class="cardtitle">CROSS-CUTTING SERVICES</text>
+<rect x="1710" y="965" width="455" height="112" rx="15" fill="#ffffff" stroke="#c9d5e4" stroke-width="2"/>
+<rect x="1710" y="965" width="7" height="112" rx="3" fill="#2877b5"/>
+<text x="1730" y="996" class="cardtitle">Assemble Stream</text>
+<rect x="2065" y="977" width="88" height="23" rx="11" fill="#2877b5" opacity=".12"/>
+<text x="2109.0" y="993" text-anchor="middle" class="status" fill="#2877b5">PARTIAL</text>
+<text x="1730" y="1024" class="body">Occurrence + collector time • opaque provider IDs</text>
+<text x="1730" y="1046" class="body">Codex / Claude / Cursor / Grok; Ollama deferred</text>
+<rect x="1710" y="1090" width="455" height="76" rx="15" fill="#f7f5ff" stroke="#d0c5ee" stroke-width="2"/>
+<rect x="1710" y="1090" width="7" height="76" rx="3" fill="#7154b8"/>
+<text x="1730" y="1121" class="cardtitle">Native evidence stores</text>
+<rect x="2065" y="1102" width="88" height="23" rx="11" fill="#7154b8" opacity=".12"/>
+<text x="2109.0" y="1118" text-anchor="middle" class="status" fill="#7154b8">PARTIAL</text>
+<text x="1730" y="1149" class="body">Append-only events • records • hashes • revisions</text>
+<rect x="1710" y="1177" width="455" height="64" rx="15" fill="#fff9ed" stroke="#ead5a5" stroke-width="2"/>
+<rect x="1710" y="1177" width="7" height="64" rx="3" fill="#b7791f"/>
+<text x="1730" y="1208" class="cardtitle">Recovery behavior</text>
+<rect x="2065" y="1189" width="88" height="23" rx="11" fill="#b7791f" opacity=".12"/>
+<text x="2109.0" y="1205" text-anchor="middle" class="status" fill="#b7791f">PARTIAL</text>
+<text x="1730" y="1236" class="body">Bounded retry • resume • visible failures</text>
+<path d="M1660,955 L1703,955" class="softedge dashed"/>
+<path d="M1660,1020 L1703,1020" class="softedge dashed"/>
+<path d="M1660,1085 L1703,1085" class="softedge dashed"/>
+<path d="M1660,1150 L1703,1150" class="softedge dashed"/>
+<rect x="70" y="1535" width="2180" height="425" rx="22" fill="#ffffff" stroke="#d8e0ea" stroke-width="2"/>
+<text x="98" y="1572" class="section">4  BAYS, ISSUE PACKAGES AND COMMON ARTIFACTS</text>
+<text x="98" y="1595" class="small">Compatible work shares a Bay; each issue package is an immutable reviewable revision</text>
+<rect x="95" y="1620" width="400" height="260" rx="15" fill="#f7f5ff" stroke="#d0c5ee" stroke-width="2"/>
+<rect x="95" y="1620" width="7" height="260" rx="3" fill="#7154b8"/>
+<text x="115" y="1651" class="cardtitle">Shared purpose-matched Bay</text>
+<rect x="395" y="1632" width="88" height="23" rx="11" fill="#7154b8" opacity=".12"/>
+<text x="439.0" y="1648" text-anchor="middle" class="status" fill="#7154b8">PARTIAL</text>
+<text x="115" y="1679" class="body">Accepted and pending Joins stay distinct</text>
+<text x="115" y="1701" class="body">Append-only membership / review events</text>
+<text x="115" y="1723" class="body">Adjustment and rerun lineage</text>
+<text x="115" y="1745" class="body">Operation timing and event history</text>
+<rect x="525" y="1620" width="400" height="260" rx="15" fill="#ffffff" stroke="#c9d5e4" stroke-width="2"/>
+<rect x="525" y="1620" width="7" height="260" rx="3" fill="#2877b5"/>
+<text x="545" y="1651" class="cardtitle">Issue package and item room</text>
+<rect x="825" y="1632" width="88" height="23" rx="11" fill="#2877b5" opacity=".12"/>
+<text x="869.0" y="1648" text-anchor="middle" class="status" fill="#2877b5">PARTIAL</text>
+<text x="545" y="1679" class="body">Per-item include / exclude / defer</text>
+<text x="545" y="1701" class="body">Hash-bound headline / note / details edits</text>
+<text x="545" y="1723" class="body">Ordered decision + adjustment history</text>
+<text x="545" y="1745" class="body">Revision chain + candidate digest*</text>
+<rect x="955" y="1620" width="400" height="260" rx="15" fill="#f3fbf7" stroke="#b7d8c4" stroke-width="2"/>
+<rect x="955" y="1620" width="7" height="260" rx="3" fill="#258354"/>
+<text x="975" y="1651" class="cardtitle">Narratives and typed artifacts</text>
+<rect x="1255" y="1632" width="88" height="23" rx="11" fill="#258354" opacity=".12"/>
+<text x="1299.0" y="1648" text-anchor="middle" class="status" fill="#258354">PARTIAL</text>
+<text x="975" y="1679" class="body">Common readable reports at each stage</text>
+<text x="975" y="1701" class="body">JSON indexes link arbitrary file types</text>
+<text x="975" y="1723" class="body">Images / CAD / news / other outputs</text>
+<text x="975" y="1745" class="body">Question hygiene is opt-in</text>
+<rect x="1385" y="1620" width="800" height="260" rx="15" fill="#fff9ed" stroke="#ead5a5" stroke-width="2"/>
+<rect x="1385" y="1620" width="7" height="260" rx="3" fill="#b7791f"/>
+<text x="1405" y="1651" class="cardtitle">*Current lineage boundary</text>
+<rect x="2085" y="1632" width="88" height="23" rx="11" fill="#b7791f" opacity=".12"/>
+<text x="2129.0" y="1648" text-anchor="middle" class="status" fill="#b7791f">PARTIAL</text>
+<text x="1405" y="1679" class="body">Package pins prior index hash + source Bay head</text>
+<text x="1405" y="1701" class="body">Saved-plan replay verifies exact files and event</text>
+<text x="1405" y="1723" class="body">Implementation is not runtime-qualified yet</text>
+<text x="1405" y="1745" class="body">Operations attempt correlation is still open</text>
+<path d="M495,1750 L518,1750" class="edge"/>
+<path d="M925,1750 L948,1750" class="edge"/>
+<path d="M1355,1750 L1378,1750" class="softedge dashed"/>
+<path d="M1935,1256 L1935,1525" class="softedge dashed"/>
+<rect x="70" y="1995" width="2180" height="290" rx="22" fill="#ffffff" stroke="#d8e0ea" stroke-width="2"/>
+<text x="98" y="2032" class="section">5  PUBLISH — BUILD, RELEASE AND DELIVERY ARE SEPARATE</text>
+<text x="98" y="2055" class="small">A clean build can be ready without being editorially released, sent or deployed</text>
+<rect x="155" y="2090" width="590" height="135" rx="15" fill="#fff9ed" stroke="#ead5a5" stroke-width="2"/>
+<rect x="155" y="2090" width="7" height="135" rx="3" fill="#b7791f"/>
+<text x="175" y="2121" class="cardtitle">Publish build and checks</text>
+<rect x="645" y="2102" width="88" height="23" rx="11" fill="#b7791f" opacity=".12"/>
+<text x="689.0" y="2118" text-anchor="middle" class="status" fill="#b7791f">PLANNED</text>
+<text x="175" y="2149" class="body">Reviewed eligible inputs • integrity • accessibility</text>
+<text x="175" y="2171" class="body">Rendering • declared BASICS evidence</text>
+<rect x="865" y="2090" width="590" height="135" rx="15" fill="#fff4f2" stroke="#e8c0b7" stroke-width="2"/>
+<rect x="865" y="2090" width="7" height="135" rx="3" fill="#bb5c4a"/>
+<text x="885" y="2121" class="cardtitle">Destination policy</text>
+<rect x="1379" y="2102" width="64" height="23" rx="11" fill="#bb5c4a" opacity=".12"/>
+<text x="1411.0" y="2118" text-anchor="middle" class="status" fill="#bb5c4a">OPEN</text>
+<text x="885" y="2149" class="body">Internal target is not declared yet</text>
+<text x="885" y="2171" class="body">Delivery receipt belongs to the destination</text>
+<rect x="1575" y="2090" width="590" height="135" rx="15" fill="#fff4f2" stroke="#e8c0b7" stroke-width="2"/>
+<rect x="1575" y="2090" width="7" height="135" rx="3" fill="#bb5c4a"/>
+<text x="1595" y="2121" class="cardtitle">Owner release decision</text>
+<rect x="2089" y="2102" width="64" height="23" rx="11" fill="#bb5c4a" opacity=".12"/>
+<text x="2121.0" y="2118" text-anchor="middle" class="status" fill="#bb5c4a">OPEN</text>
+<text x="1595" y="2149" class="body">Build readiness ≠ editorial release</text>
+<text x="1595" y="2171" class="body">Send / deploy is a separate action</text>
+<path d="M745,2158 L858,2158" class="edge"/>
+<path d="M1455,2158 L1568,2158" class="edge"/>
+<rect x="70" y="2315" width="2180" height="240" rx="22" fill="#ffffff" stroke="#d8e0ea" stroke-width="2"/>
+<text x="98" y="2352" class="section">6  PEOPLE AND EXTERNAL SURFACES</text>
+<text x="98" y="2375" class="small">Readable files and native review rooms are the first interface; Operator UI work remains parked</text>
+<rect x="95" y="2390" width="505" height="125" rx="15" fill="#f3fbf7" stroke="#b7d8c4" stroke-width="2"/>
+<rect x="95" y="2390" width="7" height="125" rx="3" fill="#258354"/>
+<text x="115" y="2421" class="cardtitle">Files and native CLI rooms</text>
+<rect x="524" y="2402" width="64" height="23" rx="11" fill="#258354" opacity=".12"/>
+<text x="556.0" y="2418" text-anchor="middle" class="status" fill="#258354">NOW</text>
+<text x="115" y="2449" class="body">MAKE and WORK contracts remain service-owned</text>
+<rect x="625" y="2390" width="505" height="125" rx="15" fill="#f1f4f7" stroke="#ccd4dd" stroke-width="2"/>
+<rect x="625" y="2390" width="7" height="125" rx="3" fill="#65758a"/>
+<text x="645" y="2421" class="cardtitle">Advanced Operator site (Style B)</text>
+<rect x="1040" y="2402" width="78" height="23" rx="11" fill="#65758a" opacity=".12"/>
+<text x="1079.0" y="2418" text-anchor="middle" class="status" fill="#65758a">PARKED</text>
+<text x="645" y="2449" class="body">Existing functional site; future review projection</text>
+<rect x="1155" y="2390" width="505" height="125" rx="15" fill="#fff4f2" stroke="#e8c0b7" stroke-width="2"/>
+<rect x="1155" y="2390" width="7" height="125" rx="3" fill="#bb5c4a"/>
+<text x="1175" y="2421" class="cardtitle">Alternate Blue / preparation surface</text>
+<rect x="1584" y="2402" width="64" height="23" rx="11" fill="#bb5c4a" opacity=".12"/>
+<text x="1616.0" y="2418" text-anchor="middle" class="status" fill="#bb5c4a">OPEN</text>
+<text x="1175" y="2449" class="body">Purpose and identity of the empty site unconfirmed</text>
+<rect x="1685" y="2390" width="500" height="125" rx="15" fill="#fff4f2" stroke="#e8c0b7" stroke-width="2"/>
+<rect x="1685" y="2390" width="7" height="125" rx="3" fill="#bb5c4a"/>
+<text x="1705" y="2421" class="cardtitle">GitHub / public source copies</text>
+<rect x="2109" y="2402" width="64" height="23" rx="11" fill="#bb5c4a" opacity=".12"/>
+<text x="2141.0" y="2418" text-anchor="middle" class="status" fill="#bb5c4a">OPEN</text>
+<text x="1705" y="2449" class="body">Code-only export and scrub still require review</text>
+<text x="1705" y="2471" class="body">No push or release is implied by this diagram</text>
+<text x="95" y="2550" class="small">PARKED: Operator-site changes • Workwarrior personal click/focus/scroll telemetry • Ollama activity mapping</text>
+<text x="95" y="2574" class="small">OPEN COMPANY GAPS: company-owned question banks • Join-to-admin-register adapter • internal publication target • ABC-to-MAKE routine • Autos as the front door</text>
+<text x="95" y="2602" class="small">Authority rule: Stream reports activity; Operations records attempts; Tasktivity owns tasks; Join owns its review; Bays own issue choices; owners authorize release.</text>
+</svg>

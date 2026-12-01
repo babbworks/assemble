@@ -1,0 +1,30 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "spatial-work",
+  "resource": "component",
+  "data": {
+    "key": "spatial-work",
+    "title": "Spatial Work extension proposal",
+    "kind": "domain-extension",
+    "parent": "make",
+    "children": [],
+    "purpose": "Demonstrate the proposed GIS and spatial-software development path through the general Assemble lifecycle.",
+    "implementation_state": "proposed design only",
+    "spec_owner": "assemble-specs",
+    "native_identity_policy": "Catalogue key only; native ABC and MAKE identities are preserved.",
+    "informational_dependencies": [],
+    "independent_installation": false,
+    "provider": "not a runtime implementation",
+    "placement": "component-local specification product folder",
+    "source_references": [
+      "owner:extension-direction-2026-11-09"
+    ],
+    "architecture": {
+      "scope": "optional-domain-extension",
+      "responsibility": "Demonstrate the proposed GIS and spatial-software development path through the general Assemble lifecycle.",
+      "operating_model": "Declare all extension touchpoints, common contracts, consumer capabilities and explicit lineage. Compose reviewed specifications without executing domain tasks.",
+      "authority_and_failure_boundaries": "Specification registration grants no runtime permissions, native writer, factual approval or publication.",
+      "evolution_and_limits": "Spatial Work is a proposed worked example; general non-news runtime adapters remain implementation work."
+    }
+  }
+}

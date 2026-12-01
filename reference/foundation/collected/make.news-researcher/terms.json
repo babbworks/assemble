@@ -1,0 +1,113 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "make.news-researcher",
+  "resource": "terms",
+  "data": {
+    "items": [
+      {
+        "key": "news-researcher",
+        "name": "News Researcher",
+        "definition": "The MAKE worker service for attributable news research and candidate returns.",
+        "status": "working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "make.news-researcher",
+        "source_references": [
+          "services/news_researcher/cli.py",
+          "services/news_researcher/returns.py"
+        ]
+      },
+      {
+        "key": "evidence",
+        "name": "Evidence",
+        "definition": "Preserved source material and attribution supporting claims; availability and confidence are recorded separately.",
+        "status": "working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "make.news-researcher",
+        "source_references": [
+          "services/news_researcher/cli.py",
+          "services/news_researcher/returns.py"
+        ]
+      },
+      {
+        "key": "arrival",
+        "name": "Arrival",
+        "definition": "A sealed worker-return package bound to native Dispatch identity, inputs, report and artifact hashes.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "make.news-researcher",
+        "source_references": [
+          "services/news_researcher/cli.py",
+          "services/news_researcher/returns.py"
+        ]
+      },
+      {
+        "key": "execution-journal",
+        "name": "Execution journal",
+        "definition": "Durable records of task/action attempts, reservations, outcomes and checkpoints under the harness contract.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "make.news-researcher",
+        "source_references": [
+          "services/news_researcher/cli.py",
+          "services/news_researcher/returns.py"
+        ]
+      },
+      {
+        "key": "execution-report",
+        "name": "Execution report",
+        "definition": "The sealed accountable report of task outcomes, resource basis, defects, repairs, coverage and stopping reasons.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "make.news-researcher",
+        "source_references": [
+          "services/news_researcher/cli.py",
+          "services/news_researcher/returns.py"
+        ]
+      },
+      {
+        "key": "coverage",
+        "name": "Coverage",
+        "definition": "An explicit account of attempted and unattempted scope, with limitations; counts do not prove recall or completeness.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "make.news-researcher",
+        "source_references": [
+          "services/news_researcher/cli.py",
+          "services/news_researcher/returns.py"
+        ]
+      },
+      {
+        "key": "execution-checkpoint",
+        "name": "Execution checkpoint",
+        "definition": "A retained task/action state usable under its execution protocol; distinct from a whole-company data snapshot.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "make.news-researcher",
+        "source_references": [
+          "services/news_researcher/cli.py",
+          "services/news_researcher/returns.py"
+        ]
+      },
+      {
+        "key": "resource-reservation",
+        "name": "Resource reservation",
+        "definition": "A declared budget allocation before bounded tool work, with actual usage and its measurement basis retained.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "make.news-researcher",
+        "source_references": [
+          "services/news_researcher/cli.py",
+          "services/news_researcher/returns.py"
+        ]
+      }
+    ]
+  }
+}

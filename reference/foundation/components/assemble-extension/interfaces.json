@@ -1,0 +1,144 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "assemble-extension",
+  "resource": "interfaces",
+  "data": {
+    "items": [
+      {
+        "key": "assemble-extension--identity",
+        "from": "assemble-extension",
+        "to": "abc",
+        "relation": "defines-extension-touchpoint",
+        "contract": "assemble-extension/v1",
+        "authority_boundary": "Declare native issuers, reference kinds and namespace/version rules. Preserve IDs and distinguish descriptive keys from canonical identities.",
+        "status": "v1 design requirement; not an activated adapter"
+      },
+      {
+        "key": "assemble-extension--preparation",
+        "from": "assemble-extension",
+        "to": "make.preparation",
+        "relation": "defines-extension-touchpoint",
+        "contract": "assemble-extension/v1",
+        "authority_boundary": "Declare original-intention development, reusable recipes, context blocks, domain vocabularies and acceptance criteria.",
+        "status": "v1 design requirement; not an activated adapter"
+      },
+      {
+        "key": "assemble-extension--dispatch",
+        "from": "assemble-extension",
+        "to": "make.dispatch",
+        "relation": "defines-extension-touchpoint",
+        "contract": "assemble-extension/v1",
+        "authority_boundary": "Declare the frozen domain selector, work package, task/dependency model, resources, output contract and occurrence bindings.",
+        "status": "v1 design requirement; not an activated adapter"
+      },
+      {
+        "key": "assemble-extension--execution",
+        "from": "assemble-extension",
+        "to": "mach",
+        "relation": "defines-extension-touchpoint",
+        "contract": "assemble-extension/v1",
+        "authority_boundary": "Declare executor requirements, supported worker roles, actual run attribution, journal/checkpoint contract and execution gates.",
+        "status": "v1 design requirement; not an activated adapter"
+      },
+      {
+        "key": "assemble-extension--outputs",
+        "from": "assemble-extension",
+        "to": "make.dispatch",
+        "relation": "defines-extension-touchpoint",
+        "contract": "assemble-extension/v1",
+        "authority_boundary": "Declare output artifact classes, required manifests, complete artifact closure, lineage and return-envelope compatibility.",
+        "status": "v1 design requirement; not an activated adapter"
+      },
+      {
+        "key": "assemble-extension--validation",
+        "from": "assemble-extension",
+        "to": "make.review",
+        "relation": "defines-extension-touchpoint",
+        "contract": "assemble-extension/v1",
+        "authority_boundary": "Declare deterministic checks and explicit unknown/not-applicable results, separately from semantic or human acceptance.",
+        "status": "v1 design requirement; not an activated adapter"
+      },
+      {
+        "key": "assemble-extension--review",
+        "from": "assemble-extension",
+        "to": "make.review",
+        "relation": "defines-extension-touchpoint",
+        "contract": "assemble-extension/v1",
+        "authority_boundary": "Declare package, record/evidence, identity and domain-specific decisions with their exact targets and actors.",
+        "status": "v1 design requirement; not an activated adapter"
+      },
+      {
+        "key": "assemble-extension--join",
+        "from": "assemble-extension",
+        "to": "make.join",
+        "relation": "defines-extension-touchpoint",
+        "contract": "assemble-extension/v1",
+        "authority_boundary": "Declare target baselines, exact change proposals, staged state, replay behavior and separate production promotion.",
+        "status": "v1 design requirement; not an activated adapter"
+      },
+      {
+        "key": "assemble-extension--storage",
+        "from": "assemble-extension",
+        "to": "service-data",
+        "relation": "defines-checkpoint-and-export-support",
+        "contract": "assemble-extension/v1",
+        "authority_boundary": "The target native service owns its state and writer. Service Data supports selected exports, packaging and consistent checkpoints; it is not the writer for every database.",
+        "status": "v1 design requirement; not an activated adapter"
+      },
+      {
+        "key": "assemble-extension--operator-index",
+        "from": "assemble-extension",
+        "to": "operator-index",
+        "relation": "defines-extension-touchpoint",
+        "contract": "assemble-extension/v1",
+        "authority_boundary": "Declare the private work/index projection and native links, preserving independent states and visibility.",
+        "status": "v1 design requirement; not an activated adapter"
+      },
+      {
+        "key": "assemble-extension--web-views",
+        "from": "assemble-extension",
+        "to": "operator",
+        "relation": "defines-extension-touchpoint",
+        "contract": "assemble-extension/v1",
+        "authority_boundary": "Declare supported consumers, summary/detail schemas, actions and visibility; specify unavailable/unknown behavior.",
+        "status": "v1 design requirement; not an activated adapter"
+      },
+      {
+        "key": "assemble-extension--publishing",
+        "from": "assemble-extension",
+        "to": "publish",
+        "relation": "defines-extension-touchpoint",
+        "contract": "assemble-extension/v1",
+        "authority_boundary": "Declare selected product/channel contracts and reviewed lineage; leave rendering, release and delivery separate.",
+        "status": "v1 design requirement; not an activated adapter"
+      },
+      {
+        "key": "assemble-extension--operations",
+        "from": "assemble-extension",
+        "to": "workwarrior.operations",
+        "relation": "defines-extension-touchpoint",
+        "contract": "assemble-extension/v1",
+        "authority_boundary": "Declare scoped requests, observations, usage basis, actual actors and technical agreement checks.",
+        "status": "v1 design requirement; not an activated adapter"
+      },
+      {
+        "key": "assemble-extension--reconstruction",
+        "from": "assemble-extension",
+        "to": "autos",
+        "relation": "defines-extension-touchpoint",
+        "contract": "assemble-extension/v1",
+        "authority_boundary": "Reference owned package manifests, source pins, configuration templates, capability/data requirements and setup evidence.",
+        "status": "v1 design requirement; not an activated adapter"
+      },
+      {
+        "key": "assemble-extension--compatibility",
+        "from": "assemble-extension",
+        "to": "assemble-specs",
+        "relation": "defines-extension-touchpoint",
+        "contract": "assemble-extension/v1",
+        "authority_boundary": "Declare producer/consumer version support, migration/deprecation rules, coexistence with existing domains and qualification state.",
+        "status": "v1 design requirement; not an activated adapter"
+      }
+    ]
+  }
+}

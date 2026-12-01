@@ -1,0 +1,16 @@
+{
+  "source_repository": "example-organization/assembly-system",
+  "source_directory": "docs/work-system",
+  "status": "historical design-source snapshot; active coordination ownership is WORK",
+  "files": {
+    "work-and-assembly-options.md": "219f17863259162ccde835b7401e44290e4a55c9c02c43a452ea9941020eef56",
+    "index.csv": "f05e1ba3ece4b2d33ad04d5497a9ca6e98ff122b206b11931dcc60c24cd94a77",
+    "role-coverage.csv": "f2cfc0d72efebbfb7480f009fc1f86f1c6e76faa90e8fe70865f543e19e9d668",
+    "company-cli-and-workspace-proposal.md": "8ace993105a03b176aa32edfaa9cfc44f871e344d044949ed8bc69dc4abe3338",
+    "abc123-contract-architecture.md": "fb1f03c5d6ed4e9de0efdcb7d8920ccdc53668796ce37fc842b5ede6071236d0",
+    "README.md": "4209af313f6141692a7d112617163d92c05237df0da603d0c889a3d25105072a",
+    "original-role-matrix.csv": "cf50ad16db90919e62a0f09d9e045426aa22fde8664d0228e8d67d9635c3b7e5",
+    "reference/manifest.json": "4b6c96752f093bfef9de9edd4246f51e97ed0b74db9fcd03b448aef1b08eea9f",
+    "reference/three-surface-responsibility-matrix-v1.md": "33be9d1e7a174dd3f27eeb3f6cae2bf775cb7af784d679b9489ac0e97899325e"
+  }
+}

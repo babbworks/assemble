@@ -1,0 +1,189 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "assemble",
+  "resource": "terms",
+  "data": {
+    "items": [
+      {
+        "key": "assemble",
+        "name": "Assemble",
+        "definition": "The whole company work system spanning services, tools, people, information and products.",
+        "status": "owner-adopted-vocabulary",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "assemble",
+        "source_references": [
+          "decision:owner-2026-11-09"
+        ]
+      },
+      {
+        "key": "top-level-service",
+        "name": "Top-level service",
+        "definition": "A named major Assemble responsibility with its own boundary and provider; it can contain microservices.",
+        "status": "working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "assemble",
+        "source_references": [
+          "decision:owner-2026-11-09"
+        ]
+      },
+      {
+        "key": "microservice",
+        "name": "Microservice",
+        "definition": "A bounded capability within a top-level service. Packaging and deployment independence are recorded separately.",
+        "status": "working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "assemble",
+        "source_references": [
+          "decision:owner-2026-11-09"
+        ]
+      },
+      {
+        "key": "subsystem",
+        "name": "Subsystem",
+        "definition": "A contained component with a defined responsibility; the label does not imply independent deployment.",
+        "status": "working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "assemble",
+        "source_references": [
+          "decision:owner-2026-11-09"
+        ]
+      },
+      {
+        "key": "provider",
+        "name": "Provider",
+        "definition": "The implementation or external service fulfilling a named responsibility.",
+        "status": "working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "assemble",
+        "source_references": [
+          "decision:owner-2026-11-09"
+        ]
+      },
+      {
+        "key": "technical-agreement",
+        "name": "Technical agreement",
+        "definition": "An explicit interface or measurable technical obligation whose fulfillment can be observed.",
+        "status": "owner-adopted-vocabulary",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "assemble",
+        "source_references": [
+          "decision:owner-2026-11-09"
+        ]
+      },
+      {
+        "key": "promise",
+        "name": "Promise",
+        "definition": "The human-facing value or outcome offered to operators, customers or purchasers.",
+        "status": "owner-adopted-vocabulary",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "assemble",
+        "source_references": [
+          "decision:owner-2026-11-09"
+        ]
+      },
+      {
+        "key": "business-line",
+        "name": "Business line",
+        "definition": "A commercial or organizational line served by work; shared work can feed several product lines.",
+        "status": "working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "assemble",
+        "source_references": [
+          "decision:owner-2026-11-09"
+        ]
+      },
+      {
+        "key": "system-name",
+        "name": "System name",
+        "definition": "A descriptive component label. Stable catalogue keys identify technical references without replacing native company identities.",
+        "status": "working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "assemble",
+        "source_references": [
+          "decision:owner-2026-11-09"
+        ]
+      },
+      {
+        "key": "service",
+        "name": "Service",
+        "definition": "A bounded responsibility with an identified provider, contracts and state/decision ownership.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "assemble",
+        "source_references": [
+          "decision:owner-2026-11-09"
+        ]
+      },
+      {
+        "key": "organizational-unit",
+        "name": "Organizational unit",
+        "definition": "A structural or responsibility grouping, distinct from a business line or a technical service.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "assemble",
+        "source_references": [
+          "decision:owner-2026-11-09"
+        ]
+      },
+      {
+        "key": "work-type",
+        "name": "Work type",
+        "definition": "A classification of the work performed, independent of its downstream product or business line.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "assemble",
+        "source_references": [
+          "decision:owner-2026-11-09"
+        ]
+      },
+      {
+        "key": "authority-boundary",
+        "name": "Authority boundary",
+        "definition": "The scope of an actor or provider's permitted consequential decisions and writes.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "assemble",
+        "source_references": [
+          "decision:owner-2026-11-09"
+        ]
+      },
+      {
+        "key": "approval",
+        "name": "Approval",
+        "definition": "An attributable decision against a stated scope and exact inputs; it does not automatically approve subsequent effects.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "assemble",
+        "source_references": [
+          "decision:owner-2026-11-09"
+        ]
+      },
+      {
+        "key": "domain-adapter",
+        "name": "Domain adapter",
+        "definition": "A capability specializing common work contracts for a domain's inputs, methods, outputs and review rules.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "assemble",
+        "source_references": [
+          "decision:owner-2026-11-09"
+        ]
+      }
+    ]
+  }
+}

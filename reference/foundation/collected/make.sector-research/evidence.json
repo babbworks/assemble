@@ -1,0 +1,16 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "make.sector-research",
+  "resource": "evidence",
+  "data": {
+    "reviewed_on": "2026-11-09",
+    "sources": [
+      "domains/sector_research/__init__.py"
+    ],
+    "source_base_commit": "a105e423ba0a141efc118d53dc9e608de1b7480c",
+    "basis": "observed-source",
+    "gaps": [],
+    "runtime_testing": "Not performed at owner request.",
+    "coverage": "Initial bounded inventory; does not claim every existing script, native schema or product is catalogued."
+  }
+}

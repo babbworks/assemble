@@ -1,0 +1,87 @@
+{
+  "contract": "assemble-specs/resource/v1",
+  "component": "publish",
+  "resource": "terms",
+  "data": {
+    "items": [
+      {
+        "key": "publication",
+        "name": "Publication",
+        "definition": "An externally released edition or artifact following the applicable editorial and owner approvals.",
+        "status": "working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "publish",
+        "source_references": [
+          "README.md",
+          "products/desk/contract.py"
+        ]
+      },
+      {
+        "key": "editorial-state",
+        "name": "Editorial state",
+        "definition": "An explicit judgment of an item's product/publication eligibility, separate from factual review and rendering.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "publish",
+        "source_references": [
+          "README.md",
+          "products/desk/contract.py"
+        ]
+      },
+      {
+        "key": "public-projection",
+        "name": "Public projection",
+        "definition": "A selected, reviewed representation permitted for public disclosure without private source/control details.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "publish",
+        "source_references": [
+          "README.md",
+          "products/desk/contract.py"
+        ]
+      },
+      {
+        "key": "channel",
+        "name": "Publication channel",
+        "definition": "A presentation/delivery form such as web, reader, print/PDF or email, with its own constraints.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "publish",
+        "source_references": [
+          "README.md",
+          "products/desk/contract.py"
+        ]
+      },
+      {
+        "key": "release",
+        "name": "Publication release",
+        "definition": "An explicitly authorized external version or distribution event; distinct from rendering an unpublished draft.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "publish",
+        "source_references": [
+          "README.md",
+          "products/desk/contract.py"
+        ]
+      },
+      {
+        "key": "correction",
+        "name": "Correction",
+        "definition": "A versioned response to changed or misleading information retaining original evidence, interpretation and release history.",
+        "status": "source-derived-working-definition",
+        "aliases": [],
+        "scope": "general",
+        "defining_component": "publish",
+        "source_references": [
+          "README.md",
+          "products/desk/contract.py"
+        ]
+      }
+    ]
+  }
+}
