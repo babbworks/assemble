@@ -15,6 +15,8 @@ This repository brings together the architecture, contracts, schemas, design pro
 
 The most recent source synthesis is the [29 November generative-design proposal](reference/work/docs/assemble-stream-generative-design-synthesis-2026-11-29.md). The [general specification](reference/foundation/build/GENERAL-SPEC.md) and [story brief](reference/foundation/docs/STORY-BRIEF.md) preserve the earlier architecture. They serve different purposes; neither silently overrides the other.
 
+The current [Stream applicability and Assemble Reader study](docs/STREAM-APPLICABILITY-AND-READER.md) compares the operation basis with Assemble requirements, records synthetic r2 probes, and proposes a model-driven Reader. It remains a design proposal.
+
 ## Repository boundaries
 
 - `docs/`: current consolidation account, design questions and maintenance guidance.
