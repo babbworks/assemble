@@ -11,8 +11,8 @@ class RegistryError(ValueError):
 DECLARATION_FIELDS = frozenset({'id', 'version', 'standing', 'purpose', 'maintainer', 'operations'})
 OPERATION_FIELDS = frozenset({'name', 'version', 'intent', 'input', 'input_types', 'outcomes',
                               'scope', 'identities', 'dependencies', 'records', 'effect',
-                              'retry_concurrency', 'data_handling', 'conformance', 'failures', 'output_types'})
-TEXT_FIELDS = OPERATION_FIELDS - {'input', 'input_types', 'outcomes', 'dependencies', 'output_types'}
+                              'retry_concurrency', 'data_handling', 'conformance', 'failures', 'output_types', 'support'})
+TEXT_FIELDS = OPERATION_FIELDS - {'input', 'input_types', 'outcomes', 'dependencies', 'output_types', 'support'}
 
 
 def _unique_pairs(pairs):
@@ -74,6 +74,25 @@ def validate(doc):
         if (not isinstance(outputs, dict) or set(outputs) != set(item['outcomes'])
                 or any(not isinstance(v, str) or not v.strip() for v in outputs.values())):
             raise RegistryError('outcomes and output types disagree')
+        support = item['support']
+        choices = {'implementation': {'available_lab', 'partial_lab'},
+                   'read': {'none', 'registry', 'journal'},
+                   'stream_write': {'none', 'reported_capture_candidate'},
+                   'registered_capture_kind': {'not_applicable', 'unmapped'},
+                   'facet_assertion': {'not_applicable', 'unmapped'},
+                   'external_digest_capture': {'not_applicable', 'refused_by_pinned_kernel'},
+                   'authentication': {'none_for_discovery', 'label_only'}}
+        if not isinstance(support, dict) or set(support) != set(choices) | {'coordinates', 'authority_granted'}:
+            raise RegistryError('invalid structured support fields')
+        if any(not isinstance(support[key], str) or support[key] not in values for key, values in choices.items()):
+            raise RegistryError('invalid structured support value')
+        coordinates = support['coordinates']
+        if (not isinstance(coordinates, list) or any(type(c) is not int or not 0 <= c <= 127 for c in coordinates)
+                or len(set(coordinates)) != len(coordinates) or support['authority_granted'] is not False):
+            raise RegistryError('invalid coordinates or authority claim')
+        if ((support['stream_write'] == 'none') != (not coordinates)
+                or (support['facet_assertion'] == 'unmapped' and support['stream_write'] == 'none')):
+            raise RegistryError('inconsistent Stream support')
         if any(key.rstrip('?') == 'profile' for key in types) or 'profile' in item['input']:
             raise RegistryError('bare profile is not a schema field')
         seen.add(item['name'])

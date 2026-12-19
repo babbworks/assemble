@@ -1,6 +1,6 @@
 {
   "id": "assemble.questions",
-  "version": "0.2-lab",
+  "version": "0.3-lab",
   "standing": "lab",
   "purpose": "Lab question capture and inspection",
   "maintainer": "Assemble",
@@ -27,7 +27,18 @@
       "output_types": {
         "description": "structured service and pinned declaration information"
       },
-      "failures": "Malformed, unavailable or stale declaration is returned or raises a local error; it is not a Stream refusal."
+      "failures": "Malformed, unavailable or stale declaration is returned or raises a local error; it is not a Stream refusal.",
+      "support": {
+        "implementation": "available_lab",
+        "read": "registry",
+        "stream_write": "none",
+        "coordinates": [],
+        "registered_capture_kind": "not_applicable",
+        "facet_assertion": "not_applicable",
+        "external_digest_capture": "not_applicable",
+        "authentication": "none_for_discovery",
+        "authority_granted": false
+      }
     },
     {
       "name": "capture",
@@ -73,7 +84,21 @@
         "request_conflict": "request key already bound to different input",
         "unknown": "commit or receipt state requires reconciliation"
       },
-      "failures": "Invalid request or caller mismatch raises a local error before submission; a kernel refusal retains its code and clause."
+      "failures": "Invalid request or caller mismatch raises a local error before submission; a kernel refusal retains its code and clause.",
+      "support": {
+        "implementation": "partial_lab",
+        "read": "journal",
+        "stream_write": "reported_capture_candidate",
+        "coordinates": [
+          66,
+          74
+        ],
+        "registered_capture_kind": "unmapped",
+        "facet_assertion": "not_applicable",
+        "external_digest_capture": "refused_by_pinned_kernel",
+        "authentication": "label_only",
+        "authority_granted": false
+      }
     },
     {
       "name": "capture_frame",
@@ -117,7 +142,21 @@
         "complete": "capture outcome with no outstanding facets",
         "partial": "capture and ordered per-facet outcomes; no atomicity"
       },
-      "failures": "Malformed frame shell, stale vocabulary, unsupported atomicity or conflicting sensitivity raises before capture; individual invalid facets are separately refused."
+      "failures": "Malformed frame shell, stale vocabulary, unsupported atomicity or conflicting sensitivity raises before capture; individual invalid facets are separately refused.",
+      "support": {
+        "implementation": "partial_lab",
+        "read": "journal",
+        "stream_write": "reported_capture_candidate",
+        "coordinates": [
+          66,
+          74
+        ],
+        "registered_capture_kind": "unmapped",
+        "facet_assertion": "unmapped",
+        "external_digest_capture": "refused_by_pinned_kernel",
+        "authentication": "label_only",
+        "authority_granted": false
+      }
     },
     {
       "name": "capture_json_frame",
@@ -148,7 +187,21 @@
         "complete": "capture outcome with no outstanding facets",
         "partial": "capture and ordered per-facet outcomes; no atomicity"
       },
-      "failures": "Malformed JSON, duplicate keys, unknown fields, invalid base64 or unsupported format raises before capture."
+      "failures": "Malformed JSON, duplicate keys, unknown fields, invalid base64 or unsupported format raises before capture.",
+      "support": {
+        "implementation": "partial_lab",
+        "read": "journal",
+        "stream_write": "reported_capture_candidate",
+        "coordinates": [
+          66,
+          74
+        ],
+        "registered_capture_kind": "unmapped",
+        "facet_assertion": "unmapped",
+        "external_digest_capture": "refused_by_pinned_kernel",
+        "authentication": "label_only",
+        "authority_granted": false
+      }
     },
     {
       "name": "list",
@@ -177,7 +230,18 @@
       "output_types": {
         "records": "replayed scoped record list with lab metadata"
       },
-      "failures": "Caller mismatch or corrupt journal raises locally; the result is not an empty global view."
+      "failures": "Caller mismatch or corrupt journal raises locally; the result is not an empty global view.",
+      "support": {
+        "implementation": "available_lab",
+        "read": "journal",
+        "stream_write": "none",
+        "coordinates": [],
+        "registered_capture_kind": "not_applicable",
+        "facet_assertion": "not_applicable",
+        "external_digest_capture": "not_applicable",
+        "authentication": "label_only",
+        "authority_granted": false
+      }
     },
     {
       "name": "inspect",
@@ -208,7 +272,18 @@
       "output_types": {
         "record": "record metadata with material state and verified bytes when present"
       },
-      "failures": "Caller mismatch, missing record or corrupt journal raises locally; missing or corrupt material is a labelled state."
+      "failures": "Caller mismatch, missing record or corrupt journal raises locally; missing or corrupt material is a labelled state.",
+      "support": {
+        "implementation": "available_lab",
+        "read": "journal",
+        "stream_write": "none",
+        "coordinates": [],
+        "registered_capture_kind": "not_applicable",
+        "facet_assertion": "not_applicable",
+        "external_digest_capture": "not_applicable",
+        "authentication": "label_only",
+        "authority_granted": false
+      }
     }
   ]
 }

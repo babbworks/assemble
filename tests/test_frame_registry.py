@@ -69,6 +69,25 @@ class FrameParsing(unittest.TestCase):
             broken = copy.deepcopy(doc); broken['operations'][0]['input_types']['profile?'] = 'ambiguous'
             with self.assertRaises(RegistryError): validate(broken)
 
+    def test_structured_support_cannot_claim_grants_or_hide_unmapped_facets(self):
+        doc = json.loads((ROOT / 'registry/questions.json').read_text())
+        operations = {item['name']: item for item in doc['operations']}
+        capture = operations['capture']['support']
+        self.assertEqual(capture['implementation'], 'partial_lab')
+        self.assertEqual(capture['read'], 'journal')  # retry checks replay the log
+        self.assertEqual(capture['coordinates'], [66, 74])
+        self.assertEqual(capture['registered_capture_kind'], 'unmapped')
+        self.assertEqual(capture['external_digest_capture'], 'refused_by_pinned_kernel')
+        frame = operations['capture_json_frame']['support']
+        self.assertEqual(frame['facet_assertion'], 'unmapped')
+        self.assertFalse(frame['authority_granted'])
+        for change in ({'authority_granted': True}, {'coordinates': [True]},
+                       {'facet_assertion': 'implemented'}, {'unexpected': 'value'}):
+            invalid = copy.deepcopy(doc)
+            invalid['operations'][3]['support'].update(change)
+            with self.subTest(change=change), self.assertRaises(RegistryError):
+                validate(invalid)
+
     def test_duplicate_registry_json_key_refuses_even_if_hash_matches(self):
         raw = b'{"id":"one","id":"two"}'
         with tempfile.TemporaryDirectory() as tmp:
@@ -173,6 +192,20 @@ class FrameKernel(unittest.TestCase):
         self.assertEqual(body['result']['capture']['status'], 'accepted_record_only')
         self.assertEqual(body['result']['facets'][0]['status'], 'unmapped')
         self.assertEqual(body['result']['receipt']['facet_acts_submitted'], 0)
+
+    def test_discovery_qualifies_actual_inline_and_external_outcomes(self):
+        writer = ReferenceWriter(self.temp.name + '/discovery', KERNEL)
+        for service in (Logger(writer), Questions(writer)):
+            description = service.describe()['declaration']
+            op = next(x for x in description['declaration']['operations'] if x['name'] == 'capture')
+            self.assertEqual(op['support']['implementation'], 'partial_lab')
+            self.assertEqual(op['support']['external_digest_capture'], 'refused_by_pinned_kernel')
+            common = dict(caller='local', source='synthetic', original=b'Why?')
+            accepted = service.capture(request_key=service.form + '-inline', sensitivity='public', rights='self', **common)
+            refused = service.capture(request_key=service.form + '-external', **common)
+            self.assertEqual(accepted['status'], 'accepted_record_only')
+            self.assertEqual((refused['status'], refused['verdict']['code']), ('refused', 710))
+            self.assertFalse(op['support']['authority_granted'])
 
     def test_bonjour_style_describe_matches_registry(self):
         w = ReferenceWriter(self.temp.name + '/db', KERNEL)
