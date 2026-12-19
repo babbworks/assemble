@@ -1,0 +1,12 @@
+{
+  "assemble_base": "9f78a1955bb0ec409eba4adda1ef43f78529ad71",
+  "stream_revision": "ddc065509a083446414c2e104a5d0e4613fac172",
+  "kernel_sha256": "18900846eb96242358f68cd9145b647b7a445a7bc878bbda5b9e03e02cce1f6c",
+  "kernel_loading": "external exact-byte hash verified; no vendoring",
+  "capture_schema": "assemble-lab/capture-v3",
+  "test_command": "ASSEMBLE_REFERENCE_KERNEL=/path/to/pinned/kernel.py python3 -m unittest discover -s tests",
+  "result": "64/64 test methods pass on Python 3.11 with the pinned kernel; historical tests are adapted where the new tagged digest intentionally changes outcomes",
+  "implemented_lab": ["closed three-bucket capture data", "tagged digest submitted without stripping", "inline capture", "label-only ingress", "file declarations and staleness", "partial JSON frame planning", "snapshot namespace and redaction", "synthetic shared board"],
+  "declared_unmapped": ["registered capture kind", "facet kinds and bridge", "facet act submission and durable facet receipts", "authenticated ingress", "external capture on pinned kernel", "atomic frame", "real Babb board"],
+  "qualification": "experimental lab; no Stream conformance or production claim"
+}
