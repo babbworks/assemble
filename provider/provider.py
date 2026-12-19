@@ -30,6 +30,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import genero  # noqa: E402
 import genero_routes  # noqa: E402
 import service  # noqa: E402
+import tracking  # noqa: E402
 import writer_log  # noqa: E402
 from publishing import (PublishingFiling, LocalFolderAdapter,  # noqa: E402
                         ROUTES as PUBLISHING_ROUTES)
@@ -44,8 +45,9 @@ FORWARDED = {
     "/api/registry/verify",
 }
 GENERO_ROUTES = set(genero_routes.ROUTES) | {"/api/genero/list"}
+TRACKING_ROUTES = set(tracking.ROUTES)
 ALLOWED = (FORWARDED | set(service.ROUTES) | GENERO_ROUTES
-           | set(PUBLISHING_ROUTES))
+           | set(PUBLISHING_ROUTES) | TRACKING_ROUTES)
 GENERO_KINDS = ("route", "external-event", "return", "review", "join",
                 "acceptance")
 DEFAULT_GENERO_RULES = [
@@ -128,6 +130,25 @@ def handle(request, backend=None, cas=None):
         except ValueError as exc:  # declared rules misconfigured
             return {"status": "refused", "layer": "service",
                     "rule": "genero-rules-invalid", "reason": str(exc)}
+    if path in TRACKING_ROUTES:
+        board = body.get("board", "babb-work")
+        log = writer_log.WriterLog(
+            writer_log.BackendWriter(
+                call, board, viewer_envelope=body.get("viewer_envelope")),
+            board=board, principal=body.get("principal") or "morgen")
+        if path == "/api/tracking/decide" and not body.get("plan"):
+            try: log.ensure_kinds(kinds=("decision",))
+            except Exception as exc:
+                return {"status": "unknown", "operation": path,
+                        "reason": f"backend: {exc}",
+                        "reconcile": "retry same request_key"}
+        svc = tracking.Tracking(log)
+        try:
+            return tracking.handle(path, body, svc)
+        except Exception as exc:
+            return {"status": "unknown", "operation": path,
+                    "reason": f"backend: {exc}",
+                    "reconcile": "retry same request_key"}
     if path in service.ROUTES:
         return service.route(path, body, call,
                              cas if cas is not None

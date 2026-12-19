@@ -68,9 +68,14 @@ OPS = {  # op -> (coordinate, stratum, kind, bridge id, service facet)
     "genero.review": (42, "enacted", "review", "bridge/genero-review/1", "genero"),
     "genero.join": (10, "enacted", "join", "bridge/genero-join/1", "genero"),
     "genero.accept": (74, "reported", "acceptance", "bridge/genero-accept/1", "genero"),
+    # tracking.decide: ATTEST c10 enacted kind decision citing subject;
+    # decision is recorded promotion, traps ACCEPT c6 book act,
+    # DECIDE/APPROVE not verbs, GRADE c42 is review of work not decision.
+    "tracking.decide": (10, "enacted", "decision",
+                        "bridge/tracking-decide/1", "tracking"),
 }
 KINDS = ("publication", "filing", "route", "external-event", "return",
-         "review", "join", "acceptance")
+         "review", "join", "acceptance", "decision")
 # More private = higher. Lowering = moving to a smaller number.
 SENSITIVITY_LEVELS = {"public": 0, "internal": 1, "private": 2}
 # Grant actions that authorize sensitivity lowering. Deliberately
@@ -257,7 +262,7 @@ class WriterLog:
             act = rec["envelope"]["act"]
             bridge = (act.get("data") or {}).get("bridge") or {}
             recd = None
-            for bucket in ("publishing", "filing", "genero"):
+            for bucket in ("publishing", "filing", "genero", "tracking"):
                 if isinstance(bridge.get(bucket), dict) and \
                         bridge[bucket].get("op"):
                     recd = bridge[bucket]
@@ -291,7 +296,7 @@ class WriterLog:
             if kind in self.declared_kinds():
                 continue
             service = ("publishing" if kind in ("publication", "filing")
-                       else "genero")
+                       else "tracking" if kind == "decision" else "genero")
             env = self._envelope(
                 principal, f"{service}-declare-{kind}",
                 f"bridge/{service}-declare/1", service, "internal",
@@ -366,7 +371,7 @@ class WriterLog:
         cites = [act[k].removeprefix("sha256:")
                  for k in ("source_digest", "publication_digest",
                            "filing_digest", "genero_digest",
-                           "route_digest") if act.get(k)]
+                           "route_digest", "subject_digest") if act.get(k)]
         m_value = (material["digest"] if material else
                    act.get("external_id") or act.get("collection")
                    or act.get("lane") or act.get("reason") or op)
