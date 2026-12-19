@@ -44,17 +44,21 @@ class ProviderProcess(unittest.TestCase):
         cap = self.w.call("/api/questions/capture", {
             "board": board, "principal": "morgen", "text": "who owns X?",
             "request_key": "c1", "topic": "stream"})["capture"]["act_digest"]
+        viewer = self.w.viewer_envelope(board)
         a = self.run_provider("/api/dispatch/assign", {
             "board": board, "capture_digest": cap, "agent": "muse",
             "principal": "morgen", "request_key": "p-a",
-            "declare_kinds": True})
+            "declare_kinds": True, "viewer_envelope": viewer})
         self.assertEqual(a["status"], "accepted", a)
         d = a["act"]["act_digest"]
         r = self.run_provider("/api/returns/submit", {
             "board": board, "dispatch_digest": d, "agent": "muse",
-            "text": "Morgen does", "request_key": "p-r"})
+            "text": "Morgen does", "request_key": "p-r",
+            "viewer_envelope": viewer})
         self.assertEqual(r["status"], "accepted", r)
-        listed = self.run_provider("/api/returns/list", {"board": board})
+        listed = self.run_provider("/api/returns/list",
+                                   {"board": board,
+                                    "viewer_envelope": viewer})
         self.assertEqual(listed["items"][0]["status"], "returned")
         self.assertEqual(listed["items"][0]["text"], "Morgen does")
 

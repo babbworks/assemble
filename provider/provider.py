@@ -31,6 +31,8 @@ import genero  # noqa: E402
 import genero_routes  # noqa: E402
 import service  # noqa: E402
 import writer_log  # noqa: E402
+from publishing import (PublishingFiling, LocalFolderAdapter,  # noqa: E402
+                        ROUTES as PUBLISHING_ROUTES)
 from backend import BackendUnavailable, http_call  # noqa: E402
 
 FORWARDED = {
@@ -42,7 +44,8 @@ FORWARDED = {
     "/api/registry/verify",
 }
 GENERO_ROUTES = set(genero_routes.ROUTES) | {"/api/genero/list"}
-ALLOWED = FORWARDED | set(service.ROUTES) | GENERO_ROUTES
+ALLOWED = (FORWARDED | set(service.ROUTES) | GENERO_ROUTES
+           | set(PUBLISHING_ROUTES))
 GENERO_KINDS = ("route", "external-event", "return", "review", "join",
                 "acceptance")
 DEFAULT_GENERO_RULES = [
@@ -69,7 +72,9 @@ def genero_service(call, body, ensure_kinds=False):
     idempotency); nothing here is stored between processes."""
     board = body.get("board") or "babb-work"
     log = writer_log.WriterLog(
-        writer_log.BackendWriter(call, board=board), board=board,
+        writer_log.BackendWriter(call, board=board,
+                                 viewer_envelope=body.get("viewer_envelope")),
+        board=board,
         principal=body.get("principal") or "morgen")
     if ensure_kinds:
         log.ensure_kinds(kinds=GENERO_KINDS)
@@ -86,6 +91,24 @@ def handle(request, backend=None, cas=None):
     if path not in ALLOWED:
         return {"status": "refused", "reason": f"unmapped path {path}"}
     call = backend if backend is not None else http_call()
+    if path in PUBLISHING_ROUTES:
+        board = body.get("board", "babb-work")
+        log = writer_log.WriterLog(
+            writer_log.BackendWriter(
+                call, board, viewer_envelope=body.get("viewer_envelope")),
+            board=board, principal=body.get("principal") or "morgen")
+        dest = os.environ.get("ASSEMBLE_PUBLISHING_DIR")
+        adapters = ({"local-folder": LocalFolderAdapter(dest)} if dest
+                    else {})
+        svc = PublishingFiling(log, adapters)
+        method = getattr(svc, PUBLISHING_ROUTES[path])
+        try:
+            return (method() if path.endswith("/list")
+                    else method(body))
+        except Exception as exc:
+            return {"status": "unknown", "operation": path,
+                    "reason": f"backend: {exc}",
+                    "reconcile": "retry same request_key"}
     if path in GENERO_ROUTES:
         # plan:true and list write nothing, so they must not declare
         # kinds either; writes declare missing Genero kinds first.

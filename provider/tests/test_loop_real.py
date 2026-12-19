@@ -47,6 +47,11 @@ class RealLoop(unittest.TestCase):
     # -- helpers --------------------------------------------------------
     def req(self, path, call=None, **body):
         body.setdefault("board", self.board)
+        try:
+            body.setdefault("viewer_envelope",
+                            self.w.viewer_envelope(body["board"]))
+        except Exception:
+            pass  # invalid board: service refusal is under test
         return handle({"path": path, "body": body},
                       backend=call or self.w.call, cas=self.cas)
 
@@ -188,7 +193,8 @@ class RealLoop(unittest.TestCase):
         d = self.assign(cap)["act"]["act_digest"]
         r = handle({"path": "/api/returns/submit", "body": {
             "board": self.board, "dispatch_digest": d, "agent": "claude",
-            "text": "x" * 2000, "request_key": "nocas"}},
+            "text": "x" * 2000, "request_key": "nocas",
+            "viewer_envelope": self.w.viewer_envelope(self.board)}},
             backend=self.w.call, cas=None)
         os.environ.pop("ASSEMBLE_WRITER_WORKSPACE", None)
         self.assertRefused(r, "service", rule="svc.cas-unavailable")
@@ -218,17 +224,12 @@ class RealLoop(unittest.TestCase):
                          "log-note")
 
     # -- kind law -------------------------------------------------------
-    def test_undeclared_kind_refuses_712_without_declare_kinds(self):
+    def test_provisioned_kinds_accept_without_declare_kinds(self):
+        # Provisioning opening table now declares dispatch/return/
+        # review/join/facet-assertion, so declare_kinds=False accepts.
         cap = self.capture()
         r = self.assign(cap, declare_kinds=False)
-        self.assertEqual(r["status"], "refused", r)
-        self.assertEqual((r["act"]["layer"], r["act"]["code"]),
-                         ("kernel", 712), r)
-        self.assertEqual(r["facets"], [])  # main refused: no facets tried
-        self.assertEqual(self.dlist()["count"], 0)
-        refusal = [x for x in self.w.refusals(self.board)
-                   if x["code"] == 712]
-        self.assertTrue(refusal)  # journalled by the Writer, not by us
+        self.assertAccepted(r)
 
     def test_zero_declaration_board_refuses_every_kind_reference(self):
         board = self.board + "-zero"
@@ -474,7 +475,7 @@ class RealLoop(unittest.TestCase):
             reply = real_call(path, body)
             if path == "/api/writer/submit" and not lost and \
                     body["envelope"]["request_key"].endswith(":act") and \
-                    "returns.submit" in body["envelope"]["request_key"]:
+                    "returns-submit" in body["envelope"]["request_key"]:
                 lost.append(1)  # the act landed; we never hear back
                 raise BackendUnavailable("response lost")
             return reply
