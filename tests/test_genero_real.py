@@ -47,4 +47,28 @@ class Real(unittest.TestCase):
         self.assertEqual(ok["status"],"accepted",ok)
         self.assertTrue(self.log.verify()["ok"])
 
+    def test_qualification_real(self):
+        # Sensitivity: note is labelled internal, unverified, so the
+        # fold is private; claiming public cannot route external.
+        src=self.note()
+        gh=FakeGitHubAdapter(); svc=Genero(self.log,RULES,{"github":gh})
+        r=svc.route({"principal":"morgen","request_key":"gq0","source_digest":src,"lane":"github","sensitivity":"public"})
+        self.assertEqual(r["rule"],"sensitivity",r); self.assertEqual(gh.issues,{})
+        # Join completeness all(claude,codex): early joins name missing.
+        r=svc.route({"principal":"morgen","request_key":"gq1","source_digest":src,"lane":"claude","sensitivity":"internal","completeness":{"mode":"all","expect":["claude","codex"]}})
+        self.assertEqual(r["status"],"accepted",r); rd=r["act_digest"]
+        early=svc.join({"principal":"morgen","request_key":"gjq","route_digest":rd})
+        self.assertEqual(early["rule"],"join-incomplete"); self.assertEqual(early["missing"],["claude","codex"])
+        self.assertEqual(svc.submit_return({"principal":"claude","request_key":"grq1","route_digest":rd})["status"],"accepted")
+        self.assertEqual(svc.join({"principal":"morgen","request_key":"gjq","route_digest":rd})["missing"],["codex"])
+        self.assertEqual(svc.submit_return({"principal":"codex","request_key":"grq2","route_digest":rd})["status"],"accepted")
+        joined=svc.join({"principal":"morgen","request_key":"gjq","route_digest":rd})
+        self.assertEqual(joined["status"],"accepted",joined)
+        late=svc.submit_return({"principal":"claude","request_key":"grq3","route_digest":rd})
+        self.assertTrue(late["already_joined"]); self.assertEqual(late["join_digest"],joined["act_digest"])
+        again=svc.join({"principal":"morgen","request_key":"gjq2","route_digest":rd})
+        self.assertEqual(again["act_digest"],joined["act_digest"]); self.assertTrue(again["duplicate"])
+        self.assertEqual(svc.list_routes()[-1]["state"],"joined")
+        self.assertTrue(self.log.verify()["ok"])
+
 if __name__=="__main__": unittest.main()
