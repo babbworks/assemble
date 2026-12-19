@@ -14,7 +14,7 @@ say which.
 | returns.list | [returns.list.md](returns.list.md) | none (fold) | available |
 | review.accept | [review.accept.md](review.accept.md) | GRADE c42, enacted | available |
 | review.refuse | [review.refuse.md](review.refuse.md) | DISPUTE c11, enacted | available |
-| review.join | [review.join.md](review.join.md) | ATTEST c10, enacted (promotion of a NOTE) | available (co-cause set under a declared predicate, [grammar](cocause-grammar.md)) |
+| review.join | [review.join.md](review.join.md) | ATTEST c10, enacted (promotion of a NOTE) | available; co-cause set under a declared predicate, grammar in [cocause-grammar.md](cocause-grammar.md) |
 | review.list | [review.list.md](review.list.md) | none (fold) | available |
 
 No operation is unmapped. Three verbs that look nearer by name were rejected

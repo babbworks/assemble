@@ -17,6 +17,10 @@ class BackendUnavailable(Exception):
     pass
 
 
+class CasHttpError(Exception):
+    """The backend answered a CAS call with a definite refusal."""
+
+
 def http_call(url=None, token=None, timeout=30):
     base = (url or os.environ.get("ASSEMBLE_BACKEND_URL",
                                   "http://127.0.0.1:8765")).rstrip("/")
@@ -28,7 +32,8 @@ def http_call(url=None, token=None, timeout=30):
         if token:
             headers["X-Stream-Token"] = token
         req = urllib.request.Request(
-            base + path, data=json.dumps(body).encode(),
+            base + path,
+            data=json.dumps(body, ensure_ascii=False).encode("utf-8"),
             headers=headers, method="POST")
         try:
             with urllib.request.urlopen(req, timeout=timeout) as resp:

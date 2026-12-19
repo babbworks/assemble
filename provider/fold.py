@@ -16,7 +16,7 @@ import json
 import re
 
 import cocause
-from backend import BackendUnavailable
+from backend import BackendUnavailable, CasHttpError
 
 CAPTURE_BRIDGES = {"bridge/questions-capture/1": "question",
                    "bridge/logger-capture/1": "log-note"}
@@ -25,6 +25,7 @@ B_RETURN = "bridge/returns-submit/1"
 B_ACCEPT = "bridge/review-accept/1"
 B_REFUSE = "bridge/review-refuse/1"
 B_JOIN = "bridge/review-join/2"
+B_JOIN_V1 = "bridge/review-join/1"  # first slice: cites [return, review]
 C_ASSIGN, C_NOTE, C_GRADE, C_DISPUTE, C_ATTEST, C_JOURNAL = (
     124, 74, 42, 11, 10, 66)
 DIGEST_RE = re.compile(r"^sha256:[0-9a-f]{64}$")
@@ -141,8 +142,8 @@ class Board:
                 self._return(rec, c)
             elif bridge in (B_ACCEPT, B_REFUSE):
                 self._review(rec, c, bridge)
-            elif bridge == B_JOIN:
-                self._join(rec, c)
+            elif bridge in (B_JOIN, B_JOIN_V1):
+                self._join(rec, c, bridge)
         for rec in self.records:
             fa = (rec["act"].get("data") or {}).get("facet_assertion")
             if isinstance(fa, dict):
@@ -250,8 +251,16 @@ class Board:
             "verdict": "accept" if bridge == B_ACCEPT else "refuse",
             "reason": m["value"], "request_key": env.get("request_key")}
 
-    def _join(self, rec, c):
+    def _join(self, rec, c, bridge=B_JOIN):
         env, m, cites = rec["env"], _m(rec), _cites(rec)
+        if bridge == B_JOIN_V1:
+            # first-slice join: [return, accept review] of one return.
+            # Same judgement as today: lift it to the co-cause form.
+            first = self.returns.get(cites[0]) if len(cites) == 2 else None
+            if first is None:
+                return self._ignore(rec, "join v1 does not cite a "
+                                    "recognised return")
+            cites = [first["dispatch"]] + cites
         if c != C_ATTEST or _roles(rec).get("k") != "join" or \
                 rec["act"].get("stratum") != "enacted" or \
                 not _typed_ok(m, ("text",)) or len(cites) < 2 or \
@@ -459,6 +468,8 @@ def _material(digest, cas):
         return state, (data.decode() if data is not None else None)
     except BackendUnavailable:
         return "unavailable", None
+    except CasHttpError:
+        return "refused", None
     except (ValueError, OSError):  # UnicodeDecodeError is a ValueError
         return "unreadable", None
 

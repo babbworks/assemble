@@ -25,7 +25,9 @@ DIGEST = "sha256:" + "ab" * 32
 
 
 @unittest.skipUnless(ROOT, SKIP)
-class RealLoop(unittest.TestCase):
+class LoopBase(unittest.TestCase):
+    """Helpers over a real Writer; no tests here, so subclasses in other
+    suites reuse them without re-running the loop tests."""
     @classmethod
     def setUpClass(cls):
         cls.w = support.RealWriter(ROOT).start()
@@ -146,6 +148,37 @@ class RealLoop(unittest.TestCase):
         if rule is not None:
             self.assertEqual(got["rule"], rule, r)
 
+    def admit(self, board, *names):
+        for name in names:
+            r = self.w.call("/api/writer/submit", {"envelope": {
+                "request_key": f"admit-{board}-{name}", "board": board,
+                "principal": "morgen", "recorder": "morgen",
+                "operator_stance": "operator", "act": {
+                    "kind": "admit", "c": 8, "data": {"kernel": {
+                        "member": name, "member_consent": True},
+                        "bridge": {}, "provenance": {}}}}})
+            self.assertEqual(r["status"], "accepted", r)
+
+    def cjoin(self, rets, revs=None, reason="promote", **kw):
+        kw.setdefault("request_key", self.key("cj"))
+        kw.setdefault("principal", "morgen")
+        if revs is not None:
+            kw["review_digests"] = revs
+        return self.req("/api/review/join", return_digests=rets,
+                        reason=reason, **kw)
+
+    def assertAgree(self, *results):
+        """Receipts and log positions agree; the Writer's chain verifies."""
+        for r in results:
+            for part in [r["act"]] + r.get("facets", []):
+                rec = self.acts()[part["position"] - 1]
+                self.assertEqual(rec["act_digest"], part["act_digest"])
+        self.assertTrue(self.w.call("/api/writer/verify",
+                                    {"board": self.board})["ok"])
+
+
+@unittest.skipUnless(ROOT, SKIP)
+class RealLoop(LoopBase):
     # -- the loop -------------------------------------------------------
     def test_full_loop_with_fold_state_at_each_step(self):
         before = len(self.acts())

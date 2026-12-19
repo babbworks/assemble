@@ -31,8 +31,8 @@ owner (probed: the kernel accepts a reported ASSIGN from claude). Facet acts
 are NOTE c74 by the owner under the owner's open grant. Ingress caller is the
 request's `ingress` (default `local`) and is part of the Writer request key.
 
-**Predicate (optional).** `predicate` is a `cocause/1` object (see
-[cocause-grammar.md](cocause-grammar.md)) declared by the dispatcher and bound
+**Predicate (optional).** `predicate` is a `cocause/1` object, specified in
+[cocause-grammar.md](cocause-grammar.md), declared by the dispatcher and bound
 into the act as `data.kernel.predicate`, so it is part of the dispatch's
 identity and cannot change after returns arrive (a change is a new dispatch;
 see review.join). Absent means the implicit single-return predicate and

@@ -16,7 +16,7 @@ import tempfile
 
 import cocause
 import fold as foldmod
-from backend import BackendUnavailable
+from backend import BackendUnavailable, CasHttpError
 
 NAMED_AGENTS = ("claude", "codex", "muse")
 KINDS = ("dispatch", "return", "review", "join")
@@ -144,10 +144,6 @@ class LocalCas:
                        if state == "present-verified" else None)
 
 
-class CasHttpError(Exception):
-    """The backend answered the CAS call with a definite refusal."""
-
-
 class HttpCas:
     """Stream's CAS over the Writer backend (/api/writer/cas/put|read,
     same token gate). Every byte is re-verified here: the digest the
@@ -209,11 +205,14 @@ def check_fields(op, body, required, optional):
             raise Stop(refused(op, "service", f"{name} must be true/false",
                                rule="svc.field-invalid"))
     for name in LIST_FIELD_TYPES:
-        if name in body and (not isinstance(body[name], list) or not body[
-                name] or len(body[name]) > 64 or not all(
-                isinstance(x, str) for x in body[name])):
+        floor = 0 if name == "review_digests" else 1  # [] = no reviews cited
+        if name in body and (not isinstance(body[name], list)
+                             or not floor <= len(body[name]) <= 64
+                             or not all(isinstance(x, str)
+                                        for x in body[name])):
             raise Stop(refused(op, "service", f"{name} must be a list of "
-                               "1-64 digests", rule="svc.field-invalid"))
+                               f"{floor}-64 digests",
+                               rule="svc.field-invalid"))
     if "predicate" in body and not isinstance(body["predicate"], dict):
         raise Stop(refused(op, "service", "predicate must be an object",
                            rule="svc.predicate-invalid",
