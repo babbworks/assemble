@@ -21,7 +21,11 @@ reason); no `src`. `cites` (bare) = `[dispatch, return_1..return_n]` followed,
 when the predicate's `counts` is `accepted`, by the accept review of each
 return in the same order. `data.kernel` = `{}`.
 
-**Authority and decision: acceptance is a predicate input, not a gate.**
+**Grant and ingress basis.** The recorder is the owner; the owner's open
+grant covers `attest`; ingress caller is `ingress` (default `local`) in the
+Writer request key.
+
+**Decision: acceptance is a predicate input, not a gate.**
 Whether a return counts is a per-return property the owner sets by review, and
 "two reviewers" means two *accepted* ones, so `counts: accepted` (default)
 makes acceptance part of counting and `counts: returned` drops it. A separate

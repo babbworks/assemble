@@ -14,6 +14,7 @@ import pathlib
 import re
 import tempfile
 
+import cocause
 import fold as foldmod
 from backend import BackendUnavailable
 
@@ -22,6 +23,7 @@ KINDS = ("dispatch", "return", "review", "join")
 FACET_KIND = "facet-assertion"
 FACET_BRIDGE = "bridge/assemble-facet/1"
 MAX_INLINE_BYTES = 1024
+MAX_TEXT_BYTES = 512 * 1024  # provisional; Stream request cap is ~1 MiB
 DIGEST_RE = re.compile(r"^sha256:[0-9a-f]{64}$")
 BOARD_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
 TOKEN_RE = re.compile(r"^[^\s:]{1,120}$")
@@ -44,21 +46,24 @@ COMMON = ("board", "request_key", "ingress", "identity", "topic",
           "sensitivity", "plan")
 FIELDS = {
     "dispatch.assign": (("capture_digest", "agent", "principal"),
-                        ("declare_kinds",)),
-    "returns.submit": (("dispatch_digest", "agent", "text"), ()),
+                        ("declare_kinds", "predicate")),
+    "returns.submit": (("dispatch_digest", "agent", "text"), ("role",)),
     "review.accept": (("return_digest", "reason", "principal"),
                       ("declare_kinds",)),
     "review.refuse": (("return_digest", "reason", "principal"),
                       ("declare_kinds",)),
-    "review.join": (("return_digest", "review_digest", "reason",
-                     "principal"), ("declare_kinds",)),
+    "review.join": (("reason", "principal"),
+                    ("return_digests", "review_digests", "return_digest",
+                     "review_digest", "declare_kinds")),
 }
 LIST_FIELDS = {
     "dispatch.list": ("board", "digest", "agent", "status", "topic",
                       "sensitivity"),
     "returns.list": ("board", "digest", "dispatch_digest", "agent",
                      "status", "topic", "sensitivity"),
+    "review.list": ("board", "return_digest", "dispatch_digest", "verdict"),
 }
+LIST_FIELD_TYPES = ("return_digests", "review_digests")
 
 
 class Stop(Exception):
@@ -133,10 +138,58 @@ class LocalCas:
             raise ValueError(f"material {self.status(digest)}")
         return self._path(digest).read_bytes()
 
+    def read(self, digest):
+        state = self.status(digest)
+        return state, (self._path(digest).read_bytes()
+                       if state == "present-verified" else None)
 
-def cas_from_env():
-    ws = os.environ.get("ASSEMBLE_WRITER_WORKSPACE")
-    return LocalCas(ws) if ws else None
+
+class CasHttpError(Exception):
+    """The backend answered the CAS call with a definite refusal."""
+
+
+class HttpCas:
+    """Stream's CAS over the Writer backend (/api/writer/cas/put|read,
+    same token gate). Every byte is re-verified here: the digest the
+    backend returns must equal our own sha256, and a read whose text does
+    not hash to the asked digest is reported `corrupt`. Text only (the
+    backend stores UTF-8 text)."""
+
+    def __init__(self, call):
+        self.call = call
+
+    def put(self, data):
+        reply = self.call("/api/writer/cas/put",
+                          {"text": data.decode("utf-8")})
+        if "_http_status" in reply:
+            raise CasHttpError(reply.get("error", "refused"))
+        if reply.get("digest") != tagged_digest(data) or \
+                reply.get("state") != "present-verified":
+            raise CasHttpError("backend CAS digest does not match the bytes")
+        return reply["digest"]
+
+    def read(self, digest):
+        if not DIGEST_RE.match(digest):
+            raise ValueError("material digest must be sha256:<64 hex>")
+        reply = self.call("/api/writer/cas/read", {"digest": digest})
+        if "_http_status" in reply:
+            raise CasHttpError(reply.get("error", "refused"))
+        state, text = reply.get("state"), reply.get("text")
+        if state != "present-verified":
+            return state, None
+        data = text.encode("utf-8") if isinstance(text, str) else b""
+        if tagged_digest(data) != digest:
+            return "corrupt", None
+        return state, data
+
+    def status(self, digest):
+        return self.read(digest)[0]
+
+    def get(self, digest):
+        state, data = self.read(digest)
+        if data is None:
+            raise ValueError(f"material {state}")
+        return data
 
 
 # -- request validation ---------------------------------------------------
@@ -155,8 +208,20 @@ def check_fields(op, body, required, optional):
         if name in body and not isinstance(body[name], bool):
             raise Stop(refused(op, "service", f"{name} must be true/false",
                                rule="svc.field-invalid"))
+    for name in LIST_FIELD_TYPES:
+        if name in body and (not isinstance(body[name], list) or not body[
+                name] or len(body[name]) > 64 or not all(
+                isinstance(x, str) for x in body[name])):
+            raise Stop(refused(op, "service", f"{name} must be a list of "
+                               "1-64 digests", rule="svc.field-invalid"))
+    if "predicate" in body and not isinstance(body["predicate"], dict):
+        raise Stop(refused(op, "service", "predicate must be an object",
+                           rule="svc.predicate-invalid",
+                           problems=[{"path": "", "reason":
+                                      "predicate must be an object"}]))
     for name in ("principal", "topic", "sensitivity", "digest", "agent",
-                 "status", "dispatch_digest", "ingress"):
+                 "status", "dispatch_digest", "ingress", "role",
+                 "verdict", "return_digest", "review_digest"):
         if name in body and not isinstance(body[name], str):
             raise Stop(refused(op, "service", f"{name} must be text",
                                rule="svc.field-invalid"))
@@ -170,12 +235,13 @@ def check_fields(op, body, required, optional):
 def check_digest(op, body, *names):
     for name in names:
         value = body.get(name)
-        if value is not None and not DIGEST_RE.match(value):
-            raise Stop(refused(
-                op, "bridge-census",
-                f"{name} must be exactly sha256:<64 lowercase hex> "
-                "(DIGEST-01); bare or uppercase refuses",
-                rule="DIGEST-01", code=710))
+        for item in (value if isinstance(value, list) else [value]):
+            if item is not None and not DIGEST_RE.match(item):
+                raise Stop(refused(
+                    op, "bridge-census",
+                    f"{name} must be exactly sha256:<64 lowercase hex> "
+                    "(DIGEST-01); bare or uppercase refuses",
+                    rule="DIGEST-01", code=710))
 
 
 def load_board(call, op, board):
@@ -232,12 +298,13 @@ def bridge_bucket(op):
     return {"assemble": {"operation": op, "bridge": OPS[op][2]}}
 
 
-def build_act(op, principal, board, cites, m, extra_roles=None):
+def build_act(op, principal, board, cites, m, extra_roles=None,
+              kernel=None):
     service, _, bridge, src, c, stratum, kind = OPS[op]
     act = {"kind": "act", "c": c, "phase": "instant", "stratum": stratum,
            "s": principal, "o": board, "k": kind, "m": m,
            "cites": [typed.removeprefix("sha256:") for typed in cites],
-           "data": {"kernel": {}, "bridge": bridge_bucket(op),
+           "data": {"kernel": kernel or {}, "bridge": bridge_bucket(op),
                     "provenance": {"source": src or "assemble-review"}}}
     if src:
         act["src"] = src
@@ -369,6 +436,16 @@ def declare_missing(call, op, board, owner, folded, identity=None):
 
 
 # -- the write pipeline ---------------------------------------------------
+def put_long_text(op, cas, data):
+    try:
+        cas.put(data)
+    except BackendUnavailable as exc:
+        raise Stop(unknown(op, f"CAS: backend: {exc}"))
+    except CasHttpError as exc:
+        raise Stop(refused(op, "backend-access", f"CAS refused: {exc}",
+                           rule="svc.cas-refused"))
+
+
 def write(op, body, call, cas, plan):
     """plan(folded, body, principal_default) -> dict with principal,
     cites, m, extra_roles, material, cas_bytes, check (callable that
@@ -385,7 +462,8 @@ def write(op, body, call, cas, plan):
                                    "whitespace or ':'",
                                    rule="svc.field-invalid"))
         check_digest(op, body, "capture_digest", "dispatch_digest",
-                     "return_digest", "review_digest")
+                     "return_digest", "review_digest", "return_digests",
+                     "review_digests")
         board = body["board"]
         folded, _ = load_board(call, op, board)
         facets = resolve_facets(op, body, call)
@@ -403,11 +481,7 @@ def write(op, body, call, cas, plan):
         else:
             spec["check"]()
             if spec.get("cas_bytes") is not None:
-                if cas is None:
-                    raise Stop(refused(
-                        op, "service", "long text needs a CAS port and "
-                        "none is configured", rule="svc.cas-unavailable"))
-                cas.put(spec["cas_bytes"])
+                put_long_text(op, cas or HttpCas(call), spec["cas_bytes"])
             if body.get("declare_kinds"):
                 if principal != folded.owner:
                     raise Stop(refused(op, "service",
@@ -475,13 +549,30 @@ def _owner_principal(op, folded, body):
 def plan_assign(folded, body):
     op, board = "dispatch.assign", body["board"]
     principal = _owner_principal(op, folded, body)
-    _require_agent(op, body["agent"])
+    agent, kernel = body["agent"], {}
+    if "predicate" in body:
+        pred = body["predicate"]
+        problems = cocause.validate(pred, folded.owner, folded.members)
+        if problems:
+            raise Stop(refused(
+                op, "service", "predicate is not valid cocause/1: "
+                + "; ".join(f"{p['path'] or '<root>'}: {p['reason']}"
+                            for p in problems[:3]),
+                rule="svc.predicate-invalid", problems=problems))
+        if agent not in {a for s_ in pred["roles"].values()
+                         for a in s_["agents"]}:
+            raise Stop(refused(op, "service", "the lead agent must fill "
+                               "one of the predicate's roles",
+                               rule="svc.predicate-lead-not-in-roles"))
+        kernel = {"predicate": pred}
+    else:
+        _require_agent(op, agent)
     cites = [body["capture_digest"]]
 
     def check():
-        if body["agent"] not in folded.members:
+        if agent not in folded.members:
             raise Stop(refused(op, "service",
-                               f"{body['agent']!r} is not admitted on "
+                               f"{agent!r} is not admitted on "
                                f"board {board!r}",
                                rule="svc.agent-not-member"))
         if cites[0] in folded.by_digest and cites[0] not in folded.captures:
@@ -490,15 +581,23 @@ def plan_assign(folded, body):
                                rule="svc.not-a-capture"))
     return {"principal": principal, "check": check,
             "act": build_act(op, principal, board, cites,
-                             {"type": "void"},
-                             {"for": body["agent"]})}
+                             {"type": "void"}, {"for": agent}, kernel)}
 
 
 def plan_return(folded, body):
     op, board, agent = "returns.submit", body["board"], body["agent"]
-    _require_agent(op, agent)
-    text = body["text"]
-    raw = text.encode()
+    text, role = body["text"], body.get("role")
+    if role is not None and not cocause.ROLE_RE.match(role):
+        raise Stop(refused(op, "service", "role must match "
+                           "[a-z][a-z0-9_-]{0,31}", rule="svc.role-invalid"))
+    try:
+        raw = text.encode("utf-8")
+    except UnicodeEncodeError:
+        raise Stop(refused(op, "service", "text is not valid UTF-8",
+                           rule="svc.text-invalid"))
+    if len(raw) > MAX_TEXT_BYTES:
+        raise Stop(refused(op, "service", f"text over {MAX_TEXT_BYTES} "
+                           "bytes", rule="svc.text-too-large"))
     material = cas_bytes = None
     if len(raw) > MAX_INLINE_BYTES:
         digest = tagged_digest(raw)
@@ -514,19 +613,36 @@ def plan_return(folded, body):
             raise Stop(refused(op, "service", "result text is empty",
                                rule="svc.text-empty"))
         target = cites[0]
-        if target in folded.by_digest:
-            d = folded.dispatches.get(target)
-            if d is None:
-                raise Stop(refused(op, "service", "cited act is not a "
-                                   "valid dispatch",
-                                   rule="svc.not-a-dispatch"))
+        if target not in folded.by_digest:
+            return  # ghost: the kernel refuses 603 with its own receipt
+        d = folded.dispatches.get(target)
+        if d is None:
+            raise Stop(refused(op, "service", "cited act is not a "
+                               "valid dispatch", rule="svc.not-a-dispatch"))
+        if d["implicit"]:
+            if role is not None:
+                raise Stop(refused(op, "service", "this dispatch declared no "
+                                   "predicate, so a return has no role",
+                                   rule="svc.role-invalid"))
+            _require_agent(op, agent)
             if d["agent"] != agent:
                 raise Stop(refused(
                     op, "service", f"this dispatch is for {d['agent']!r}, "
                     f"not {agent!r}", rule="svc.wrong-agent"))
+            return
+        roles = d["predicate"]["roles"]
+        if role is None or role not in roles:
+            raise Stop(refused(
+                op, "service", f"role must be one of {sorted(roles)}",
+                rule="svc.role-invalid"))
+        if agent not in roles[role]["agents"]:
+            raise Stop(refused(
+                op, "service", f"{agent!r} is not listed for role {role!r}",
+                rule="svc.wrong-agent"))
     return {"principal": agent, "check": check, "material": material,
             "cas_bytes": cas_bytes,
-            "act": build_act(op, agent, board, cites, m)}
+            "act": build_act(op, agent, board, cites, m,
+                             kernel={"role": role} if role else None)}
 
 
 def _review_target(op, folded, digest):
@@ -537,7 +653,7 @@ def _review_target(op, folded, digest):
     if ret is not None:
         return ret
     d = folded.dispatches.get(digest)
-    if d is not None and folded.latest_return(digest) is None:
+    if d is not None and not folded.dispatch_returns(digest):
         raise Stop(refused(op, "service", "dispatch has no return yet; "
                            "nothing to review",
                            rule="svc.dispatch-unreturned"))
@@ -559,7 +675,7 @@ def plan_review(op):
         def check():
             _reason(op, body)
             ret = _review_target(op, folded, cites[0])
-            if ret and ret["digest"] in folded.joins:
+            if ret and ret["digest"] in folded.cocause:
                 raise Stop(refused(op, "service", "return is already "
                                    "joined", rule="svc.already-joined"))
         return {"principal": principal, "check": check,
@@ -568,29 +684,86 @@ def plan_review(op):
     return plan
 
 
+def _join_lists(op, body):
+    listed = "return_digests" in body or "review_digests" in body
+    single = "return_digest" in body or "review_digest" in body
+    if listed and single:
+        raise Stop(refused(op, "service", "use the list form or the "
+                           "single-return form, not both",
+                           rule="svc.field-invalid"))
+    if listed:
+        rets, revs = body.get("return_digests"), body.get("review_digests",
+                                                          [])
+    else:
+        rets = [body["return_digest"]] if "return_digest" in body else None
+        revs = [body["review_digest"]] if "review_digest" in body else []
+    if not rets:
+        raise Stop(refused(op, "service", "return_digests is required",
+                           rule="svc.field-missing"))
+    return list(rets), list(revs)
+
+
 def plan_join(folded, body):
     op = "review.join"
     principal = _owner_principal(op, folded, body)
-    cites = [body["return_digest"], body["review_digest"]]
+    rets, revs = _join_lists(op, body)
+    first = folded.returns.get(rets[0])
+    cites = ([first["dispatch"]] if first else []) + rets + revs
 
     def check():
         _reason(op, body)
-        ret = _review_target(op, folded, cites[0])
-        if ret is None:
-            return
-        if ret["digest"] in folded.joins:
-            raise Stop(refused(op, "service", "return is already joined",
+        if any(x not in folded.by_digest for x in rets + revs):
+            return  # a ghost: the kernel refuses 603 for the whole join
+        if len(set(rets)) != len(rets) or len(set(revs)) != len(revs) or \
+                set(rets) & set(revs):
+            raise Stop(refused(op, "service", "a digest is cited twice",
+                               rule="svc.duplicate-cocause"))
+        ignored = {i["digest"]: i["reason"] for i in folded.ignored}
+        for x in rets:
+            if x not in folded.returns:
+                raise Stop(refused(
+                    op, "service", "cited act is not a recognised return"
+                    + (f": {ignored[x]}" if x in ignored else ""),
+                    rule="svc.not-a-return"))
+        dispatches = {folded.returns[x]["dispatch"] for x in rets}
+        if len(dispatches) != 1:
+            raise Stop(refused(op, "service", "returns from different "
+                               "dispatches", rule="svc.mixed-dispatch"))
+        d = folded.dispatches[dispatches.pop()]
+        if d["digest"] in folded.joins:
+            raise Stop(refused(op, "service", "dispatch is already joined "
+                               "by " + folded.joins[d["digest"]]["digest"],
                                rule="svc.already-joined"))
-        rev = folded.reviews.get(cites[1])
-        if cites[1] in folded.by_digest and (
-                rev is None or rev["return"] != ret["digest"]):
-            raise Stop(refused(op, "service", "cited act is not a review "
-                               "of this return", rule="svc.not-a-review"))
-        latest = folded.latest_review(ret["digest"])
-        if rev is not None and (latest is None or latest["digest"] !=
-                                rev["digest"] or rev["verdict"] != "accept"):
-            raise Stop(refused(op, "service", "the return's latest review "
-                               "is not this accept", rule="svc.not-accepted"))
+        for x in revs:
+            if x not in folded.reviews:
+                raise Stop(refused(op, "service", "cited act is not a "
+                                   "recognised review",
+                                   rule="svc.review-required"))
+        pairs = [(folded.returns[x]["role"], folded.returns[x]["agent"])
+                 for x in rets]
+        if len(set(pairs)) != len(pairs):
+            raise Stop(refused(op, "service", "two cited returns fill one "
+                               "role for one agent; a duplicate counts once",
+                               rule="svc.duplicate-counted"))
+        for x in rets:
+            if folded.latest_counting(d["digest"], x) != x:
+                raise Stop(refused(op, "service", "a cited return is "
+                                   "superseded by a later one from the same "
+                                   "agent and role", rule="svc.not-counted"))
+        reason = folded.cocause_problem(d, rets, revs)
+        if reason:
+            rule = ("svc.review-required" if "review" in reason
+                    else "svc.predicate-unsatisfied")
+            extra = {}
+            if rule == "svc.predicate-unsatisfied":
+                counted = [{"role": folded.returns[x]["role"] or
+                            cocause.IMPLICIT_ROLE,
+                            "agent": folded.returns[x]["agent"],
+                            "review": "accept" if d["predicate"].get(
+                                "counts", "accepted") == "accepted"
+                            else None} for x in rets]
+                extra["missing"] = cocause.satisfy(d["predicate"], counted)
+            raise Stop(refused(op, "service", reason, rule=rule, **extra))
     return {"principal": principal, "check": check,
             "act": build_act(op, principal, body["board"], cites,
                              {"type": "text", "value": body["reason"]})}
@@ -638,7 +811,7 @@ def fold_item(call, board, digest, cas):
     if digest in folded.returns:
         return folded.view_return(folded.returns[digest], cas)
     if digest in folded.reviews:
-        return folded.reviews[digest]
+        return folded.view_review(folded.reviews[digest])
     return folded.joins_by_digest().get(digest)
 
 
@@ -657,11 +830,30 @@ def list_op(op, body, call, cas):
     try:
         check_fields(op, body, ("board",),
                      tuple(f for f in LIST_FIELDS[op] if f != "board"))
-        check_digest(op, body, "digest", "dispatch_digest")
+        check_digest(op, body, "digest", "dispatch_digest", "return_digest")
         folded, _ = load_board(call, op, body["board"])
     except Stop as stop:
         stop.outcome.setdefault("operation", op)
         return stop.outcome
+    last = folded.records[-1]["digest"] if folded.records else None
+    fold_info = {"source": "writer export-assemble",
+                 "acts": len(folded.records), "head": last, "derived": True}
+    if op == "review.list":
+        reviews = [folded.view_review(r) for r in folded.reviews.values()
+                   if body.get("return_digest") in (None, r["return"])
+                   and body.get("dispatch_digest") in (
+                       None, folded.returns[r["return"]]["dispatch"])
+                   and body.get("verdict") in (None, r["verdict"])]
+        joins = [j for j in folded.joins.values()
+                 if body.get("dispatch_digest") in (None, j["dispatch"])]
+        for j in joins:
+            j["rival_joins"] = folded.dispatches[j["dispatch"]][
+                "rival_joins"]
+        return {"status": "read", "operation": op, "board": body["board"],
+                "count": len(reviews),
+                "reviews": sorted(reviews, key=lambda r: r["position"]),
+                "joins": sorted(joins, key=lambda j: j["position"]),
+                "ignored": folded.ignored, "fold": fold_info}
     if op == "dispatch.list":
         items = [folded.view_dispatch(d, cas)
                  for d in folded.dispatches.values()]
@@ -674,19 +866,16 @@ def list_op(op, body, call, cas):
         items = [i for i in items if i["digest"] == body["digest"]]
     items = sorted((i for i in items if _matches(i, body)),
                    key=lambda i: i["position"])
-    last = folded.records[-1]["digest"] if folded.records else None
     return {"status": "read", "operation": op, "board": body["board"],
             "count": len(items), "items": items,
-            "ignored": folded.ignored,
-            "fold": {"source": "writer export-assemble",
-                     "acts": len(folded.records), "head": last,
-                     "derived": True}}
+            "ignored": folded.ignored, "fold": fold_info}
 
 
 ROUTES = {"/api/dispatch/assign": "dispatch.assign",
           "/api/dispatch/list": "dispatch.list",
           "/api/returns/submit": "returns.submit",
           "/api/returns/list": "returns.list",
+          "/api/review/list": "review.list",
           "/api/review/accept": "review.accept",
           "/api/review/refuse": "review.refuse",
           "/api/review/join": "review.join"}
@@ -698,5 +887,5 @@ def route(path, body, call, cas=None):
         return refused(op, "service", "request body must be an object",
                        rule="svc.field-invalid")
     if op in LIST_FIELDS:
-        return list_op(op, body, call, cas)
-    return write(op, body, call, cas, PLANS[op])
+        return list_op(op, body, call, cas or HttpCas(call))
+    return write(op, body, call, cas or HttpCas(call), PLANS[op])

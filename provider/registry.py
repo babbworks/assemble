@@ -16,6 +16,7 @@ import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import cocause  # noqa: E402
 import fold  # noqa: E402
 import service  # noqa: E402
 
@@ -33,7 +34,8 @@ BUILT = {
     "service/review": {
         "accept": ("review.accept", fold.B_ACCEPT),
         "refuse": ("review.refuse", fold.B_REFUSE),
-        "join": ("review.join", fold.B_JOIN)},
+        "join": ("review.join", fold.B_JOIN),
+        "list": ("review.list", None)},
 }
 
 
@@ -79,6 +81,14 @@ def verify(path=DECLARATIONS):
             problems.append(f"hash mismatch {ident}")
         if decl.get("authority") != "none":
             problems.append(f"authority not none {ident}")
+        if ident == "grammar/cocause":
+            for key, want in (("forms", list(cocause.FORMS)),
+                              ("counts_modes", list(cocause.COUNTS_MODES)),
+                              ("limits", cocause.LIMITS),
+                              ("grammar", cocause.GRAMMAR)):
+                if decl.get(key) != want:
+                    problems.append(f"stale grammar {key}")
+            continue
         built = BUILT.get(ident, {})
         for op in decl.get("operations", []):
             name, status = op.get("name"), op.get("status")

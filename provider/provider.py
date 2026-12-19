@@ -9,7 +9,7 @@ Stream log remains authority. Unknown paths refuse honestly.
 Forwarded paths pass through to the Writer unchanged. The seven
 Dispatch / Returns / Review paths are answered by service.py, which
 compiles each into separately judged Stream acts (docs/bridges/).
-Optional ASSEMBLE_WRITER_WORKSPACE enables local CAS for long returns.
+Long returns go through Stream's CAS HTTP on the same backend and token.
 """
 import json
 import os
@@ -37,9 +37,7 @@ def handle(request, backend=None, cas=None):
         return {"status": "refused", "reason": f"unmapped path {path}"}
     call = backend if backend is not None else http_call()
     if path in service.ROUTES:
-        return service.route(path, body, call,
-                             cas if cas is not None
-                             else service.cas_from_env())
+        return service.route(path, body, call, cas)
     try:
         reply = call(path, body)
     except BackendUnavailable as exc:

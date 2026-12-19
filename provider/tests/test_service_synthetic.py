@@ -56,14 +56,14 @@ class Synthetic(unittest.TestCase):
                         agent="claude", principal="morgen", **kw)
 
     # -- routing --------------------------------------------------------
-    def test_seven_new_paths_and_no_others_are_routed(self):
+    def test_eight_service_paths_and_no_others_are_routed(self):
         new = {"/api/dispatch/assign", "/api/dispatch/list",
                "/api/returns/submit", "/api/returns/list",
                "/api/review/accept", "/api/review/refuse",
-               "/api/review/join"}
+               "/api/review/join", "/api/review/list"}
         self.assertEqual(set(service.ROUTES), new)
         self.assertTrue(new <= ALLOWED)
-        self.assertEqual(handle({"path": "/api/review/list", "body": {}}
+        self.assertEqual(handle({"path": "/api/review/delete", "body": {}}
                                 )["status"], "refused")
 
     def test_forwarded_path_still_forwards_and_http_refusal_is_not_unknown(
@@ -225,10 +225,55 @@ class Synthetic(unittest.TestCase):
         out = self.req("/api/returns/submit", dispatch_digest=d,
                        agent="claude", text="a" * 1024, request_key="b1")
         self.assertEqual(out["status"], "accepted", out)
+        self.assertEqual(self.w.cas, {})  # 1,024 stays inline
         out = self.req("/api/returns/submit", dispatch_digest=d,
                        agent="claude", text="a" * 1025, request_key="b2")
-        self.assertEqual((out["status"], out["rule"]),
-                         ("refused", "svc.cas-unavailable"), out)
+        self.assertEqual(out["status"], "accepted", out)
+        self.assertEqual(len(self.w.cas), 1)  # 1,025 went through CAS HTTP
+        item = self.req("/api/returns/list")["items"][1]
+        self.assertEqual((item["material_state"], item["text"]),
+                         ("present-verified", "a" * 1025))
+
+    def test_cas_unreachable_is_unknown_and_writes_no_act(self):
+        d = self.assign()["act"]["act_digest"]
+        n = len(self.w._log(B))
+        self.w.cas_down = True
+        out = self.req("/api/returns/submit", dispatch_digest=d,
+                       agent="claude", text="b" * 2000, request_key="c1")
+        self.assertEqual(out["status"], "unknown", out)
+        self.assertEqual(len(self.w._log(B)), n)
+
+    def test_cas_refusal_is_backend_access_and_size_cap_holds(self):
+        d = self.assign()["act"]["act_digest"]
+        real = self.w
+
+        def forbidden(path, body):
+            if path.startswith("/api/writer/cas/"):
+                return {"error": "forbidden", "_http_status": 403}
+            return real(path, body)
+        out = self.req("/api/returns/submit", call=forbidden,
+                       dispatch_digest=d, agent="claude", text="b" * 2000,
+                       request_key="c2")
+        self.assertEqual((out["status"], out["layer"]),
+                         ("refused", "backend-access"), out)
+        out = self.req("/api/returns/submit", dispatch_digest=d,
+                       agent="claude", text="b" * (512 * 1024 + 1),
+                       request_key="c3")
+        self.assertEqual(out["rule"], "svc.text-too-large")
+
+    def test_lying_cas_is_corrupt_not_trusted(self):
+        digest = "sha256:" + "ab" * 32
+        cas = service.HttpCas(lambda p, b: {
+            "digest": digest, "state": "present-verified", "bytes": 3,
+            "text": "not what was hashed"})
+        self.assertEqual(cas.read(digest), ("corrupt", None))
+        with self.assertRaises(ValueError):
+            cas.get(digest)
+        liar = service.HttpCas(lambda p, b: {
+            "digest": digest, "state": "present-verified"})
+        with self.assertRaises(service.CasHttpError):
+            liar.put(b"x")
+
 
     def test_ids_in_keys_cannot_collide(self):
         for bad in ("a:b", "a b", "", "x" * 121):

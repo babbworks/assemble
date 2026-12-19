@@ -15,13 +15,16 @@ import hashlib
 import json
 import re
 
+import cocause
+from backend import BackendUnavailable
+
 CAPTURE_BRIDGES = {"bridge/questions-capture/1": "question",
                    "bridge/logger-capture/1": "log-note"}
 B_ASSIGN = "bridge/dispatch-assign/1"
 B_RETURN = "bridge/returns-submit/1"
 B_ACCEPT = "bridge/review-accept/1"
 B_REFUSE = "bridge/review-refuse/1"
-B_JOIN = "bridge/review-join/1"
+B_JOIN = "bridge/review-join/2"
 C_ASSIGN, C_NOTE, C_GRADE, C_DISPUTE, C_ATTEST, C_JOURNAL = (
     124, 74, 42, 11, 10, 66)
 DIGEST_RE = re.compile(r"^sha256:[0-9a-f]{64}$")
@@ -105,6 +108,7 @@ class Board:
         self.members, self.kinds = set(), set()
         self.captures, self.dispatches, self.returns = {}, {}, {}
         self.reviews, self.joins, self.ignored = {}, {}, []
+        self.cocause = {}  # return digest -> dispatch it was joined under
         self.facets, self.facet_by = {}, {}
         self._fold()
 
@@ -149,16 +153,21 @@ class Board:
         if rec["act"].get("c") not in (C_JOURNAL, C_NOTE) or \
                 not _typed_ok(m, ("text", "digest")):
             return self._ignore(rec, "capture shape")
+        mats = [x.get("digest") for x in rec["env"].get("material") or []
+                if isinstance(x, dict)]
+        in_cas = m["type"] == "digest" or m["value"] in mats
         self.captures[rec["digest"]] = {
             "digest": rec["digest"], "position": rec["position"],
             "kind": CAPTURE_BRIDGES[bridge],
-            "text": m["value"] if m["type"] == "text" else None,
-            "material": m["value"] if m["type"] == "digest" else None}
+            "text": None if in_cas else m["value"],
+            "material": m["value"] if in_cas else None}
 
     def _assign(self, rec, c):
         r, cites, env = _roles(rec), _cites(rec), rec["env"]
+        data = rec["act"].get("data") or {}
         if c != C_ASSIGN or r.get("k") != "dispatch" or \
-                rec["act"].get("stratum") != "reported":
+                rec["act"].get("stratum") != "reported" or \
+                set(data) - {"predicate"}:
             return self._ignore(rec, "dispatch shape")
         if env.get("principal") != self.owner:
             return self._ignore(rec, "assigner is not the board owner")
@@ -166,32 +175,62 @@ class Board:
             return self._ignore(rec, "agent is not a board member")
         if len(cites) != 1 or cites[0] not in self.captures:
             return self._ignore(rec, "does not cite a recorded capture")
+        explicit = "predicate" in data
+        if explicit:
+            problems = cocause.validate(data["predicate"], self.owner,
+                                        self.members)
+            if problems:
+                return self._ignore(
+                    rec, "predicate invalid: " + problems[0]["path"] + " "
+                    + problems[0]["reason"])
+            pred = data["predicate"]
+            if r["for"] not in {a for s_ in pred["roles"].values()
+                                for a in s_["agents"]}:
+                return self._ignore(rec, "lead agent is in no role")
+        else:
+            pred = cocause.implicit(r["for"])
         self.dispatches[rec["digest"]] = {
             "digest": rec["digest"], "position": rec["position"],
             "agent": r["for"], "capture": cites[0],
+            "predicate": pred, "implicit": not explicit,
             "principal": env.get("principal"),
             "request_key": env.get("request_key"),
-            "authentication": _auth(rec)}
+            "authentication": _auth(rec), "rival_joins": []}
 
     def _return(self, rec, c):
         r, cites, env = _roles(rec), _cites(rec), rec["env"]
-        m = _m(rec)
+        m, data = _m(rec), rec["act"].get("data") or {}
         if c != C_NOTE or r.get("k") != "return" or \
                 rec["act"].get("stratum") != "reported" or \
-                not _typed_ok(m, ("text", "digest")):
+                not _typed_ok(m, ("text", "digest")) or \
+                not (data == {} or (set(data) == {"role"}
+                                    and isinstance(data["role"], str))):
             return self._ignore(rec, "return shape")
         d = self.dispatches.get(cites[0]) if len(cites) == 1 else None
         if d is None:
             return self._ignore(rec, "does not cite a recorded dispatch")
-        if env.get("principal") != d["agent"] or r.get("s") != d["agent"]:
+        agent, role = env.get("principal"), data.get("role")
+        if r.get("s") != agent:
             return self._ignore(rec, "wrong agent for this dispatch")
+        if d["implicit"]:
+            if role is not None or agent != d["agent"]:
+                return self._ignore(rec, "wrong agent for this dispatch"
+                                    if role is None else
+                                    "role given for a dispatch with no "
+                                    "predicate")
+        else:
+            spec = d["predicate"]["roles"].get(role)
+            if spec is None:
+                return self._ignore(rec, "wrong role for this predicate")
+            if agent not in spec["agents"]:
+                return self._ignore(rec, "wrong agent for this role")
         self.returns[rec["digest"]] = {
             "digest": rec["digest"], "position": rec["position"],
-            "dispatch": d["digest"], "agent": d["agent"],
+            "dispatch": d["digest"], "agent": agent, "role": role,
+            "late": d["digest"] in self.joins,
             "text": m["value"] if m["type"] == "text" else None,
             "material": m["value"] if m["type"] == "digest" else None,
-            "principal": env.get("principal"),
-            "request_key": env.get("request_key"),
+            "principal": agent, "request_key": env.get("request_key"),
             "authentication": _auth(rec)}
 
     def _review(self, rec, c, bridge):
@@ -215,20 +254,69 @@ class Board:
         env, m, cites = rec["env"], _m(rec), _cites(rec)
         if c != C_ATTEST or _roles(rec).get("k") != "join" or \
                 rec["act"].get("stratum") != "enacted" or \
-                not _typed_ok(m, ("text",)) or len(cites) != 2:
+                not _typed_ok(m, ("text",)) or len(cites) < 2 or \
+                (rec["act"].get("data") or {}) != {}:
             return self._ignore(rec, "join shape")
         if env.get("principal") != self.owner:
             return self._ignore(rec, "joiner is not the board owner")
-        ret, rev = cites
-        review = self.reviews.get(rev)
-        if ret not in self.returns or review is None or \
-                review["return"] != ret or review["verdict"] != "accept":
-            return self._ignore(
-                rec, "does not cite a return and its accept review")
-        self.joins.setdefault(ret, {
+        d = self.dispatches.get(cites[0])
+        if d is None:
+            return self._ignore(rec, "does not cite a recorded dispatch")
+        rets = [c_ for c_ in cites[1:] if c_ in self.returns]
+        revs = [c_ for c_ in cites[1:] if c_ in self.reviews]
+        if len(rets) + len(revs) != len(cites) - 1 or \
+                len(set(cites)) != len(cites):
+            return self._ignore(rec, "cites something that is not a "
+                                "return or review of this dispatch, or "
+                                "cites it twice")
+        if any(self.returns[x]["dispatch"] != d["digest"] for x in rets):
+            return self._ignore(rec, "returns from a different dispatch")
+        reason = self._cocause_problem(d, rets, revs)
+        if reason:
+            return self._ignore(rec, reason)
+        if d["digest"] in self.joins:
+            d["rival_joins"].append(rec["digest"])
+            return self._ignore(rec, "rival join: dispatch already joined "
+                                "by " + self.joins[d["digest"]]["digest"])
+        self.joins[d["digest"]] = {
             "digest": rec["digest"], "position": rec["position"],
-            "return": ret, "review": rev, "reason": m["value"],
-            "request_key": env.get("request_key")})
+            "dispatch": d["digest"], "returns": rets, "reviews": revs,
+            "reason": m["value"], "request_key": env.get("request_key"),
+            "principal": env.get("principal")}
+        for x in rets:
+            self.cocause[x] = d["digest"]
+
+    def cocause_problem(self, d, rets, revs):
+        """Public: why this cited set cannot be joined now, else None."""
+        return self._cocause_problem(d, rets, revs)
+
+    def _cocause_problem(self, d, rets, revs):
+        pred, accepted = d["predicate"], d["predicate"].get(
+            "counts", "accepted") == "accepted"
+        pairs = [(self.returns[x]["role"] or cocause.IMPLICIT_ROLE,
+                  self.returns[x]["agent"]) for x in rets]
+        if len(set(pairs)) != len(pairs):
+            return "two returns for one role and agent"
+        for x in rets:
+            if self.latest_counting(d["digest"], x) != x:
+                return "return is not the latest for its role and agent"
+        if accepted:
+            if len(revs) != len(rets):
+                return "an accept review is required for each return"
+            for x, v in zip(rets, revs):
+                rv = self.reviews[v]
+                latest = self.latest_review(x)
+                if rv["return"] != x or latest is None or \
+                        latest["digest"] != v or rv["verdict"] != "accept":
+                    return "review is not that return's latest accept"
+        elif revs:
+            return "predicate counts returns, but reviews are cited"
+        sf = cocause.satisfy(pred, [
+            {"role": self.returns[x]["role"] or cocause.IMPLICIT_ROLE,
+             "agent": self.returns[x]["agent"],
+             "review": "accept" if accepted else None} for x in rets])
+        return None if sf is None else \
+            "predicate unsatisfied by cited set: " + cocause.render(sf)
 
     def _facet(self, rec, fa):
         act = rec["act"]
@@ -261,27 +349,56 @@ class Board:
         return {j["digest"]: j for j in self.joins.values()}
 
     # -- derived views -----------------------------------------------
-    def latest_return(self, dispatch_digest):
-        rets = [r for r in self.returns.values()
-                if r["dispatch"] == dispatch_digest]
-        return max(rets, key=lambda r: r["position"]) if rets else None
+    def dispatch_returns(self, dispatch_digest):
+        return sorted((r for r in self.returns.values()
+                       if r["dispatch"] == dispatch_digest),
+                      key=lambda r: r["position"])
+
+    def latest_counting(self, dispatch_digest, return_digest):
+        """Digest of the latest return for this return's (role, agent)."""
+        me = self.returns[return_digest]
+        mine = [r for r in self.dispatch_returns(dispatch_digest)
+                if (r["role"], r["agent"]) == (me["role"], me["agent"])]
+        return mine[-1]["digest"] if mine else None
 
     def latest_review(self, return_digest):
         revs = [r for r in self.reviews.values()
                 if r["return"] == return_digest]
         return max(revs, key=lambda r: r["position"]) if revs else None
 
+    def evaluate_dispatch(self, d):
+        """(satisfied, shortfall, counted digests) over everything
+        returned so far, as the log stands now."""
+        rets = self.dispatch_returns(d["digest"])
+        inputs = []
+        for r in rets:
+            rv = self.latest_review(r["digest"])
+            inputs.append({"role": r["role"] or cocause.IMPLICIT_ROLE,
+                           "agent": r["agent"],
+                           "review": rv["verdict"] if rv else None})
+        sf = cocause.satisfy(d["predicate"], inputs)
+        counted = []
+        for r in rets:
+            if self.latest_counting(d["digest"], r["digest"]) == r["digest"]:
+                counted.append(r["digest"])
+        return sf is None, sf, counted
+
     def return_status(self, ret):
-        if ret["digest"] in self.joins:
+        if ret["digest"] in self.cocause:
             return "joined"
+        if ret["late"]:
+            return "late"
         rev = self.latest_review(ret["digest"])
         if rev is None:
             return "returned"
         return "accepted" if rev["verdict"] == "accept" else "refused"
 
     def dispatch_status(self, d):
-        ret = self.latest_return(d["digest"])
-        return "assigned" if ret is None else self.return_status(ret)
+        if d["digest"] in self.joins:
+            return "joined"
+        if not self.dispatch_returns(d["digest"]):
+            return "assigned"
+        return "satisfied" if self.evaluate_dispatch(d)[0] else "returned"
 
     def view_capture(self, digest, cas=None):
         cap = self.captures.get(digest)
@@ -294,43 +411,54 @@ class Board:
         return out
 
     def view_dispatch(self, d, cas=None):
-        ret = self.latest_return(d["digest"])
-        n = sum(1 for r in self.returns.values()
-                if r["dispatch"] == d["digest"])
+        ok, sf, counted = self.evaluate_dispatch(d)
+        rets = self.dispatch_returns(d["digest"])
+        join = self.joins.get(d["digest"])
         return {**d, "board_owner": self.owner,
                 "status": self.dispatch_status(d),
+                "satisfied": ok, "shortfall": sf, "counted": counted,
+                "join": join,
                 "capture": self.view_capture(d["capture"], cas),
-                "returns": n,
-                "latest_return": ret["digest"] if ret else None,
+                "returns": len(rets),
+                "latest_return": rets[-1]["digest"] if rets else None,
                 "facets": self.facets.get(d["digest"], {})}
 
     def view_return(self, ret, cas=None):
         rev = self.latest_review(ret["digest"])
+        d = self.dispatches[ret["dispatch"]]
+        counted = self.latest_counting(d["digest"], ret["digest"]) == \
+            ret["digest"]
         out = {**ret, "status": self.return_status(ret),
-               "latest_for_dispatch":
-                   (self.latest_return(ret["dispatch"]) or {}).get(
-                       "digest") == ret["digest"],
+               "counted": counted, "latest_for_dispatch": counted,
                "review": rev,
                "reviews": sum(1 for r in self.reviews.values()
                               if r["return"] == ret["digest"]),
-               "join": self.joins.get(ret["digest"]),
+               "join": self.joins.get(ret["dispatch"])
+               if ret["digest"] in self.cocause else None,
                "facets": self.facets.get(ret["digest"], {})}
         if ret["material"]:
             out["material_state"], out["text"] = _material(
                 ret["material"], cas)
         return out
 
+    def view_review(self, rv):
+        ret = self.returns[rv["return"]]
+        latest = self.latest_review(rv["return"])
+        return {**rv, "dispatch": ret["dispatch"],
+                "latest": latest["digest"] == rv["digest"],
+                "facets": self.facets.get(rv["digest"], {})}
+
 
 def _material(digest, cas):
-    """(state, text). Total: a bad store entry degrades to a state,
-    never raises into a list."""
+    """(state, text). Total: a bad store entry or an unreachable store
+    degrades to a state, never raises into a list."""
     if cas is None:
         return "unchecked", None
     try:
-        state = cas.status(digest)
-        if state != "present-verified":
-            return state, None
-        return state, cas.get(digest).decode()
+        state, data = cas.read(digest)
+        return state, (data.decode() if data is not None else None)
+    except BackendUnavailable:
+        return "unavailable", None
     except (ValueError, OSError):  # UnicodeDecodeError is a ValueError
         return "unreadable", None
 

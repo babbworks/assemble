@@ -112,6 +112,7 @@ class FakeWriter:
     def __init__(self):
         self.boards, self.receipts, self.down = {}, {}, False
         self.fail_after_append = False
+        self.cas, self.cas_down = {}, False
         self.calls = []
 
     def _log(self, board):
@@ -130,6 +131,22 @@ class FakeWriter:
                 "service": {"values": ["dispatch", "returns", "review"]},
                 "sensitivity": {"values": ["private", "internal",
                                            "public"]}}}
+        if path == "/api/writer/cas/put":
+            if self.cas_down:
+                raise BackendUnavailable("connection refused")
+            data = body["text"].encode()
+            digest = "sha256:" + hashlib.sha256(data).hexdigest()
+            self.cas[digest] = body["text"]
+            return {"digest": digest, "bytes": len(data),
+                    "state": "present-verified"}
+        if path == "/api/writer/cas/read":
+            if body["digest"] not in self.cas:
+                return {"digest": body["digest"], "state": "missing",
+                        "text": None}
+            return {"digest": body["digest"], "state": "present-verified",
+                    "bytes": 0, "text": self.cas[body["digest"]]}
+        if path == "/api/writer/preview":
+            return {"accepted": True, "code": None, "reason": ""}
         if path == "/api/writer/receipt":
             return {"receipt": self.receipts.get(
                 (body["board"], body["request_key"]))}

@@ -28,7 +28,6 @@ class Identity(unittest.TestCase):
         cls.w = support.RealWriter(ROOT, {
             "STREAM_BONJOUR_TRUSTED_KEYS":
                 f"morgen={bi.public_key_hex(SEED)}"}).start()
-        cls.cas = service.LocalCas(cls.w.workspace)
 
     @classmethod
     def tearDownClass(cls):
@@ -45,9 +44,8 @@ class Identity(unittest.TestCase):
         self.n = 0
 
     def req(self, path, **body):
-        body.setdefault("board", self.board)
-        return handle({"path": path, "body": body}, backend=self.w.call,
-                      cas=self.cas)
+        body.setdefault("board", body.get("board", self.board))
+        return handle({"path": path, "body": body}, backend=self.w.call)
 
     def key(self):
         self.n += 1
@@ -134,14 +132,46 @@ class Identity(unittest.TestCase):
         self.assertEqual(len(self.w.log(self.board)), n)
 
     def test_plan_surfaces_a_kernel_refusal_without_writing(self):
-        body = self.assign_body(declare_kinds=False)  # kinds undeclared
-        n = len(self.w.log(self.board))
+        # Stream's provisioning now declares our kinds; build a board that
+        # does not (genesis units: capture and facet-assertion only)
+        board = self.board + "-bare"
+        units = {k: "assertion" for k in ("capture", "facet-assertion")}
+        genesis = {"kind": "genesis", "c": 0, "data": {"kernel": {
+            "horizon": "standing-review", "reason_relation": "serves",
+            "purpose": "work", "pace": "daily", "suspension_mode":
+            "holding", "owner": "morgen", "horizon_deadline": "OPEN",
+            "units": units,
+            "owner_grant": {"actions": ["OPEN"], "placement": "OPEN",
+                            "scope": {"counterparty": "OPEN",
+                                      "kind": "OPEN", "boundary": board,
+                                      "uses": "OPEN", "expiry": "OPEN"}}},
+            "bridge": {}, "provenance": {}}}
+        admit = {"kind": "admit", "c": 8, "data": {"kernel": {
+            "member": "claude", "member_consent": True},
+            "bridge": {}, "provenance": {}}}
+        cap = {"kind": "act", "c": 66, "phase": "instant",
+               "stratum": "reported", "s": "morgen", "o": board,
+               "k": "capture", "m": {"type": "text", "value": "q"},
+               "src": "questions-capture",
+               "data": {"kernel": {}, "bridge": {}, "provenance": {}}}
+        out = []
+        for i, act in enumerate((genesis, admit, cap)):
+            out.append(self.w.call("/api/writer/submit", {"envelope": {
+                "request_key": f"b{i}", "board": board,
+                "principal": "morgen", "recorder": "morgen",
+                "operator_stance": "operator",
+                "bridge": {"id": "bridge/questions-capture/1"}
+                if i == 2 else {"id": "x/1"}, "act": act}}))
+        self.assertEqual([o["status"] for o in out], ["accepted"] * 3, out)
+        body = {**self.assign_body(declare_kinds=False), "board": board,
+                "capture_digest": out[2]["act_digest"]}
+        n = len(self.w.log(board))
         plan = self.req("/api/dispatch/assign", plan=True, **body)
-        self.assertEqual(plan["status"], "planned")
+        self.assertEqual(plan["status"], "planned", plan)
         self.assertFalse(plan["kernel_preview"]["accepted"])
         self.assertEqual(plan["kernel_preview"]["code"], 712)
         self.assertEqual(plan["missing_kinds"][0], "dispatch")
-        self.assertEqual(len(self.w.log(self.board)), n)
+        self.assertEqual(len(self.w.log(board)), n)
 
     def test_plan_still_applies_service_rules(self):
         out = self.req("/api/dispatch/assign", plan=True,

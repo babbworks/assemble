@@ -29,7 +29,6 @@ class RealLoop(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.w = support.RealWriter(ROOT).start()
-        cls.cas = service.LocalCas(cls.w.workspace)
         cls.n = 0
 
     @classmethod
@@ -45,10 +44,47 @@ class RealLoop(unittest.TestCase):
         self.assertEqual(r["status"], "accepted", r)
 
     # -- helpers --------------------------------------------------------
+    def bare_board(self, suffix, kinds=("capture", "facet-assertion"),
+                   admit=("claude", "codex", "muse")):
+        """A board whose opening declares only `kinds` (Stream's own
+        provisioning now declares ours, so KIND-01 negatives need this)."""
+        board = f"{self.board}-{suffix}"
+        genesis = {"kind": "genesis", "c": 0, "data": {"kernel": {
+            "horizon": "standing-review", "reason_relation": "serves",
+            "purpose": "work", "pace": "daily", "suspension_mode":
+            "holding", "owner": "morgen", "horizon_deadline": "OPEN",
+            "units": {k: "assertion" for k in kinds},
+            "owner_grant": {"actions": ["OPEN"], "placement": "OPEN",
+                            "scope": {"counterparty": "OPEN",
+                                      "kind": "OPEN", "boundary": board,
+                                      "uses": "OPEN", "expiry": "OPEN"}}},
+            "bridge": {}, "provenance": {}}}
+        acts = [genesis] + [{"kind": "admit", "c": 8, "data": {"kernel": {
+            "member": m, "member_consent": True}, "bridge": {},
+            "provenance": {}}} for m in admit]
+        for i, act in enumerate(acts):
+            r = self.w.call("/api/writer/submit", {"envelope": {
+                "request_key": f"bare{i}", "board": board,
+                "principal": "morgen", "recorder": "morgen",
+                "operator_stance": "operator", "act": act}})
+            self.assertEqual(r["status"], "accepted", r)
+        cap = {"kind": "act", "c": 66, "phase": "instant",
+               "stratum": "reported", "s": "morgen", "o": board,
+               "k": "capture", "m": {"type": "text", "value": "q"},
+               "src": "questions-capture",
+               "data": {"kernel": {}, "bridge": {}, "provenance": {}}}
+        r = self.w.call("/api/writer/submit", {"envelope": {
+            "request_key": "bare-cap", "board": board,
+            "principal": "morgen", "recorder": "morgen",
+            "operator_stance": "operator",
+            "bridge": {"id": "bridge/questions-capture/1"}, "act": cap}})
+        self.assertEqual(r["status"], "accepted", r)
+        return board, r["act_digest"]
+
     def req(self, path, call=None, **body):
         body.setdefault("board", self.board)
         return handle({"path": path, "body": body},
-                      backend=call or self.w.call, cas=self.cas)
+                      backend=call or self.w.call)
 
     def key(self, label="k"):
         self.rk += 1
@@ -142,7 +178,7 @@ class RealLoop(unittest.TestCase):
         v = self.review("accept", rd, "answers the question")
         self.assertAccepted(v)
         vd = v["act"]["act_digest"]
-        self.assertEqual(self.dlist()["items"][0]["status"], "accepted")
+        self.assertEqual(self.dlist()["items"][0]["status"], "satisfied")
         self.assertEqual(self.rlist()["items"][0]["review"]["verdict"],
                          "accept")
 
@@ -183,22 +219,12 @@ class RealLoop(unittest.TestCase):
         digest = "sha256:" + hashlib.sha256(text.encode()).hexdigest()
         self.assertEqual(item["material"], digest)
 
-    def test_long_return_without_cas_port_refuses(self):
-        cap = self.capture()
-        d = self.assign(cap)["act"]["act_digest"]
-        r = handle({"path": "/api/returns/submit", "body": {
-            "board": self.board, "dispatch_digest": d, "agent": "claude",
-            "text": "x" * 2000, "request_key": "nocas"}},
-            backend=self.w.call, cas=None)
-        os.environ.pop("ASSEMBLE_WRITER_WORKSPACE", None)
-        self.assertRefused(r, "service", rule="svc.cas-unavailable")
-
     def test_refuse_then_resubmit_latest_predominates(self):
         cap = self.capture()
         d = self.assign(cap)["act"]["act_digest"]
         r1 = self.ret(d, text="first try")["act"]["act_digest"]
         self.assertAccepted(self.review("refuse", r1, "wrong cutoff"))
-        self.assertEqual(self.dlist()["items"][0]["status"], "refused")
+        self.assertEqual(self.dlist()["items"][0]["status"], "returned")
         r2 = self.ret(d, text="second try")["act"]["act_digest"]
         self.assertEqual(self.dlist()["items"][0]["status"], "returned")
         by_digest = {i["digest"]: i for i in self.rlist()["items"]}
@@ -219,16 +245,23 @@ class RealLoop(unittest.TestCase):
 
     # -- kind law -------------------------------------------------------
     def test_undeclared_kind_refuses_712_without_declare_kinds(self):
-        cap = self.capture()
-        r = self.assign(cap, declare_kinds=False)
+        board, cap = self.bare_board("nokinds")
+        r = self.req("/api/dispatch/assign", board=board,
+                     capture_digest=cap, agent="claude", principal="morgen",
+                     request_key="u712")
         self.assertEqual(r["status"], "refused", r)
         self.assertEqual((r["act"]["layer"], r["act"]["code"]),
                          ("kernel", 712), r)
         self.assertEqual(r["facets"], [])  # main refused: no facets tried
-        self.assertEqual(self.dlist()["count"], 0)
-        refusal = [x for x in self.w.refusals(self.board)
-                   if x["code"] == 712]
-        self.assertTrue(refusal)  # journalled by the Writer, not by us
+        self.assertEqual(self.req("/api/dispatch/list",
+                                  board=board)["count"], 0)
+        self.assertTrue([x for x in self.w.refusals(board)
+                         if x["code"] == 712])  # journalled by the Writer
+        # the owner can declare, explicitly, and then it lands
+        r = self.req("/api/dispatch/assign", board=board,
+                     capture_digest=cap, agent="claude", principal="morgen",
+                     request_key="d712", declare_kinds=True)
+        self.assertEqual(r["status"], "accepted", r)
 
     def test_zero_declaration_board_refuses_every_kind_reference(self):
         board = self.board + "-zero"
@@ -276,7 +309,7 @@ class RealLoop(unittest.TestCase):
         j = self.join(DIGEST, vd)
         self.assertEqual((j["act"]["layer"], j["act"]["code"]),
                          ("kernel", 603), j)
-        self.assertEqual(self.dlist()["items"][0]["status"], "accepted")
+        self.assertEqual(self.dlist()["items"][0]["status"], "satisfied")
 
     def test_digest_form_is_exact(self):
         cap = self.capture()
@@ -378,10 +411,10 @@ class RealLoop(unittest.TestCase):
         rd = self.ret(d)["act"]["act_digest"]
         vr = self.review("refuse", rd, "no")["act"]["act_digest"]
         self.assertRefused(self.join(rd, vr), "service",
-                           rule="svc.not-accepted")
+                           rule="svc.review-required")
         va = self.review("accept", rd, "yes now")["act"]["act_digest"]
         self.assertRefused(self.join(rd, vr), "service",
-                           rule="svc.not-accepted")  # stale refuse cited
+                           rule="svc.review-required")  # stale refuse cited
         self.assertAccepted(self.join(rd, va))
 
     def test_join_cannot_cite_an_accept_that_a_later_refuse_superseded(self):
@@ -390,9 +423,9 @@ class RealLoop(unittest.TestCase):
         rd = self.ret(d)["act"]["act_digest"]
         v1 = self.review("accept", rd, "accept once")["act"]["act_digest"]
         self.assertAccepted(self.review("refuse", rd, "changed my mind"))
-        self.assertEqual(self.dlist()["items"][0]["status"], "refused")
+        self.assertEqual(self.dlist()["items"][0]["status"], "returned")
         self.assertRefused(self.join(rd, v1), "service",
-                           rule="svc.not-accepted")
+                           rule="svc.review-required")
 
     def test_joined_is_once(self):
         cap = self.capture()

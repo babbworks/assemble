@@ -21,8 +21,7 @@ class ProviderProcess(unittest.TestCase):
         cls.w = support.RealWriter(ROOT).start()
         cls.env = {**os.environ,
                    "ASSEMBLE_BACKEND_URL": f"http://127.0.0.1:{cls.w.port}",
-                   "ASSEMBLE_BACKEND_TOKEN": cls.w.token,
-                   "ASSEMBLE_WRITER_WORKSPACE": str(cls.w.workspace)}
+                   "ASSEMBLE_BACKEND_TOKEN": cls.w.token}
 
     @classmethod
     def tearDownClass(cls):
@@ -59,7 +58,7 @@ class ProviderProcess(unittest.TestCase):
         self.assertEqual(listed["items"][0]["text"], "Morgen does")
 
     def test_unmapped_path_refuses_without_touching_the_backend(self):
-        out = self.run_provider("/api/review/list", {})
+        out = self.run_provider("/api/review/delete", {})
         self.assertEqual(out["status"], "refused")
         self.assertIn("unmapped", out["reason"])
 
