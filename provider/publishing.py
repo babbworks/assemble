@@ -4,11 +4,25 @@ Log seam: `log` object with has(digest), append(act)->digest, acts().
 Real Writer adapter: provider/writer_log.py WriterLog (judged acts);
 tests also keep in-memory labelled synthetic seam.
 Sensitivity fail-closed: missing = private, private never publishes.
+The log fold (log.sensitivity_of) is authoritative when present: it
+counts lowering assertions only from authorized, identity-verified
+assertors (see writer_log.py). A caller-supplied sensitivity (the
+explicit argument, or a body field) can only raise classification,
+never lower it below the fold. The explicit argument stands alone
+only on the synthetic MemoryLog seam, which has no fold and is
+labelled synthetic in tests; it is not a request field.
 """
 import hashlib, json, pathlib, re, time
 DIGEST_RE=re.compile(r"^sha256:[0-9a-f]{64}$")
 NAME_RE=re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
 PUBLIC_DESTINATIONS={"site","github-issue"}
+SENSITIVITY_LEVELS={"public":0,"internal":1,"private":2}
+def _more_private(a,b):
+    """The more private of two sensitivity values; unknown = private."""
+    if a not in SENSITIVITY_LEVELS: return "private"
+    if b is None: return a
+    if b not in SENSITIVITY_LEVELS: return "private"
+    return a if SENSITIVITY_LEVELS[a]>=SENSITIVITY_LEVELS[b] else b
 INTERNAL_DESTINATIONS={"local-folder","board"}
 
 def digest_of(obj):
@@ -42,8 +56,11 @@ class MemoryLog:
     def acts(self): return list(self._acts)
 
 class PublishingFiling:
-    def __init__(self,log,adapters):
+    def __init__(self,log,adapters,authorized_assertors=None):
         self.log=log; self.adapters=adapters; self.keys={}
+        # Passed to the log fold: principals authorized to lower
+        # sensitivity when identity-verified (e.g. grant holders).
+        self.authorized_assertors=authorized_assertors
     def _idem(self,op,body):
         key=(body.get("principal"),body.get("request_key"))
         if not body.get("request_key"): return refused(op,"request_key required","request-key")
@@ -68,10 +85,27 @@ class PublishingFiling:
     def publish(self,body,material=b"",sensitivity=None):
         op="publishing.publish"; idem=self._idem(op,body)
         if isinstance(idem,dict): return idem
-        sens=sensitivity
-        if sens is None and hasattr(self.log,"sensitivity_of"):
-            sens=self.log.sensitivity_of(body.get("source_digest",""))
-        sens=sens or "private"
+        fold=None
+        if hasattr(self.log,"sensitivity_of"):
+            try:
+                fold=self.log.sensitivity_of(
+                    body.get("source_digest",""),
+                    authorized_assertors=self.authorized_assertors)
+            except TypeError:  # older log seam without the parameter
+                fold=self.log.sensitivity_of(body.get("source_digest",""))
+        if fold is not None:
+            # Fold is authoritative. Caller-supplied values (explicit
+            # argument, body field) may only raise, never lower: an
+            # unverified caller cannot declassify private material
+            # by naming a lower sensitivity in the request.
+            sens=_more_private(fold,sensitivity)
+            sens=_more_private(sens,body.get("sensitivity"))
+        else:
+            # No fold (synthetic seam, or ghost source): explicit
+            # argument if given, else missing = private. A body
+            # field alone never classifies material as publishable.
+            sens=sensitivity or "private"
+            if sens not in SENSITIVITY_LEVELS: sens="private"
         dest=body.get("destination")
         if sens=="private": return refused(op,"private material never publishes","sensitivity")
         if sens=="internal" and dest in PUBLIC_DESTINATIONS:
