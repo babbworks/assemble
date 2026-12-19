@@ -35,4 +35,16 @@ class Real(unittest.TestCase):
         src=self.note()
         r=self.svc.route({"principal":"morgen","request_key":"g2","source_digest":src,"lane":"github","sensitivity":"private"})
         self.assertEqual(r["rule"],"sensitivity")
+    def test_accept_facets_real(self):
+        src=self.note()
+        r=self.svc.route({"principal":"morgen","request_key":"ga1","source_digest":src,"lane":"claude","sensitivity":"internal","topic":"genero"})
+        self.assertEqual(r["status"],"accepted",r)
+        self.assertEqual({k:v["status"] for k,v in r["facets"].items()},
+                         {"topic":"accepted","service":"accepted","sensitivity":"accepted"},r["facets"])
+        bad=self.svc.accept({"principal":"codex","request_key":"ga2","route_digest":r["act_digest"]})
+        self.assertEqual(bad["rule"],"wrong-lane-acceptance")
+        ok=self.svc.accept({"principal":"claude","request_key":"ga3","route_digest":r["act_digest"]})
+        self.assertEqual(ok["status"],"accepted",ok)
+        self.assertTrue(self.log.verify()["ok"])
+
 if __name__=="__main__": unittest.main()
