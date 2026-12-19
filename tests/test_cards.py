@@ -113,10 +113,12 @@ class CardsKernel(unittest.TestCase):
         act=compile_capture(self.w.k,board=self.w.board,owner=self.w.owner,plan_value=p,request_fingerprint=fingerprint(self.w.k,p))
         validate_act_schema(act)
         self.assertEqual(act.roles['m']['value'],p['digest'])
-        self.assertEqual(self.w._fold()[0].apply(act).code,710)
+        new = self.w.pin['stream_revision'].startswith('f43a4b4')
+        verdict=self.w._fold()[0].apply(act)
+        self.assertEqual((verdict.accepted, verdict.code), (True, None) if new else (False, 710))
         result=self.q.capture(caller='local',request_key='x',source='test',original=b'private')
-        self.assertEqual((result['status'],result['verdict']['code']),('refused',710))
-        self.assertEqual(self.q.list(caller='local')['records'],[])
+        self.assertEqual((result['status'],result['verdict']['code']), ('accepted_record_only',None) if new else ('refused',710))
+        self.assertEqual(len(self.q.list(caller='local')['records']),1 if new else 0)
 
     def test_bucket_census_refuses_unknown_even_if_kernel_would_ignore(self):
         p=plan(actor=self.w.stream_principal,ingress_caller='local',source='test',request_key='x',form='question',body=b'x',board=self.w.board,profile_hash=self.w.profile_hash,sensitivity='public',rights='self')
@@ -176,19 +178,20 @@ class CardsKernel(unittest.TestCase):
     def test_permanent_tagged_digest_refusal_is_recovered_from_durable_receipt(self):
         kwargs=dict(caller='local',request_key='p',source='test',original=b'private')
         first=self.q.capture(**kwargs)
-        self.assertEqual((first['status'],first['verdict']['code']),('refused',710))
+        new=self.w.pin['stream_revision'].startswith('f43a4b4')
+        self.assertEqual((first['status'],first['verdict']['code']),('accepted_record_only',None) if new else ('refused',710))
         replay=Questions(ReferenceWriter(self.tmp.name+'/cache',KERNEL)).capture(**kwargs)
         self.assertTrue(replay['replayed_receipt'])
         self.assertEqual(replay['verdict'],first['verdict'])
-        self.assertEqual(len(self.w.orphan_candidates(caller='local')),1)
+        self.assertEqual(len(self.w.orphan_candidates(caller='local')),0 if new else 1)
 
     def test_transient_refusal_same_key_is_sticky_new_key_rejudges(self):
-        k=self.w.k; original=k.Kernel._time_checks
+        k=self.w.k; original=k.Kernel._interval_citation_checks
         def fail(kernel,act,board):
             if act.kind=='act': return k.Verdict.refuse(705,'injected transient condition')
             return original(kernel,act,board)
         kwargs=dict(caller='local',source='test',original=b'Why?',sensitivity='public',rights='self')
-        with mock.patch.object(k.Kernel,'_time_checks',fail):
+        with mock.patch.object(k.Kernel,'_interval_citation_checks',fail):
             first=self.q.capture(request_key='a',**kwargs)
         self.assertEqual(first['status'],'refused')
         retry=self.q.capture(request_key='a',**kwargs)
@@ -205,7 +208,12 @@ class CardsKernel(unittest.TestCase):
         self.assertFalse(Path(self.tmp.name+'/cli.records').exists())
 
     def test_refused_capture_does_not_attempt_facets(self):
-        result=self.q.capture_frame(caller='local',request_key='x',source='test',original=b'private',facets=[{'kind':'topic','value':'stream','assertor':'lab-principal'}])
+        k=self.w.k; original=k.Kernel._interval_citation_checks
+        def refuse(kernel,act,board):
+            if act.kind=='act': return k.Verdict.refuse(603,'injected phase refusal')
+            return original(kernel,act,board)
+        with mock.patch.object(k.Kernel,'_interval_citation_checks',refuse):
+            result=self.q.capture_frame(caller='local',request_key='x',source='test',original=b'private',facets=[{'kind':'topic','value':'stream','assertor':'lab-principal'}])
         self.assertEqual(result['capture']['status'],'refused')
         self.assertEqual(result['facets'][0]['status'],'not_attempted')
         self.assertEqual(self.q.list(caller='local')['records'],[])

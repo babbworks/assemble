@@ -80,7 +80,7 @@ def validate(doc):
                    'stream_write': {'none', 'reported_capture_candidate'},
                    'registered_capture_kind': {'not_applicable', 'unmapped'},
                    'facet_assertion': {'not_applicable', 'unmapped'},
-                   'external_digest_capture': {'not_applicable', 'refused_by_pinned_kernel'},
+                   'external_digest_capture': {'not_applicable', 'refused_by_pinned_kernel', 'record_only_lab'},
                    'authentication': {'none_for_discovery', 'label_only'}}
         if not isinstance(support, dict) or set(support) != set(choices) | {'coordinates', 'authority_granted'}:
             raise RegistryError('invalid structured support fields')

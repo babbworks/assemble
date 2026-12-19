@@ -57,12 +57,12 @@ class Services(unittest.TestCase):
     def test_writer_returns_actual_refusal_without_artifact(self):
         # A controlled reference-kernel refusal is distinct from service shape errors.
         kmod = self.writer.k
-        original = kmod.Kernel._time_checks
+        original = kmod.Kernel._interval_citation_checks
         def refuse(_kernel, act, board):
             if act.kind == "act":
                 return kmod.Verdict.refuse(705, "injected reference refusal")
             return original(_kernel, act, board)
-        with mock.patch.object(kmod.Kernel, "_time_checks", refuse):
+        with mock.patch.object(kmod.Kernel, "_interval_citation_checks", refuse):
             result = self.questions.capture(sensitivity="public", rights="self", caller="local", request_key="bad", source="s", original=b"value")
         self.assertEqual(result["status"], "refused")
         self.assertEqual(result["verdict"]["code"], 705)
@@ -148,8 +148,13 @@ class Services(unittest.TestCase):
         self.assertEqual(verdict(malformed_digest).code, 710)
         tagged_digest = candidate()
         tagged_digest.roles["m"]["value"] = "sha256:" + "a" * 64
-        # The lab kernel rejects a tagged value; this is a known compatibility gap.
-        self.assertEqual(verdict(tagged_digest).code, 710)
+        tagged_result = verdict(tagged_digest)
+        if self.writer.pin['stream_revision'].startswith('f43a4b4'):
+            self.assertTrue(tagged_result.accepted)
+            bare = candidate(); bare.roles['m']['value'] = 'a' * 64
+            self.assertEqual(verdict(bare).code, 710)
+        else:
+            self.assertEqual(tagged_result.code, 710)
         wrong_stratum = candidate()
         wrong_stratum.stratum = kmod.Stratum.ENACTED
         self.assertEqual(verdict(wrong_stratum).code, 500)
@@ -229,9 +234,13 @@ class Services(unittest.TestCase):
                         roles={"s": "root", "o": "test", "src": "source", "owner": "root",
                                "m": {"type": "text", "value": "observation"}})
         result = k.apply(act)
-        self.assertFalse(result.accepted)
-        self.assertEqual(result.code, 705)
-        self.assertIn("horizon", result.clause)
+        if self.writer.pin['stream_revision'].startswith('f43a4b4'):
+            self.assertTrue(result.accepted)
+            self.assertIn('record only', result.clause)
+        else:
+            self.assertFalse(result.accepted)
+            self.assertEqual(result.code, 705)
+            self.assertIn('horizon', result.clause)
 
     def test_new_databases_get_distinct_persistent_synthetic_boards(self):
         second = ReferenceWriter(os.path.join(self.tmp.name, "second.sqlite"), KERNEL)

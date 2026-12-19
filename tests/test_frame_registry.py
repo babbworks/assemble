@@ -250,12 +250,13 @@ class FrameKernel(unittest.TestCase):
             description = service.describe()['declaration']
             op = next(x for x in description['declaration']['operations'] if x['name'] == 'capture')
             self.assertEqual(op['support']['implementation'], 'partial_lab')
-            self.assertEqual(op['support']['external_digest_capture'], 'refused_by_pinned_kernel')
+            new = writer.pin['stream_revision'].startswith('f43a4b4')
+            self.assertEqual(op['support']['external_digest_capture'], 'record_only_lab' if new else 'refused_by_pinned_kernel')
             common = dict(caller='local', source='synthetic', original=b'Why?')
             accepted = service.capture(request_key=service.form + '-inline', sensitivity='public', rights='self', **common)
             refused = service.capture(request_key=service.form + '-external', **common)
             self.assertEqual(accepted['status'], 'accepted_record_only')
-            self.assertEqual((refused['status'], refused['verdict']['code']), ('refused', 710))
+            self.assertEqual((refused['status'], refused['verdict']['code']), ('accepted_record_only',None) if new else ('refused',710))
             self.assertFalse(op['support']['authority_granted'])
 
     def test_bonjour_style_describe_matches_registry(self):

@@ -1,0 +1,289 @@
+{
+  "id": "assemble.logger",
+  "version": "0.4-f43a4b4-lab",
+  "standing": "lab",
+  "purpose": "Lab activity logging",
+  "maintainer": "Assemble",
+  "operations": [
+    {
+      "name": "describe",
+      "version": "0.1-lab",
+      "intent": "Describe locally declared lab operations and their file-pin status.",
+      "input": [],
+      "input_types": {},
+      "outcomes": [
+        "description"
+      ],
+      "scope": "Local declaration files; no board authority.",
+      "identities": "No authentication or authorization implied.",
+      "dependencies": [
+        "registry files"
+      ],
+      "records": "No Stream act.",
+      "effect": "Reads local files only.",
+      "retry_concurrency": "Read again; discovery does not authorize subsequent calls.",
+      "data_handling": "No request content is required.",
+      "conformance": "Experimental Assemble lab; pinned Stream reference only; no production or Gen Spec 2 conformance claim.",
+      "output_types": {
+        "description": "structured service and pinned declaration information"
+      },
+      "failures": "Malformed, unavailable or stale declaration is returned or raises a local error; it is not a Stream refusal.",
+      "support": {
+        "implementation": "available_lab",
+        "read": "registry",
+        "stream_write": "none",
+        "coordinates": [],
+        "registered_capture_kind": "not_applicable",
+        "facet_assertion": "not_applicable",
+        "external_digest_capture": "not_applicable",
+        "authentication": "none_for_discovery",
+        "authority_granted": false
+      }
+    },
+    {
+      "name": "capture",
+      "version": "0.1-lab",
+      "intent": "Propose one record-only capture of the exact original.",
+      "input": [
+        "caller",
+        "request_key",
+        "source",
+        "original"
+      ],
+      "input_types": {
+        "caller": "bounded label",
+        "request_key": "bounded label",
+        "source": "bounded label",
+        "original": "nonempty bytes up to 1 MiB",
+        "sensitivity?": "public | private | unknown",
+        "rights?": "self | third-party | unknown",
+        "target_owner?": "label or null",
+        "ingress?": "label-only identity object or null"
+      },
+      "outcomes": [
+        "accepted_record_only",
+        "refused",
+        "request_conflict",
+        "unknown"
+      ],
+      "scope": "One configured synthetic board and local caller label.",
+      "identities": "Configured Stream principal and separate source; caller label is not authentication.",
+      "dependencies": [
+        "pinned Stream reference kernel",
+        "local material store",
+        "append-only Writer lab"
+      ],
+      "records": "Reported instant JOURNAL c66 or NOTE c74; registered capture kind unmapped; exact Writer verdict returned.",
+      "effect": "May persist original bytes in local content-addressed storage; no external dispatch.",
+      "retry_concurrency": "Single-host board lock; same request key recovers accepted or refusal receipt; changed payload conflicts; unknown requires reconciliation.",
+      "data_handling": "Inline only explicit public/self byte-exact text; otherwise external tagged digest; metadata is visible in the log. Freeze f43a4b4 accepts tagged external digests for reported records; rights labels are not consent or access control.",
+      "conformance": "Experimental Assemble lab; pinned Stream reference only; no production or Gen Spec 2 conformance claim.",
+      "output_types": {
+        "accepted_record_only": "actual verdict and accepted act reference",
+        "refused": "actual kernel verdict and durable refusal receipt",
+        "request_conflict": "request key already bound to different input",
+        "unknown": "commit or receipt state requires reconciliation"
+      },
+      "failures": "Invalid request or caller mismatch raises a local error before submission; a kernel refusal retains its code and clause.",
+      "support": {
+        "implementation": "partial_lab",
+        "read": "journal",
+        "stream_write": "reported_capture_candidate",
+        "coordinates": [
+          66,
+          74
+        ],
+        "registered_capture_kind": "unmapped",
+        "facet_assertion": "not_applicable",
+        "external_digest_capture": "record_only_lab",
+        "authentication": "label_only",
+        "authority_granted": false
+      }
+    },
+    {
+      "name": "capture_frame",
+      "version": "0.1-lab",
+      "intent": "Capture one original and expand ordered facet candidates into separately labelled outcomes.",
+      "input": [
+        "caller",
+        "request_key",
+        "source",
+        "original",
+        "facets"
+      ],
+      "input_types": {
+        "caller": "bounded label",
+        "request_key": "bounded label",
+        "source": "bounded label",
+        "original": "nonempty bytes up to 1 MiB",
+        "facets": "array of at most 32 closed facet objects",
+        "sensitivity?": "public | private | unknown",
+        "rights?": "self | third-party | unknown",
+        "target_owner?": "label or null",
+        "ingress?": "label-only identity object or null",
+        "atomic?": "false only"
+      },
+      "outcomes": [
+        "complete",
+        "partial"
+      ],
+      "scope": "One configured synthetic board; facets do not widen scope.",
+      "identities": "Each proposed facet assertor must match the configured Stream principal; label is not authentication.",
+      "dependencies": [
+        "capture",
+        "pinned facet vocabulary"
+      ],
+      "records": "Capture is a separate reported instant act; facet act bridges are unmapped and never submitted.",
+      "effect": "Capture may persist material; no external effects or atomic multi-act transaction.",
+      "retry_concurrency": "Capture receipt is recovered using its request key; facet proposals are recomputed and have no durable act receipt.",
+      "data_handling": "Contradictory sensitivity facet and envelope rejects before capture; facet outcomes are not access controls. Freeze f43a4b4 accepts tagged external digests for reported records; rights labels are not consent or access control.",
+      "conformance": "Experimental Assemble lab; pinned Stream reference only; no production or Gen Spec 2 conformance claim.",
+      "output_types": {
+        "complete": "capture outcome with no outstanding facets",
+        "partial": "capture and ordered per-facet outcomes; no atomicity"
+      },
+      "failures": "Malformed frame shell, stale vocabulary, unsupported atomicity or conflicting sensitivity raises before capture; individual invalid facets are separately refused.",
+      "support": {
+        "implementation": "partial_lab",
+        "read": "journal",
+        "stream_write": "reported_capture_candidate",
+        "coordinates": [
+          66,
+          74
+        ],
+        "registered_capture_kind": "unmapped",
+        "facet_assertion": "unmapped",
+        "external_digest_capture": "record_only_lab",
+        "authentication": "label_only",
+        "authority_granted": false
+      }
+    },
+    {
+      "name": "capture_json_frame",
+      "version": "0.1-lab",
+      "intent": "Decode a versioned bounded JSON frame before proposing capture and facet items.",
+      "input": [
+        "frame"
+      ],
+      "input_types": {
+        "frame": "UTF-8 JSON bytes in assemble-json-frame/1 format"
+      },
+      "outcomes": [
+        "complete",
+        "partial"
+      ],
+      "scope": "One configured synthetic board; facets do not widen scope.",
+      "identities": "Each proposed facet assertor must match the configured Stream principal; label is not authentication.",
+      "dependencies": [
+        "capture_frame",
+        "assemble-json-frame/1 decoder"
+      ],
+      "records": "Capture is a separate reported instant act; facet act bridges are unmapped and never submitted.",
+      "effect": "Capture may persist material; no external effects or atomic multi-act transaction.",
+      "retry_concurrency": "Capture receipt is recovered using its request key; facet proposals are recomputed and have no durable act receipt.",
+      "data_handling": "Contradictory sensitivity facet and envelope rejects before capture; facet outcomes are not access controls. Freeze f43a4b4 accepts tagged external digests for reported records; rights labels are not consent or access control.",
+      "conformance": "Experimental Assemble lab; pinned Stream reference only; no production or Gen Spec 2 conformance claim.",
+      "output_types": {
+        "complete": "capture outcome with no outstanding facets",
+        "partial": "capture and ordered per-facet outcomes; no atomicity"
+      },
+      "failures": "Malformed JSON, duplicate keys, unknown fields, invalid base64 or unsupported format raises before capture.",
+      "support": {
+        "implementation": "partial_lab",
+        "read": "journal",
+        "stream_write": "reported_capture_candidate",
+        "coordinates": [
+          66,
+          74
+        ],
+        "registered_capture_kind": "unmapped",
+        "facet_assertion": "unmapped",
+        "external_digest_capture": "record_only_lab",
+        "authentication": "label_only",
+        "authority_granted": false
+      }
+    },
+    {
+      "name": "list",
+      "version": "0.1-lab",
+      "intent": "Return replay-derived records for this lab service form.",
+      "input": [
+        "caller"
+      ],
+      "input_types": {
+        "caller": "configured local label"
+      },
+      "outcomes": [
+        "records"
+      ],
+      "scope": "Configured synthetic board and service form only.",
+      "identities": "Caller label is checked locally, not authenticated.",
+      "dependencies": [
+        "pinned Stream reference kernel",
+        "append-only Writer lab"
+      ],
+      "records": "Read replayed record-only acts; SQLite is a disposable projection.",
+      "effect": "May rebuild disposable SQLite projection.",
+      "retry_concurrency": "Replays under local board lock; no distributed guarantee.",
+      "data_handling": "Returns metadata, not an authenticated access policy.",
+      "conformance": "Experimental Assemble lab; pinned Stream reference only; no production or Gen Spec 2 conformance claim.",
+      "output_types": {
+        "records": "replayed scoped record list with lab metadata"
+      },
+      "failures": "Caller mismatch or corrupt journal raises locally; the result is not an empty global view.",
+      "support": {
+        "implementation": "available_lab",
+        "read": "journal",
+        "stream_write": "none",
+        "coordinates": [],
+        "registered_capture_kind": "not_applicable",
+        "facet_assertion": "not_applicable",
+        "external_digest_capture": "not_applicable",
+        "authentication": "label_only",
+        "authority_granted": false
+      }
+    },
+    {
+      "name": "inspect",
+      "version": "0.1-lab",
+      "intent": "Read a scoped capture and any locally verified exact bytes.",
+      "input": [
+        "caller",
+        "record"
+      ],
+      "input_types": {
+        "caller": "configured local label",
+        "record": "accepted act digest"
+      },
+      "outcomes": [
+        "record"
+      ],
+      "scope": "Configured synthetic board and service form only.",
+      "identities": "Caller label is checked locally, not authenticated.",
+      "dependencies": [
+        "list",
+        "local material store"
+      ],
+      "records": "Reads replayed act; no Stream act is created.",
+      "effect": "May rebuild disposable SQLite projection; reads material.",
+      "retry_concurrency": "Reads replayed state under local board lock; concurrent deletion is not qualified.",
+      "data_handling": "Present bytes returned only after digest verification; missing/corrupt/unavailable are distinct; no production access control.",
+      "conformance": "Experimental Assemble lab; pinned Stream reference only; no production or Gen Spec 2 conformance claim.",
+      "output_types": {
+        "record": "record metadata with material state and verified bytes when present"
+      },
+      "failures": "Caller mismatch, missing record or corrupt journal raises locally; missing or corrupt material is a labelled state.",
+      "support": {
+        "implementation": "available_lab",
+        "read": "journal",
+        "stream_write": "none",
+        "coordinates": [],
+        "registered_capture_kind": "not_applicable",
+        "facet_assertion": "not_applicable",
+        "external_digest_capture": "not_applicable",
+        "authentication": "label_only",
+        "authority_granted": false
+      }
+    }
+  ]
+}

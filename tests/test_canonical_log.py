@@ -152,12 +152,12 @@ class CanonicalLab(unittest.TestCase):
     def test_refusal_receipt_cannot_be_transplanted_to_another_board(self):
         other = ReferenceWriter(os.path.join(self.tmp.name, "other.sqlite"), KERNEL)
         kmod = self.writer.k
-        original = kmod.Kernel._time_checks
+        original = kmod.Kernel._interval_citation_checks
         def refuse(kernel, act, board):
             if act.kind == "act":
                 return kmod.Verdict.refuse(705, "injected reference refusal")
             return original(kernel, act, board)
-        with mock.patch.object(kmod.Kernel, "_time_checks", refuse):
+        with mock.patch.object(kmod.Kernel, "_interval_citation_checks", refuse):
             self.assertEqual(self.capture("q")["status"], "refused")
         other.attempts.path.write_bytes(self.writer.attempts.path.read_bytes())
         with self.assertRaises(JournalError):
@@ -165,12 +165,12 @@ class CanonicalLab(unittest.TestCase):
 
     def test_failed_refusal_receipt_is_unknown_not_durable_refusal(self):
         kmod = self.writer.k
-        original = kmod.Kernel._time_checks
+        original = kmod.Kernel._interval_citation_checks
         def refuse(kernel, act, board):
             if act.kind == "act":
                 return kmod.Verdict.refuse(705, "injected reference refusal")
             return original(kernel, act, board)
-        with mock.patch.object(kmod.Kernel, "_time_checks", refuse):
+        with mock.patch.object(kmod.Kernel, "_interval_citation_checks", refuse):
             with mock.patch.object(self.writer.attempts, "append", side_effect=OSError("unavailable")):
                 result = self.capture("q")
         self.assertEqual((result["status"], result["stage"]), ("unknown", "refusal_receipt"))
@@ -221,12 +221,19 @@ class CanonicalLab(unittest.TestCase):
         for key, raw, sensitivity, rights in cases:
             with self.subTest(key=key):
                 r = self.capture(key, raw, sensitivity=sensitivity, rights=rights)
-                self.assertEqual((r["status"], r["verdict"]["code"]), ("refused", 710))
-                self.assertEqual(self.writer.material.read(reference(raw)), ("present-verified", raw))
+                if self.writer.pin['stream_revision'].startswith('f43a4b4'):
+                    self.assertEqual(r['status'], 'accepted_record_only')
+                    self.assertEqual(self.questions.inspect(caller='local', record=r['record'])['original'], raw)
+                else:
+                    self.assertEqual((r['status'], r['verdict']['code']), ('refused', 710))
+                self.assertEqual(self.writer.material.read(reference(raw)), ('present-verified', raw))
 
     def test_material_state_reports_only_observed_evidence(self):
         r = self.capture("a", b"external", sensitivity="private")
-        self.assertEqual(r["status"], "refused")
+        if self.writer.pin['stream_revision'].startswith('f43a4b4'):
+            self.assertEqual(r['status'], 'accepted_record_only')
+        else:
+            self.assertEqual(r['status'], 'refused')
         ref = reference(b"external")
         path = self.writer.material._path(ref)
         self.assertEqual(self.writer.material.read(ref)[0], "present-verified")
@@ -284,7 +291,8 @@ class CanonicalLab(unittest.TestCase):
         result = self.capture("private", original, sensitivity="private", rights="self")
         raw = decoded_act(self.writer.log.read()[-1]["act_base64"])
         self.assertNotIn(original, raw)
-        self.assertEqual((result["status"], result["verdict"]["code"]), ("refused", 710))
+        expected = ('accepted_record_only', None) if self.writer.pin['stream_revision'].startswith('f43a4b4') else ('refused', 710)
+        self.assertEqual((result['status'], result['verdict']['code']), expected)
 
     def test_policy_annotation_cannot_spoof_inline_permissions(self):
         p = bridge.plan(actor="lab-principal", ingress_caller="local", source="author", request_key="b",

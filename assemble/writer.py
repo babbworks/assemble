@@ -14,10 +14,10 @@ from contextlib import closing, contextmanager
 from pathlib import Path
 
 from .bridge import compile_capture, fingerprint, flatten_data, plan, validate_act_schema
-from .compatibility import PIN, history_digest
+from .compatibility import pin_for, history_digest
 from .journal import FramedJournal, JournalError, act_bytes, decoded_act, encoded_act
 from .material import MaterialStore, _sync_dir
-from .reference import REFERENCE_SHA256, genesis, lab_profile, load_kernel
+from .reference import genesis, lab_profile, load_kernel
 
 CACHE_APPLICATION_ID = 0x41534D43  # ASMC; identifies disposable files only
 FRAME_FIELDS = {"format", "sequence", "previous_frame", "type", "act_base64", "act_digest", "history_digest"}
@@ -40,6 +40,7 @@ class ReferenceWriter:
         self.path = Path(database)  # disposable SQLite cache
         self.root = Path(str(self.path) + ".records")
         self.k = load_kernel(kernel_path)
+        self.pin = pin_for(self.k)
         self.profile_hash = lab_profile(self.k).hash
         self.owner, self.caller, self.stream_principal = owner, caller, stream_principal
         created = False
@@ -66,7 +67,7 @@ class ReferenceWriter:
                     os.close(attempt_fd)
                 self.log.append({"type": "genesis", "board": self.board, "owner": owner,
                                  "caller": caller, "stream_principal": stream_principal,
-                                 "profile_hash": self.profile_hash, "pin": PIN,
+                                 "profile_hash": self.profile_hash, "pin": self.pin,
                                  "act_base64": encoded_act(act_bytes(self.k, opening)),
                                  "act_digest": self.k.act_digest(opening),
                                  "history_digest": history_digest(kernel)}, [])
@@ -80,7 +81,7 @@ class ReferenceWriter:
                 if (not isinstance(self.board, str) or not self.board or opened.get("owner") != owner
                         or opened.get("caller") != caller or opened.get("stream_principal") != stream_principal
                         or opened.get("profile_hash") != self.profile_hash
-                        or opened.get("pin") != PIN or (board is not None and board != self.board)):
+                        or opened.get("pin") != self.pin or (board is not None and board != self.board)):
                     raise JournalError("opening identity, profile, board or kernel pin mismatch")
             self.material = MaterialStore(self.root / "materials")
             self._state()  # fail closed before serving any operation
@@ -151,7 +152,7 @@ class ReferenceWriter:
         opening = frames[0]
         if (opening.get("board") != self.board or opening.get("owner") != self.owner
                 or opening.get("caller") != self.caller or opening.get("stream_principal") != self.stream_principal
-                or opening.get("pin") != PIN
+                or opening.get("pin") != self.pin
                 or opening.get("profile_hash") != self.profile_hash):
             raise JournalError("opening identity or compatibility pin changed")
         kernel = genesis(self.k, self.board, self.owner)
@@ -221,7 +222,7 @@ class ReferenceWriter:
                 "storage": data["storage"], "sequence": frame["sequence"],
                 "verdict": {"accepted": verdict.accepted, "code": verdict.code,
                             "clause": verdict.clause, "detail": verdict.detail, "noop": verdict.noop},
-                "kernel": REFERENCE_SHA256, "profile_hash": self.profile_hash, "experimental": True}
+                "kernel": self.pin["kernel_sha256"], "profile_hash": self.profile_hash, "experimental": True}
 
     def submit(self, *, caller, request_key, payload, artifact, sensitivity="unknown", rights="unknown",
                target_owner=None, ingress=None):
@@ -253,7 +254,7 @@ class ReferenceWriter:
                     return {**prior[1], "replayed_receipt": True}
                 return {"status": "refused", "request_key": request_key,
                         "verdict": refused[0]["verdict"], "replayed_receipt": True,
-                        "kernel": REFERENCE_SHA256, "experimental": True}
+                        "kernel": self.pin["kernel_sha256"], "experimental": True}
             if planned["storage"] == "external":
                 self.material.put(artifact)  # durable before the act; refusal may leave an orphan
             act = compile_capture(self.k, board=self.board, owner=self.owner,
@@ -273,7 +274,7 @@ class ReferenceWriter:
                             "observed_verdict": vv, "recovery": "inspect durable journals before retry",
                             "experimental": True}
                 return {"status": "refused", "request_key": request_key, "verdict": vv,
-                        "kernel": REFERENCE_SHA256, "experimental": True}
+                        "kernel": self.pin["kernel_sha256"], "experimental": True}
             if verdict.noop:
                 raise JournalError("reference returned no-op without a recoverable accepted request")
             try:

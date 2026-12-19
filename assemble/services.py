@@ -19,6 +19,8 @@ class Service:
     def describe(self):
         registry_dir = Path(__file__).resolve().parent.parent / "registry"
         name = "questions" if self.form == "question" else "logger"
+        if self.writer.pin["stream_revision"].startswith("f43a4b4"):
+            name += "-f43a4b4"
         pins = json.loads((registry_dir / "pins.json").read_text())
         declaration = resolve(registry_dir / (name + ".json"), pins[name])
         return {"declaration": declaration, "service": self.form, "version": self.version, "standing": "lab", "experimental": True,
