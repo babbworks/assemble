@@ -1,43 +1,40 @@
-"""Real Writer adapter for Publishing/Filing (staged).
+"""Real Writer adapter for Genero/Genero (staged).
 
-Implements the PublishingFiling log seam (has/append/acts) over a real
+Implements the GeneroGenero log seam (has/append/acts) over a real
 Stream Writer: every publish/retract/file/move is an envelope judged by
 the gen-spec-2 kernel, appended to the board log, chain-verifiable.
 The Writer object is injected (in-process here; Assemble backend HTTP
 callable at landing) — this module imports no Stream code.
 
 Coordinates (Verb Table v1, spec Appendix B; traps rejected by name):
-- publishing.publish: ATTEST c10 enacted, kind `publication`, citing
+- genero.publish: ATTEST c10 enacted, kind `publication`, citing
   source digest. Enacted twin of NOTE c74 (is-relation), §6.2 promotion
   of reported material. Rejected: SHARE c68 (may-relation, grants
-  authority — publishing grants nothing), SEND c79 (to-relation, book
+  authority — genero grants nothing), SEND c79 (to-relation, book
   quantity), RELEASE c9 (in-relation, membership), ATTEST is join's
   coordinate too — distinguished by kind + bridge record, as GRADE/
   DISPUTE distinguish review accept/refuse.
-- publishing.retract: DISPUTE c11 enacted, kind `publication`, citing
+- genero.retract: DISPUTE c11 enacted, kind `publication`, citing
   publication. Rejected: RETRACT c19 is secondary-reachable only
   (§2.8, direct initiation refuses 600, needs live DECLARE c18
   antecedent) — a trap name; WITHDRAW c75 reported would not cross.
-- filing.file / filing.move: NOTE c74 reported, kind `filing`, citing
-  source / prior filing. Rejected: SAVE c87 secondary + to-relation;
-  SUPERSEDE c3 enacted overclaims (filing is record, not fact).
-Kinds `publication`/`filing` declared via define_kind c18 under owner
+- genero.file / genero.move: NOTE c74 reported, kind `genero`, citing
+  source / prior genero. Rejected: SAVE c87 secondary + to-relation;
+  SUPERSEDE c3 enacted overclaims (genero is record, not fact).
+Kinds `publication`/`genero` declared via define_kind c18 under owner
 grant when absent (KIND-01, undeclared refuses 712); provisioning
 opening-table declaration is the Stream-side follow-on.
 """
 import hashlib
 
-OPS = {  # op -> (coordinate, stratum, kind, bridge id, service facet)
-    "publishing.publish": (10, "enacted", "publication",
-                           "bridge/publishing-publish/1", "publishing"),
-    "publishing.retract": (11, "enacted", "publication",
-                           "bridge/publishing-retract/1", "publishing"),
-    "filing.file": (74, "reported", "filing",
-                    "bridge/filing-file/1", "filing"),
-    "filing.move": (74, "reported", "filing",
-                    "bridge/filing-move/1", "filing"),
+OPS = {
+    "genero.route": (124, "reported", "route", "bridge/genero-route/1", "genero"),
+    "genero.github_event": (74, "reported", "external-event", "bridge/genero-github-event/1", "genero"),
+    "genero.return": (74, "reported", "return", "bridge/genero-return/1", "genero"),
+    "genero.review": (42, "enacted", "review", "bridge/genero-review/1", "genero"),
+    "genero.join": (10, "enacted", "join", "bridge/genero-join/1", "genero"),
 }
-KINDS = ("publication", "filing")
+KINDS = ("route", "external-event", "return", "review", "join")
 MAX_INLINE_BYTES = 1024
 
 
@@ -111,7 +108,7 @@ class WriterLog:
         for rec in self.records():
             act = rec["envelope"]["act"]
             bridge = (act.get("data") or {}).get("bridge") or {}
-            recd = bridge.get("publishing") or bridge.get("filing")
+            recd = bridge.get("genero")
             if isinstance(recd, dict) and recd.get("op"):
                 out.append((rec.get("act_digest"),
                             {**recd, "position": rec.get("position")}))
@@ -136,13 +133,13 @@ class WriterLog:
             if kind in self.declared_kinds():
                 continue
             env = self._envelope(
-                principal, f"publishing-declare-{kind}",
-                "bridge/publishing-declare/1", "publishing", "internal",
+                principal, f"genero-declare-{kind}",
+                "bridge/genero-declare/1", "genero", "internal",
                 {"kind": "define_kind", "c": 18,
                  "data": {"kernel": {"name": kind, "unit": "assertion",
                                      "axes": None},
                           "bridge": {},
-                          "provenance": {"source": "publishing"}}})
+                          "provenance": {"source": "genero"}}})
             receipts.append(self._submit(env))
         return receipts
 
@@ -178,6 +175,7 @@ class WriterLog:
         act carries op/request_key/principal/sensitivity/material."""
         op = act["op"]
         c, stratum, kind, bridge_id, service = OPS[op]
+        if op == "genero.review" and act.get("verdict") == "refuse": c = 11  # DISPUTE
         principal = act.get("principal") or self.principal
         sensitivity = act.get("sensitivity") or "private"
         material_bytes = act.pop("_material", b"") or b""
@@ -189,15 +187,15 @@ class WriterLog:
                         "bytes": len(material_bytes)}
         cites = [act[k].removeprefix("sha256:")
                  for k in ("source_digest", "publication_digest",
-                           "filing_digest") if act.get(k)]
+                           "genero_digest") if act.get(k)]
         m_value = (material["digest"] if material else
-                   act.get("external_id") or act.get("collection")
+                   act.get("external_id") or act.get("lane")
                    or act.get("reason") or op)
-        bucket = "publishing" if service == "publishing" else "filing"
+        bucket = "genero"
         envelope_act = {
             "kind": "act", "c": c, "phase": "instant",
             "stratum": stratum, "s": principal, "o": self.board,
-            "k": kind, "m": {"type": "text", "value": str(m_value)},
+            "k": kind, "m": ({"type": "void"} if c == 124 else {"type": "text", "value": str(m_value)}),
             "cites": cites,
             "data": {"kernel": {},
                      "bridge": {bucket: {k: v for k, v in act.items()
