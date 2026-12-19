@@ -71,12 +71,18 @@ Identical text from the same agent to the same dispatch is one act (`611`).
 | same key, changed payload | writer-census | conflict |
 | backend unreachable | transport | unknown |
 
-**Evidence status.** c74 reported accepted from a granted agent; ghost cite
-603; wrong agent accepted by the kernel (so the service rule is load-bearing);
-missing src 704; bare/uppercase typed digest value 710; all probed on
-`d737036` 2026-12-19. Proven against the real Writer: return text exact
-inline, 1,025+ bytes through CAS and read back verified, svc.wrong-agent
-writes nothing, a forged wrong-agent return the kernel accepts is ignored by
-the fold, 603 ghost dispatch, svc.not-a-dispatch, svc.cas-unavailable,
-rival returns with latest predominating, lost-response reconcile.
-Not proven: CAS over HTTP (no endpoint); only the local workspace adapter ran.
+**Evidence status.** Kernel facts probed on `d737036` 2026-12-19
+(c74 reported from a granted agent; ghost cite 603; wrong agent accepted by
+the kernel so the service rule is load-bearing; missing src 704; bare or
+uppercase digest 710). Proven against the real Writer: exact inline text,
+roles for predicate dispatches, role spoofing through data fields ignored by
+the fold, late returns. Long text **proven end to end through Stream's CAS
+HTTP** (`/api/writer/cas/put|read`, PR #202, Stream `50b9bec`): 40 KB of
+mixed-script text put, digest checked against a local sha256, read back
+verified both through the service and straight from Stream's endpoint,
+512 KiB accepted and 512 KiB + 1 refused `svc.text-too-large`, a tampered
+CAS file shows `corrupt` and a deleted one `missing` (text withheld), a wrong
+token refuses `backend-access` and writes nothing, backend down is `unknown`
+and the same request key reconciles to one act, a CAS refusal or outage
+during a list degrades to `refused`/`unavailable` instead of raising. The
+synthetic suite adds a lying backend CAS (wrong digest) which is not trusted.

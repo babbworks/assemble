@@ -34,3 +34,5 @@ unknown field, backend unreachable → unknown).
 **Evidence status.** As dispatch.list; plus long-text state
 (`present-verified`, `unreadable`, `missing`, `unchecked`) and `latest_for_dispatch`
 proven in the real-Writer loop.
+
+Role, counted, late and the CAS states proven in the co-cause suite.

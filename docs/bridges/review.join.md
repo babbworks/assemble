@@ -115,4 +115,21 @@ or kernel verb was changed.
 
 **Evidence status.** Single-return join probed in the first slice
 (c10 enacted accepted for owner, 702 for an agent, 611 on repeat, Stream
-`d737036`). Multi-return behaviour: `provider/tests` and the vectors.
+`d737036`); recognised still as bridge `review-join/1`. Co-cause joins proven
+against the real Writer (Stream `50b9bec`) in
+`provider/tests/test_cocause_real.py`:
+(a) code+audit+witness all-of: early join refused naming `witness 0/1`, then
+accepted, dispatch `joined`, join cites `[dispatch, returns..., reviews...]`;
+(b) 2-of-3 reviewers: early refused with `need 2, met 1, unmet rev1, rev3`,
+accepted, a third return after the join recorded `late`, a second service
+join refused `svc.already-joined`, and a raw rival join the kernel accepts
+is shown under `rival_joins` with state unchanged;
+(c) either sensor, `counts: returned`, members `s1`/`s2` (not the named
+agents): either suffices, late second recorded, no double promotion;
+(d) factory sign-off all[sup min 2, qa, any[safety, plant]]: `sup 1/2`
+refusal, duplicate counted once, superseded return not citable, joined.
+Each case: receipts and log positions agree and the Writer chain verifies.
+Negatives: malformed/undeclared predicates, role spoofing through data
+fields, weakening, ghost 603, duplicate co-cause, re-join idempotent vs new
+key, mixed dispatches, review required, raw unsatisfied join ignored by the
+fold, agent join 702.

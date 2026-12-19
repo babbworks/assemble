@@ -53,3 +53,5 @@ probed `d737036` 2026-12-19. Proven against the real Writer: accept in the
 full loop, svc.dispatch-unreturned writes nothing, 603 ghost return,
 svc.not-a-return, svc.already-joined, agent review refused 702 when sent
 raw, svc.not-owner.
+
+Late-return review allowed after a join, joined co-cause member refused `svc.already-joined`: co-cause suite.

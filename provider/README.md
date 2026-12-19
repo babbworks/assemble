@@ -5,9 +5,9 @@ Bonjour subprocess provider: `bonjour connect assemble
 One JSON `{path, body}` on stdin, one JSON receipt on stdout.
 
 Backend env: `ASSEMBLE_BACKEND_URL`, `ASSEMBLE_BACKEND_TOKEN` (Stream's local
-Writer app). Optional `ASSEMBLE_WRITER_WORKSPACE` (the Stream workspace) lets
-returns carry text over 1,024 bytes through a local content-addressed store;
-without it a long return refuses `svc.cas-unavailable`.
+Writer app). Returns over 1,024 bytes go through Stream's CAS HTTP
+(`/api/writer/cas/put|read`) on the same backend and token, digest checked
+both ways; no workspace access is needed. Text over 512 KiB refuses.
 
 ## Paths
 
@@ -18,8 +18,10 @@ describe,verify}`. A definite HTTP refusal from the backend is reported as
 
 Dispatch / Returns / Review (service layer, `service.py`): `/api/dispatch/
 {assign,list}`, `/api/returns/{submit,list}`, `/api/review/{accept,refuse,
-join}`. Each write compiles into separately judged Stream acts plus three
-facet acts; lists are folds of the Writer's `export-assemble` journal. The
+join,list}`. Each write compiles into separately judged Stream acts plus three
+facet acts; lists are folds of the Writer's `export-assemble` journal. A dispatch may declare a
+`cocause/1` completeness predicate (`cocause.py`, grammar in
+`docs/bridges/cocause-grammar.md`) and a join cites the whole co-cause set. The
 contract for each is in `docs/bridges/`. Any other path refuses.
 
 Outcomes are `accepted`, `refused`, `partial` or `unknown`, never flattened.

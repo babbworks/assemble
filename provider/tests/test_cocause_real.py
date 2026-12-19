@@ -471,6 +471,56 @@ class CoCause(LoopBase):
         self.assertTrue(any("join v1" in i["reason"]
                             for i in self.dlist()["ignored"]))
 
+    def raw_join(self, cites, key, reason="raw"):
+        act = service.build_act("review.join", "morgen", self.board, cites,
+                                {"type": "text", "value": reason})
+        env = service.envelope("review.join", self.board, "morgen", key, act,
+                               {}, None)
+        out = self.w.call("/api/writer/submit", {"envelope": env})
+        self.assertEqual(out["status"], "accepted", out)  # kernel can't tell
+        return out["act_digest"]
+
+    def test_the_fold_itself_rejects_raw_joins_that_break_counting(self):
+        """The service refuses these first; here the kernel is made to
+        accept them and the FOLD must still not count them."""
+        p = pred({"code": ["claude"], "audit": ["codex"]},
+                 {"all": [LEAF("code"), LEAF("audit")]})
+        d, _ = self.dispatch(p)
+        c1, v1, _ = self.returned(d, "code", "claude", "v1")
+        c2, v2, _ = self.returned(d, "code", "claude", "v2")  # supersedes
+        a, va, _ = self.returned(d, "audit", "codex")
+        vr = self.review("refuse", a, "no")["act"]["act_digest"]
+        cap2 = self.capture("other")
+        d2 = self.assign(cap2, agent="claude", predicate=pred(
+            {"code": ["claude"]}, LEAF("code")))["act"]["act_digest"]
+        x, vx, _ = self.returned(d2, "code", "claude")
+        cases = {
+            "superseded return": [d, c1, a, v1, va],
+            "one pair twice": [d, c1, c2, a, v1, v2, va],
+            "refused review": [d, c2, a, v2, vr],
+            "review missing": [d, c2, a, v2],
+            "other dispatch's return": [d, c2, x, v2, vx],
+            "cites a dispatch twice": [d, d, c2, a, v2, va],
+            "returned-mode reviews on accepting": [d, c2, v2],
+        }
+        for i, (why, cites) in enumerate(cases.items()):
+            self.raw_join(cites, f"raw-{i}", why)
+            self.assertEqual(self.dstate(d)[0], "returned", why)
+        reasons = " | ".join(i["reason"] for i in self.dlist()["ignored"])
+        for want in ("not the latest for its role and agent",
+                     "two returns for one role and agent",
+                     "review is not that return's latest accept",
+                     "an accept review is required",
+                     "different dispatch", "cites something that is not",
+                     "predicate unsatisfied"):
+            self.assertIn(want, reasons)
+        # and a correct raw join is accepted by the fold, so the rejections
+        # above were about the sets, not about raw joins as such
+        va2 = self.review("accept", a, "accepted after all")["act"][
+            "act_digest"]
+        self.raw_join([d, c2, a, v2, va2], "raw-good", "right set")
+        self.assertEqual(self.dstate(d)[0], "joined")
+
     def test_plan_for_join_previews_the_exact_envelope(self):
         p = pred({"code": ["claude"]}, LEAF("code"))
         d, _ = self.dispatch(p)

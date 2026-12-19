@@ -107,6 +107,21 @@ main act's digest, so they cannot be pre-signed and their receipts say
 from the log export, so list items say `label-only` or
 `claimed-unverified` and the receipt is the authority.
 
+**Statuses.** Dispatch: `assigned` (no return), `returned` (returns exist,
+predicate not satisfied), `satisfied` (the counted returns meet the
+predicate, awaiting a join), `joined`. This replaces the first slice's
+`accepted`/`refused` dispatch statuses, which only made sense for one
+return; a refused return now leaves the dispatch `returned` with the
+shortfall naming what is missing. Return: `returned`, `accepted`, `refused`,
+`joined` (in the joined co-cause set) or `late` (arrived after the join).
+
+**Co-cause joins** are declared data, not code: a `cocause/1` predicate bound
+into the dispatch act, specified in [cocause-grammar.md](cocause-grammar.md), names roles
+and member classes, never act digests; the join cites the dispatch and the
+returns that satisfy it, and the fold re-judges every join at its log
+position, so a raw join the kernel accepted but the predicate does not
+satisfy is listed under `ignored` and changes nothing.
+
 **Source of truth**: the Stream log. List and read are folds of the Writer's
 `export-assemble` journal; nothing is stored here, no second status
 authority. Latest return per dispatch, latest review per return, and latest

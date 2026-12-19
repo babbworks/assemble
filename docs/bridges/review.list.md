@@ -23,4 +23,4 @@ comes from dispatch.list.
 **Refusals.** Unknown field, malformed digest (710 at bridge-census), backend
 unreachable → unknown, as the other lists.
 
-**Evidence status.** Real-Writer tests (see report).
+**Evidence status.** Real-Writer test `test_review_list_folds_verdicts_and_joins`: verdicts with `latest`, filters, joins with returns, malformed digest 710, unknown field refused.

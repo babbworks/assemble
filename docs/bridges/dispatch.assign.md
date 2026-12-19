@@ -78,17 +78,16 @@ which this slice does not add. ASSIGN's `m` limit slot is unused.
 
 **Evidence status.** Kernel verdicts for c124 reported (accepted, grants
 unchanged), enacted (500), ghost cite (603), duplicate (611), missing src
-(704), undeclared kind (712) observed 2026-12-19 on Stream `d737036`.
-Proven against the real Writer in `provider/tests/test_loop_real.py`: full
-loop, 712 without `declare_kinds`, 712 on a zero-declaration board, 603 ghost
-capture, 710 on bare/uppercase/short digests, svc.not-a-capture, svc.not-owner
-(and a forged non-owner ASSIGN the kernel accepts is ignored by the fold),
-svc.agent-unnamed, 611 on identical re-dispatch, idempotent retry, conflict,
-unknown-then-reconcile, partial facets (712 on an undeclared
-facet-assertion kind), facet bad values refused before any write.
-Synthetic only: stale confirms, damaged journal, poisoned entries.
-
-Authentication (proven against the real Writer, `test_identity_real.py`):
-plan then signed call gives `verified` for the main act and `label-only` for
-the facet acts; a claim for another payload does not bind and an untrusted
-key refuses, both writing nothing.
+(704), undeclared kind (712) observed on Stream `d737036` 2026-12-19; the
+kernel tolerates and canonically binds extra `data.kernel` fields
+(`predicate`), probed 2026-12-19, and refuses an envelope `bridge` object
+that carries more than an id (so the predicate cannot live there). Proven
+against the real Writer: the first slice's cases (updated for Stream
+`50b9bec`, which now pre-declares our kinds, so 712 is shown on a board whose
+opening declares only capture and facet-assertion), and predicate
+declaration: bound into the act and listed back, malformed or undeclared
+predicates refused naming path and reason with nothing written, weakening is
+a new dispatch and nothing transfers, an identical predicate re-dispatch is
+611, a forged amendment is ignored by the fold.
+Authentication: `test_identity_real.py` (plan then signed call gives
+`verified` for the main act, `label-only` for facets).

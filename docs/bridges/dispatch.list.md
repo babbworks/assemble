@@ -44,3 +44,5 @@ Writer: fold state after every step of the loop, filters (agent, status,
 sensitivity), `ignored` for forged acts, owner's facet value not overridable by
 an agent, third-party facets ignored. Synthetic: backend down is unknown,
 damaged journal is unknown, poisoned entries ignored.
+
+Predicate, shortfall, counted set, join and rival joins proven in the co-cause suite; CAS states as for returns.submit.
