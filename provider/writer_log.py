@@ -1,4 +1,8 @@
-"""Real Writer adapter for Publishing/Filing and Genero (staged).
+"""Real Writer adapter for Publishing/Filing and Genero.
+
+Union writer log: Publishing/Filing and Genero ops/kinds/buckets/
+cites all live here; neither service may overwrite the other's.
+Service acts bind their effective sensitivity in the bridge bucket.
 
 Implements the service log seam (has/append/acts) over a real Stream
 Writer: every publish/retract/file/move and genero act is an envelope
@@ -259,8 +263,14 @@ class WriterLog:
                     recd = bridge[bucket]
                     break
             if recd is not None:
+                # Sensitivity is bound in the bucket on new acts; for
+                # older acts fall back to the envelope facet so folds
+                # (list, idempotency) see the bound classification.
+                sens = recd.get("sensitivity") or (
+                    rec["envelope"].get("facets") or {}).get("sensitivity")
                 out.append((rec.get("act_digest"),
-                            {**recd, "position": rec.get("position")}))
+                            {**recd, "sensitivity": sens,
+                             "position": rec.get("position")}))
         return out
 
     # -- kind declaration --
@@ -352,8 +362,10 @@ class WriterLog:
             "k": kind, "m": ({"type": "void"} if c == 124 else {"type": "text", "value": str(m_value)}),
             "cites": cites,
             "data": {"kernel": {},
-                     "bridge": {bucket: {k: v for k, v in act.items()
-                                         if k != "sensitivity"}},
+                     # Bucket binds the full service act, sensitivity
+                     # included: folds/idempotency must see the bound
+                     # classification, not a later caller's claim.
+                     "bridge": {bucket: dict(act)},
                      "provenance": {"source": service}}}
         if stratum == "reported":
             envelope_act["src"] = f"assemble-{service}"
