@@ -1,0 +1,1340 @@
+{
+ "admitted": [
+  "claude",
+  "codex",
+  "muse",
+  "s1",
+  "s2",
+  "u1",
+  "u2",
+  "u3",
+  "q1",
+  "f1",
+  "p1"
+ ],
+ "grammar": "cocause/1",
+ "malformed": [
+  {
+   "id": "M01",
+   "predicate": {
+    "grammar": "cocause/1",
+    "roles": {
+     "a": {
+      "agents": [
+       "claude"
+      ]
+     }
+    },
+    "rule": {
+     "xor": [
+      {
+       "role": "a"
+      }
+     ]
+    }
+   },
+   "problem": "unknown form"
+  },
+  {
+   "id": "M02",
+   "predicate": {
+    "grammar": "cocause/1",
+    "roles": {
+     "a": {
+      "agents": [
+       "claude"
+      ]
+     }
+    },
+    "rule": {
+     "all": []
+    }
+   },
+   "problem": "empty list"
+  },
+  {
+   "id": "M03",
+   "predicate": {
+    "grammar": "cocause/1",
+    "roles": {
+     "a": {
+      "agents": [
+       "claude"
+      ]
+     }
+    },
+    "rule": {
+     "min": 0,
+     "role": "a"
+    }
+   },
+   "problem": "min below 1"
+  },
+  {
+   "id": "M04",
+   "predicate": {
+    "grammar": "cocause/1",
+    "roles": {
+     "a": {
+      "agents": [
+       "claude"
+      ]
+     }
+    },
+    "rule": {
+     "n_of": {
+      "n": 3,
+      "of": [
+       {
+        "role": "a"
+       },
+       {
+        "role": "a"
+       }
+      ]
+     }
+    }
+   },
+   "problem": "n exceeds list"
+  },
+  {
+   "id": "M05",
+   "predicate": {
+    "grammar": "cocause/1",
+    "roles": {
+     "a": {
+      "agents": [
+       "claude"
+      ]
+     }
+    },
+    "rule": {
+     "role": "zz"
+    }
+   },
+   "problem": "undeclared role"
+  },
+  {
+   "id": "M06",
+   "predicate": {
+    "grammar": "cocause/1",
+    "roles": {
+     "a": {
+      "agents": [
+       "claude"
+      ]
+     },
+     "b": {
+      "agents": [
+       "codex"
+      ]
+     }
+    },
+    "rule": {
+     "role": "a"
+    }
+   },
+   "problem": "unreferenced role"
+  },
+  {
+   "id": "M07",
+   "predicate": {
+    "grammar": "cocause/1",
+    "roles": {
+     "a": {
+      "agents": [
+       "claude"
+      ]
+     },
+     "b": {
+      "agents": [
+       "claude"
+      ]
+     }
+    },
+    "rule": {
+     "all": [
+      {
+       "role": "a"
+      },
+      {
+       "role": "b"
+      }
+     ]
+    },
+    "separate": true
+   },
+   "problem": "overlap under separate"
+  },
+  {
+   "id": "M08",
+   "predicate": {
+    "grammar": "cocause/1",
+    "roles": {
+     "a": {
+      "agents": [
+       "claude"
+      ]
+     }
+    },
+    "rule": {
+     "all": [
+      {
+       "all": [
+        {
+         "all": [
+          {
+           "all": [
+            {
+             "all": [
+              {
+               "role": "a"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "problem": "depth"
+  },
+  {
+   "id": "M09",
+   "predicate": {
+    "grammar": "cocause/1",
+    "roles": {
+     "a": {
+      "agents": [
+       "claude"
+      ]
+     }
+    },
+    "rule": {
+     "all": [
+      {
+       "role": "a"
+      },
+      {
+       "role": "a"
+      },
+      {
+       "role": "a"
+      },
+      {
+       "role": "a"
+      },
+      {
+       "role": "a"
+      },
+      {
+       "role": "a"
+      },
+      {
+       "role": "a"
+      },
+      {
+       "role": "a"
+      },
+      {
+       "role": "a"
+      },
+      {
+       "role": "a"
+      },
+      {
+       "role": "a"
+      },
+      {
+       "role": "a"
+      },
+      {
+       "role": "a"
+      },
+      {
+       "role": "a"
+      },
+      {
+       "role": "a"
+      },
+      {
+       "role": "a"
+      },
+      {
+       "role": "a"
+      },
+      {
+       "role": "a"
+      },
+      {
+       "role": "a"
+      },
+      {
+       "role": "a"
+      },
+      {
+       "role": "a"
+      },
+      {
+       "role": "a"
+      },
+      {
+       "role": "a"
+      },
+      {
+       "role": "a"
+      },
+      {
+       "role": "a"
+      },
+      {
+       "role": "a"
+      },
+      {
+       "role": "a"
+      },
+      {
+       "role": "a"
+      },
+      {
+       "role": "a"
+      },
+      {
+       "role": "a"
+      },
+      {
+       "role": "a"
+      },
+      {
+       "role": "a"
+      },
+      {
+       "role": "a"
+      }
+     ]
+    }
+   },
+   "problem": "node count"
+  },
+  {
+   "id": "M10",
+   "predicate": {
+    "grammar": "cocause/1",
+    "roles": {
+     "a": {
+      "agents": [
+       "morgen"
+      ]
+     }
+    },
+    "rule": {
+     "role": "a"
+    }
+   },
+   "problem": "owner named as agent"
+  },
+  {
+   "id": "M11",
+   "predicate": {
+    "counts": "maybe",
+    "grammar": "cocause/1",
+    "roles": {
+     "a": {
+      "agents": [
+       "claude"
+      ]
+     }
+    },
+    "rule": {
+     "role": "a"
+    }
+   },
+   "problem": "counts value"
+  },
+  {
+   "id": "M12",
+   "predicate": {
+    "extra": 1,
+    "grammar": "cocause/1",
+    "roles": {
+     "a": {
+      "agents": [
+       "claude"
+      ]
+     }
+    },
+    "rule": {
+     "role": "a"
+    }
+   },
+   "problem": "extra field"
+  },
+  {
+   "id": "M13",
+   "predicate": {
+    "grammar": "cocause/1",
+    "roles": {
+     "A!": {
+      "agents": [
+       "claude"
+      ]
+     }
+    },
+    "rule": {
+     "role": "A!"
+    }
+   },
+   "problem": "role name"
+  },
+  {
+   "id": "M14",
+   "predicate": {
+    "grammar": "cocause/2",
+    "roles": {
+     "a": {
+      "agents": [
+       "claude"
+      ]
+     }
+    },
+    "rule": {
+     "role": "a"
+    }
+   },
+   "problem": "grammar version"
+  }
+ ],
+ "owner": "morgen",
+ "vectors": [
+  {
+   "id": "V01",
+   "predicate": {
+    "grammar": "cocause/1",
+    "roles": {
+     "audit": {
+      "agents": [
+       "codex"
+      ]
+     },
+     "code": {
+      "agents": [
+       "claude"
+      ]
+     },
+     "witness": {
+      "agents": [
+       "muse"
+      ]
+     }
+    },
+    "rule": {
+     "all": [
+      {
+       "role": "code"
+      },
+      {
+       "role": "audit"
+      },
+      {
+       "role": "witness"
+      }
+     ]
+    }
+   },
+   "returns": [
+    {
+     "agent": "claude",
+     "review": "accept",
+     "role": "code"
+    },
+    {
+     "agent": "codex",
+     "review": "accept",
+     "role": "audit"
+    },
+    {
+     "agent": "muse",
+     "review": "accept",
+     "role": "witness"
+    }
+   ],
+   "satisfied": true,
+   "shortfall": null
+  },
+  {
+   "id": "V02",
+   "predicate": {
+    "grammar": "cocause/1",
+    "roles": {
+     "audit": {
+      "agents": [
+       "codex"
+      ]
+     },
+     "code": {
+      "agents": [
+       "claude"
+      ]
+     },
+     "witness": {
+      "agents": [
+       "muse"
+      ]
+     }
+    },
+    "rule": {
+     "all": [
+      {
+       "role": "code"
+      },
+      {
+       "role": "audit"
+      },
+      {
+       "role": "witness"
+      }
+     ]
+    }
+   },
+   "returns": [
+    {
+     "agent": "claude",
+     "review": "accept",
+     "role": "code"
+    },
+    {
+     "agent": "codex",
+     "review": "accept",
+     "role": "audit"
+    }
+   ],
+   "satisfied": false,
+   "shortfall": {
+    "all": [
+     {
+      "awaiting": 0,
+      "have": 0,
+      "need": 1,
+      "role": "witness"
+     }
+    ]
+   }
+  },
+  {
+   "id": "V03",
+   "predicate": {
+    "grammar": "cocause/1",
+    "roles": {
+     "audit": {
+      "agents": [
+       "codex"
+      ]
+     },
+     "code": {
+      "agents": [
+       "claude"
+      ]
+     },
+     "witness": {
+      "agents": [
+       "muse"
+      ]
+     }
+    },
+    "rule": {
+     "all": [
+      {
+       "role": "code"
+      },
+      {
+       "role": "audit"
+      },
+      {
+       "role": "witness"
+      }
+     ]
+    }
+   },
+   "returns": [
+    {
+     "agent": "claude",
+     "review": "accept",
+     "role": "code"
+    },
+    {
+     "agent": "codex",
+     "review": "accept",
+     "role": "audit"
+    },
+    {
+     "agent": "muse",
+     "review": null,
+     "role": "witness"
+    }
+   ],
+   "satisfied": false,
+   "shortfall": {
+    "all": [
+     {
+      "awaiting": 1,
+      "have": 0,
+      "need": 1,
+      "role": "witness"
+     }
+    ]
+   }
+  },
+  {
+   "id": "V04",
+   "predicate": {
+    "counts": "returned",
+    "grammar": "cocause/1",
+    "roles": {
+     "audit": {
+      "agents": [
+       "codex"
+      ]
+     },
+     "code": {
+      "agents": [
+       "claude"
+      ]
+     },
+     "witness": {
+      "agents": [
+       "muse"
+      ]
+     }
+    },
+    "rule": {
+     "all": [
+      {
+       "role": "code"
+      },
+      {
+       "role": "audit"
+      },
+      {
+       "role": "witness"
+      }
+     ]
+    }
+   },
+   "returns": [
+    {
+     "agent": "claude",
+     "review": null,
+     "role": "code"
+    },
+    {
+     "agent": "codex",
+     "review": null,
+     "role": "audit"
+    },
+    {
+     "agent": "muse",
+     "review": null,
+     "role": "witness"
+    }
+   ],
+   "satisfied": true,
+   "shortfall": null
+  },
+  {
+   "id": "V05",
+   "predicate": {
+    "grammar": "cocause/1",
+    "roles": {
+     "rev": {
+      "agents": [
+       "claude",
+       "codex",
+       "muse"
+      ]
+     }
+    },
+    "rule": {
+     "min": 2,
+     "role": "rev"
+    }
+   },
+   "returns": [
+    {
+     "agent": "claude",
+     "review": "accept",
+     "role": "rev"
+    },
+    {
+     "agent": "claude",
+     "review": "accept",
+     "role": "rev"
+    }
+   ],
+   "satisfied": false,
+   "shortfall": {
+    "awaiting": 0,
+    "have": 1,
+    "need": 2,
+    "role": "rev"
+   }
+  },
+  {
+   "id": "V06",
+   "predicate": {
+    "grammar": "cocause/1",
+    "roles": {
+     "rev1": {
+      "agents": [
+       "claude"
+      ]
+     },
+     "rev2": {
+      "agents": [
+       "codex"
+      ]
+     },
+     "rev3": {
+      "agents": [
+       "muse"
+      ]
+     }
+    },
+    "rule": {
+     "n_of": {
+      "n": 2,
+      "of": [
+       {
+        "role": "rev1"
+       },
+       {
+        "role": "rev2"
+       },
+       {
+        "role": "rev3"
+       }
+      ]
+     }
+    }
+   },
+   "returns": [
+    {
+     "agent": "claude",
+     "review": "accept",
+     "role": "rev1"
+    },
+    {
+     "agent": "muse",
+     "review": "accept",
+     "role": "rev3"
+    }
+   ],
+   "satisfied": true,
+   "shortfall": null
+  },
+  {
+   "id": "V07",
+   "predicate": {
+    "grammar": "cocause/1",
+    "roles": {
+     "rev1": {
+      "agents": [
+       "claude"
+      ]
+     },
+     "rev2": {
+      "agents": [
+       "codex"
+      ]
+     },
+     "rev3": {
+      "agents": [
+       "muse"
+      ]
+     }
+    },
+    "rule": {
+     "n_of": {
+      "n": 2,
+      "of": [
+       {
+        "role": "rev1"
+       },
+       {
+        "role": "rev2"
+       },
+       {
+        "role": "rev3"
+       }
+      ]
+     }
+    }
+   },
+   "returns": [
+    {
+     "agent": "codex",
+     "review": "accept",
+     "role": "rev2"
+    }
+   ],
+   "satisfied": false,
+   "shortfall": {
+    "n_of": {
+     "met": 1,
+     "need": 2,
+     "unmet": [
+      {
+       "awaiting": 0,
+       "have": 0,
+       "need": 1,
+       "role": "rev1"
+      },
+      {
+       "awaiting": 0,
+       "have": 0,
+       "need": 1,
+       "role": "rev3"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "V08",
+   "predicate": {
+    "grammar": "cocause/1",
+    "roles": {
+     "sensor_a": {
+      "agents": [
+       "s1"
+      ]
+     },
+     "sensor_b": {
+      "agents": [
+       "s2"
+      ]
+     }
+    },
+    "rule": {
+     "any": [
+      {
+       "role": "sensor_a"
+      },
+      {
+       "role": "sensor_b"
+      }
+     ]
+    }
+   },
+   "returns": [
+    {
+     "agent": "s2",
+     "review": "accept",
+     "role": "sensor_b"
+    }
+   ],
+   "satisfied": true,
+   "shortfall": null
+  },
+  {
+   "id": "V09",
+   "predicate": {
+    "grammar": "cocause/1",
+    "roles": {
+     "sensor_a": {
+      "agents": [
+       "s1"
+      ]
+     },
+     "sensor_b": {
+      "agents": [
+       "s2"
+      ]
+     }
+    },
+    "rule": {
+     "any": [
+      {
+       "role": "sensor_a"
+      },
+      {
+       "role": "sensor_b"
+      }
+     ]
+    }
+   },
+   "returns": [],
+   "satisfied": false,
+   "shortfall": {
+    "any": [
+     {
+      "awaiting": 0,
+      "have": 0,
+      "need": 1,
+      "role": "sensor_a"
+     },
+     {
+      "awaiting": 0,
+      "have": 0,
+      "need": 1,
+      "role": "sensor_b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "V10",
+   "predicate": {
+    "grammar": "cocause/1",
+    "roles": {
+     "sensor_a": {
+      "agents": [
+       "s1"
+      ]
+     },
+     "sensor_b": {
+      "agents": [
+       "s2"
+      ]
+     }
+    },
+    "rule": {
+     "any": [
+      {
+       "role": "sensor_a"
+      },
+      {
+       "role": "sensor_b"
+      }
+     ]
+    }
+   },
+   "returns": [
+    {
+     "agent": "s1",
+     "review": "accept",
+     "role": "sensor_a"
+    },
+    {
+     "agent": "s2",
+     "review": "accept",
+     "role": "sensor_b"
+    }
+   ],
+   "satisfied": true,
+   "shortfall": null
+  },
+  {
+   "id": "V11",
+   "predicate": {
+    "grammar": "cocause/1",
+    "roles": {
+     "plant": {
+      "agents": [
+       "p1"
+      ]
+     },
+     "qa": {
+      "agents": [
+       "q1"
+      ]
+     },
+     "safety": {
+      "agents": [
+       "f1"
+      ]
+     },
+     "sup": {
+      "agents": [
+       "u1",
+       "u2",
+       "u3"
+      ]
+     }
+    },
+    "rule": {
+     "all": [
+      {
+       "min": 2,
+       "role": "sup"
+      },
+      {
+       "role": "qa"
+      },
+      {
+       "any": [
+        {
+         "role": "safety"
+        },
+        {
+         "role": "plant"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "returns": [
+    {
+     "agent": "u1",
+     "review": "accept",
+     "role": "sup"
+    },
+    {
+     "agent": "u2",
+     "review": "accept",
+     "role": "sup"
+    },
+    {
+     "agent": "q1",
+     "review": "accept",
+     "role": "qa"
+    },
+    {
+     "agent": "p1",
+     "review": "accept",
+     "role": "plant"
+    }
+   ],
+   "satisfied": true,
+   "shortfall": null
+  },
+  {
+   "id": "V12",
+   "predicate": {
+    "grammar": "cocause/1",
+    "roles": {
+     "plant": {
+      "agents": [
+       "p1"
+      ]
+     },
+     "qa": {
+      "agents": [
+       "q1"
+      ]
+     },
+     "safety": {
+      "agents": [
+       "f1"
+      ]
+     },
+     "sup": {
+      "agents": [
+       "u1",
+       "u2",
+       "u3"
+      ]
+     }
+    },
+    "rule": {
+     "all": [
+      {
+       "min": 2,
+       "role": "sup"
+      },
+      {
+       "role": "qa"
+      },
+      {
+       "any": [
+        {
+         "role": "safety"
+        },
+        {
+         "role": "plant"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "returns": [
+    {
+     "agent": "u1",
+     "review": "accept",
+     "role": "sup"
+    },
+    {
+     "agent": "q1",
+     "review": "accept",
+     "role": "qa"
+    },
+    {
+     "agent": "f1",
+     "review": "accept",
+     "role": "safety"
+    }
+   ],
+   "satisfied": false,
+   "shortfall": {
+    "all": [
+     {
+      "awaiting": 0,
+      "have": 1,
+      "need": 2,
+      "role": "sup"
+     }
+    ]
+   }
+  },
+  {
+   "id": "V13",
+   "predicate": {
+    "grammar": "cocause/1",
+    "roles": {
+     "rev": {
+      "agents": [
+       "claude",
+       "codex",
+       "muse"
+      ]
+     }
+    },
+    "rule": {
+     "min": 2,
+     "role": "rev"
+    }
+   },
+   "returns": [
+    {
+     "agent": "claude",
+     "review": "accept",
+     "role": "rev"
+    },
+    {
+     "agent": "intruder",
+     "review": "accept",
+     "role": "rev"
+    }
+   ],
+   "satisfied": false,
+   "shortfall": {
+    "awaiting": 0,
+    "have": 1,
+    "need": 2,
+    "role": "rev"
+   }
+  },
+  {
+   "id": "V14",
+   "predicate": {
+    "grammar": "cocause/1",
+    "roles": {
+     "audit": {
+      "agents": [
+       "codex"
+      ]
+     }
+    },
+    "rule": {
+     "role": "audit"
+    }
+   },
+   "returns": [
+    {
+     "agent": "codex",
+     "review": "accept",
+     "role": "audit"
+    },
+    {
+     "agent": "codex",
+     "review": "accept",
+     "role": "ghostrole"
+    }
+   ],
+   "satisfied": true,
+   "shortfall": null
+  },
+  {
+   "id": "V15",
+   "predicate": {
+    "grammar": "cocause/1",
+    "roles": {
+     "code": {
+      "agents": [
+       "claude"
+      ]
+     }
+    },
+    "rule": {
+     "role": "code"
+    }
+   },
+   "returns": [
+    {
+     "agent": "claude",
+     "review": "refuse",
+     "role": "code"
+    },
+    {
+     "agent": "claude",
+     "review": "accept",
+     "role": "code"
+    }
+   ],
+   "satisfied": true,
+   "shortfall": null
+  },
+  {
+   "id": "V16",
+   "predicate": {
+    "grammar": "cocause/1",
+    "roles": {
+     "code": {
+      "agents": [
+       "claude"
+      ]
+     }
+    },
+    "rule": {
+     "role": "code"
+    }
+   },
+   "returns": [
+    {
+     "agent": "claude",
+     "review": "accept",
+     "role": "code"
+    },
+    {
+     "agent": "claude",
+     "review": null,
+     "role": "code"
+    }
+   ],
+   "satisfied": false,
+   "shortfall": {
+    "awaiting": 1,
+    "have": 0,
+    "need": 1,
+    "role": "code"
+   }
+  },
+  {
+   "id": "V17",
+   "predicate": {
+    "grammar": "cocause/1",
+    "roles": {
+     "a": {
+      "agents": [
+       "claude"
+      ]
+     },
+     "b": {
+      "agents": [
+       "codex"
+      ]
+     },
+     "c": {
+      "agents": [
+       "muse"
+      ]
+     }
+    },
+    "rule": {
+     "any": [
+      {
+       "all": [
+        {
+         "role": "a"
+        },
+        {
+         "role": "b"
+        }
+       ]
+      },
+      {
+       "role": "c"
+      }
+     ]
+    }
+   },
+   "returns": [
+    {
+     "agent": "claude",
+     "review": "accept",
+     "role": "a"
+    },
+    {
+     "agent": "codex",
+     "review": "accept",
+     "role": "b"
+    }
+   ],
+   "satisfied": true,
+   "shortfall": null
+  },
+  {
+   "id": "V18",
+   "predicate": {
+    "grammar": "cocause/1",
+    "roles": {
+     "a": {
+      "agents": [
+       "claude"
+      ]
+     },
+     "b": {
+      "agents": [
+       "codex"
+      ]
+     },
+     "c": {
+      "agents": [
+       "muse"
+      ]
+     }
+    },
+    "rule": {
+     "any": [
+      {
+       "all": [
+        {
+         "role": "a"
+        },
+        {
+         "role": "b"
+        }
+       ]
+      },
+      {
+       "role": "c"
+      }
+     ]
+    }
+   },
+   "returns": [
+    {
+     "agent": "claude",
+     "review": "accept",
+     "role": "a"
+    }
+   ],
+   "satisfied": false,
+   "shortfall": {
+    "any": [
+     {
+      "all": [
+       {
+        "awaiting": 0,
+        "have": 0,
+        "need": 1,
+        "role": "b"
+       }
+      ]
+     },
+     {
+      "awaiting": 0,
+      "have": 0,
+      "need": 1,
+      "role": "c"
+     }
+    ]
+   }
+  }
+ ]
+}
