@@ -1,0 +1,26 @@
+{
+ "declarations": [
+  {
+   "id": "service/publishing",
+   "version": 1,
+   "status": "partial",
+   "operations": {
+    "publish": "partial",
+    "list": "partial",
+    "retract": "partial"
+   },
+   "note": "real Writer loop proven (ATTEST c10/DISPUTE c11, CAS, chain verify); dry-run local adapter only, real destination + Bonjour/Stream tabs owed"
+  },
+  {
+   "id": "service/filing",
+   "version": 1,
+   "status": "partial",
+   "operations": {
+    "file": "partial",
+    "list": "partial",
+    "move": "partial"
+   },
+   "note": "real Writer loop proven (NOTE c74 kind filing, move supersedes); Bonjour/Stream tabs owed"
+  }
+ ]
+}
