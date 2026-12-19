@@ -1,0 +1,26 @@
+{
+  "assemble_base": "a61e8239e85f1e3101e6a77fc676e340873d0d04",
+  "implementation_commit": "0ecac6bebf87f5fa975a9cd7392b0de311cdad3d",
+  "stream_revision": "f43a4b4ca72077f70c79d09838e2fc431224122d",
+  "spec_sha256": "e1e5531a5dbb10b68623958faaa9998921537c0b9a1b2bb5879ccf2123758ef7",
+  "kernel_sha256": "564ef3b62960504c42f26d6c417257190756f23a00f2df870ce8e6a7acf8e3cb",
+  "category_kernel_sha256": "797ccbae89ed95d0e4d3f8473578c4f8a0e694545ab2b7489c40a159c15d7642",
+  "category_module_sha256": "0fb93024d1b31165f6ac08fd4b8d37346831d6b96fb0f706ee7675e5e062a023",
+  "second_kernel_sha256": "d0f294b59e3122e6a791d9c4d18eba26bb248b329ae7a879ac3aa44c74ed089b",
+  "pack_manifest_sha256": "0118340dc110423e191c180ac2da812f2b9535ae3567cf90188a75e35160913f",
+  "manifest_entries_verified": 58,
+  "prior_revision": "ddc065509a083446414c2e104a5d0e4613fac172",
+  "prior_kernel_sha256": "18900846eb96242358f68cd9145b647b7a445a7bc878bbda5b9e03e02cce1f6c",
+  "history": "reference-canonical-order-dag-v1",
+  "reference_tests": "214/214 in each of two layouts with one explicit fixture-path substitution; unmodified pack run 213 passed, one file-not-found error",
+  "facet_bridge": "unmapped; CategoryKernel accepts undeclared reported kind and a proposed child-shaped name before any declared parent",
+  "consent": "label-only lab, no authentication or consent verification",
+  "qualification": "synthetic lab only; no Stream conformance or production claim",
+  "assemble_tests": {
+    "legacy_pin": "94/94 with all specified external inputs",
+    "freeze_pin": "94/94 with all specified external inputs",
+    "baseline_cases": 79,
+    "new_repin_methods": 15,
+    "qualification": "some historical expectations branch explicitly by pinned kernel; missing inputs cause skips"
+  }
+}
