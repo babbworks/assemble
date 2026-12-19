@@ -9,7 +9,7 @@
     "list": "partial",
     "retract": "partial"
    },
-   "note": "real Writer loop proven (ATTEST c10/DISPUTE c11, CAS, chain verify); dry-run local adapter only, real destination + Bonjour/Stream tabs owed"
+   "note": "real Writer loop proven (ATTEST c10/DISPUTE c11, CAS, chain verify); sensitivity lowering only from authorized identity-verified assertors, label-only/unverified never lowers, missing=private; dry-run local adapter only, real destination + Bonjour/Stream tabs owed"
   },
   {
    "id": "service/filing",

@@ -1,33 +1,63 @@
-"""Real Writer adapter for Genero/Genero (staged).
+"""Real Writer adapter for Publishing/Filing and Genero (staged).
 
-Implements the GeneroGenero log seam (has/append/acts) over a real
-Stream Writer: every publish/retract/file/move is an envelope judged by
-the gen-spec-2 kernel, appended to the board log, chain-verifiable.
-The Writer object is injected (in-process here; Assemble backend HTTP
-callable at landing) — this module imports no Stream code.
+Implements the service log seam (has/append/acts) over a real Stream
+Writer: every publish/retract/file/move and genero act is an envelope
+judged by the gen-spec-2 kernel, appended to the board log,
+chain-verifiable. The Writer object is injected (in-process here;
+Assemble backend HTTP callable at landing) -- this module imports no
+Stream code.
 
 Coordinates (Verb Table v1, spec Appendix B; traps rejected by name):
-- genero.publish: ATTEST c10 enacted, kind `publication`, citing
-  source digest. Enacted twin of NOTE c74 (is-relation), §6.2 promotion
-  of reported material. Rejected: SHARE c68 (may-relation, grants
-  authority — genero grants nothing), SEND c79 (to-relation, book
-  quantity), RELEASE c9 (in-relation, membership), ATTEST is join's
-  coordinate too — distinguished by kind + bridge record, as GRADE/
-  DISPUTE distinguish review accept/refuse.
-- genero.retract: DISPUTE c11 enacted, kind `publication`, citing
+- publishing.publish: ATTEST c10 enacted, kind `publication`, citing
+  source digest. Enacted twin of NOTE c74 (is-relation), section 6.2
+  promotion of reported material. Rejected: SHARE c68 (may-relation,
+  grants authority -- publishing grants nothing), SEND c79
+  (to-relation, book quantity), RELEASE c9 (in-relation, membership).
+  ATTEST is also join's coordinate; kind + bridge distinguish.
+- publishing.retract: DISPUTE c11 enacted, kind `publication`, citing
   publication. Rejected: RETRACT c19 is secondary-reachable only
-  (§2.8, direct initiation refuses 600, needs live DECLARE c18
-  antecedent) — a trap name; WITHDRAW c75 reported would not cross.
-- genero.file / genero.move: NOTE c74 reported, kind `genero`, citing
-  source / prior genero. Rejected: SAVE c87 secondary + to-relation;
-  SUPERSEDE c3 enacted overclaims (genero is record, not fact).
-Kinds `publication`/`genero` declared via define_kind c18 under owner
-grant when absent (KIND-01, undeclared refuses 712); provisioning
-opening-table declaration is the Stream-side follow-on.
+  (direct initiation refuses 600); WITHDRAW c75 reported would not
+  cross.
+- filing.file / filing.move: NOTE c74 reported, kind `filing`, citing
+  source / prior filing. Rejected: SAVE c87 secondary + to-relation;
+  SUPERSEDE c3 enacted overclaims (filing is record, not fact).
+- genero.*: route ASSIGN c124 reported, github_event/return/accept
+  NOTE c74 reported, review GRADE c42 / DISPUTE c11 enacted, join
+  ATTEST c10 enacted.
+Kinds declared via define_kind c18 under owner grant when absent
+(KIND-01, undeclared refuses 712).
+
+Sensitivity fold (privacy rule, fail-closed): classification starts
+private. An assertion (source envelope facet, then sensitivity facet
+assertions in log order) that would LOWER it (private -> internal ->
+public) counts only from an authorized assertor -- board owner
+(genesis), source author, a grant holder whose grant explicitly
+names a facet/sensitivity action, or an explicitly configured
+authorized assertor -- AND only when that record carries verified
+identity (identity_verification/authentication status "verified",
+written by the Writer after checking a signed Bonjour claim).
+Label-only or claimed-unverified assertions never lower, whoever
+they label themselves; a principal label is a claim, not proof.
+An assertion that RAISES sensitivity (more private) is accepted
+from any assertor, verified or not: it can only restrict, never
+reveal; worst case it blocks a publish until an authorized verified
+assertor re-lowers. Missing classification, or unverified-only
+assertions, fold to private. Current board grants name
+note/journal/declare/post/issue, not facet/sensitivity, so they do
+not by themselves authorize lowering; pass authorized_assertors for
+grant holders until the grant vocabulary names the action.
 """
 import hashlib
 
-OPS = {
+OPS = {  # op -> (coordinate, stratum, kind, bridge id, service facet)
+    "publishing.publish": (10, "enacted", "publication",
+                           "bridge/publishing-publish/1", "publishing"),
+    "publishing.retract": (11, "enacted", "publication",
+                           "bridge/publishing-retract/1", "publishing"),
+    "filing.file": (74, "reported", "filing",
+                    "bridge/filing-file/1", "filing"),
+    "filing.move": (74, "reported", "filing",
+                    "bridge/filing-move/1", "filing"),
     "genero.route": (124, "reported", "route", "bridge/genero-route/1", "genero"),
     "genero.github_event": (74, "reported", "external-event", "bridge/genero-github-event/1", "genero"),
     "genero.return": (74, "reported", "return", "bridge/genero-return/1", "genero"),
@@ -35,7 +65,14 @@ OPS = {
     "genero.join": (10, "enacted", "join", "bridge/genero-join/1", "genero"),
     "genero.accept": (74, "reported", "acceptance", "bridge/genero-accept/1", "genero"),
 }
-KINDS = ("route", "external-event", "return", "review", "join", "acceptance")
+KINDS = ("publication", "filing", "route", "external-event", "return",
+         "review", "join", "acceptance")
+# More private = higher. Lowering = moving to a smaller number.
+SENSITIVITY_LEVELS = {"public": 0, "internal": 1, "private": 2}
+# Grant actions that authorize sensitivity lowering. Deliberately
+# explicit: broad note/post grants do not name this authority.
+SENSITIVITY_GRANT_ACTIONS = {"facet", "facet-assertion", "sensitivity",
+                             "classify", "declassify"}
 MAX_INLINE_BYTES = 1024
 
 
@@ -52,10 +89,14 @@ class WriterRefused(Exception):
 class WriterLog:
     """Log seam over an injected real Writer (submit/board/cas)."""
 
-    def __init__(self, writer, board="babb-work", principal="morgen"):
+    def __init__(self, writer, board="babb-work", principal="morgen",
+                 authorized_assertors=None):
         self.writer = writer
         self.board = board
         self.principal = principal
+        # Principals (e.g. grant holders) authorized to lower
+        # sensitivity when their assertion is identity-verified.
+        self.authorized_assertors = set(authorized_assertors or ())
         self.last_receipt = None
 
     # -- board reads (folds, no stored state) --
@@ -68,20 +109,122 @@ class WriterLog:
     def verify(self):
         return self.writer.board(self.board).verify()
 
-    def sensitivity_of(self, digest):
-        """Latest sensitivity facet assertion on source, else envelope
-        facet, else None (service treats missing as private)."""
-        sens = None
-        for rec in self.records():
-            env, act = rec["envelope"], rec["envelope"]["act"]
-            if rec.get("act_digest") == digest:
-                sens = (env.get("facets") or {}).get("sensitivity", sens)
-            kernel = (act.get("data") or {}).get("kernel") or {}
-            fa = kernel.get("facet_assertion") or {}
+    # -- sensitivity fold: authorized + verified lowering only --
+    @staticmethod
+    def _env_act(rec):
+        env = rec.get("envelope") or rec.get("env") or {}
+        act = env.get("act") or rec.get("act") or {}
+        return env, act
+
+    @classmethod
+    def _kernel(cls, act):
+        data = act.get("data") or {}
+        kernel = data.get("kernel")
+        return kernel if isinstance(kernel, dict) else data
+
+    @staticmethod
+    def _verified(rec, env):
+        """True only when the Writer recorded verified identity for
+        this record. A present-but-unverified identity claim, or no
+        claim at all (label-only), is not verification."""
+        for holder in (rec, env):
+            for key in ("identity_verification", "authentication"):
+                auth = holder.get(key)
+                if isinstance(auth, dict) and \
+                        auth.get("status") == "verified":
+                    return True
+        return False
+
+    def _board_owner(self, records):
+        for rec in records:
+            env, act = self._env_act(rec)
+            if act.get("kind") == "genesis":
+                return (self._kernel(act).get("owner")
+                        or env.get("principal"))
+        return None
+
+    def _grant_holders(self, records):
+        """Holders of grants explicitly naming a facet/sensitivity
+        action for this board. Grants without an OPEN expiry are not
+        counted (expiry/revocation semantics are not in this seam);
+        neither are broad note/post grants."""
+        holders = set()
+        for rec in records:
+            env, act = self._env_act(rec)
+            if act.get("kind") != "grant":
+                continue
+            kernel = self._kernel(act)
+            actions = kernel.get("actions") or []
+            if not SENSITIVITY_GRANT_ACTIONS.intersection(actions):
+                continue
+            scope = kernel.get("scope") or {}
+            if scope.get("boundary") not in (None, "OPEN", self.board):
+                continue
+            if scope.get("kind") not in (None, "OPEN", "facet-assertion",
+                                         "sensitivity"):
+                continue
+            if kernel.get("expiry", scope.get("expiry", "OPEN")) != "OPEN":
+                continue
+            holder = kernel.get("holder") or (act.get("roles") or {}).get("for")
+            if holder:
+                holders.add(holder)
+        return holders
+
+    def sensitivity_of(self, digest, authorized_assertors=None):
+        """Folded sensitivity of source, fail-closed.
+
+        Returns None only when the source record itself is absent
+        (ghost source; the service refuses that separately). A
+        present source with no counted classification is "private":
+        missing = private, unverified-only = private. Lowering
+        assertions count only from an authorized assertor (board
+        owner, source author, explicit sensitivity grant holder, or
+        authorized_assertors) on an identity-verified record;
+        raising assertions count from anyone (restrict-only)."""
+        records = self.records()
+        source = None
+        for rec in records:
+            if rec.get("act_digest") == digest or \
+                    rec.get("digest") == digest:
+                source = rec
+                break
+        if source is None:
+            return None
+        env, _act = self._env_act(source)
+        authorized = {self._board_owner(records), env.get("principal")}
+        authorized |= self._grant_holders(records)
+        authorized |= self.authorized_assertors
+        authorized |= set(authorized_assertors or ())
+        authorized.discard(None)
+
+        level = SENSITIVITY_LEVELS["private"]
+
+        def apply(value, assertor, verified):
+            nonlocal level
+            if value not in SENSITIVITY_LEVELS:
+                return  # undeclared value never changes classification
+            new = SENSITIVITY_LEVELS[value]
+            if new >= level:
+                level = new  # raising: restrict-only, any assertor
+            elif verified and assertor in authorized:
+                level = new  # lowering: authorized + verified only
+            # else: unverified/unauthorized lowering is ignored;
+            # the more private classification stands.
+
+        # Baseline: the source envelope's own sensitivity facet is an
+        # assertion by the source author, under the same rule.
+        apply((env.get("facets") or {}).get("sensitivity"),
+              env.get("principal"), self._verified(source, env))
+        # Then sensitivity facet assertions in log order.
+        for rec in records:
+            renv, ract = self._env_act(rec)
+            fa = self._kernel(ract).get("facet_assertion") or {}
             if (fa.get("target_digest") == digest
                     and fa.get("facet") == "sensitivity"):
-                sens = fa.get("value")
-        return sens
+                apply(fa.get("value"), renv.get("principal"),
+                      self._verified(rec, renv))
+        return next(name for name, n in SENSITIVITY_LEVELS.items()
+                    if n == level)
 
     def material_of(self, digest):
         """Source material bytes: CAS digest or inline note text."""
@@ -109,8 +252,13 @@ class WriterLog:
         for rec in self.records():
             act = rec["envelope"]["act"]
             bridge = (act.get("data") or {}).get("bridge") or {}
-            recd = bridge.get("genero")
-            if isinstance(recd, dict) and recd.get("op"):
+            recd = None
+            for bucket in ("publishing", "filing", "genero"):
+                if isinstance(bridge.get(bucket), dict) and \
+                        bridge[bucket].get("op"):
+                    recd = bridge[bucket]
+                    break
+            if recd is not None:
                 out.append((rec.get("act_digest"),
                             {**recd, "position": rec.get("position")}))
         return out
@@ -127,20 +275,24 @@ class WriterLog:
                 kinds.add(kernel["name"])
         return kinds
 
-    def ensure_kinds(self, principal=None):
+    def ensure_kinds(self, principal=None, kinds=None):
+        """Declare missing kinds (default: all service kinds; pass
+        kinds=(...) to declare only one service's)."""
         principal = principal or self.principal
         receipts = []
-        for kind in KINDS:
+        for kind in (kinds or KINDS):
             if kind in self.declared_kinds():
                 continue
+            service = ("publishing" if kind in ("publication", "filing")
+                       else "genero")
             env = self._envelope(
-                principal, f"genero-declare-{kind}",
-                "bridge/genero-declare/1", "genero", "internal",
+                principal, f"{service}-declare-{kind}",
+                f"bridge/{service}-declare/1", service, "internal",
                 {"kind": "define_kind", "c": 18,
                  "data": {"kernel": {"name": kind, "unit": "assertion",
                                      "axes": None},
                           "bridge": {},
-                          "provenance": {"source": "genero"}}})
+                          "provenance": {"source": service}}})
             receipts.append(self._submit(env))
         return receipts
 
@@ -188,11 +340,12 @@ class WriterLog:
                         "bytes": len(material_bytes)}
         cites = [act[k].removeprefix("sha256:")
                  for k in ("source_digest", "publication_digest",
-                           "genero_digest", "route_digest") if act.get(k)]
+                           "filing_digest", "genero_digest",
+                           "route_digest") if act.get(k)]
         m_value = (material["digest"] if material else
-                   act.get("external_id") or act.get("lane")
-                   or act.get("reason") or op)
-        bucket = "genero"
+                   act.get("external_id") or act.get("collection")
+                   or act.get("lane") or act.get("reason") or op)
+        bucket = service
         envelope_act = {
             "kind": "act", "c": c, "phase": "instant",
             "stratum": stratum, "s": principal, "o": self.board,
@@ -213,7 +366,10 @@ class WriterLog:
     def append_facets(self, target_digest, facets, principal, request_key):
         """Facet assertion acts: NOTE c74 kind facet-assertion,
         subject s = target capture digest, citing that same digest
-        (s=actor refuses 712). Partial honest per facet."""
+        (s=actor refuses 712). Partial honest per facet. These acts
+        are label-only (no signed identity in this seam), so a
+        sensitivity facet written here can raise classification but
+        never lower it; lowering needs a verified assertion."""
         out = {}
         for facet, value in facets.items():
             if value is None:

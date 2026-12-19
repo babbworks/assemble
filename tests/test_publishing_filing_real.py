@@ -3,7 +3,7 @@
 Needs STREAM_REPO pointing at a Stream checkout (kernel/v0.1c/app +
 design/gen-spec-2-reference-pack). Skips loudly without it.
 """
-import os, pathlib, sys, tempfile, unittest
+import os, pathlib, sys, tempfile, time, unittest
 sys.path.insert(0, str(pathlib.Path(__file__).parent.parent / "provider"))
 from publishing import PublishingFiling, LocalFolderAdapter
 from writer_log import WriterLog
@@ -17,31 +17,51 @@ class RealWriter(unittest.TestCase):
         app = pathlib.Path(STREAM_REPO) / "kernel/v0.1c/app"
         sys.path.insert(0, str(app))
         import writer_boundary, gen2_adapter, provision_service, logger_service
+        import bonjour_identity
         self.logger = logger_service
+        # Sensitivity lowering counts only from authorized,
+        # identity-verified assertors, so captures here are signed:
+        # a test seed whose public key the Writer trusts for morgen.
+        self.seed = bytes(range(32))
+        self.identity = bonjour_identity
         self.tmp = tempfile.TemporaryDirectory()
         ws = pathlib.Path(self.tmp.name)
         self.writer = writer_boundary.Writer(
             ws / ".writer", gen2_adapter.judge,
-            canonicalize=gen2_adapter.canonical_act)
+            canonicalize=gen2_adapter.canonical_act,
+            trusted_identity_keys={
+                "morgen": bonjour_identity.public_key_hex(self.seed)})
         r = provision_service.provision(self.writer)
         self.assertEqual(r["status"], "accepted")
         self.log = WriterLog(self.writer)
-        self.declare = self.log.ensure_kinds()
+        self.declare = self.log.ensure_kinds(
+            kinds=("publication", "filing"))
         self.dest = ws / "dest"
         self.svc = PublishingFiling(
             self.log, {"local-folder": LocalFolderAdapter(self.dest)})
 
     def note(self, text, sensitivity, key):
+        def sign(env):
+            now = int(time.time())
+            return self.identity.make_claim(
+                env, operator="morgen", agent=None,
+                operator_stance="operator",
+                scope_pin=env.get("scope_pin") or {},
+                session_id="publishing-real-test",
+                issued_at=now - 60, expires_at=now + 1800,
+                os_uid=None, secret_seed=self.seed)
         r = self.logger.capture(
             self.writer, board="babb-work", principal="morgen", text=text,
-            topic="publishing", sensitivity=sensitivity, request_key=key)
+            topic="publishing", sensitivity=sensitivity, request_key=key,
+            identity_factory=sign)
         self.assertEqual(r["status"], "accepted", r)
         return r["capture"]["act_digest"]
 
     def test_kinds_declared_and_idempotent(self):
         self.assertEqual(len(self.declare), 2)
         self.assertTrue(all(r["status"] == "accepted" for r in self.declare))
-        self.assertEqual(self.log.ensure_kinds(), [])
+        self.assertEqual(
+            self.log.ensure_kinds(kinds=("publication", "filing")), [])
         self.assertTrue({"publication", "filing"} <= self.log.declared_kinds())
 
     def test_publish_file_retract_loop_real(self):
@@ -101,6 +121,24 @@ class RealWriter(unittest.TestCase):
                               "source_digest": ghost,
                               "destination": "local-folder"}, b"x", "public")
         self.assertEqual(r["rule"], "ghost-source")
+        self.assertFalse(self.dest.exists() and list(self.dest.glob("*.md")))
+
+    def test_label_only_public_note_never_publishes_real(self):
+        # Unsigned (label-only) capture claiming public: unverified
+        # classification folds to private, publish refuses before
+        # any destination contact.
+        r = self.logger.capture(
+            self.writer, board="babb-work", principal="morgen",
+            text="unsigned public claim", topic="publishing",
+            sensitivity="public", request_key="note-unsigned")
+        self.assertEqual(r["status"], "accepted", r)
+        src = r["capture"]["act_digest"]
+        self.assertEqual(self.log.sensitivity_of(src), "private")
+        r = self.svc.publish({"principal": "morgen",
+                              "request_key": "pub-unsigned",
+                              "source_digest": src,
+                              "destination": "local-folder"})
+        self.assertEqual(r["rule"], "sensitivity")
         self.assertFalse(self.dest.exists() and list(self.dest.glob("*.md")))
 
     def test_conflict_changed_payload_real(self):
