@@ -76,7 +76,15 @@ class Service:
             return {"status": "partial", "capture": capture,
                     "facets": [{"index": i, "status": "not_attempted", "reason": "capture_not_accepted"}
                                for i in range(len(facets))], "atomic": False, "receipt": receipt}
-        outcomes = expand_facets(facets, capture["record"], allowed_assertors={self.writer.stream_principal}, vocabulary=vocabulary)
+        context = {"board": self.writer.board, "sector_profile_hash": self.writer.profile_hash,
+                   "ingress_caller": caller, "source": source, "capture_request_key": request_key,
+                   "vocabulary_hash": vocabulary_hash, "sensitivity": sensitivity, "rights": rights,
+                   "capture_target_owner": ({"state": "configured_board_owner"} if target_owner is None
+                                            else {"state": "explicit", "value": target_owner}),
+                   "ingress": ({"state": "declared_label", "value": ingress.describe()} if ingress
+                               else {"state": "not_supplied"})}
+        outcomes = expand_facets(facets, capture["record"], allowed_assertors={self.writer.stream_principal},
+                                 vocabulary=vocabulary, context=context)
         return {"status": "partial" if outcomes else "complete", "capture": capture,
                 "facets": outcomes, "atomic": False, "receipt": receipt}
 

@@ -5,7 +5,7 @@
   "kernel_loading": "external exact-byte hash verified; no vendoring",
   "capture_schema": "assemble-lab/capture-v3",
   "test_command": "ASSEMBLE_REFERENCE_KERNEL=/path/to/pinned/kernel.py python3 -m unittest discover -s tests",
-  "result": "77/77 test methods pass on Python 3.11 with the pinned kernel; historical tests are adapted where the new tagged digest intentionally changes outcomes",
+  "result": "79/79 test methods pass on Python 3.11 with the pinned kernel; historical tests are adapted where the new tagged digest intentionally changes outcomes",
   "implemented_lab": [
     "closed three-bucket capture data",
     "tagged digest submitted without stripping",

@@ -4,6 +4,7 @@ The frame is a transport envelope, not an act and not an atomic transaction.
 """
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
 from pathlib import Path
@@ -33,7 +34,7 @@ def _load_vocabulary():
 MAX_FACETS = 32
 
 
-def expand_facets(facets, capture_digest, *, allowed_assertors, vocabulary=None):
+def expand_facets(facets, capture_digest, *, allowed_assertors, vocabulary=None, context=None):
     """Produce ordered, individually evaluated proposals with citation.
 
     Candidate proposals are not committed acts; a mapping and declared Stream
@@ -47,6 +48,41 @@ def expand_facets(facets, capture_digest, *, allowed_assertors, vocabulary=None)
         raise ValueError("declared allowed assertors required")
     if vocabulary is None:
         vocabulary, _ = _load_vocabulary()
+    if context is not None:
+        expected = {'board', 'sector_profile_hash', 'ingress_caller', 'source',
+                    'capture_request_key', 'vocabulary_hash', 'sensitivity', 'rights',
+                    'capture_target_owner', 'ingress'}
+        if not isinstance(context, dict) or set(context) != expected:
+            raise ValueError('invalid facet planning context')
+        if any(not isinstance(context[k], str) or not context[k] for k in expected - {'capture_target_owner', 'ingress'}):
+            raise ValueError('facet planning context must be explicit')
+        sector_hash = context['sector_profile_hash']
+        vocab_hash = context['vocabulary_hash']
+        if (len(sector_hash) != 64 or any(c not in '0123456789abcdef' for c in sector_hash)
+                or len(vocab_hash) != 71 or not vocab_hash.startswith('sha256:')
+                or any(c not in '0123456789abcdef' for c in vocab_hash[7:])):
+            raise ValueError('invalid facet planning pins')
+        from .bridge import label, validate_ingress
+        for name in ('board', 'ingress_caller', 'source', 'capture_request_key'):
+            label(context[name], name)
+        owner = context['capture_target_owner']
+        if not isinstance(owner, dict):
+            raise ValueError('capture target owner must be explicitly typed')
+        if owner == {'state': 'configured_board_owner'}:
+            pass
+        elif set(owner) == {'state', 'value'} and owner['state'] == 'explicit':
+            label(owner['value'], 'capture_target_owner')
+        else:
+            raise ValueError('invalid capture target owner')
+        if context['sensitivity'] not in {'public', 'private', 'unknown'} or context['rights'] not in {'self', 'third-party', 'unknown'}:
+            raise ValueError('invalid facet planning policy')
+        ingress = context['ingress']
+        if ingress == {'state': 'not_supplied'}:
+            pass
+        elif isinstance(ingress, dict) and set(ingress) == {'state', 'value'} and ingress['state'] == 'declared_label':
+            validate_ingress(ingress['value'], context['board'])
+        else:
+            raise ValueError('ingress context must be explicitly typed')
     outcomes, seen = [], set()
     for index, facet in enumerate(facets):
         reason = None
@@ -69,11 +105,17 @@ def expand_facets(facets, capture_digest, *, allowed_assertors, vocabulary=None)
             continue
         seen.add((facet["kind"], facet["value"]))
         outcomes.append({"index": index, "status": "unmapped", "reason": "facet_bridge_not_declared",
-                         "proposal": {"citation": capture_digest, "kind": facet["kind"],
+                         "proposal": {"format": "assemble-lab/facet-plan-v1",
+                                      "citation": capture_digest, "kind": facet["kind"],
                                       "value": facet["value"], "assertor": facet["assertor"],
                                       "proposed_roles": {"s": facet["assertor"], "o": capture_digest,
                                                          "k": facet["kind"], "m": {"type": "text", "value": facet["value"]}},
-                                      "coordinate": None, "phase": "instant", "stratum": "reported"}})
+                                      "coordinate": None, "phase": "instant", "stratum": "reported",
+                                      "cites": [capture_digest],
+                                      "context": copy.deepcopy(context) if context is not None else None,
+                                      "bridge": "unmapped", "grant": "unmapped",
+                                      "facet_request_key": "unmapped", "effect_owner": "unresolved",
+                                      "submission": "not_submitted"}})
     return outcomes
 
 FRAME_FORMAT = 'assemble-json-frame/1'

@@ -12,6 +12,7 @@ from pathlib import Path
 from unittest import mock
 
 from assemble.frames import decode_frame, expand_facets
+from assemble.identity import Ingress
 from assemble.registry import OPERATION_FIELDS, RegistryError, resolve, validate
 from assemble.services import Logger, Questions
 from assemble.writer import ReferenceWriter
@@ -140,6 +141,56 @@ class FrameKernel(unittest.TestCase):
         self.assertEqual(result['receipt']['vocabulary']['hash'], json.loads((ROOT/'registry/pins.json').read_text())['facets'])
         self.assertEqual(result['receipt']['vocabulary']['authority'], 'none')
         self.assertEqual(len(second.log.read()), 2)
+
+    def test_facet_plans_keep_citation_scope_and_identity_without_granting_or_submitting(self):
+        writer = ReferenceWriter(self.temp.name + '/planning', KERNEL)
+        service = Questions(writer)
+        identity = Ingress('claimant', 'recorder', 'operator:research', 'sector:lab', writer.board)
+        common = dict(caller='local', request_key='capture', source='original-source', original=b'Why?',
+                      sensitivity='public', rights='self', ingress=identity)
+        facets = [{'kind':'topic','value':'stream','assertor':'lab-principal'},
+                  {'kind':'service','value':'questions','assertor':'lab-principal'}]
+        result = service.capture_frame(**common, facets=facets)
+        digest = result['capture']['record']
+        self.assertEqual([x['status'] for x in result['facets']], ['unmapped','unmapped'])
+        plans = [x['proposal'] for x in result['facets']]
+        for plan in plans:
+            self.assertEqual(plan['format'], 'assemble-lab/facet-plan-v1')
+            self.assertEqual(plan['cites'], [digest])
+            self.assertEqual(plan['proposed_roles']['o'], digest)
+            self.assertEqual(plan['context']['board'], writer.board)
+            self.assertEqual(plan['context']['sector_profile_hash'], writer.profile_hash)
+            self.assertEqual(plan['context']['source'], 'original-source')
+            self.assertEqual(plan['context']['capture_request_key'], 'capture')
+            self.assertEqual(plan['context']['ingress']['value']['claimant'], 'claimant')
+            self.assertEqual(plan['context']['ingress']['value']['recorder'], 'recorder')
+            self.assertEqual(plan['context']['ingress']['value']['authority'], 'none')
+            self.assertIsNone(plan['coordinate'])
+            self.assertEqual((plan['bridge'], plan['grant'], plan['facet_request_key'],
+                              plan['effect_owner'], plan['submission']),
+                             ('unmapped', 'unmapped', 'unmapped', 'unresolved', 'not_submitted'))
+        plans[0]['context']['ingress']['value']['claimant'] = 'mutated-by-reader'
+        self.assertEqual(plans[1]['context']['ingress']['value']['claimant'], 'claimant')
+        retry = service.capture_frame(**common, facets=[facets[1]])
+        self.assertEqual(retry['capture']['record'], digest)
+        self.assertEqual(retry['facets'][0]['proposal']['cites'], [digest])
+        self.assertEqual(len(writer.log.read()), 2)
+
+    def test_untrusted_facet_plan_context_cannot_claim_authentication(self):
+        context = {'board':'board', 'sector_profile_hash':'a' * 64, 'ingress_caller':'local',
+                   'source':'source', 'capture_request_key':'q', 'vocabulary_hash':'sha256:' + 'b' * 64,
+                   'sensitivity':'public', 'rights':'self', 'capture_target_owner':{'state':'configured_board_owner'},
+                   'ingress':{'state':'declared_label','value':{'claimant':'a','recorder':'b','operator_stance':'c','sector_profile':'d',
+                              'scope_pin':'board','authenticated_principal':'forged',
+                              'authentication':'verified','authority':'none'}}}
+        with self.assertRaisesRegex(ValueError, 'authentication or scope'):
+            expand_facets([], 'a' * 64, allowed_assertors={'lab-principal'}, context=context)
+        for field in ('ingress', 'capture_target_owner'):
+            absent = copy.deepcopy(context)
+            absent['ingress'] = {'state':'not_supplied'}
+            absent[field] = None
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                expand_facets([], 'a' * 64, allowed_assertors={'lab-principal'}, context=absent)
 
     def test_unknown_capture_has_unknown_receipt_and_never_submits_facet(self):
         writer = ReferenceWriter(self.temp.name + '/uncertain', KERNEL)
