@@ -5,8 +5,28 @@
   "kernel_loading": "external exact-byte hash verified; no vendoring",
   "capture_schema": "assemble-lab/capture-v3",
   "test_command": "ASSEMBLE_REFERENCE_KERNEL=/path/to/pinned/kernel.py python3 -m unittest discover -s tests",
-  "result": "64/64 test methods pass on Python 3.11 with the pinned kernel; historical tests are adapted where the new tagged digest intentionally changes outcomes",
-  "implemented_lab": ["closed three-bucket capture data", "tagged digest submitted without stripping", "inline capture", "label-only ingress", "file declarations and staleness", "partial JSON frame planning", "snapshot namespace and redaction", "synthetic shared board"],
-  "declared_unmapped": ["registered capture kind", "facet kinds and bridge", "facet act submission and durable facet receipts", "authenticated ingress", "external capture on pinned kernel", "atomic frame", "real Babb board"],
+  "result": "74/74 test methods pass on Python 3.11 with the pinned kernel; historical tests are adapted where the new tagged digest intentionally changes outcomes",
+  "implemented_lab": [
+    "closed three-bucket capture data",
+    "tagged digest submitted without stripping",
+    "inline capture",
+    "label-only ingress",
+    "file declarations and staleness",
+    "partial JSON frame planning",
+    "snapshot namespace and redaction",
+    "synthetic shared board",
+    "strict versioned JSON frame decoder",
+    "labelled partial receipt and vocabulary pin",
+    "full operation description tables"
+  ],
+  "declared_unmapped": [
+    "registered capture kind",
+    "facet kinds and bridge",
+    "facet act submission and durable facet receipts",
+    "authenticated ingress",
+    "external capture on pinned kernel",
+    "atomic frame",
+    "real Babb board"
+  ],
   "qualification": "experimental lab; no Stream conformance or production claim"
 }

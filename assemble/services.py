@@ -5,7 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 from .registry import resolve
-from .frames import expand_facets, _load_vocabulary
+from .frames import expand_facets, _load_vocabulary, decode_frame
 from .writer import ReferenceWriter
 
 
@@ -22,7 +22,7 @@ class Service:
         pins = json.loads((registry_dir / "pins.json").read_text())
         declaration = resolve(registry_dir / (name + ".json"), pins[name])
         return {"declaration": declaration, "service": self.form, "version": self.version, "standing": "lab", "experimental": True,
-                "operations": ["describe", "capture", "capture_frame", "list", "inspect"],
+                "operations": ["describe", "capture", "capture_frame", "capture_json_frame", "list", "inspect"],
                 "bridge": "assemble-lab/capture-v3",
                 "material_states": {"observed": ["present-verified", "missing", "corrupt", "unavailable"],
                                     "declared_unmapped": ["withheld", "deleted", "pending"]},
@@ -53,7 +53,7 @@ class Service:
         # Validate the frame shell before capture; individual facet failures are partial outcomes.
         if not isinstance(facets, list) or len(facets) > 32:
             raise ValueError("facets must be a bounded array")
-        vocabulary = _load_vocabulary()  # fail before capture if declaration is missing or stale
+        vocabulary, vocabulary_hash = _load_vocabulary()  # fail before capture if missing or stale
         # A contradictory sensitivity assertion must not permit inline disclosure.
         for facet in facets:
             if (isinstance(facet, dict) and facet.get("kind") == "sensitivity"
@@ -62,13 +62,27 @@ class Service:
                 raise ValueError("sensitivity facet conflicts with envelope policy")
         capture = self.capture(caller=caller, request_key=request_key, source=source, original=original,
                                sensitivity=sensitivity, rights=rights, target_owner=target_owner, ingress=ingress)
-        if capture["status"] != "accepted_record_only":
+        # The receipt states which evidence survives a restart. A frame is not an act.
+        capture_status = capture["status"]
+        durability = {"accepted_record_only": "durable_act_log", "refused": "durable_refusal_log",
+                      "request_conflict": "reconstructible_from_prior_request", "unknown": "unknown"}
+        receipt = {"format": "assemble-lab/frame-receipt-v1", "capture_evidence": durability[capture_status],
+                   "facet_evidence": "derived_not_durable", "facet_acts_submitted": 0,
+                   "vocabulary": {"id": "assemble.facet-vocabulary", "version": "1-lab",
+                                  "hash": vocabulary_hash, "authority": "none"},
+                   "recovery": ("inspect durable journals before retry" if capture_status == "unknown"
+                                else "recover capture by request key; facet outcomes require original frame and vocabulary")}
+        if capture_status != "accepted_record_only":
             return {"status": "partial", "capture": capture,
                     "facets": [{"index": i, "status": "not_attempted", "reason": "capture_not_accepted"}
-                               for i in range(len(facets))], "atomic": False}
+                               for i in range(len(facets))], "atomic": False, "receipt": receipt}
         outcomes = expand_facets(facets, capture["record"], allowed_assertors={self.writer.stream_principal}, vocabulary=vocabulary)
         return {"status": "partial" if outcomes else "complete", "capture": capture,
-                "facets": outcomes, "atomic": False}
+                "facets": outcomes, "atomic": False, "receipt": receipt}
+
+    def capture_json_frame(self, raw):
+        """Decode a transport frame before any capture or material write."""
+        return self.capture_frame(**decode_frame(raw))
 
     def list(self, *, caller: str):
         return self.writer.records(caller=caller, form=self.form)

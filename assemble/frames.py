@@ -27,7 +27,7 @@ def _load_vocabulary():
                 or any(not isinstance(v, str) or not v for v in entry["values"])
                 or len(set(entry["values"])) != len(entry["values"])):
             raise ValueError("invalid facet values or cardinality")
-    return doc["facets"]
+    return doc["facets"], pin
 
 
 MAX_FACETS = 32
@@ -46,7 +46,7 @@ def expand_facets(facets, capture_digest, *, allowed_assertors, vocabulary=None)
     if not isinstance(allowed_assertors, (set, frozenset)) or not allowed_assertors:
         raise ValueError("declared allowed assertors required")
     if vocabulary is None:
-        vocabulary = _load_vocabulary()
+        vocabulary, _ = _load_vocabulary()
     outcomes, seen = [], set()
     for index, facet in enumerate(facets):
         reason = None
@@ -75,3 +75,66 @@ def expand_facets(facets, capture_digest, *, allowed_assertors, vocabulary=None)
                                                          "k": facet["kind"], "m": {"type": "text", "value": facet["value"]}},
                                       "coordinate": None, "phase": "instant", "stratum": "reported"}})
     return outcomes
+
+FRAME_FORMAT = 'assemble-json-frame/1'
+MAX_FRAME_BYTES = 2 * 1024 * 1024
+
+
+def _unique_members(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError('duplicate JSON member')
+        result[key] = value
+    return result
+
+
+def _reject_nonfinite(_value):
+    raise ValueError('invalid JSON constant')
+
+
+def decode_frame(raw):
+    """Decode the transport envelope, without assigning it Stream identity."""
+    import base64
+    import binascii
+    if not isinstance(raw, bytes) or not raw or len(raw) > MAX_FRAME_BYTES:
+        raise ValueError('JSON frame must be bounded nonempty bytes')
+    try:
+        frame = json.loads(raw.decode('utf-8'), object_pairs_hook=_unique_members,
+                           parse_constant=_reject_nonfinite)
+    except (UnicodeError, json.JSONDecodeError, RecursionError) as exc:
+        raise ValueError('invalid frame JSON') from exc
+    if not isinstance(frame, dict) or set(frame) != {'format', 'atomic', 'capture', 'facets'}:
+        raise ValueError('missing or undeclared frame fields')
+    if frame['format'] != FRAME_FORMAT or frame['atomic'] is not False:
+        raise ValueError('unknown frame format or unsupported atomic mode')
+    capture = frame['capture']
+    required = {'caller', 'request_key', 'source', 'original_base64'}
+    optional = {'sensitivity', 'rights', 'target_owner', 'ingress'}
+    if not isinstance(capture, dict) or not required <= set(capture) or set(capture) - required - optional:
+        raise ValueError('missing or undeclared capture fields')
+    if not isinstance(frame['facets'], list) or len(frame['facets']) > MAX_FACETS:
+        raise ValueError('facets must be a bounded array')
+    try:
+        encoded = capture['original_base64']
+        if not isinstance(encoded, str):
+            raise ValueError('base64 must be text')
+        body = base64.b64decode(encoded, validate=True)
+        if base64.b64encode(body).decode('ascii') != encoded:
+            raise ValueError('noncanonical base64')
+    except (ValueError, UnicodeError, binascii.Error) as exc:
+        raise ValueError('invalid original base64') from exc
+    from .bridge import MAX_BODY
+    if not body or len(body) > MAX_BODY:
+        raise ValueError('original must be nonempty bytes up to 1 MiB')
+    fields = {k: v for k, v in capture.items() if k != 'original_base64'}
+    fields.update(original=body, facets=frame['facets'], atomic=False)
+    if 'ingress' in fields and fields['ingress'] is not None:
+        from .identity import Ingress
+        if not isinstance(fields['ingress'], dict):
+            raise ValueError('ingress must be an object or null')
+        try:
+            fields['ingress'] = Ingress(**fields['ingress'])
+        except TypeError as exc:
+            raise ValueError('invalid ingress fields') from exc
+    return fields
