@@ -33,8 +33,9 @@ OPS = {
     "genero.return": (74, "reported", "return", "bridge/genero-return/1", "genero"),
     "genero.review": (42, "enacted", "review", "bridge/genero-review/1", "genero"),
     "genero.join": (10, "enacted", "join", "bridge/genero-join/1", "genero"),
+    "genero.accept": (74, "reported", "acceptance", "bridge/genero-accept/1", "genero"),
 }
-KINDS = ("route", "external-event", "return", "review", "join")
+KINDS = ("route", "external-event", "return", "review", "join", "acceptance")
 MAX_INLINE_BYTES = 1024
 
 
@@ -187,7 +188,7 @@ class WriterLog:
                         "bytes": len(material_bytes)}
         cites = [act[k].removeprefix("sha256:")
                  for k in ("source_digest", "publication_digest",
-                           "genero_digest") if act.get(k)]
+                           "genero_digest", "route_digest") if act.get(k)]
         m_value = (material["digest"] if material else
                    act.get("external_id") or act.get("lane")
                    or act.get("reason") or op)
@@ -207,3 +208,71 @@ class WriterLog:
                              service, sensitivity, envelope_act, material)
         receipt = self._submit(env)
         return receipt["act_digest"]
+
+
+    def append_facets(self, target_digest, facets, principal, request_key):
+        """Facet assertion acts: NOTE c74 kind facet-assertion,
+        subject s = target capture digest, citing that same digest
+        (s=actor refuses 712). Partial honest per facet."""
+        out = {}
+        for facet, value in facets.items():
+            if value is None:
+                continue
+            act = {"kind": "act", "c": 74, "phase": "instant",
+                   "stratum": "reported", "s": target_digest,
+                   "o": self.board, "k": "facet-assertion",
+                   "m": {"type": "text", "value": f"{facet}={value}"},
+                   "src": "facet-assertion",
+                   "cites": [target_digest.removeprefix("sha256:")],
+                   "data": {"kernel": {"facet_assertion": {
+                       "target_digest": target_digest, "facet": facet,
+                       "value": value}},
+                            "bridge": {},
+                            "provenance": {"source": "genero"}}}
+            env = self._envelope(principal, f"{request_key}:facet:{facet}",
+                                 "bridge/genero-facet/1", "genero",
+                                 facets.get("sensitivity") or "private", act)
+            try:
+                receipt = self._submit(env)
+                out[facet] = {"status": "accepted",
+                              "act_digest": receipt["act_digest"]}
+            except Exception as exc:
+                rec = getattr(exc, "receipt", None) or {}
+                out[facet] = {"status": "refused",
+                              "code": rec.get("code"),
+                              "reason": str(exc)}
+        return out
+
+
+class _BackendBoard:
+    def __init__(self, records, verify_result):
+        self._records, self._verify = records, verify_result
+    def acts(self):
+        return self._records
+    def verify(self):
+        return self._verify
+
+
+class _BackendCAS:
+    def __init__(self, call):
+        self._call = call
+    def put(self, data):
+        return self._call("/api/writer/cas/put",
+                          {"text": data.decode()})["digest"]
+    def get(self, digest):
+        return (self._call("/api/writer/cas/read",
+                           {"digest": digest}).get("text") or "").encode()
+
+
+class BackendWriter:
+    """Writer seam over backend callable(path, body)->dict, matching
+    Stream Writer HTTP routes. No Stream code imported."""
+    def __init__(self, call, board="babb-work"):
+        self._call, self._board, self.cas = call, board, _BackendCAS(call)
+    def submit(self, envelope):
+        return self._call("/api/writer/submit", envelope)
+    def board(self, name=None):
+        name = name or self._board
+        records = self._call("/api/writer/board", {"board": name}).get("records", [])
+        verify = self._call("/api/writer/verify", {"board": name})
+        return _BackendBoard(records, verify)
