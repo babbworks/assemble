@@ -91,7 +91,8 @@ class Genero:
         facets={}
         if hasattr(self.log,"append_facets"):
             facets=self.log.append_facets(digest,{"topic":body.get("topic") or "genero","service":"genero","sensitivity":sens},body.get("principal"),body["request_key"])
-        return self._store(body,self._receipt(body,"accepted",lane=lane,rule_id=rule["id"],act_digest=digest,position=pos.get("position"),facets=facets,**ext))
+        status = "partial" if any(f.get("status") != "accepted" for f in facets.values()) else "accepted"
+        return self._store(body,self._receipt(body,status,lane=lane,rule_id=rule["id"],act_digest=digest,position=pos.get("position"),facets=facets,**ext))
     def _cite(self,body,op,route_key="route_digest"):
         body={**body,"op":op}; hit=self._idem(body)
         if hit: return hit

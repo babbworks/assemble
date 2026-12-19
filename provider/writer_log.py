@@ -236,11 +236,13 @@ class WriterLog:
                 receipt = self._submit(env)
                 out[facet] = {"status": "accepted",
                               "act_digest": receipt["act_digest"]}
-            except Exception as exc:
-                rec = getattr(exc, "receipt", None) or {}
+            except WriterRefused as exc:
+                rec = exc.receipt
                 out[facet] = {"status": "refused",
                               "code": rec.get("code"),
                               "reason": str(exc)}
+            except Exception as exc:
+                out[facet] = {"status": "unknown", "reason": str(exc)}
         return out
 
 
