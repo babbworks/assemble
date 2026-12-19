@@ -31,8 +31,21 @@ owner (probed: the kernel accepts a reported ASSIGN from claude). Facet acts
 are NOTE c74 by the owner under the owner's open grant. Ingress caller is the
 request's `ingress` (default `local`) and is part of the Writer request key.
 
+**Predicate (optional).** `predicate` is a `cocause/1` object (see
+[cocause-grammar.md](cocause-grammar.md)) declared by the dispatcher and bound
+into the act as `data.kernel.predicate`, so it is part of the dispatch's
+identity and cannot change after returns arrive (a change is a new dispatch;
+see review.join). Absent means the implicit single-return predicate and
+`data.kernel` stays `{}`, so the bridge id stays `/1`. With a predicate,
+`agent` is the lead and must be one of the role agents; every role agent must
+be an admitted non-owner member (not limited to the three named agents:
+sensors and witnesses may be members). The kernel tolerates and canonically
+binds the field but does not interpret it (as for `facet_assertion`); service
+and fold interpret it. `data.kernel` is exactly `{predicate}` or `{}`;
+anything else makes the fold ignore the act.
+
 **Allowed data and fields.** Request: `board`, `capture_digest`, `agent`,
-`request_key`; required `principal`; optional `ingress`, `topic`, `sensitivity`,
+`request_key`; optional `predicate`; required `principal`; optional `ingress`, `topic`, `sensitivity`,
 `declare_kinds`, `plan`, `identity`. Anything else refuses `svc.field-undeclared`.
 `kernel_checked`: `{}`. `bridge_envelope`: `{assemble: {operation:
 "dispatch.assign", bridge: "bridge/dispatch-assign/1"}}`. `provenance_policy`:
@@ -51,7 +64,9 @@ which this slice does not add. ASSIGN's `m` limit slot is unused.
 | capture digest not `sha256:<64 lowercase hex>` | bridge-census | 710 |
 | capture digest names no recorded act | kernel | 603 |
 | digest names a recorded act that is not a question/log-note capture | service | svc.not-a-capture |
-| agent not claude/codex/muse | service | svc.agent-unnamed |
+| agent not claude/codex/muse (no predicate) | service | svc.agent-unnamed |
+| predicate malformed, undeclared role/form, over limit | service | svc.predicate-invalid + `problems` [{path, reason}] |
+| lead agent not among the role agents | service | svc.predicate-lead-not-in-roles |
 | agent not admitted on the board | service | svc.agent-not-member |
 | principal missing | service | svc.field-missing |
 | principal is not the board owner | service | svc.not-owner |

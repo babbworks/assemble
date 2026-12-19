@@ -38,7 +38,7 @@ rubric, or partial acceptance. No effect on books, grants or members.
 | return digest names no recorded act | kernel | 603 |
 | digest names a dispatch that has no return | service | svc.dispatch-unreturned |
 | digest names another recorded act that is not a valid return | service | svc.not-a-return |
-| return already joined | service | svc.already-joined |
+| return is in the joined co-cause set | service | svc.already-joined (a late return of a joined dispatch may still be reviewed) |
 | reason empty | service | svc.reason-empty |
 | principal not the owner | service | svc.not-owner (kernel `702` if bypassed) |
 | `review` kind undeclared | kernel | 712 |

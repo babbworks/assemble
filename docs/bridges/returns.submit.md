@@ -18,6 +18,11 @@ Not RETURN c41: the spec calls it an enclosure, not a result. Bridge id
   else `{type: digest, value: sha256:<hex>}` of the exact bytes placed in CAS
   first, with the digest also in the envelope `material` list.
 - `src` = `assemble-return`.
+- `data.kernel` = `{role: <role>}` when the dispatch has a predicate, `{}`
+  otherwise. The role is request data checked against the predicate (role
+  declared and agent listed for it); a role claimed in any other field is
+  ignored. `data.kernel` is exactly `{role}` or `{}`, else the fold ignores the
+  act (role spoofing through extra fields).
 - `cites` = `[dispatch_digest]`, bare.
 
 **Grant and ingress basis.** The agent holds a `note` grant from board
@@ -27,7 +32,8 @@ The agent is not independently authenticated; the receipt says `label-only`
 unless a Bonjour claim verifies.
 
 **Allowed data and fields.** Request: `board`, `dispatch_digest`, `agent`,
-`text`, `request_key`; optional `ingress`, `topic`, `sensitivity`,
+`text`, `request_key`; `role` (required iff the dispatch has a predicate,
+refused otherwise); optional `ingress`, `topic`, `sensitivity`,
 `plan`, `identity`. `kernel_checked`: `{}`. `bridge_envelope`: `{assemble:
 {operation: "returns.submit", bridge: "bridge/returns-submit/1"}}`.
 `provenance_policy`: `{source: "assemble-return"}`. Text is stored exactly
@@ -37,8 +43,12 @@ as sent; only emptiness (whitespace-only) is refused.
 not modelled: a return is one text or one digest. No work-product digest
 outside the text. A second return to the same dispatch is a rival return, not
 an edit; the fold takes the latest as the dispatch's current return and keeps
-the earlier ones addressable. Long text requires a CAS port (a local
-workspace adapter exists; an HTTP CAS endpoint does not, see report).
+the earlier ones addressable. Long text (over 1,024 UTF-8 bytes) is put through Stream's CAS HTTP
+(`/api/writer/cas/put`, same token gate, Stream PR #202) before the act,
+the returned digest is checked against a local sha256, and reads verify
+bytes again; state is `present-verified`, `missing`, `corrupt` or
+`unreadable`, never guessed. Late returns (after the dispatch joined) are
+recorded, shown `late`, and change nothing.
 Identical text from the same agent to the same dispatch is one act (`611`).
 
 **Refusals.**
@@ -47,9 +57,12 @@ Identical text from the same agent to the same dispatch is one act (`611`).
 | dispatch digest malformed | bridge-census | 710 |
 | dispatch digest names no recorded act | kernel | 603 |
 | digest is a recorded act but not a valid dispatch | service | svc.not-a-dispatch |
-| agent is not the dispatch's `for` | service | svc.wrong-agent |
+| agent is not the dispatch's `for` (implicit) / not listed for the role | service | svc.wrong-agent |
+| role missing, undeclared, or given for a predicate-less dispatch | service | svc.role-invalid |
+| text over 512 KiB / not valid UTF-8 | service | svc.text-too-large / svc.text-invalid |
+| CAS put or read: backend unreachable | transport | unknown |
+| CAS: backend refuses the caller | backend-access | http-403 |
 | empty text | service | svc.text-empty |
-| long text and no CAS port | service | svc.cas-unavailable |
 | CAS bytes missing at judgement | writer-census | material missing |
 | `return` kind undeclared | kernel | 712 |
 | identical return | kernel | 611 |

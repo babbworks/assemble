@@ -17,7 +17,7 @@ dispatch.list.
 **Allowed data and fields.** Request: `board`; optional `digest` (one
 return), `dispatch_digest`, `agent`, `status`. Item: `digest`, `position`,
 `dispatch`, `agent`, `text` | `material` {digest, bytes, state},
-`status` (returned | accepted | refused | joined), `latest_for_dispatch`
+`role`, `counted` (this is its (role, agent) latest), `late`, `status` (returned | accepted | refused | joined | late), `latest_for_dispatch`
 (bool), `review` {digest, verdict, reason, position} (latest on this return),
 `reviews` count, `join` {digest, position} | null, `facets`, `principal`,
 `request_key`, `authentication`; plus `ignored` and `fold`.

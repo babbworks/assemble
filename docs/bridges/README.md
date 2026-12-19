@@ -10,11 +10,12 @@ say which.
 |---|---|---|---|
 | dispatch.assign | [dispatch.assign.md](dispatch.assign.md) | ASSIGN c124, reported | available |
 | dispatch.list | [dispatch.list.md](dispatch.list.md) | none (fold) | available |
-| returns.submit | [returns.submit.md](returns.submit.md) | NOTE c74, reported | partial (long text needs a CAS port) |
+| returns.submit | [returns.submit.md](returns.submit.md) | NOTE c74, reported | available (long text via Stream CAS HTTP) |
 | returns.list | [returns.list.md](returns.list.md) | none (fold) | available |
 | review.accept | [review.accept.md](review.accept.md) | GRADE c42, enacted | available |
 | review.refuse | [review.refuse.md](review.refuse.md) | DISPUTE c11, enacted | available |
-| review.join | [review.join.md](review.join.md) | ATTEST c10, enacted (promotion of a NOTE) | partial (single return; no co-cause set, no completeness predicate) |
+| review.join | [review.join.md](review.join.md) | ATTEST c10, enacted (promotion of a NOTE) | available (co-cause set under a declared predicate, [grammar](cocause-grammar.md)) |
+| review.list | [review.list.md](review.list.md) | none (fold) | available |
 
 No operation is unmapped. Three verbs that look nearer by name were rejected
 because the spec names them as traps (`design/gen-spec-2-reference-pack/
