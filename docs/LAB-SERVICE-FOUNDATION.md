@@ -1,5 +1,10 @@
 # Local service foundation: reference-kernel lab
 
+> **Historical baseline:** This describes the SQLite-journal experiment at
+> Assemble commit `794b96a`. The subsequent [canonical-log bridge lab](CANONICAL-LOG-BRIDGE-HANDOFF.md)
+> moves accepted acts and material out of SQLite; consult that handoff for the
+> current implementation and remaining limitations.
+
 Status: experimental, 2026-12-18. This code is a local, single-host laboratory, not a production Stream service, an adopted application bridge, an authentication system or a conformance claim. It implements a small observable path for Logger and Questions while preserving the gaps below. Stream remains independent; its code is not vendored here.
 
 ## What works

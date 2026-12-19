@@ -1,0 +1,21 @@
+{
+  "assemble_base": "794b96a0c071ac2dc22a5aea247a488df9bac628",
+  "implementation_commit": "46124f222eff6808845a83d8f2d5cd7f6cc91023",
+  "stream_repository": "babbworks/stream",
+  "stream_revision": "ddc065509a083446414c2e104a5d0e4613fac172",
+  "kernel_source": "design/gen-spec-2-reference-pack/kernel/kernel.py",
+  "kernel_sha256": "18900846eb96242358f68cd9145b647b7a445a7bc878bbda5b9e03e02cce1f6c",
+  "kernel_loading": "external caller-supplied file; exact bytes verified before execution",
+  "act_encoding": "reference-canonical-json-v1; pinned-kernel canonical bytes, not a final Stream wire claim",
+  "history_scheme": "reference-empty-chain-v2; not the adopted spec construction",
+  "local_framing": "assemble-lab-framed-log-v1",
+  "baseline": "18 service tests passed at the Assemble base with the supplied pinned kernel",
+  "current_test_result": "47/47 test methods passed with the pinned kernel on Python 3.11; the 18 carried-forward tests include adaptations for the new storage boundary; one passing test deliberately confirms the known reference/spec divergence",
+  "test_command": "ASSEMBLE_REFERENCE_KERNEL=/path/to/pinned/kernel.py python3 -m unittest discover -s tests -v",
+  "standing": {
+    "implemented_lab": ["reported generic capture", "single-host locked replay", "file material store", "disposable SQLite projection", "durable refusal journal"],
+    "declared_unmapped": ["registered capture kind", "relate", "develop", "review", "spawn-return", "facets", "batch-frame expansion", "withheld/deleted/pending evidence", "production identity", "Genero routing"],
+    "not_adopted": ["HOLE-01..06", "d-116 boundary pin", "d-117 born-empty", "d-118 canonical reorder"],
+    "known_reference_gaps": ["record-only time-check order", "algorithm-tagged digest encoding", "reference history chain differs from adopted construction"]
+  }
+}
