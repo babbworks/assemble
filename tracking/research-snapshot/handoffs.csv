@@ -1,0 +1,5 @@
+"id","area","date","summary","next_step","source_id"
+"HAND-001","assemble","2026-12-18","Initial local cross-area working set seeded from design sources; existing remote records remain authoritative.","Reconcile and distribute into chosen project homes after access and privacy review.","SRC-016"
+"HAND-002","bonjour","2026-12-18","Generic CLI with Babb first configuration and identity/Git/gh/Stream integration is design direction.","Develop capability map and test one small work routine.","SRC-011"
+"HAND-003","assemble","2026-12-18","Service architecture, common contract, Logger/Questions and implementation plan drafts created in feature worktree.","Validate drafts and extract further findings; preserve historical source standing.","SRC-NEW-001"
+"HAND-004","assemble","2026-12-18","Experimental Logger, Questions and local Writer are implemented against the manifest-pinned Stream lab kernel; focused tests pass.","Resolve profile, typed digest, clause order and production Writer boundaries before claiming conformance.","SRC-NEW-007"

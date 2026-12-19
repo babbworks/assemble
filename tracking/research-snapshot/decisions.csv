@@ -1,0 +1,6 @@
+"id","areas","decision","standing","authority","source_id"
+"DEC-001","assemble","Use existing babbworks/assemble as the framework/codebase home; Stream remains separate.","owner direction","Owner conversation","SRC-011"
+"DEC-002","bonjour;babb","Bonjour is Babb’s company-wide CLI and an adaptable open-source product; Babb is the first implementation.","owner direction","Owner conversation","SRC-011"
+"DEC-003","bonjour","Basic setup establishes identity and uses local Git and gh with intended Stream imprints.","owner direction","Owner conversation","SRC-011"
+"DEC-004","factory","Note the machine gateway and factory-math as future separate work; keep gateway underdeveloped for now.","owner direction","Owner conversation","SRC-009"
+"DEC-005","assemble;reader;writer;genero;views;lenses;bonjour","Track work, observations, questions, decisions, capabilities and evidence across the system.","owner direction","Owner conversation","SRC-011"
