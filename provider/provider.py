@@ -48,7 +48,7 @@ def handle(request, backend=None, cas=None):
         return {"status": "unknown", "reason": f"backend: {exc}"}
     if isinstance(reply, dict) and "_http_status" in reply:
         # The backend answered; its refusal is definite, not unknown.
-        return {"status": "refused", "layer": "writer-census",
+        return {"status": "refused", "layer": "backend-access",
                 "reason": reply.get("error", "backend refused"),
                 "http": reply["_http_status"]}
     return reply

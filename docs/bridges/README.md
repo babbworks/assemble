@@ -29,8 +29,10 @@ uses DISPUTE.
 `unknown`. A refusal carries `layer`: `kernel` (a gen-spec-2 verdict, numeric
 `code`), `writer-census` (Writer envelope shape, no numeric code),
 `bridge-census` (this bridge's input form; code 710 where the law names it),
-or `service` (a rule of this service the kernel cannot judge; `code` null and
-a symbolic `rule`). Service refusals happen before any act exists, so the
+`backend-access` (the Writer answered but refused the caller, for example a
+wrong token: HTTP status in `rule`, nothing judged), or `service` (a rule of
+this service the kernel cannot judge; `code` null and a symbolic `rule`).
+Unreachable or unreadable backend is `unknown`, never one of these. Service refusals happen before any act exists, so the
 Writer does not journal them; they are deterministic folds of the log and
 repeat identically.
 
@@ -39,6 +41,14 @@ accepts a reported ASSIGN from a non-owner, a return from the wrong agent, an
 ASSIGN naming a non-member, and a review aimed at a dispatch (all probed).
 The service refuses these before submit, and the fold ignores any such act
 found in the log (listed under `ignored`, never counted).
+
+**Principal is required, never defaulted.** Owner operations (assign,
+review.*) take `principal` in the request and refuse unless it equals the
+board owner folded from genesis. Absence of a principal is not the owner
+(law 7). The agent on returns.submit is likewise the stated principal. Both
+are claims: the receipt says `label-only` unless a Bonjour claim in
+`identity` verifies at the Writer. Binding a request to a verified caller is
+Bonjour's boundary, not built here.
 
 **Each operation is several acts, each judged separately**: one main act and
 three facet-assertion acts (`topic`, `service`, `sensitivity`). Facets are

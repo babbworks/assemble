@@ -39,4 +39,8 @@ only on the act receipt, because the export does not carry verification.
 | backend unreachable or journal fails verification | transport | unknown (no items) |
 
 **Evidence status.** Fold input form (canonical bytes, envelope context,
-COMMIT markers) inspected on `d737036` 2026-12-19. Behaviour: tests.
+COMMIT markers) inspected on `d737036` 2026-12-19. Proven against the real
+Writer: fold state after every step of the loop, filters (agent, status,
+sensitivity), `ignored` for forged acts, owner's facet value not overridable by
+an agent, third-party facets ignored. Synthetic: backend down is unknown,
+damaged journal is unknown, poisoned entries ignored.

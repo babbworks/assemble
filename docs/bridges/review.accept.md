@@ -21,7 +21,7 @@ Reviewing your own work is therefore impossible for agents by authority, not
 by a rule here.
 
 **Allowed data and fields.** Request: `board`, `return_digest`, `reason`,
-`request_key`; optional `ingress`, `principal`, `topic`, `sensitivity`,
+`request_key`; required `principal`; optional `ingress`, `topic`, `sensitivity`,
 `declare_kinds`, `identity`. `kernel_checked`: `{}`. `bridge_envelope`:
 `{assemble: {operation: "review.accept", bridge: "bridge/review-accept/1",
 verdict: "accept"}}`. `provenance_policy`: `{source: "assemble-review"}`.
@@ -48,4 +48,8 @@ rubric, or partial acceptance. No effect on books, grants or members.
 
 **Evidence status.** c42 enacted by owner accepted; duplicate 611; GRADE
 aimed at a dispatch accepted by the kernel (so `svc.dispatch-unreturned` is
-load-bearing); all probed `d737036` 2026-12-19.
+load-bearing); an agent signing a review is refused 702 by the kernel; all
+probed `d737036` 2026-12-19. Proven against the real Writer: accept in the
+full loop, svc.dispatch-unreturned writes nothing, 603 ghost return,
+svc.not-a-return, svc.already-joined, agent review refused 702 when sent
+raw, svc.not-owner.

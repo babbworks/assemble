@@ -29,4 +29,6 @@ svc.already-joined, svc.reason-empty, svc.not-owner, 710, 603, 712, 611,
 conflict, unknown).
 
 **Evidence status.** c11 enacted by owner accepted, duplicate class as 611;
-probed `d737036` 2026-12-19.
+probed `d737036` 2026-12-19. Proven against the real Writer: refuse then
+resubmit then accept then join (latest predominates, earlier return stays
+`refused`), refuse after join refused svc.already-joined.

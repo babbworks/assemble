@@ -21,7 +21,7 @@ second identical join is `611`, and a join for an already-joined return is
 refused by the service first.
 
 **Allowed data and fields.** Request: `board`, `return_digest`,
-`review_digest`, `reason`, `request_key`; optional `ingress`, `principal`,
+`review_digest`, `reason`, `request_key`; required `principal`; optional `ingress`,
 `topic`, `sensitivity`, `declare_kinds`, `identity`. `bridge_envelope`:
 `{assemble: {operation: "review.join", bridge: "bridge/review-join/1"}}`.
 
@@ -48,5 +48,7 @@ reason" is not modelled (nothing is adjusted).
 | backend unreachable | transport | unknown |
 
 **Evidence status.** c10 enacted with two cites accepted for the owner, 702 for
-claude, 611 on repeat; probed `d737036` 2026-12-19. Partial status is a
-decision about what is built, not a kernel limit.
+claude, 611 on repeat; probed `d737036` 2026-12-19. Proven against the real
+Writer: join in the full loop, svc.not-accepted for a cited refuse, for a
+stale accept superseded by a later refuse, svc.already-joined, 603 ghost
+return. Partial status is a decision about what is built, not a kernel limit.

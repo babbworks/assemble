@@ -31,4 +31,6 @@ completeness predicate are not computed.
 **Refusals.** As dispatch.list (malformed digest 710 at bridge-census,
 unknown field, backend unreachable → unknown).
 
-**Evidence status.** As dispatch.list; fold rules covered by tests.
+**Evidence status.** As dispatch.list; plus long-text state
+(`present-verified`, `unreadable`, `missing`, `unchecked`) and `latest_for_dispatch`
+proven in the real-Writer loop.

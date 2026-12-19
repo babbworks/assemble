@@ -183,6 +183,10 @@ def load_board(call, op, board):
         reply = call("/api/writer/export-assemble", {"board": board})
     except BackendUnavailable as exc:
         raise Stop(unknown(op, f"backend: {exc}"))
+    if "_http_status" in reply:
+        raise Stop(refused(op, "backend-access",
+                           reply.get("error", "backend refused the read"),
+                           rule=f"http-{reply['_http_status']}"))
     if "acts_log" not in reply:
         raise Stop(unknown(op, "backend export reply has no journal"))
     try:
@@ -201,6 +205,10 @@ def vocab(call, op):
         reply = call("/api/registry/list", {})
     except BackendUnavailable as exc:
         raise Stop(unknown(op, f"backend: {exc}"))
+    if "_http_status" in reply:
+        raise Stop(refused(op, "backend-access",
+                           reply.get("error", "backend refused the read"),
+                           rule=f"http-{reply['_http_status']}"))
     return {name: set(v.get("values") or [])
             for name, v in (reply.get("facet_vocabularies") or {}).items()}
 
@@ -324,10 +332,12 @@ def settle(call, board, env, subkey):
                     "reason": f"backend: {exc}"}
         if "_http_status" in reply:
             error = reply.get("error", "")
+            census = reply["_http_status"] == 400 and reply.get("census")
             return {"subkey": subkey, "status": "refused",
-                    "layer": "writer-census",
+                    "layer": "writer-census" if census else "backend-access",
                     "rule": "conflict" if "different envelope" in error
-                    else "census",
+                    else ("census" if census
+                          else f"http-{reply['_http_status']}"),
                     "code": None, "writer_request_key": key,
                     "reason": error}
         if reply.get("status") != "stale":  # stale = nothing written

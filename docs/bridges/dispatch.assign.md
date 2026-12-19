@@ -13,8 +13,9 @@ Bridge id `bridge/dispatch-assign/1`; scope pin `{board, service: dispatch}`
 (grants nothing).
 
 **Role sources.**
-- `s` = the board owner, from the genesis act (`data.owner`), never from the
-  request. A request `principal` must equal it or refuses `svc.not-owner`.
+- `s` = the board owner. The request must state `principal`; it is checked
+  against the owner folded from genesis (`data.owner`), never defaulted, and
+  refuses `svc.not-owner` on mismatch.
 - `o` = `board` from the request.
 - `k` = `dispatch`, a declared kind.
 - `for` = `agent` from the request, one of claude/codex/muse, admitted on the
@@ -31,7 +32,7 @@ are NOTE c74 by the owner under the owner's open grant. Ingress caller is the
 request's `ingress` (default `local`) and is part of the Writer request key.
 
 **Allowed data and fields.** Request: `board`, `capture_digest`, `agent`,
-`request_key`; optional `ingress`, `principal`, `topic`, `sensitivity`,
+`request_key`; required `principal`; optional `ingress`, `topic`, `sensitivity`,
 `declare_kinds`, `identity`. Anything else refuses `svc.field-undeclared`.
 `kernel_checked`: `{}`. `bridge_envelope`: `{assemble: {operation:
 "dispatch.assign", bridge: "bridge/dispatch-assign/1"}}`. `provenance_policy`:
@@ -52,6 +53,7 @@ which this slice does not add. ASSIGN's `m` limit slot is unused.
 | digest names a recorded act that is not a question/log-note capture | service | svc.not-a-capture |
 | agent not claude/codex/muse | service | svc.agent-unnamed |
 | agent not admitted on the board | service | svc.agent-not-member |
+| principal missing | service | svc.field-missing |
 | principal is not the board owner | service | svc.not-owner |
 | `dispatch` kind undeclared on the board | kernel | 712 |
 | identical re-dispatch | kernel | 611 |
@@ -62,5 +64,11 @@ which this slice does not add. ASSIGN's `m` limit slot is unused.
 **Evidence status.** Kernel verdicts for c124 reported (accepted, grants
 unchanged), enacted (500), ghost cite (603), duplicate (611), missing src
 (704), undeclared kind (712) observed 2026-12-19 on Stream `d737036`.
-Service rules and loop behaviour: see `provider/tests` (updated with counts
-in the report).
+Proven against the real Writer in `provider/tests/test_loop_real.py`: full
+loop, 712 without `declare_kinds`, 712 on a zero-declaration board, 603 ghost
+capture, 710 on bare/uppercase/short digests, svc.not-a-capture, svc.not-owner
+(and a forged non-owner ASSIGN the kernel accepts is ignored by the fold),
+svc.agent-unnamed, 611 on identical re-dispatch, idempotent retry, conflict,
+unknown-then-reconcile, partial facets (712 on an undeclared
+facet-assertion kind), facet bad values refused before any write.
+Synthetic only: stale confirms, damaged journal, poisoned entries.

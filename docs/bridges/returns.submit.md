@@ -53,6 +53,7 @@ Identical text from the same agent to the same dispatch is one act (`611`).
 | CAS bytes missing at judgement | writer-census | material missing |
 | `return` kind undeclared | kernel | 712 |
 | identical return | kernel | 611 |
+| backend refuses the caller (wrong token) | backend-access | http-403 |
 | missing request_key, unknown field | service | svc.request-key-required, svc.field-undeclared |
 | same key, changed payload | writer-census | conflict |
 | backend unreachable | transport | unknown |
@@ -60,4 +61,9 @@ Identical text from the same agent to the same dispatch is one act (`611`).
 **Evidence status.** c74 reported accepted from a granted agent; ghost cite
 603; wrong agent accepted by the kernel (so the service rule is load-bearing);
 missing src 704; bare/uppercase typed digest value 710; all probed on
-`d737036` 2026-12-19. Loop behaviour: tests.
+`d737036` 2026-12-19. Proven against the real Writer: return text exact
+inline, 1,025+ bytes through CAS and read back verified, svc.wrong-agent
+writes nothing, a forged wrong-agent return the kernel accepts is ignored by
+the fold, 603 ghost dispatch, svc.not-a-dispatch, svc.cas-unavailable,
+rival returns with latest predominating, lost-response reconcile.
+Not proven: CAS over HTTP (no endpoint); only the local workspace adapter ran.

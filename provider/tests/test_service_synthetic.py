@@ -76,7 +76,7 @@ class Synthetic(unittest.TestCase):
                      backend=lambda p, b: {"error": "census",
                                            "_http_status": 400})
         self.assertEqual((out["status"], out["layer"], out["http"]),
-                         ("refused", "writer-census", 400))
+                         ("refused", "backend-access", 400))
         def down(p, b):
             raise BackendUnavailable("refused")
         self.assertEqual(handle({"path": "/api/writer/status", "body": {}},
