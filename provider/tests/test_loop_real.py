@@ -64,6 +64,7 @@ class RealLoop(unittest.TestCase):
 
     def assign(self, cap, agent="claude", **kw):
         kw.setdefault("declare_kinds", True)
+        kw.setdefault("principal", "morgen")
         kw.setdefault("request_key", self.key("assign"))
         return self.req("/api/dispatch/assign", capture_digest=cap,
                         agent=agent, **kw)
@@ -75,11 +76,13 @@ class RealLoop(unittest.TestCase):
 
     def review(self, which, ret, reason="ok", **kw):
         kw.setdefault("request_key", self.key("rev"))
+        kw.setdefault("principal", "morgen")
         return self.req(f"/api/review/{which}", return_digest=ret,
                         reason=reason, **kw)
 
     def join(self, ret, rev, reason="promote", **kw):
         kw.setdefault("request_key", self.key("join"))
+        kw.setdefault("principal", "morgen")
         return self.req("/api/review/join", return_digest=ret,
                         review_digest=rev, reason=reason, **kw)
 
@@ -251,7 +254,7 @@ class RealLoop(unittest.TestCase):
             self.assertEqual(r["status"], "accepted", r)
         r = self.req("/api/dispatch/assign", board=board,
                      capture_digest=DIGEST, agent="claude",
-                     request_key="z-assign")
+                     principal="morgen", request_key="z-assign")
         self.assertEqual((r["act"]["layer"], r["act"]["code"]),
                          ("kernel", 712), r)
 
@@ -381,6 +384,16 @@ class RealLoop(unittest.TestCase):
                            rule="svc.not-accepted")  # stale refuse cited
         self.assertAccepted(self.join(rd, va))
 
+    def test_join_cannot_cite_an_accept_that_a_later_refuse_superseded(self):
+        cap = self.capture()
+        d = self.assign(cap)["act"]["act_digest"]
+        rd = self.ret(d)["act"]["act_digest"]
+        v1 = self.review("accept", rd, "accept once")["act"]["act_digest"]
+        self.assertAccepted(self.review("refuse", rd, "changed my mind"))
+        self.assertEqual(self.dlist()["items"][0]["status"], "refused")
+        self.assertRefused(self.join(rd, v1), "service",
+                           rule="svc.not-accepted")
+
     def test_joined_is_once(self):
         cap = self.capture()
         d = self.assign(cap)["act"]["act_digest"]
@@ -410,6 +423,10 @@ class RealLoop(unittest.TestCase):
         self.assertTrue(again["act"]["replayed"])
         self.assertEqual(first["act"]["act_digest"],
                          again["act"]["act_digest"])
+        self.assertEqual([f["replayed"] for f in again["facets"]],
+                         [True] * 3)
+        self.assertEqual([f["replayed"] for f in first["facets"]],
+                         [False] * 3)
         returns = [a for a in self.acts() if a["envelope"]["bridge"]["id"]
                    == "bridge/returns-submit/1"]
         self.assertEqual(len(returns), 1)
@@ -511,7 +528,7 @@ class RealLoop(unittest.TestCase):
         self.assertEqual(r["status"], "accepted", r)
         out = self.req("/api/dispatch/assign", board=board,
                        capture_digest=r["act_digest"], agent="claude",
-                       request_key="facet-partial")
+                       principal="morgen", request_key="facet-partial")
         self.assertEqual(out["status"], "partial", out)
         self.assertEqual(out["act"]["status"], "accepted")
         self.assertEqual([(f["status"], f.get("code"))
@@ -544,6 +561,37 @@ class RealLoop(unittest.TestCase):
                          {"topic": "review", "service": "dispatch",
                           "sensitivity": "internal"})
 
+    def raw_facet(self, principal, target, value, key,
+                  facet="sensitivity"):
+        act = service.facet_act(self.board, principal, target, facet, value)
+        env = service.envelope("returns.submit", self.board, principal, key,
+                               act, {}, None)
+        env["bridge"] = {"id": service.FACET_BRIDGE}
+        return self.w.call("/api/writer/submit", {"envelope": env})
+
+    def test_agent_cannot_override_the_owners_facet_or_facet_a_stranger(self):
+        cap = self.capture()
+        d = self.assign(cap)["act"]["act_digest"]
+        rd = self.ret(d)["act"]["act_digest"]
+        item = lambda: self.rlist(digest=rd)["items"][0]  # noqa: E731
+        self.assertEqual(item()["facets"]["sensitivity"], "private")
+        self.assertEqual(self.raw_facet("morgen", rd, "internal",
+                                        "f-owner")["status"], "accepted")
+        self.assertEqual(item()["facets"]["sensitivity"], "internal")
+        # the kernel accepts the agent's own later assertion (record-only);
+        # the fold refuses to let it undo the owner's value
+        self.assertEqual(self.raw_facet("claude", rd, "public",
+                                        "f-agent")["status"], "accepted")
+        self.assertEqual(item()["facets"]["sensitivity"], "internal")
+        # another agent asserting on claude's return is a third party
+        self.assertEqual(self.raw_facet("codex", rd, "public", "f-codex",
+                                        facet="topic")["status"], "accepted")
+        self.assertEqual(item()["facets"]["topic"], "dispatch")
+        reasons = sorted(i["reason"] for i in self.rlist()["ignored"])
+        self.assertEqual(reasons, [
+            "facet asserted by a third party",
+            "non-owner cannot override the owner's facet value"])
+
     def test_registered_data_buckets_are_closed(self):
         cap = self.capture()
         d = self.assign(cap)["act"]["act_digest"]
@@ -556,7 +604,13 @@ class RealLoop(unittest.TestCase):
     def test_request_shape_refusals(self):
         cap = self.capture()
         self.assertRefused(self.req("/api/dispatch/assign",
-                                    capture_digest=cap, agent="claude"),
+                                    capture_digest=cap, agent="claude",
+                                    principal="morgen"),
+                           "service", rule="svc.field-missing")
+        # principal is never defaulted to the owner (absence is no wildcard)
+        self.assertRefused(self.req("/api/dispatch/assign",
+                                    capture_digest=cap, agent="claude",
+                                    request_key="np"),
                            "service", rule="svc.field-missing")
         self.assertRefused(self.assign(cap, bogus=1), "service",
                            rule="svc.field-undeclared")
@@ -564,10 +618,12 @@ class RealLoop(unittest.TestCase):
                            rule="svc.field-invalid")
         self.assertRefused(self.req("/api/dispatch/assign", board="../x",
                                     capture_digest=cap, agent="claude",
+                                    principal="morgen",
                                     request_key="r"), "service",
                            rule="svc.board-invalid")
         self.assertRefused(self.req("/api/dispatch/assign", board="nope",
                                     capture_digest=cap, agent="claude",
+                                    principal="morgen",
                                     request_key="r"), "service",
                            rule="svc.board-unknown")
 

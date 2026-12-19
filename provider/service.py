@@ -43,15 +43,15 @@ OPS = {
 COMMON = ("board", "request_key", "ingress", "identity", "topic",
           "sensitivity")
 FIELDS = {
-    "dispatch.assign": (("capture_digest", "agent"),
-                        ("principal", "declare_kinds")),
+    "dispatch.assign": (("capture_digest", "agent", "principal"),
+                        ("declare_kinds",)),
     "returns.submit": (("dispatch_digest", "agent", "text"), ()),
-    "review.accept": (("return_digest", "reason"),
-                      ("principal", "declare_kinds")),
-    "review.refuse": (("return_digest", "reason"),
-                      ("principal", "declare_kinds")),
-    "review.join": (("return_digest", "review_digest", "reason"),
-                    ("principal", "declare_kinds")),
+    "review.accept": (("return_digest", "reason", "principal"),
+                      ("declare_kinds",)),
+    "review.refuse": (("return_digest", "reason", "principal"),
+                      ("declare_kinds",)),
+    "review.join": (("return_digest", "review_digest", "reason",
+                     "principal"), ("declare_kinds",)),
 }
 LIST_FIELDS = {
     "dispatch.list": ("board", "digest", "agent", "status", "topic",
@@ -187,7 +187,8 @@ def load_board(call, op, board):
         raise Stop(unknown(op, "backend export reply has no journal"))
     try:
         folded = foldmod.load(reply["acts_log"])
-    except (foldmod.JournalError, ValueError, KeyError) as exc:
+    except (foldmod.JournalError, ValueError, KeyError, TypeError,
+            AttributeError) as exc:
         raise Stop(unknown(op, f"journal failed verification: {exc}"))
     if folded.owner is None:
         raise Stop(refused(op, "service", f"board {board!r} has no genesis",
@@ -450,7 +451,8 @@ def _require_agent(op, agent):
 
 
 def _owner_principal(op, folded, body):
-    principal = body.get("principal", folded.owner)
+    # Required, never defaulted: absence is not the owner (law 7).
+    principal = body["principal"]
     if principal != folded.owner:
         raise Stop(refused(op, "service",
                            f"only the board owner {folded.owner!r} may "

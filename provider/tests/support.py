@@ -159,7 +159,10 @@ class FakeWriter:
                 if prior["envelope_digest"] != fp:
                     return {"error": "request_key reused with a different "
                             "envelope", "census": True, "_http_status": 400}
-                return prior
+                if prior["status"] != "unknown":
+                    return prior
+                # like the real Writer: an unknown receipt is resolved
+                # against the log; not in the log means it never landed
             a = env["act"]
             act = {"actor": env["principal"], "board": env["board"],
                    "c": a.get("c"), "cites": a.get("cites", []),

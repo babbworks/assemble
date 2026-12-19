@@ -13,6 +13,7 @@ from anyone, so anything else that merely looks similar is listed under
 import base64
 import hashlib
 import json
+import re
 
 CAPTURE_BRIDGES = {"bridge/questions-capture/1": "question",
                    "bridge/logger-capture/1": "log-note"}
@@ -23,7 +24,8 @@ B_REFUSE = "bridge/review-refuse/1"
 B_JOIN = "bridge/review-join/1"
 C_ASSIGN, C_NOTE, C_GRADE, C_DISPUTE, C_ATTEST, C_JOURNAL = (
     124, 74, 42, 11, 10, 66)
-TAGGED_ZERO_LEN = 71
+DIGEST_RE = re.compile(r"^sha256:[0-9a-f]{64}$")
+FACETS = ("topic", "service", "sensitivity")
 
 
 class JournalError(ValueError):
@@ -78,6 +80,18 @@ def _m(rec):
     return m if isinstance(m, dict) else {}
 
 
+def _typed_ok(m, types):
+    """m is a typed value of an allowed type with a well-formed value;
+    anything else is never folded (the kernel refuses it, but the fold
+    does not rely on that)."""
+    t, v = m.get("type"), m.get("value")
+    if t not in types:
+        return False
+    if t == "digest":
+        return isinstance(v, str) and bool(DIGEST_RE.match(v))
+    return t == "text" and isinstance(v, str) and bool(v)
+
+
 def _auth(rec):
     return "claimed-unverified" if rec["env"].get("identity") \
         else "label-only"
@@ -91,7 +105,7 @@ class Board:
         self.members, self.kinds = set(), set()
         self.captures, self.dispatches, self.returns = {}, {}, {}
         self.reviews, self.joins, self.ignored = {}, {}, []
-        self.facets = {}
+        self.facets, self.facet_by = {}, {}
         self._fold()
 
     # -- recognition -------------------------------------------------
@@ -133,7 +147,7 @@ class Board:
     def _capture(self, rec, bridge):
         m = _m(rec)
         if rec["act"].get("c") not in (C_JOURNAL, C_NOTE) or \
-                m.get("type") not in ("text", "digest"):
+                not _typed_ok(m, ("text", "digest")):
             return self._ignore(rec, "capture shape")
         self.captures[rec["digest"]] = {
             "digest": rec["digest"], "position": rec["position"],
@@ -164,7 +178,7 @@ class Board:
         m = _m(rec)
         if c != C_NOTE or r.get("k") != "return" or \
                 rec["act"].get("stratum") != "reported" or \
-                m.get("type") not in ("text", "digest"):
+                not _typed_ok(m, ("text", "digest")):
             return self._ignore(rec, "return shape")
         d = self.dispatches.get(cites[0]) if len(cites) == 1 else None
         if d is None:
@@ -185,7 +199,7 @@ class Board:
         want = C_GRADE if bridge == B_ACCEPT else C_DISPUTE
         if c != want or _roles(rec).get("k") != "review" or \
                 rec["act"].get("stratum") != "enacted" or \
-                m.get("type") != "text":
+                not _typed_ok(m, ("text",)):
             return self._ignore(rec, "review shape")
         if env.get("principal") != self.owner:
             return self._ignore(rec, "reviewer is not the board owner")
@@ -201,7 +215,7 @@ class Board:
         env, m, cites = rec["env"], _m(rec), _cites(rec)
         if c != C_ATTEST or _roles(rec).get("k") != "join" or \
                 rec["act"].get("stratum") != "enacted" or \
-                m.get("type") != "text" or len(cites) != 2:
+                not _typed_ok(m, ("text",)) or len(cites) != 2:
             return self._ignore(rec, "join shape")
         if env.get("principal") != self.owner:
             return self._ignore(rec, "joiner is not the board owner")
@@ -217,17 +231,31 @@ class Board:
             "request_key": env.get("request_key")})
 
     def _facet(self, rec, fa):
-        target = fa.get("target_digest")
+        act = rec["act"]
+        if act.get("c") != C_NOTE or act.get("stratum") != "reported" or \
+                _roles(rec).get("k") != "facet-assertion":
+            return self._ignore(rec, "facet assertion shape")
+        target, facet, value = (fa.get("target_digest"), fa.get("facet"),
+                                fa.get("value"))
+        if not (isinstance(target, str) and isinstance(facet, str)
+                and isinstance(value, str)) or facet not in FACETS or \
+                _cites(rec) != [target]:
+            return self._ignore(rec, "facet assertion shape")
         item = (self.dispatches.get(target) or self.returns.get(target)
                 or self.reviews.get(target)
-                or (self.joins_by_digest().get(target)))
+                or self.joins_by_digest().get(target))
         if item is None:
-            return
+            return  # facet on something this fold does not track
         asserter = rec["env"].get("principal")
-        owner_of_target = item.get("principal") or self.owner
-        if asserter not in (self.owner, owner_of_target):
+        target_principal = item.get("principal") or self.owner
+        if asserter not in (self.owner, target_principal):
             return self._ignore(rec, "facet asserted by a third party")
-        self.facets.setdefault(target, {})[fa.get("facet")] = fa.get("value")
+        held = self.facet_by.setdefault(target, {})
+        if held.get(facet) == self.owner and asserter != self.owner:
+            return self._ignore(rec, "non-owner cannot override the "
+                                     "owner's facet value")
+        held[facet] = asserter
+        self.facets.setdefault(target, {})[facet] = value
 
     def joins_by_digest(self):
         return {j["digest"]: j for j in self.joins.values()}
@@ -294,11 +322,17 @@ class Board:
 
 
 def _material(digest, cas):
+    """(state, text). Total: a bad store entry degrades to a state,
+    never raises into a list."""
     if cas is None:
         return "unchecked", None
-    state = cas.status(digest)
-    return state, (cas.get(digest).decode() if state == "present-verified"
-                   else None)
+    try:
+        state = cas.status(digest)
+        if state != "present-verified":
+            return state, None
+        return state, cas.get(digest).decode()
+    except (ValueError, OSError):  # UnicodeDecodeError is a ValueError
+        return "unreadable", None
 
 
 def load(journal_text):
