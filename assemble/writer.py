@@ -13,7 +13,7 @@ import sqlite3
 from contextlib import closing, contextmanager
 from pathlib import Path
 
-from .bridge import compile_capture, fingerprint, plan, validate_act_schema
+from .bridge import compile_capture, fingerprint, flatten_data, plan, validate_act_schema
 from .compatibility import PIN, history_digest
 from .journal import FramedJournal, JournalError, act_bytes, decoded_act, encoded_act
 from .material import MaterialStore, _sync_dir
@@ -113,8 +113,9 @@ class ReferenceWriter:
                              grant_id=obj["grant"], cites=tuple(obj["cites"]),
                              declared_o=obj["declared_o"], reason=obj["reason"], data=obj["data"])
             validate_act_schema(act)
+            data = flatten_data(act.data)
             if (act.board != self.board or act.actor != self.stream_principal
-                    or act.data.get("ingress_caller") != self.caller or act.grant_id is not None
+                    or data.get("ingress_caller") != self.caller or act.grant_id is not None
                     or act.cites or act.reason is not None or act.phase != self.k.Phase.INSTANT
                     or act.stratum != self.k.Stratum.REPORTED):
                 raise ValueError("unsupported record scope or mode")
@@ -124,17 +125,17 @@ class ReferenceWriter:
                     or act.declared_o != int(other)
                     or act.verb != ("NOTE" if other else "JOURNAL")
                     or (other and act.roles.get("noted_owner") != act.roles["owner"])
-                    or act.roles["owner"] != (act.data["target_owner"] or self.owner)):
+                    or act.roles["owner"] != (data["target_owner"] or self.owner)):
                 raise ValueError("coordinate or owner derivation mismatch")
-            reconstructed = {"actor": act.actor, "ingress_caller": act.data["ingress_caller"],
-                             "source": act.roles["src"], "request_key": act.data["request_key"],
-                             "form": act.data["application_form"], "digest": act.data["artifact_digest"],
+            reconstructed = {"actor": act.actor, "ingress_caller": data["ingress_caller"],
+                             "source": act.roles["src"], "request_key": data["request_key"],
+                             "form": data["application_form"], "digest": data["artifact_digest"],
                              "board": self.board, "profile_hash": self.profile_hash,
-                             "storage": act.data["storage"],
-                             "text": act.roles["m"]["value"] if act.data["storage"] == "inline" else None,
-                             "sensitivity": act.data["sensitivity"], "rights": act.data["rights"],
-                             "target_owner": act.data["target_owner"]}
-            if fingerprint(self.k, reconstructed) != act.data["request_fingerprint"]:
+                             "storage": data["storage"],
+                             "text": act.roles["m"]["value"] if data["storage"] == "inline" else None,
+                             "sensitivity": data["sensitivity"], "rights": data["rights"],
+                             "target_owner": data["target_owner"], "ingress": data["ingress"]}
+            if fingerprint(self.k, reconstructed) != data["request_fingerprint"]:
                 raise ValueError("request fingerprint does not bind declared input and policy")
             if act_bytes(self.k, act) != raw:
                 raise ValueError("pinned-kernel act cannot be faithfully reconstructed")
@@ -169,17 +170,18 @@ class ReferenceWriter:
                     or self.k.act_digest(act) != frame["act_digest"]
                     or history_digest(kernel) != frame["history_digest"]):
                 raise JournalError("accepted act fails replay or digest check")
-            key = (act.data["ingress_caller"], act.data["request_key"])
+            data = flatten_data(act.data)
+            key = (data["ingress_caller"], data["request_key"])
             if key in requests:
                 raise JournalError("duplicate service request in accepted log")
             result = self._accepted(frame, act, verdict)
-            requests[key] = (act.data["request_fingerprint"], result)
+            requests[key] = (data["request_fingerprint"], result)
             records.append({"sequence": frame["sequence"], "record": frame["act_digest"],
-                            "form": act.data["application_form"], "actor": act.actor,
-                            "caller": act.data["ingress_caller"],
-                            "source": act.roles["src"], "artifact": act.data["artifact_digest"],
-                            "storage": act.data["storage"], "phase": "instant", "stratum": "reported",
-                            "inline": act.roles["m"].get("value") if act.data["storage"] == "inline" else None})
+                            "form": data["application_form"], "actor": act.actor,
+                            "caller": data["ingress_caller"],
+                            "source": act.roles["src"], "artifact": data["artifact_digest"],
+                            "storage": data["storage"], "phase": "instant", "stratum": "reported",
+                            "inline": act.roles["m"].get("value") if data["storage"] == "inline" else None})
         return kernel, frames, records, requests
 
     def _attempts(self):
@@ -213,15 +215,16 @@ class ReferenceWriter:
         return kernel, frames, records, requests, attempts
 
     def _accepted(self, frame, act, verdict):
-        return {"status": "accepted_record_only", "request_key": act.data["request_key"],
-                "record": frame["act_digest"], "artifact": act.data["artifact_digest"],
-                "storage": act.data["storage"], "sequence": frame["sequence"],
+        data = flatten_data(act.data)
+        return {"status": "accepted_record_only", "request_key": data["request_key"],
+                "record": frame["act_digest"], "artifact": data["artifact_digest"],
+                "storage": data["storage"], "sequence": frame["sequence"],
                 "verdict": {"accepted": verdict.accepted, "code": verdict.code,
                             "clause": verdict.clause, "detail": verdict.detail, "noop": verdict.noop},
                 "kernel": REFERENCE_SHA256, "profile_hash": self.profile_hash, "experimental": True}
 
     def submit(self, *, caller, request_key, payload, artifact, sensitivity="unknown", rights="unknown",
-               target_owner=None):
+               target_owner=None, ingress=None):
         self._check_caller(caller)
         if not isinstance(payload, dict) or set(payload) != {"actor", "source", "digest", "form", "request_key"}:
             raise ValueError("unexpected or missing candidate field")
@@ -231,7 +234,7 @@ class ReferenceWriter:
             raise ValueError("candidate request key mismatch")
         planned = plan(actor=self.stream_principal, ingress_caller=caller, source=payload["source"], request_key=request_key,
                        form=payload["form"], body=artifact, sensitivity=sensitivity, rights=rights,
-                       target_owner=target_owner, board=self.board, profile_hash=self.profile_hash)
+                       target_owner=target_owner, board=self.board, profile_hash=self.profile_hash, ingress=ingress)
         if payload["digest"] != planned["digest"][7:]:
             raise ValueError("artifact digest mismatch")
         fp = fingerprint(self.k, planned)

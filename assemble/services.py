@@ -2,6 +2,10 @@
 from __future__ import annotations
 
 import hashlib
+import json
+from pathlib import Path
+from .registry import resolve
+from .frames import expand_facets, _load_vocabulary
 from .writer import ReferenceWriter
 
 
@@ -13,9 +17,13 @@ class Service:
         self.writer = writer
 
     def describe(self):
-        return {"service": self.form, "version": self.version, "standing": "lab", "experimental": True,
-                "operations": ["describe", "capture", "list", "inspect"],
-                "bridge": "assemble-lab/capture-v2",
+        registry_dir = Path(__file__).resolve().parent.parent / "registry"
+        name = "questions" if self.form == "question" else "logger"
+        pins = json.loads((registry_dir / "pins.json").read_text())
+        declaration = resolve(registry_dir / (name + ".json"), pins[name])
+        return {"declaration": declaration, "service": self.form, "version": self.version, "standing": "lab", "experimental": True,
+                "operations": ["describe", "capture", "capture_frame", "list", "inspect"],
+                "bridge": "assemble-lab/capture-v3",
                 "material_states": {"observed": ["present-verified", "missing", "corrupt", "unavailable"],
                                     "declared_unmapped": ["withheld", "deleted", "pending"]},
                 "limitations": ["synthetic board", "pinned lab kernel",
@@ -24,7 +32,7 @@ class Service:
                                 "no adopted application kind or full bridge conformance"]}
 
     def capture(self, *, caller: str, request_key: str, source: str, original: bytes,
-                sensitivity="unknown", rights="unknown", target_owner=None):
+                sensitivity="unknown", rights="unknown", target_owner=None, ingress=None):
         if not isinstance(source, str) or not source.strip():
             raise ValueError("source attribution must be explicit")
         if not isinstance(caller, str) or not caller:
@@ -36,7 +44,31 @@ class Service:
                      "form": self.form, "request_key": request_key}
         return self.writer.submit(caller=caller, request_key=request_key,
                                   payload=candidate, artifact=original, sensitivity=sensitivity,
-                                  rights=rights, target_owner=target_owner)
+                                  rights=rights, target_owner=target_owner, ingress=ingress)
+
+    def capture_frame(self, *, caller, request_key, source, original, facets,
+                      sensitivity="unknown", rights="unknown", target_owner=None, atomic=False, ingress=None):
+        if atomic is not False:
+            raise ValueError("atomic frame execution is not implemented")
+        # Validate the frame shell before capture; individual facet failures are partial outcomes.
+        if not isinstance(facets, list) or len(facets) > 32:
+            raise ValueError("facets must be a bounded array")
+        vocabulary = _load_vocabulary()  # fail before capture if declaration is missing or stale
+        # A contradictory sensitivity assertion must not permit inline disclosure.
+        for facet in facets:
+            if (isinstance(facet, dict) and facet.get("kind") == "sensitivity"
+                    and facet.get("value") in vocabulary["sensitivity"]["values"]
+                    and facet["value"] != sensitivity):
+                raise ValueError("sensitivity facet conflicts with envelope policy")
+        capture = self.capture(caller=caller, request_key=request_key, source=source, original=original,
+                               sensitivity=sensitivity, rights=rights, target_owner=target_owner, ingress=ingress)
+        if capture["status"] != "accepted_record_only":
+            return {"status": "partial", "capture": capture,
+                    "facets": [{"index": i, "status": "not_attempted", "reason": "capture_not_accepted"}
+                               for i in range(len(facets))], "atomic": False}
+        outcomes = expand_facets(facets, capture["record"], allowed_assertors={self.writer.stream_principal}, vocabulary=vocabulary)
+        return {"status": "partial" if outcomes else "complete", "capture": capture,
+                "facets": outcomes, "atomic": False}
 
     def list(self, *, caller: str):
         return self.writer.records(caller=caller, form=self.form)

@@ -1,0 +1,12 @@
+{
+  "id": "assemble.facet-vocabulary",
+  "version": "1-lab",
+  "standing": "lab",
+  "facets": {
+    "topic": {"values": ["stream", "assemble"], "cardinality": "many"},
+    "service": {"values": ["questions", "logger"], "cardinality": "many"},
+    "sensitivity": {"values": ["public", "private", "unknown"], "cardinality": "one"}
+  },
+  "assertors": "explicit-configured-stream-principal-only",
+  "authority": "none"
+}

@@ -24,6 +24,8 @@ class CanonicalLab(unittest.TestCase):
         self.questions = Questions(self.writer)
 
     def capture(self, key, body=b"Why?", **kwargs):
+        kwargs.setdefault("sensitivity", "public")
+        kwargs.setdefault("rights", "self")
         return self.questions.capture(caller="local", request_key=key, source="author",
                                       original=body, **kwargs)
 
@@ -58,7 +60,7 @@ class CanonicalLab(unittest.TestCase):
         restarted = Questions(ReferenceWriter(self.db, KERNEL))
         after = restarted.list(caller="local")
         self.assertEqual(before, after)
-        retry = restarted.capture(caller="local", request_key="a", source="author", original=b"exact bytes")
+        retry = restarted.capture(caller="local", request_key="a", source="author", original=b"exact bytes", sensitivity="public", rights="self")
         self.assertTrue(retry["replayed_receipt"])
         self.assertEqual(first["record"], retry["record"])
         self.assertEqual(len(restarted.list(caller="local")["records"]), 1)
@@ -83,7 +85,7 @@ class CanonicalLab(unittest.TestCase):
             with self.assertRaisesRegex(OSError, "response lost"):
                 self.capture("a")
         restarted = Questions(ReferenceWriter(self.db, KERNEL))
-        retry = restarted.capture(caller="local", request_key="a", source="author", original=b"Why?")
+        retry = restarted.capture(caller="local", request_key="a", source="author", original=b"Why?", sensitivity="public", rights="self")
         self.assertTrue(retry["replayed_receipt"])
         self.assertEqual(len(restarted.list(caller="local")["records"]), 1)
 
@@ -219,19 +221,21 @@ class CanonicalLab(unittest.TestCase):
         for key, raw, sensitivity, rights in cases:
             with self.subTest(key=key):
                 r = self.capture(key, raw, sensitivity=sensitivity, rights=rights)
-                self.assertEqual(r["storage"], "external")
-                self.assertEqual(self.questions.inspect(caller="local", record=r["record"])["original"], raw)
+                self.assertEqual((r["status"], r["verdict"]["code"]), ("refused", 710))
+                self.assertEqual(self.writer.material.read(reference(raw)), ("present-verified", raw))
 
     def test_material_state_reports_only_observed_evidence(self):
-        r = self.capture("a", b"external")
-        path = self.writer.material._path(r["artifact"])
-        self.assertEqual(self.writer.material_state(caller="local", record=r["record"])["state"], "present-verified")
+        r = self.capture("a", b"external", sensitivity="private")
+        self.assertEqual(r["status"], "refused")
+        ref = reference(b"external")
+        path = self.writer.material._path(ref)
+        self.assertEqual(self.writer.material.read(ref)[0], "present-verified")
         path.write_bytes(b"bad")
-        self.assertEqual(self.writer.material_state(caller="local", record=r["record"])["state"], "corrupt")
+        self.assertEqual(self.writer.material.read(ref)[0], "corrupt")
         path.unlink()
-        state = self.writer.material_state(caller="local", record=r["record"])
-        self.assertEqual(state["state"], "missing")
-        self.assertNotIn(state["state"], {"withheld", "deleted"})
+        state = self.writer.material.read(ref)[0]
+        self.assertEqual(state, "missing")
+        self.assertNotIn(state, {"withheld", "deleted"})
 
     def test_describe_distinguishes_unmapped_material_evidence(self):
         capabilities = self.questions.describe()
@@ -280,7 +284,7 @@ class CanonicalLab(unittest.TestCase):
         result = self.capture("private", original, sensitivity="private", rights="self")
         raw = decoded_act(self.writer.log.read()[-1]["act_base64"])
         self.assertNotIn(original, raw)
-        self.assertEqual(result["storage"], "external")
+        self.assertEqual((result["status"], result["verdict"]["code"]), ("refused", 710))
 
     def test_policy_annotation_cannot_spoof_inline_permissions(self):
         p = bridge.plan(actor="lab-principal", ingress_caller="local", source="author", request_key="b",
@@ -288,7 +292,7 @@ class CanonicalLab(unittest.TestCase):
                         board=self.writer.board, profile_hash=self.writer.profile_hash)
         act = bridge.compile_capture(self.writer.k, board=self.writer.board, owner=self.writer.owner,
                                      plan_value=p, request_fingerprint=bridge.fingerprint(self.writer.k, p))
-        act.data["sensitivity"] = "private"
+        act.data["provenance_policy"]["sensitivity"] = "private"
         with self.assertRaises(ValueError):
             bridge.validate_act_schema(act)
 

@@ -1,0 +1,63 @@
+{
+  "id": "assemble.logger",
+  "version": "0.1-lab",
+  "standing": "lab",
+  "operations": [
+    {
+      "name": "describe",
+      "input": [],
+      "outcomes": [
+        "description"
+      ]
+    },
+    {
+      "name": "capture",
+      "input": [
+        "caller",
+        "request_key",
+        "source",
+        "original"
+      ],
+      "outcomes": [
+        "accepted_record_only",
+        "refused",
+        "request_conflict",
+        "unknown"
+      ]
+    },
+    {
+      "name": "capture_frame",
+      "input": [
+        "caller",
+        "request_key",
+        "source",
+        "original",
+        "facets"
+      ],
+      "outcomes": [
+        "complete",
+        "partial"
+      ]
+    },
+    {
+      "name": "list",
+      "input": [
+        "caller"
+      ],
+      "outcomes": [
+        "records"
+      ]
+    },
+    {
+      "name": "inspect",
+      "input": [
+        "caller",
+        "record"
+      ],
+      "outcomes": [
+        "record",
+        "unavailable"
+      ]
+    }
+  ]
+}
