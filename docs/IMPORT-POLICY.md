@@ -33,3 +33,7 @@ JSON/schema structure is checked after transformation. Embedded original file ha
 ## Review and limitations
 
 Validation checks import hashes, JSON parsing, active register integrity, local Markdown links and common secret/identifier patterns. Additional review checks source selection, URLs, named profile examples and historical authority conflicts. These checks reduce risk; they do not constitute an exhaustive forensic disclosure audit or a qualification of the source implementations. Public release would require a separate audience/license review. No new license is imposed on imported material.
+
+## Later original implementation — 18 December 2026
+
+The owner subsequently selected Assemble as the framework and codebase home and authorized a new experimental local service foundation. That original implementation is distinct from the earlier documentation import: no excluded source tree, native business record or Stream kernel has been imported into this repository. The prior provenance and privacy restrictions continue to apply to historical imports and any future transfer. See [the lab service foundation](LAB-SERVICE-FOUNDATION.md) for scope and limitations.

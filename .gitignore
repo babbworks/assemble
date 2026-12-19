@@ -4,3 +4,9 @@ __pycache__/
 .private/
 .env
 .env.*
+
+# Local lab record stores and SQLite sidecars
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm

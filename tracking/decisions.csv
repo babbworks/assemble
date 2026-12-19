@@ -7,3 +7,4 @@ ADR-005,Log topology and master record,open,Choose shared grouped service-local 
 ADR-006,Sitesical View Pack and Reader,proposed,Treat as candidate architecture pending model and Reader contracts,Owner discussion; no implementation acceptance claimed,2026-12-01
 ADR-007,Stream readiness,accepted,Keep Stream independent and defer inclusion while Alpha is not ready,Owner constraint in this conversation,2026-12-01
 ADR-008,Reader versus Autos installation responsibility,open,Distinguish kernel setup service installation model activation and authority assignment,Current synthesis of owner design question,2026-12-01
+"ADR-009","Assemble framework and codebase","accepted","Use the existing Assemble repository as the future framework and codebase home; Stream remains independent and prior material is selectively reviewed before transfer.","Owner direction 2026-12-18; current design discussion","2026-12-18"

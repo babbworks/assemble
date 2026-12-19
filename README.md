@@ -2,7 +2,7 @@
 
 Assemble describes how an organization expresses intentions, agrees on work, prepares and executes it, reviews evidence, integrates accepted changes, and produces useful views and outputs.
 
-This repository brings together the architecture, contracts, schemas, design proposals and planning records previously scattered across the specification project, WORK, MAKE, ABC, Autos, Publish and supporting local records. It is a documentation and planning consolidation, not a merged implementation or a ready-to-install system.
+This repository brings together the architecture, contracts, schemas, design proposals and planning records previously scattered across the specification project, WORK, MAKE, ABC, Autos, Publish and supporting local records. The original import was a documentation and planning consolidation, not a merged implementation or a ready-to-install system. The later experimental service foundation is described below.
 
 ## Start here
 
@@ -30,3 +30,16 @@ Imported records are not verbatim originals. See [import and privacy policy](doc
 ```bash
 python3 tools/check_repository.py
 ```
+
+## Current design work — 18 December 2026
+
+The owner has since selected this repository as the home for Assemble’s evolving framework and codebase, while retaining Stream as an independent project. Earlier statements above describe the 1 December consolidation and remain historical. A new design pass is in progress:
+
+- [Assemble service architecture](docs/ASSEMBLE-SERVICE-ARCHITECTURE.md)
+- [Stream service crosswalk](docs/STREAM-SERVICE-CROSSWALK.md)
+- [Common service contract and capability matrix](docs/SERVICE-CONTRACT-DRAFT.md)
+- [Operation shapes and design vectors](docs/SERVICE-OPERATIONS-AND-VECTORS.md)
+- [Logger and Questions designs](docs/LOGGER-QUESTIONS-DRAFT.md)
+- [Staged implementation plan](docs/IMPLEMENTATION-PLAN-DRAFT.md)
+
+These are design drafts. The new [local service foundation](docs/LAB-SERVICE-FOUNDATION.md) is experimental original code that uses an independently supplied Stream reference kernel; it is not production-qualified. Historical source ownership, privacy and provenance controls continue to apply.
