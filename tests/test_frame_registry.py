@@ -81,6 +81,29 @@ class FrameKernel(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(); self.addCleanup(self.temp.cleanup)
 
+    def test_reference_accepts_undeclared_record_only_kind_so_service_does_not_submit_it(self):
+        writer = ReferenceWriter(self.temp.name + '/kind-probe', KERNEL)
+        service = Questions(writer)
+        capture = service.capture(caller='local', request_key='q', source='synthetic',
+                                  original=b'Why?', sensitivity='public', rights='self')
+        kernel = writer._fold()[0]  # isolated in-memory probe, never appended by Writer
+        self.assertNotIn('UNDECLARED-FACET', kernel.boards[writer.board].units)
+        def proposed(citation):
+            return writer.k.Act('act', writer.stream_principal, writer.board, verb='JOURNAL',
+                                phase=writer.k.Phase.INSTANT, stratum=writer.k.Stratum.REPORTED,
+                                declared_o=0, cites=(citation,), data={},
+                                roles={'s':writer.stream_principal, 'o':capture['record'],
+                                       'owner':writer.owner, 'src':'synthetic', 'k':'UNDECLARED-FACET',
+                                       'm':{'type':'text', 'value':'stream'}})
+        self.assertEqual(kernel.apply(proposed('0' * 64)).code, 603)
+        self.assertTrue(kernel.apply(proposed(capture['record'])).accepted)
+        outcome = service.capture_frame(caller='local', request_key='q', source='synthetic',
+                                        original=b'Why?', sensitivity='public', rights='self',
+                                        facets=[{'kind':'topic','value':'stream','assertor':'lab-principal'}])
+        self.assertEqual(outcome['facets'][0]['status'], 'unmapped')
+        self.assertEqual(outcome['receipt']['facet_acts_submitted'], 0)
+        self.assertEqual(len(writer.log.read()), 2)
+
     def test_json_frame_capture_equals_direct_capture_and_partial_is_explicit(self):
         first = ReferenceWriter(self.temp.name + '/direct', KERNEL, board='synthetic-frame')
         second = ReferenceWriter(self.temp.name + '/frame', KERNEL, board='synthetic-frame')

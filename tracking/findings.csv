@@ -1,0 +1,2 @@
+id,area,status,finding,evidence,next_action,updated
+ASM-F-001,stream;writer;questions;facets,open,Pinned reference accepts a reported JOURNAL assertion carrying an undeclared kind although an unresolved citation refuses; this acceptance does not prove kind-tree or facet-bridge legality.,tests/test_frame_registry.py::FrameKernel.test_reference_accepts_undeclared_record_only_kind_so_service_does_not_submit_it; Stream ddc0655,Keep facet submission unmapped; re-run kind-declaration and citation probes against the qualified successor kernel and declared bridge.,2026-12-19
