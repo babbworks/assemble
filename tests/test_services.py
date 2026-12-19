@@ -33,12 +33,13 @@ class Services(unittest.TestCase):
         original = b"  Why?\r\n\x00\xff  "
         result = self.questions.capture(caller="local", request_key="q1",
                                         source="person:source", original=original)
-        self.assertEqual(result["status"], "accepted_record")
+        self.assertEqual(result["status"], "accepted_record_only")
         again = Questions(ReferenceWriter(self.db, KERNEL))
         record = again.inspect(caller="local", record=result["record"])
         self.assertEqual(record["original"], original)
         self.assertEqual(record["record"]["source"], "person:source")
-        self.assertEqual(record["record"]["actor"], "local")
+        self.assertEqual(record["record"]["actor"], "lab-principal")
+        self.assertEqual(record["record"]["caller"], "local")
         self.assertEqual(record["record"]["stratum"], "reported")
         self.assertEqual(result["profile_hash"], again.list(caller="local")["profile_hash"])
         self.assertEqual(len(result["profile_hash"]), 64)
@@ -54,16 +55,23 @@ class Services(unittest.TestCase):
         self.assertEqual(len(self.questions.list(caller="local")["records"]), 1)
 
     def test_writer_returns_actual_refusal_without_artifact(self):
-        content = b"value"
-        digest = hashlib.sha256(content).hexdigest()
-        payload = {"actor": "local", "source": 123, "digest": digest, "form": "question", "request_key": "bad"}
-        result = self.writer.submit(caller="local", request_key="bad", payload=payload, artifact=content)
+        # A controlled reference-kernel refusal is distinct from service shape errors.
+        kmod = self.writer.k
+        original = kmod.Kernel._time_checks
+        def refuse(_kernel, act, board):
+            if act.kind == "act":
+                return kmod.Verdict.refuse(705, "injected reference refusal")
+            return original(_kernel, act, board)
+        with mock.patch.object(kmod.Kernel, "_time_checks", refuse):
+            result = self.questions.capture(caller="local", request_key="bad", source="s", original=b"value")
         self.assertEqual(result["status"], "refused")
-        self.assertFalse(result["verdict"]["accepted"])
-        self.assertEqual(result["verdict"]["code"], 704)
+        self.assertEqual(result["verdict"]["code"], 705)
         self.assertEqual(self.questions.list(caller="local")["records"], [])
-        with self.assertRaises(FileNotFoundError):
-            self.writer.artifact(caller="local", reference="sha256:" + digest)
+        self.assertEqual(len(self.writer.orphan_candidates(caller="local")), 1)
+        os.remove(self.db)  # refusal recovery must not depend on the cache
+        retried = self.questions.capture(caller="local", request_key="bad", source="s", original=b"value")
+        self.assertEqual(retried["status"], "refused")
+        self.assertTrue(retried["replayed_receipt"])
 
     def test_same_board_concurrent_same_key_creates_one_record(self):
         def call(_):
@@ -81,7 +89,7 @@ class Services(unittest.TestCase):
                                        source="agent", original=f"event {i}".encode())
         with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
             results = list(pool.map(call, range(8)))
-        self.assertEqual({r["status"] for r in results}, {"accepted_record"})
+        self.assertEqual({r["status"] for r in results}, {"accepted_record_only"})
         records = self.logger.list(caller="local")["records"]
         self.assertEqual(len(records), 8)
         self.assertEqual([r["sequence"] for r in records], list(range(1, 9)))
@@ -94,13 +102,14 @@ class Services(unittest.TestCase):
 
     def test_history_tampering_is_detected(self):
         self.questions.capture(caller="local", request_key="q", source="source", original=b"hello")
-        with sqlite3.connect(self.db) as db:
-            db.execute("UPDATE events SET act_json = ?", (json.dumps({"invalid": True}),))
-        with self.assertRaises((RuntimeError, ValueError)):
+        path = self.writer.log.path
+        raw = path.read_bytes().replace(b"COMMIT", b"COMMiT", 1)
+        path.write_bytes(raw)
+        with self.assertRaises(RuntimeError):
             self.questions.list(caller="local")
 
     def test_kernel_duplicate_and_flagged_retry_are_distinct(self):
-        k = self.writer._fold(sqlite3.connect(self.db))
+        k = self.writer._fold()[0]
         from assemble.reference import reported_digest_act
         act = reported_digest_act(self.writer.k, actor="local", source="source",
                                   board=self.writer.board, owner="root", digest="1" * 64,
@@ -173,28 +182,22 @@ class Services(unittest.TestCase):
             self.writer.submit(caller="local", request_key="q", payload=payload, artifact=b"hello")
 
     def test_failure_before_receipt_commit_rolls_back_everything(self):
-        import assemble.writer as module
-        real_canonical = module.canonical
-        def fail_receipt(value):
-            if isinstance(value, dict) and value.get("status") == "accepted_record":
-                raise RuntimeError("simulated failure before commit")
-            return real_canonical(value)
-        with mock.patch.object(module, "canonical", side_effect=fail_receipt):
-            with self.assertRaisesRegex(RuntimeError, "simulated failure"):
-                self.questions.capture(caller="local", request_key="crash",
-                                       source="author", original=b"bytes")
+        # Material is written first; failed act commit leaves an explicit orphan.
+        with mock.patch.object(self.writer.log, "append", side_effect=OSError("simulated failure")):
+            result = self.questions.capture(caller="local", request_key="crash", source="author", original=b"bytes")
+            self.assertEqual((result["status"], result["stage"]), ("unknown", "act_append"))
         self.assertEqual(self.questions.list(caller="local")["records"], [])
-        recovered = self.questions.capture(caller="local", request_key="crash",
-                                           source="author", original=b"bytes")
-        self.assertEqual(recovered["status"], "accepted_record")
-        self.assertEqual(len(self.questions.list(caller="local")["records"]), 1)
+        self.assertEqual(len(self.writer.orphan_candidates(caller="local")), 1)
+        recovered = self.questions.capture(caller="local", request_key="crash", source="author", original=b"bytes")
+        self.assertEqual(recovered["status"], "accepted_record_only")
+        self.assertEqual(self.writer.orphan_candidates(caller="local"), [])
 
     def test_altered_artifact_is_detected(self):
         result = self.questions.capture(caller="local", request_key="q", source="a", original=b"original")
-        with sqlite3.connect(self.db) as db:
-            db.execute("UPDATE artifacts SET body = ?", (b"altered",))
-        with self.assertRaisesRegex(RuntimeError, "artifact digest mismatch"):
-            self.questions.inspect(caller="local", record=result["record"])
+        self.writer.material._path(result["artifact"]).write_bytes(b"altered")
+        item = self.questions.inspect(caller="local", record=result["record"])
+        self.assertEqual(item["material"]["state"], "corrupt")
+        self.assertNotIn("original", item)
 
     def test_cli_conflict_is_an_unsuccessful_outcome(self):
         self.questions.capture(caller="local", request_key="q", source="a", original=b"one")
@@ -236,16 +239,18 @@ class Services(unittest.TestCase):
         self.assertEqual(reopened.board, self.writer.board)
 
     def test_profile_hash_is_pinned_before_first_record(self):
-        with sqlite3.connect(self.db) as db:
-            identity = json.loads(db.execute("SELECT value FROM metadata WHERE key='identity'").fetchone()[0])
-            self.assertEqual(identity["profile_hash"], self.writer.profile_hash)
-            identity["profile_hash"] = "0" * 64
-            db.execute("UPDATE metadata SET value=? WHERE key='identity'", (json.dumps(identity),))
-        with self.assertRaises(ValueError):
+        from assemble.journal import encode
+        import hashlib
+        frame = self.writer.log.read()[0]
+        self.assertEqual(frame["profile_hash"], self.writer.profile_hash)
+        frame["profile_hash"] = "0" * 64
+        body = encode(frame)
+        self.writer.log.path.write_bytes(body + b"\tCOMMIT\t" + hashlib.sha256(body).hexdigest().encode() + b"\n")
+        with self.assertRaises(RuntimeError):
             ReferenceWriter(self.db, KERNEL)
 
     def test_database_identity_cannot_silently_change(self):
-        with self.assertRaises(ValueError):
+        with self.assertRaises(RuntimeError):
             ReferenceWriter(self.db, KERNEL, board="other")
 
 
