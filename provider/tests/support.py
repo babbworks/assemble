@@ -48,8 +48,9 @@ def free_port():
 
 
 class RealWriter:
-    def __init__(self, root):
+    def __init__(self, root, extra_env=None):
         self.root = root
+        self.extra_env = extra_env or {}
         self.workspace = pathlib.Path(tempfile.mkdtemp(prefix="assemble-ws-"))
         self.port = free_port()
         self.token = "test-token-" + os.urandom(8).hex()
@@ -58,7 +59,8 @@ class RealWriter:
                               timeout=20)
 
     def start(self):
-        env = {**os.environ, "STREAM_READER_TOKEN": self.token}
+        env = {**os.environ, "STREAM_READER_TOKEN": self.token,
+               **self.extra_env}
         self.proc = subprocess.Popen(
             [sys.executable, "-I",
              str(self.root / "kernel/v0.1c/app/server.py"),

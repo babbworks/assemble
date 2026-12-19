@@ -33,7 +33,7 @@ request's `ingress` (default `local`) and is part of the Writer request key.
 
 **Allowed data and fields.** Request: `board`, `capture_digest`, `agent`,
 `request_key`; required `principal`; optional `ingress`, `topic`, `sensitivity`,
-`declare_kinds`, `identity`. Anything else refuses `svc.field-undeclared`.
+`declare_kinds`, `plan`, `identity`. Anything else refuses `svc.field-undeclared`.
 `kernel_checked`: `{}`. `bridge_envelope`: `{assemble: {operation:
 "dispatch.assign", bridge: "bridge/dispatch-assign/1"}}`. `provenance_policy`:
 `{source: "assemble-dispatch"}`.
@@ -72,3 +72,8 @@ svc.agent-unnamed, 611 on identical re-dispatch, idempotent retry, conflict,
 unknown-then-reconcile, partial facets (712 on an undeclared
 facet-assertion kind), facet bad values refused before any write.
 Synthetic only: stale confirms, damaged journal, poisoned entries.
+
+Authentication (proven against the real Writer, `test_identity_real.py`):
+plan then signed call gives `verified` for the main act and `label-only` for
+the facet acts; a claim for another payload does not bind and an untrusted
+key refuses, both writing nothing.

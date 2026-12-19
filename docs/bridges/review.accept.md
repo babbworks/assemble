@@ -22,7 +22,7 @@ by a rule here.
 
 **Allowed data and fields.** Request: `board`, `return_digest`, `reason`,
 `request_key`; required `principal`; optional `ingress`, `topic`, `sensitivity`,
-`declare_kinds`, `identity`. `kernel_checked`: `{}`. `bridge_envelope`:
+`declare_kinds`, `plan`, `identity`. `kernel_checked`: `{}`. `bridge_envelope`:
 `{assemble: {operation: "review.accept", bridge: "bridge/review-accept/1",
 verdict: "accept"}}`. `provenance_policy`: `{source: "assemble-review"}`.
 

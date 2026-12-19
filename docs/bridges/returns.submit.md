@@ -28,7 +28,7 @@ unless a Bonjour claim verifies.
 
 **Allowed data and fields.** Request: `board`, `dispatch_digest`, `agent`,
 `text`, `request_key`; optional `ingress`, `topic`, `sensitivity`,
-`identity`. `kernel_checked`: `{}`. `bridge_envelope`: `{assemble:
+`plan`, `identity`. `kernel_checked`: `{}`. `bridge_envelope`: `{assemble:
 {operation: "returns.submit", bridge: "bridge/returns-submit/1"}}`.
 `provenance_policy`: `{source: "assemble-return"}`. Text is stored exactly
 as sent; only emptiness (whitespace-only) is refused.

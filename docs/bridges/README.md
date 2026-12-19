@@ -92,12 +92,19 @@ declares silently: the owner may pass `declare_kinds: true` on `dispatch.assign`
 or `review.*`, which submits one `define_kind` c18 act per missing kind under
 the owner's grant, each with its own receipt. Returns never declare.
 
-**Authentication** on every act receipt is the Writer's: `verified` for a
+**Authentication** is per act, and is the Writer's own: `verified` for a
 signed Bonjour claim checked against a trusted operator key, `label-only`
 otherwise. Named agents (claude, codex, muse) are not independently
-authenticated; the operator key signs. Folds cannot recover `verified` from
-the log export, so list items say `label-only` or `claimed-unverified` and the
-receipt is the authority.
+authenticated; the operator key signs. A Bonjour claim binds one exact
+envelope, and this service builds the envelope, so signing takes two calls:
+`plan: true` runs the service rules and the Writer's own `preview`, writes
+nothing, and returns the exact main-act `envelope` (plus `kernel_preview`
+and `missing_kinds`); the caller signs it and repeats the request with
+`identity`. Only the main act can be signed this way. Facet acts carry the
+main act's digest, so they cannot be pre-signed and their receipts say
+`label-only`; declaration acts likewise. Folds cannot recover `verified`
+from the log export, so list items say `label-only` or
+`claimed-unverified` and the receipt is the authority.
 
 **Source of truth**: the Stream log. List and read are folds of the Writer's
 `export-assemble` journal; nothing is stored here, no second status

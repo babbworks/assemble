@@ -41,7 +41,7 @@ OPS = {
                     None, 10, "enacted", "join"),
 }
 COMMON = ("board", "request_key", "ingress", "identity", "topic",
-          "sensitivity")
+          "sensitivity", "plan")
 FIELDS = {
     "dispatch.assign": (("capture_digest", "agent", "principal"),
                         ("declare_kinds",)),
@@ -151,7 +151,7 @@ def check_fields(op, body, required, optional):
         if not isinstance(body.get(name), str) or not body[name]:
             raise Stop(refused(op, "service", f"{name} is required",
                                rule="svc.field-missing"))
-    for name in ("declare_kinds",):
+    for name in ("declare_kinds", "plan"):
         if name in body and not isinstance(body[name], bool):
             raise Stop(refused(op, "service", f"{name} must be true/false",
                                rule="svc.field-invalid"))
@@ -395,6 +395,8 @@ def write(op, body, call, cas, plan):
         env = envelope(op, board, principal, f"{base_key}:act", spec["act"],
                        facets, body.get("identity"), spec.get("material"))
         declared, main = None, None
+        if body.get("plan"):
+            return plan_result(op, call, board, body, env, spec, folded)
         state, pre = lookup(call, board, env, "act")
         if state in ("settled", "conflict"):
             main = pre
@@ -598,6 +600,31 @@ PLANS = {"dispatch.assign": plan_assign, "returns.submit": plan_return,
          "review.accept": plan_review("review.accept"),
          "review.refuse": plan_review("review.refuse"),
          "review.join": plan_join}
+
+
+def plan_result(op, call, board, body, env, spec, folded):
+    """Dry run: service rules, then the Writer's own preview of the exact
+    envelope that would be submitted. Writes nothing. A Bonjour claim
+    binds one exact envelope, so the caller signs `envelope`, then calls
+    again with the same fields plus `identity` to get a verified receipt
+    for the main act. Facet acts cannot be pre-signed (their envelopes
+    carry the main act's digest) and stay label-only."""
+    spec["check"]()
+    try:
+        preview = call("/api/writer/preview", {"envelope": env})
+    except BackendUnavailable as exc:
+        raise Stop(unknown(op, f"backend: {exc}"))
+    if "_http_status" in preview:
+        preview = {"accepted": False, "code": None,
+                   "reason": preview.get("error")}
+    return {"status": "planned", "operation": op, "board": board,
+            "request_key": body["request_key"], "envelope": env,
+            "kernel_preview": {k: preview.get(k) for k in
+                               ("accepted", "code", "reason")},
+            "missing_kinds": [k for k in KINDS + (FACET_KIND,)
+                              if k not in folded.kinds],
+            "writes": "nothing",
+            "signs": "main act only; facet acts stay label-only"}
 
 
 def fold_item(call, board, digest, cas):

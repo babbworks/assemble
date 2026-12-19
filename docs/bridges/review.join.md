@@ -22,7 +22,7 @@ refused by the service first.
 
 **Allowed data and fields.** Request: `board`, `return_digest`,
 `review_digest`, `reason`, `request_key`; required `principal`; optional `ingress`,
-`topic`, `sensitivity`, `declare_kinds`, `identity`. `bridge_envelope`:
+`topic`, `sensitivity`, `declare_kinds`, `plan`, `identity`. `bridge_envelope`:
 `{assemble: {operation: "review.join", bridge: "bridge/review-join/1"}}`.
 
 **Declared loss (partial).** Only a single return is promoted. Spec C.3's
