@@ -152,8 +152,11 @@ class Board:
         self.captures[rec["digest"]] = {
             "digest": rec["digest"], "position": rec["position"],
             "kind": CAPTURE_BRIDGES[bridge],
-            "text": m["value"] if m["type"] == "text" else None,
-            "material": m["value"] if m["type"] == "digest" else None}
+            "text": m["value"] if m["type"] == "text" and not
+                    DIGEST_RE.match(m["value"]) else None,
+            "material": m["value"] if m["type"] == "digest" or
+                    (m["type"] == "text" and
+                     DIGEST_RE.match(m["value"])) else None}
 
     def _assign(self, rec, c):
         r, cites, env = _roles(rec), _cites(rec), rec["env"]
@@ -188,8 +191,11 @@ class Board:
         self.returns[rec["digest"]] = {
             "digest": rec["digest"], "position": rec["position"],
             "dispatch": d["digest"], "agent": d["agent"],
-            "text": m["value"] if m["type"] == "text" else None,
-            "material": m["value"] if m["type"] == "digest" else None,
+            "text": m["value"] if m["type"] == "text" and not
+                    DIGEST_RE.match(m["value"]) else None,
+            "material": m["value"] if m["type"] == "digest" or
+                    (m["type"] == "text" and
+                     DIGEST_RE.match(m["value"])) else None,
             "principal": env.get("principal"),
             "request_key": env.get("request_key"),
             "authentication": _auth(rec)}

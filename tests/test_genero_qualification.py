@@ -7,6 +7,7 @@ Writer's record shape (envelope + identity_verification, which the
 real Writer writes only after checking a signed claim) judging
 nothing. Real-Writer proof is test_genero_real.py (STREAM_REPO).
 """
+import base64
 import hashlib
 import json
 import pathlib
@@ -380,15 +381,36 @@ class ProviderDispatch(unittest.TestCase):
         self.submits = []
 
     def backend(self, path, body):
-        if path == "/api/writer/board":
-            return {"records": list(self.records)}
+        if path == "/api/writer/export-assemble":
+            lines = []
+            for i, rec in enumerate(self.records):
+                env = rec["envelope"]
+                act = env.get("act") or {}
+                roles = {k: v for k, v in act.items() if k not in
+                         ("kind", "c", "phase", "stratum", "cites", "data")}
+                canonical = {"kind": act.get("kind"), "c": act.get("c"),
+                             "phase": act.get("phase"),
+                             "stratum": act.get("stratum"), "roles": roles,
+                             "cites": act.get("cites") or [],
+                             "data": act.get("data") or {}}
+                frame = {"sequence": i,
+                         "act_digest": rec["act_digest"].split(":", 1)[-1],
+                         "act_base64": base64.b64encode(json.dumps(
+                             canonical, sort_keys=True).encode()).decode(),
+                         "envelope": {k: v for k, v in env.items()
+                                      if k != "act"},
+                         "identity_verification":
+                             rec.get("identity_verification")}
+                lines.append(json.dumps(frame) + "\t0\t0")
+            return {"acts_log": "\n".join(lines)}
         if path == "/api/writer/verify":
             return {"ok": True}
         if path == "/api/writer/submit":
-            self.submits.append(body)
+            env = body["envelope"]
+            self.submits.append(env)
             d = "sha256:" + hashlib.sha256(json.dumps(
-                body, sort_keys=True).encode()).hexdigest()
-            self.records.append({"act_digest": d, "envelope": body,
+                env, sort_keys=True).encode()).hexdigest()
+            self.records.append({"act_digest": d, "envelope": env,
                                  "position": len(self.records)})
             return {"status": "accepted", "act_digest": d,
                     "position": len(self.records) - 1}

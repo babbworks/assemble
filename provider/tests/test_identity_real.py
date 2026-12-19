@@ -46,6 +46,8 @@ class Identity(unittest.TestCase):
 
     def req(self, path, **body):
         body.setdefault("board", self.board)
+        body.setdefault("viewer_envelope",
+                        self.w.viewer_envelope(body["board"]))
         return handle({"path": path, "body": body}, backend=self.w.call,
                       cas=self.cas)
 
@@ -133,14 +135,14 @@ class Identity(unittest.TestCase):
                          ("refused", "writer-census"), out)
         self.assertEqual(len(self.w.log(self.board)), n)
 
-    def test_plan_surfaces_a_kernel_refusal_without_writing(self):
-        body = self.assign_body(declare_kinds=False)  # kinds undeclared
+    def test_plan_surfaces_kernel_preview_without_writing(self):
+        body = self.assign_body(declare_kinds=False)
         n = len(self.w.log(self.board))
         plan = self.req("/api/dispatch/assign", plan=True, **body)
         self.assertEqual(plan["status"], "planned")
-        self.assertFalse(plan["kernel_preview"]["accepted"])
-        self.assertEqual(plan["kernel_preview"]["code"], 712)
-        self.assertEqual(plan["missing_kinds"][0], "dispatch")
+        # Provisioning declares kinds: preview accepts, none missing.
+        self.assertTrue(plan["kernel_preview"]["accepted"], plan)
+        self.assertEqual(plan["missing_kinds"], [])
         self.assertEqual(len(self.w.log(self.board)), n)
 
     def test_plan_still_applies_service_rules(self):

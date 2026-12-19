@@ -24,7 +24,8 @@ FACET_BRIDGE = "bridge/assemble-facet/1"
 MAX_INLINE_BYTES = 1024
 DIGEST_RE = re.compile(r"^sha256:[0-9a-f]{64}$")
 BOARD_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
-TOKEN_RE = re.compile(r"^[^\s:]{1,120}$")
+CORE_RE = re.compile(r"^[a-z][a-z0-9]*([-_][a-z0-9]+)*$")
+TOKEN_RE = CORE_RE
 
 # operation -> (service facet, default topic, bridge id, src, coordinate,
 #               stratum, kind)
@@ -41,7 +42,7 @@ OPS = {
                     None, 10, "enacted", "join"),
 }
 COMMON = ("board", "request_key", "ingress", "identity", "topic",
-          "sensitivity", "plan")
+          "sensitivity", "plan", "viewer_envelope")
 FIELDS = {
     "dispatch.assign": (("capture_digest", "agent", "principal"),
                         ("declare_kinds",)),
@@ -55,9 +56,9 @@ FIELDS = {
 }
 LIST_FIELDS = {
     "dispatch.list": ("board", "digest", "agent", "status", "topic",
-                      "sensitivity"),
+                      "sensitivity", "viewer_envelope"),
     "returns.list": ("board", "digest", "dispatch_digest", "agent",
-                     "status", "topic", "sensitivity"),
+                     "status", "topic", "sensitivity", "viewer_envelope"),
 }
 
 
@@ -151,6 +152,11 @@ def check_fields(op, body, required, optional):
         if not isinstance(body.get(name), str) or not body[name]:
             raise Stop(refused(op, "service", f"{name} is required",
                                rule="svc.field-missing"))
+    if "viewer_envelope" in body and not isinstance(
+            body["viewer_envelope"], dict):
+        raise Stop(refused(op, "service",
+                           "viewer_envelope must be an object",
+                           rule="svc.field-invalid"))
     for name in ("declare_kinds", "plan"):
         if name in body and not isinstance(body[name], bool):
             raise Stop(refused(op, "service", f"{name} must be true/false",
@@ -178,9 +184,14 @@ def check_digest(op, body, *names):
                 rule="DIGEST-01", code=710))
 
 
-def load_board(call, op, board):
+def load_board(call, op, board, viewer_envelope=None):
+    body = {"board": board}
+    if viewer_envelope is not None:
+        # Private boards export only to authenticated owner (viewer
+        # authorization); caller presents signed viewer_envelope.
+        body["viewer_envelope"] = viewer_envelope
     try:
-        reply = call("/api/writer/export-assemble", {"board": board})
+        reply = call("/api/writer/export-assemble", body)
     except BackendUnavailable as exc:
         raise Stop(unknown(op, f"backend: {exc}"))
     if "_http_status" in reply:
@@ -261,7 +272,7 @@ def envelope(op, board, principal, writer_key, act, facets, identity=None,
 
 def facet_act(board, principal, target, facet, value):
     return {"kind": "act", "c": 74, "phase": "instant",
-            "stratum": "reported", "s": principal, "o": board,
+            "stratum": "reported", "s": target, "o": board,
             "k": FACET_KIND,
             "m": {"type": "text", "value": f"{facet}={value}"},
             "src": "facet-assertion",
@@ -302,6 +313,12 @@ def lookup(call, board, env, subkey):
         return "unreachable", {"subkey": subkey, "status": "unknown",
                                "writer_request_key": key,
                                "reason": f"backend: {exc}"}
+    if isinstance(prior, dict) and "_http_status" in prior:
+        # Private receipt gated by viewer authorization: exact retry
+        # submit returns prior receipt, changed envelope conflicts
+        # at Writer census. Never treat gated as absent-and-new
+        # beyond that submit resolution.
+        return "none", None
     if not prior:
         return "none", None
     if prior.get("envelope_digest") not in (None, fingerprint):
@@ -379,19 +396,24 @@ def write(op, body, call, cas, plan):
                      optional + COMMON[2:])
         for name in ("request_key", "ingress"):
             value = body.get(name, "local")
-            if not TOKEN_RE.match(value):
+            if not isinstance(value, str) or not TOKEN_RE.match(
+                    value.lower()) or len(value) > 32:
                 raise Stop(refused(op, "service",
-                                   f"{name} must be 1-120 chars, no "
-                                   "whitespace or ':'",
+                                   f"{name} must match core name grammar "
+                                   "[a-z][a-z0-9]*([-_][a-z0-9]+)* "
+                                   "(1-32 chars, case-folded)",
                                    rule="svc.field-invalid"))
+            body[name] = value.lower()
         check_digest(op, body, "capture_digest", "dispatch_digest",
                      "return_digest", "review_digest")
         board = body["board"]
-        folded, _ = load_board(call, op, board)
+        folded, _ = load_board(call, op, board,
+                               body.get("viewer_envelope"))
         facets = resolve_facets(op, body, call)
         spec = plan(folded, body)
         principal = spec["principal"]
-        base_key = f"{op}:{body.get('ingress', 'local')}:{body['request_key']}"
+        base_key = (f"{op.replace('.', '-')}:"
+                    f"{body.get('ingress', 'local')}:{body['request_key']}")
         env = envelope(op, board, principal, f"{base_key}:act", spec["act"],
                        facets, body.get("identity"), spec.get("material"))
         declared, main = None, None
@@ -425,6 +447,8 @@ def write(op, body, call, cas, plan):
                         "reason": "kind declaration did not settle; "
                                   "the act was not submitted"}
             main = settle(call, board, env, "act")
+            if main.get("act_digest") in folded.by_digest:
+                main["replayed"] = True
         result = {"operation": op, "board": board,
                   "request_key": body["request_key"],
                   "bridge": OPS[op][2], "act": main, "facets": []}
@@ -439,13 +463,16 @@ def write(op, body, call, cas, plan):
                                       name, value), facets,
                             None)
             fenv["bridge"] = {"id": FACET_BRIDGE}
+            outcome = settle(call, board, fenv, f"facet:{name}")
+            if outcome.get("act_digest") in folded.by_digest:
+                outcome["replayed"] = True
             result["facets"].append(
-                {"facet": name, "value": value,
-                 **settle(call, board, fenv, f"facet:{name}")})
+                {"facet": name, "value": value, **outcome})
         result["status"] = "accepted" if all(
             f["status"] == "accepted" for f in result["facets"]) \
             else "partial"
-        result["item"] = fold_item(call, board, main["act_digest"], cas)
+        result["item"] = fold_item(call, board, main["act_digest"], cas,
+                                   body.get("viewer_envelope"))
         return result
     except Stop as stop:
         stop.outcome.setdefault("operation", op)
@@ -627,10 +654,10 @@ def plan_result(op, call, board, body, env, spec, folded):
             "signs": "main act only; facet acts stay label-only"}
 
 
-def fold_item(call, board, digest, cas):
+def fold_item(call, board, digest, cas, viewer_envelope=None):
     """The act as the log now folds it; None if it cannot be read."""
     try:
-        folded, _ = load_board(call, "fold", board)
+        folded, _ = load_board(call, "fold", board, viewer_envelope)
     except Stop:
         return None
     if digest in folded.dispatches:
@@ -658,7 +685,8 @@ def list_op(op, body, call, cas):
         check_fields(op, body, ("board",),
                      tuple(f for f in LIST_FIELDS[op] if f != "board"))
         check_digest(op, body, "digest", "dispatch_digest")
-        folded, _ = load_board(call, op, body["board"])
+        folded, _ = load_board(call, op, body["board"],
+                               body.get("viewer_envelope"))
     except Stop as stop:
         stop.outcome.setdefault("operation", op)
         return stop.outcome

@@ -47,10 +47,21 @@ def free_port():
         return s.getsockname()[1]
 
 
+OWNER_SEED = bytes([7]) * 32
+
+
 class RealWriter:
     def __init__(self, root, extra_env=None):
         self.root = root
         self.extra_env = extra_env or {}
+        # Private boards export only to authenticated owner; tests
+        # sign viewer envelopes with this seed (morgen trusted).
+        sys.path.insert(0, str(root / "kernel/v0.1c/app"))
+        import bonjour_identity as _bi
+        self._bi = _bi
+        self.extra_env.setdefault(
+            "STREAM_BONJOUR_TRUSTED_KEYS",
+            f"morgen={_bi.public_key_hex(OWNER_SEED)}")
         self.workspace = pathlib.Path(tempfile.mkdtemp(prefix="assemble-ws-"))
         self.port = free_port()
         self.token = "test-token-" + os.urandom(8).hex()
@@ -89,6 +100,20 @@ class RealWriter:
     def cleanup(self):
         self.stop()
         shutil.rmtree(self.workspace, ignore_errors=True)
+
+    def viewer_envelope(self, board, route="export-assemble",
+                        target=None):
+        import time as _time
+        import viewer_auth
+        env = viewer_auth.make_viewer_envelope(
+            board, "morgen", route, target or {"board": board})
+        now = int(_time.time())
+        env["identity"] = self._bi.make_claim(
+            env, operator="morgen", agent=None,
+            operator_stance="operator", scope_pin=env["scope_pin"],
+            session_id="assemble-test", issued_at=now - 5,
+            expires_at=now + 600, os_uid=None, secret_seed=OWNER_SEED)
+        return env
 
     # ground truth straight from the Writer's own files
     def log(self, board):

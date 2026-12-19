@@ -1,7 +1,7 @@
 """Real Writer adapter for Publishing/Filing and Genero.
 
 Union writer log: Publishing/Filing and Genero ops/kinds/buckets/
-cites all live here; neither service may overwrite the other's.
+cites all live here; neither service may overwrite the other.
 Service acts bind their effective sensitivity in the bridge bucket.
 
 Implements the service log seam (has/append/acts) over a real Stream
@@ -263,9 +263,6 @@ class WriterLog:
                     recd = bridge[bucket]
                     break
             if recd is not None:
-                # Sensitivity is bound in the bucket on new acts; for
-                # older acts fall back to the envelope facet so folds
-                # (list, idempotency) see the bound classification.
                 sens = recd.get("sensitivity") or (
                     rec["envelope"].get("facets") or {}).get("sensitivity")
                 out.append((rec.get("act_digest"),
@@ -337,6 +334,24 @@ class WriterLog:
         """Service act dict -> judged envelope; returns act_digest.
         act carries op/request_key/principal/sensitivity/material."""
         op = act["op"]
+        # Fresh-instance idempotency: Writer same-act identity may
+        # return prior receipt for changed bridge data (title etc);
+        # service act dict is authority for conflict here.
+        for digest, prior in self.acts():
+            if prior.get("op") == op and \
+                    prior.get("request_key") == act.get("request_key") and \
+                    prior.get("principal") == act.get("principal"):
+                comparable = {k: v for k, v in act.items()
+                              if not k.startswith("_") and k != "sensitivity"}
+                prior_c = {k: prior.get(k) for k in comparable}
+                if comparable != prior_c:
+                    raise Conflict(
+                        "request_key reused with changed payload")
+                self.last_receipt = {"status": "accepted",
+                                     "act_digest": digest,
+                                     "position": prior.get("position"),
+                                     "request_key": act.get("request_key")}
+                return digest
         c, stratum, kind, bridge_id, service = OPS[op]
         if op == "genero.review" and act.get("verdict") == "refuse": c = 11  # DISPUTE
         principal = act.get("principal") or self.principal
@@ -362,9 +377,8 @@ class WriterLog:
             "k": kind, "m": ({"type": "void"} if c == 124 else {"type": "text", "value": str(m_value)}),
             "cites": cites,
             "data": {"kernel": {},
-                     # Bucket binds the full service act, sensitivity
-                     # included: folds/idempotency must see the bound
-                     # classification, not a later caller's claim.
+                     # Bucket binds full service act incl sensitivity:
+                     # folds/idempotency see bound classification.
                      "bridge": {bucket: dict(act)},
                      "provenance": {"source": service}}}
         if stratum == "reported":
@@ -422,25 +436,61 @@ class _BackendBoard:
 
 
 class _BackendCAS:
-    def __init__(self, call):
+    def __init__(self, call, viewer_envelope=None):
         self._call = call
+        self.viewer_envelope = viewer_envelope
     def put(self, data):
         return self._call("/api/writer/cas/put",
                           {"text": data.decode()})["digest"]
     def get(self, digest):
-        return (self._call("/api/writer/cas/read",
-                           {"digest": digest}).get("text") or "").encode()
+        body = {"digest": digest}
+        if self.viewer_envelope is not None:
+            body["viewer_envelope"] = self.viewer_envelope
+        return (self._call("/api/writer/cas/read", body)
+                .get("text") or "").encode()
 
 
 class BackendWriter:
     """Writer seam over backend callable(path, body)->dict, matching
-    Stream Writer HTTP routes. No Stream code imported."""
-    def __init__(self, call, board="babb-work"):
-        self._call, self._board, self.cas = call, board, _BackendCAS(call)
+    Stream Writer HTTP routes. No Stream code imported. Private
+    board export/CAS read need caller viewer_envelope (owner signed);
+    pass it through, never fabricate."""
+    def __init__(self, call, board="babb-work", viewer_envelope=None):
+        self._call, self._board = call, board
+        self.viewer_envelope = viewer_envelope
+        self.cas = _BackendCAS(call, viewer_envelope)
     def submit(self, envelope):
-        return self._call("/api/writer/submit", envelope)
+        reply = self._call("/api/writer/submit", {"envelope": envelope})
+        if isinstance(reply, dict) and "_http_status" in reply:
+            raise ValueError(reply.get("error", "backend refused"))
+        return reply
     def board(self, name=None):
+        import base64, json as _json
         name = name or self._board
-        records = self._call("/api/writer/board", {"board": name}).get("records", [])
+        body = {"board": name}
+        if self.viewer_envelope is not None:
+            body["viewer_envelope"] = self.viewer_envelope
+        reply = self._call("/api/writer/export-assemble", body)
+        if isinstance(reply, dict) and "_http_status" in reply:
+            raise ValueError(reply.get("error", "backend refused export"))
+        records = []
+        for line in (reply.get("acts_log") or "").splitlines():
+            frame = _json.loads(line.rsplit("\t", 2)[0])
+            canonical = base64.b64decode(frame["act_base64"])
+            act = _json.loads(canonical)
+            env = dict(frame.get("envelope") or {})
+            # Canonical act carries roles/data; reconstruct envelope
+            # act shape WriterLog folds expect.
+            roles = act.get("roles") or {}
+            env["act"] = {"kind": act.get("kind"), "c": act.get("c"),
+                          "phase": act.get("phase"),
+                          "stratum": act.get("stratum"),
+                          **roles, "cites": act.get("cites") or [],
+                          "data": act.get("data") or {}}
+            records.append({"position": frame["sequence"] + 1,
+                            "act_digest": "sha256:" + frame["act_digest"],
+                            "envelope": env,
+                            "identity_verification":
+                                frame.get("identity_verification")})
         verify = self._call("/api/writer/verify", {"board": name})
         return _BackendBoard(records, verify)
