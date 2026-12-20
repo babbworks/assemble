@@ -20,6 +20,11 @@ STATES = {"genero.route": "routed", "genero.accept": "accepted-by-lane",
 
 def _fp(b): return hashlib.sha256(json.dumps(b, sort_keys=True).encode()).hexdigest()
 
+# Transport/authorization fields for one call, never permanent-log
+# content: a signed viewer_envelope, an identity claim, or a plan
+# preview flag must not be spread into the stored act.
+_TRANSPORT_ONLY = ("viewer_envelope", "identity", "plan")
+
 class MemoryLog:
     """Synthetic seam, labelled; real seam is writer_log.WriterLog."""
     def __init__(self): self._acts = []
@@ -57,7 +62,8 @@ class Tracking:
                 order = {"public": 0, "internal": 1, "private": 2}
                 if order.get(effective, 2) > order.get(sens, 2): sens = effective
             except Exception: sens = "private"
-        act = {**body, "sensitivity": sens}
+        act = {k: v for k, v in body.items() if k not in _TRANSPORT_ONLY}
+        act["sensitivity"] = sens
         try: digest = self.log.append(act)
         except Exception as e:
             rec = getattr(e, "receipt", None)
@@ -101,8 +107,22 @@ class Tracking:
         if v["sensitivity"] == "private" and not owner:
             v["title"] = None; v["redacted"] = True
         return v
+    @staticmethod
+    def _viewer_is_owner(body):
+        # viewer_is_owner never comes from the caller's say-so: this
+        # provider is a one-shot subprocess with no local key
+        # material (the real seam, writer_log.WriterLog, forwards a
+        # presented viewer_envelope to the Stream Writer backend for
+        # reads, but that gate only engages when Stream's own
+        # board-level sensitivity already marks the board private --
+        # it cannot verify ownership of this service's own locally
+        # tracked per-item sensitivity). Reveal-to-owner is not
+        # implemented here yet (same stance as act_views.
+        # reveal_decision on the Stream side); fail closed rather
+        # than trust an unverifiable flag.
+        return False
     def list_items(self, body=None):
-        body = body or {}; owner = bool(body.get("viewer_is_owner"))
+        body = body or {}; owner = self._viewer_is_owner(body)
         items = [self._view(i, owner) for i in self._fold().values()]
         if body.get("state"): items = [i for i in items if i["state"] == body["state"]]
         return {"status": "accepted", "derived": True, "items": items,
@@ -111,10 +131,11 @@ class Tracking:
         it = self._fold().get(body.get("subject_digest", ""))
         if not it: return {"status": "refused", "rule": "ghost-subject", "layer": "service"}
         return {"status": "accepted", "derived": True,
-                "item": self._view(it, bool(body.get("viewer_is_owner")))}
+                "item": self._view(it, self._viewer_is_owner(body))}
     def awaiting(self, body=None):
         body = body or {}
-        items = [self._view(i, bool(body.get("viewer_is_owner")))
+        owner = self._viewer_is_owner(body)
+        items = [self._view(i, owner)
                  for i in self._fold().values()
                  if i["state"] in ("routed", "accepted-by-lane", "returned", "reviewed")
                  and "decision" not in i]

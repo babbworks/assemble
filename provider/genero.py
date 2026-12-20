@@ -32,6 +32,16 @@ Qualification rules (2026-12-19):
 import hashlib
 import json
 
+# Transport/authorization fields for one call, never permanent-log
+# content: a signed viewer_envelope, an identity claim, or a plan
+# preview flag must not be spread into a stored act.
+_TRANSPORT_ONLY = ("viewer_envelope", "identity", "plan")
+
+
+def _strip_transport(body):
+    return {k: v for k, v in body.items() if k not in _TRANSPORT_ONLY}
+
+
 LANES = {"claude": {"external": False}, "codex": {"external": False},
          "muse": {"external": False}, "human": {"external": False},
          "github": {"external": True}}
@@ -425,7 +435,7 @@ class Genero:
                 return self._store(body, self._receipt(
                     body, "unknown", rule="adapter-failure", layer="service",
                     reason=str(e), lane=lane))
-        act = {**body, "rule_id": rule["id"],
+        act = {**_strip_transport(body), "rule_id": rule["id"],
                "rule_version": rule.get("version", 1),
                "sensitivity": sens, "completeness": completeness, **ext}
         try:
@@ -458,7 +468,7 @@ class Genero:
         if not self.log.has(body.get(route_key, "")):
             return self._store(body, self._receipt(
                 body, "refused", rule="ghost-route", layer="service"))
-        digest, dup = self._append(body)
+        digest, dup = self._append(_strip_transport(body))
         pos = getattr(self.log, "last_receipt", None) or {}
         return self._store(body, self._receipt(
             body, "accepted", act_digest=digest, duplicate=dup,
@@ -486,7 +496,7 @@ class Genero:
             return self._store(body, self._receipt(
                 body, "refused", rule="route-not-awaiting-acceptance",
                 layer="service", state=route.get("state")))
-        digest, dup = self._append(body)
+        digest, dup = self._append(_strip_transport(body))
         pos = getattr(self.log, "last_receipt", None) or {}
         return self._store(body, self._receipt(
             body, "accepted", lane=lane, act_digest=digest, duplicate=dup,
@@ -537,7 +547,7 @@ class Genero:
                 body, "refused", rule="join-incomplete", layer="service",
                 completeness=validate_completeness(pred)[0] or pred,
                 present=present, missing=missing)
-        act = {**body, "completeness": validate_completeness(pred)[0],
+        act = {**_strip_transport(body), "completeness": validate_completeness(pred)[0],
                "present": present, "return_digests": matched,
                "producer": True}
         digest, dup = self._append(act)
