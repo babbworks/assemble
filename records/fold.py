@@ -4,7 +4,7 @@ from functools import lru_cache
 
 from core.identity import verify_record
 from core.ids import origin_id
-from core.submit import canonical
+from core.submit import canonical, tagged_digest
 from core.journal import genesis, typed
 
 BRIDGE = "bridge/records-{}/1"
@@ -20,8 +20,9 @@ def _checked(public_key, signed, signature):
     return verify_record(public_key, json.loads(signed), signature)
 
 
-def _slot(origin):
-    return str(origin.get("device")), str(origin.get("counter"))
+def _slot(public_key, origin):
+    # per key: an erased device with a new key counts from the start again
+    return public_key, str(origin.get("device")), str(origin.get("counter"))
 
 
 class Things:
@@ -32,7 +33,7 @@ class Things:
         self.links = {}  # "same as" act digest -> (from id, into id)
         self.pairings = {}  # act digest -> {device, holder, public_key, ...}
         self.closed = None  # the board that replaced this one
-        self.counters = set()  # (device, counter) of every signed act
+        self.counters = {}  # (key, device, counter) -> signed record digest
         self.signed = {}  # act digest -> (holder, device) that signed it
         for rec in records:
             self._apply(rec)
@@ -57,9 +58,12 @@ class Things:
                 continue
             origin, signature = data.get("origin"), data.get("signature")
             pairing = self.signed_pairing(origin, signature)
-            if pairing and not self.used(origin):
-                self.counters.add(_slot(origin))
+            if pairing:
                 held = self.pairings[pairing]
+                slot = _slot(held["public_key"], origin)
+                if slot in self.counters:
+                    continue
+                self.counters[slot] = tagged_digest(canonical(origin))
                 self.signed[rec["digest"]] = (held["holder"], held["device"],
                                               pairing)
 
@@ -105,6 +109,7 @@ class Things:
                 self.pairings[rec["digest"]] = {
                     "device": data["thing"], "holder": data["holder"],
                     "public_key": data.get("public_key"),
+                    "after_sync": data.get("after_sync", "keep"),
                     "last_counter": None}
         elif action == "open_board":
             self.things.setdefault(rec["digest"], {
@@ -130,15 +135,23 @@ class Things:
             if cited:
                 self.links.pop(cited[0], None)
 
-    def used(self, origin):
-        return _slot(origin) in self.counters
+    def used(self, origin, signature):
+        """Whether the key that signed this has already used its counter."""
+        pairing = self.signed_pairing(origin, signature)
+        return bool(pairing) and _slot(
+            self.pairings[pairing]["public_key"], origin) in self.counters
+
+    def holds(self, origin):
+        """Whether this signed device record is in the log."""
+        return tagged_digest(canonical(origin)) in self.counters.values()
 
     def may_pair(self, device, public_key):
-        """A device has one key in force, and a withdrawn key never returns."""
+        """A device has one key in force, and a key is used once: never on a
+        second device, and never again after it is withdrawn."""
         if not isinstance(public_key, str):
             return False
         return not any(
-            p["public_key"] == public_key and p["last_counter"] is not None
+            p["public_key"] == public_key
             or p["device"] == device and p["last_counter"] is None
             for p in self.pairings.values())
 

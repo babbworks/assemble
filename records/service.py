@@ -13,7 +13,7 @@ MAX_NAME_BYTES = 200
 REPLACED = {"replaced_viewer_envelope"}  # reads the board being replaced
 FIELDS = {  # action -> (required, optional)
     "create": ({"kind", "name"}, {"origin", "signature"}),
-    "pair": ({"thing", "holder", "public_key"}, set()),
+    "pair": ({"thing", "holder", "public_key"}, {"after_sync"}),
     "unpair": ({"pairing"}, {"last_counter"}),
     "open_board": ({"name", "purpose"}, {"replaces"}),
     "close_board": ({"successor"}, set()),
@@ -57,7 +57,8 @@ class Records(Service):
                     self.refuse(op, "origin", str(exc))
                 data["origin"] = body["origin"]
                 # what is recorded must be what the device recorded
-                if body["origin"].get("kind") != body["kind"] or \
+                if body["origin"].get("action", "create") != "create" or \
+                        body["origin"].get("kind") != body["kind"] or \
                         body["origin"].get("name") != name:
                     self.refuse(op, "origin-mismatch", "kind and name must "
                                 "be those in the device record")
@@ -71,7 +72,7 @@ class Records(Service):
                         self.refuse(op, "signature",
                                 "not signed by a device paired for this record")
                 if ident not in things.things and "signature" in data and \
-                        things.used(data["origin"]):
+                        things.used(data["origin"], data["signature"]):
                     self.refuse(op, "counter-used",
                                 "that device has already used this counter")
                 if ident in things.things:
@@ -116,13 +117,17 @@ class Records(Service):
                 self.refuse(op, "pairing",
                         "pair a device with a person, giving its public key")
 
+            after = body.get("after_sync", "keep")
+            if after not in ("keep", "clear"):
+                self.refuse(op, "pairing", "after_sync is keep or clear")
+
             def check():
                 if not things.may_pair(body["thing"], key):
                     self.refuse(op, "pairing", "the device already has a key "
                                 "in force, or this key was withdrawn")
             return ("paired", [thing["created"], holder["created"]],
                     {"thing": body["thing"], "holder": body["holder"],
-                     "public_key": key}, check)
+                     "public_key": key, "after_sync": after}, check)
         if action in ("rename", "alias"):
             return (self.text(op, body), [thing["created"]],
                     {"thing": body["thing"]}, lambda: None)

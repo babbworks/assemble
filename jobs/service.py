@@ -12,11 +12,11 @@ FIELDS = {
     "assign": ({"instruction", "assignee", "customer", "place", "due"},
                {"project", "ack_required", "schedule"} | ON_BEHALF),
     "ack": ({"job"}, SIGNABLE),
-    "report": ({"job", "kind", "text"},
-               {"start", "end", "corrects"} | SIGNABLE),
+    "report": ({"kind", "text"}, {"job", "start", "end", "corrects",
+                                  "customer", "place", "project"} | SIGNABLE),
     "accept": ({"report"}, {"reason"} | ON_BEHALF),
     "refuse_report": ({"report", "reason"}, ON_BEHALF),
-    "rule": ({"review"}, set()),
+    "rule": ({"review"}, {"self_review"}),
     "delegate": ({"person", "rights"}, set()),
     "undelegate": ({"delegation"}, set()),
     "schedule": ({"instruction", "assignee", "customer", "place", "every",
@@ -104,7 +104,13 @@ class JobsService(Service):
         if not state.signer(origin, body["signature"]):
             self.refuse(op, "signature",
                         "not signed by a device paired for this record")
-        if state.used(origin):
+        if action == "ack":
+            who = state.signer(origin, body["signature"])
+            assignee = state.jobs.get(body.get("job"), {}).get("assignee")
+            if state.root(assignee) not in who:
+                self.refuse(op, "not-assignee",
+                            "only the assignee's device acknowledges")
+        if state.used(origin, body["signature"]):
             self.refuse(op, "counter-used",
                         "that device has already used this counter")
 
@@ -145,14 +151,25 @@ class JobsService(Service):
         return "acknowledged", [job], {"job": job}, lambda: None
 
     def plan_report(self, op, state, body):
-        job = self.listed(op, state, state.jobs, body["job"], "job")
-        data = {"job": job, "kind": body["kind"]}
+        # time and notes may stand alone: not all work is assigned first
+        job = body.get("job")
+        if job is not None:
+            job = self.listed(op, state, state.jobs, job, "job")
+        data = {"kind": body["kind"]} if job is None else \
+            {"job": job, "kind": body["kind"]}
         if body["kind"] not in ("done", "time", "note"):
             self.refuse(op, "kind", "a report is done, time or note")
+        if body["kind"] == "done" and job is None:
+            self.refuse(op, "job", "done is said of a job")
         if body["kind"] == "time":
             self.span(op, body.get("start"), body.get("end"))
             data.update(start=body["start"], end=body["end"])
-        cites = [job]
+        cites = [] if job is None else [job]
+        for name, kinds in (("customer", CUSTOMERS), ("place", ("place",)),
+                            ("project", ("project",))):
+            if body.get(name):
+                cites.append(self.thing(op, state, body[name], kinds, name))
+                data[name] = body[name]
         if body.get("corrects"):
             old = self.listed(op, state, state.reports, body["corrects"],
                               "report")
@@ -166,7 +183,27 @@ class JobsService(Service):
         report = self.listed(op, state, state.reports, body["report"],
                              "report")
         reason = self.text(op, body.get("reason") or default)
-        return reason, [report], {"report": report}, lambda: None
+
+        def check():
+            if body.get("by") is None:
+                return  # the owner may review anything, and review again
+            held = state.reports[report]
+            if held["review"] is not None:
+                self.refuse(op, "reviewed", "only the owner reviews again")
+            if state.self_review:
+                return
+            theirs = set(held["signer"] or ())
+            if held["job"] is not None:
+                theirs.add(state.jobs[held["job"]]["assignee"])
+            roots = {state.root(i) for i in theirs}
+            # work of a device is its holder's, whoever held it
+            roots |= {state.root(p["holder"]) for p in state.pairings.values()
+                      if state.root(p["device"]) in roots}
+            unknown = held["origin"] is not None and not held["signer"]
+            if unknown or state.root(body["by"]) in roots:
+                self.refuse(op, "self-review", "only the owner reviews this: "
+                            "its author is the reviewer or cannot be shown")
+        return reason, [report], {"report": report}, check
 
     def plan_accept(self, op, state, body):
         return self.plan_review(op, state, body, "accepted")
@@ -177,8 +214,11 @@ class JobsService(Service):
     def plan_rule(self, op, state, body):
         if body["review"] not in ("auto", "required"):
             self.refuse(op, "review", "review is auto or required")
+        own = body.get("self_review", "refused")
+        if own not in ("allowed", "refused"):
+            self.refuse(op, "review", "self_review is allowed or refused")
         return (f"review {body['review']}", [],
-                {"review": body["review"]}, lambda: None)
+                {"review": body["review"], "self_review": own}, lambda: None)
 
     def plan_delegate(self, op, state, body):
         person = self.thing(op, state, body["person"], ("person",), "person")

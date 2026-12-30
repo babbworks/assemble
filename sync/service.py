@@ -1,0 +1,173 @@
+"""Sync service: send a device its work, take its records, prove receipt."""
+import os
+import textwrap
+
+from core.identity import public_key_hex, sign_record
+from core.journal import parse_journal
+from core.outcomes import Stop
+from core.submit import canonical, tagged_digest
+from jobs import service as jobs_service
+from jobs.fold import Jobs
+from records import service as records_service
+from records.service import Records
+
+FIELDS = {
+    "send": ({"device", "start", "end"}, {"width", "height"}),
+    "receive": ({"device", "records"}, set()),
+}
+ROUTES = {f"/api/sync/{action}": action for action in FIELDS}
+MAX_RECORDS = 500
+TAKES = ("create", "ack", "report")
+
+
+def station_secret():
+    """The station's signing seed, made on first use and readable by us only."""
+    path = os.environ.get("ASSEMBLE_STATION_KEY")
+    if not path:
+        return None
+    try:
+        handle = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    except FileExistsError:
+        pass
+    else:
+        with os.fdopen(handle, "wb") as out:
+            out.write(os.urandom(32))
+    with open(path, "rb") as saved:
+        secret = saved.read()
+    return secret if len(secret) == 32 else None
+
+
+def screen(job, names, width, height):
+    """How one job reads on the device, and whether anything was cut off."""
+    parts = [job["instruction"], names.get(job["place"], ""),
+             names.get(job["customer"], ""), job["due"]]
+    lines = [line for part in parts for line in textwrap.wrap(part, width)]
+    return {"job": job["id"], "lines": lines[:height],
+            "cut": len(lines) > height}
+
+
+class Sync(Records):
+    name, act_kind, actions, fields, state = \
+        "sync", "sync", ("send", "receive"), FIELDS, Jobs
+
+    def pairing(self, op, state, device):
+        for pairing in state.pairings.values():
+            if pairing["device"] == device and pairing["last_counter"] is None:
+                return pairing
+        self.refuse(op, "not-paired", "that device has no key in force")
+
+    # -- sending -------------------------------------------------------
+    def plan(self, op, action, state, body):
+        holder = self.pairing(op, state, body["device"])["holder"]
+        mine = {state.root(holder), state.root(body["device"])}
+        jobs = []
+        for job in state.jobs.values():
+            seen = state.job_view(job)
+            if seen["status"] != "done" \
+                    and state.root(job["assignee"]) in mine \
+                    and body["start"] <= job["due"] <= body["end"]:
+                jobs.append({k: job[k] for k in (
+                    "id", "instruction", "due", "ack_required", "customer",
+                    "place", "project") if job[k] is not None})
+        things = sorted({job[k] for job in jobs
+                         for k in ("customer", "place", "project") if k in job})
+        names = {i: state.things[state.root(i)]["name"] for i in things}
+        self.payload = {"device": body["device"], "person": holder,
+                        "start": body["start"], "end": body["end"],
+                        "jobs": jobs, "names": names}
+        self.size = (self.number(op, body, "width", 16, 8, 80),
+                     self.number(op, body, "height", 8, 1, 40))
+        # the log keeps which ids left the station, never the names
+        data = {"device": body["device"], "jobs": [j["id"] for j in jobs],
+                "things": things,
+                "digest": tagged_digest(canonical(self.payload))}
+        return "sent", data["jobs"], data, lambda: None
+
+    def number(self, op, body, name, default, low, high):
+        value = body.get(name, default)
+        if type(value) is not int or not low <= value <= high:
+            self.refuse(op, "size", f"{name} is {low} to {high}")
+        return value
+
+    def result(self, action, state, body, main, data):
+        return {"payload": self.payload, "screens": [
+            screen(job, self.payload["names"], *self.size)
+            for job in self.payload["jobs"]]}
+
+    # -- receiving -----------------------------------------------------
+    def run(self, action, body):
+        if action == "receive":
+            return self.receive("sync.receive", body)
+        return self.write("sync.send", "send", body)
+
+    def receive(self, op, body):
+        state = self.load(op, body)
+        self.authorize(op, "receive", state, body)
+        pairing = self.pairing(op, state, body["device"])
+        records = body["records"]
+        if not isinstance(records, list) or len(records) > MAX_RECORDS:
+            self.refuse(op, "records", f"at most {MAX_RECORDS} records")
+        secret = station_secret()
+        if secret is None:
+            self.refuse(op, "station-key",
+                        "ASSEMBLE_STATION_KEY must name the station key file")
+        outcomes = [(record, self.take(op, body, record))
+                    for record in records]
+        return self.receipt(op, body, pairing, secret, outcomes)
+
+    def take(self, op, body, record):
+        """One record, through the service that owns it."""
+        origin = record.get("origin") if isinstance(record, dict) else None
+        if not isinstance(origin, dict) or origin.get("device") != body["device"]:
+            return {"status": "refused", "rule": "sync.device"}
+        if not record.get("signature"):
+            return {"status": "refused", "rule": "sync.unsigned"}
+        action = origin.get("action")
+        if action not in TAKES:
+            return {"status": "refused", "rule": "sync.action"}
+        request = {k: v for k, v in origin.items()
+                   if k not in ("device", "counter", "action")}
+        if set(request) & {"board", "principal", "request_key", "identity",
+                           "viewer_envelope", "declare_kinds", "origin",
+                           "signature", "by"}:
+            return {"status": "refused", "rule": "sync.field"}
+        request.update(
+            board=body["board"], principal=body["principal"],
+            origin=origin, signature=record["signature"],
+            request_key="d-" + tagged_digest(canonical(origin))[7:39])
+        for name in ("viewer_envelope", "declare_kinds"):
+            if body.get(name) is not None:
+                request[name] = body[name]
+        owner = records_service if action == "create" else jobs_service
+        return owner.route(f"/api/{'records' if action == 'create' else 'jobs'}"
+                           f"/{action}", request, self.call)
+
+    def receipt(self, op, body, pairing, secret, outcomes):
+        """Say what is in the log, by reading the log again."""
+        state = self.load(op, body)
+        verified, refused = [], []
+        for record, outcome in outcomes:
+            origin = record.get("origin") if isinstance(record, dict) else None
+            if not isinstance(origin, dict):
+                refused.append({"rule": outcome.get("rule")})
+                continue
+            digest = tagged_digest(canonical(origin))
+            if origin.get("device") == body["device"] and state.holds(origin):
+                verified.append(digest)
+            else:
+                refused.append({"digest": digest,
+                                "counter": origin.get("counter"),
+                                "status": outcome.get("status"),
+                                "rule": outcome.get("rule")})
+        said = {"station": public_key_hex(secret), "device": body["device"],
+                "board": body["board"], "verified": verified,
+                "refused": refused, "after_sync": pairing["after_sync"]}
+        status = "accepted" if not refused else \
+            "partial" if verified else "refused"
+        return {"status": status, "operation": op,
+                "receipt": {"body": said,
+                            "signature": sign_record(secret, said)}}
+
+
+def route(path, body, call):
+    return Sync(call).route(ROUTES[path], body)

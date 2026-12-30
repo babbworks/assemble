@@ -31,6 +31,7 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import genero  # noqa: E402
 from records import service as records_service  # noqa: E402
 from jobs import service as jobs_service  # noqa: E402
+from sync import service as sync_service  # noqa: E402
 import genero_routes  # noqa: E402
 import service  # noqa: E402
 import tracking  # noqa: E402
@@ -51,7 +52,8 @@ GENERO_ROUTES = set(genero_routes.ROUTES) | {"/api/genero/list"}
 TRACKING_ROUTES = set(tracking.ROUTES)
 ALLOWED = (FORWARDED | set(service.ROUTES) | GENERO_ROUTES
            | set(PUBLISHING_ROUTES) | TRACKING_ROUTES
-           | set(records_service.ROUTES) | set(jobs_service.ROUTES))
+           | set(records_service.ROUTES) | set(jobs_service.ROUTES)
+           | set(sync_service.ROUTES))
 GENERO_KINDS = ("route", "external-event", "return", "review", "join",
                 "acceptance")
 DEFAULT_GENERO_RULES = [
@@ -110,6 +112,8 @@ def handle(request, backend=None, cas=None):
         return records_service.route(path, body, call)
     if path in jobs_service.ROUTES:
         return jobs_service.route(path, body, call)
+    if path in sync_service.ROUTES:
+        return sync_service.route(path, body, call)
     if path in PUBLISHING_ROUTES:
         board = body.get("board", "babb-work")
         log = writer_log.WriterLog(

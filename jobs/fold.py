@@ -18,6 +18,7 @@ class Jobs(Things):
     def __init__(self, records):
         self.jobs, self.reports, self.delegations = {}, {}, {}
         self.schedules, self.rule = {}, "required"
+        self.self_review = False
         super().__init__(records)
 
     def _fold(self, rec):
@@ -40,13 +41,17 @@ class Jobs(Things):
                     "schedule")}}
         elif action == "ack" and data.get("job") in self.jobs:
             self.jobs[data["job"]]["acked"] = True
-        elif action == "report" and data.get("job") in self.jobs:
+        elif action == "report" and (data.get("job") is None
+                                    or data["job"] in self.jobs):
             if data.get("kind") == "time":
                 minutes(data["start"], data["end"])  # raises if malformed
             origin, signer = data.get("origin"), None
             # signed only if the device signed what was recorded
             if digest in self.signed and origin.get("action") == "report" \
-                    and origin.get("job") == data["job"] \
+                    and origin.get("job") == data.get("job") \
+                    and all(origin.get(k) == data.get(k) for k in (
+                        "customer", "place", "project", "start", "end",
+                        "corrects")) \
                     and origin.get("kind") == data.get("kind") \
                     and origin.get("text") == text:
                 signer = self.signed[digest][:2]
@@ -55,13 +60,15 @@ class Jobs(Things):
                 "id": digest, "text": text, "review": None,
                 "auto": self.rule == "auto",
                 **{k: data.get(k) for k in (
-                    "job", "kind", "start", "end", "corrects", "origin")}}
+                    "job", "kind", "start", "end", "corrects", "origin",
+                    "customer", "place", "project")}}
         elif action in ("accept", "refuse_report") \
                 and data.get("report") in self.reports:
             self.reports[data["report"]]["review"] = \
                 "accept" if action == "accept" else "refuse"
         elif action == "rule":
             self.rule = data.get("review")
+            self.self_review = data.get("self_review") == "allowed"
         elif action == "delegate":
             self.delegations[digest] = {"person": data.get("person"),
                                         "rights": data.get("rights") or []}
@@ -98,9 +105,12 @@ class Jobs(Things):
             return False
         if report["origin"] is None:
             return True
-        return bool(report["signer"]) and self.root(
-            self.jobs[report["job"]]["assignee"]) in {
-                self.root(i) for i in report["signer"]}
+        if not report["signer"]:
+            return False
+        if report["job"] is None:
+            return True
+        return self.root(self.jobs[report["job"]]["assignee"]) in {
+            self.root(i) for i in report["signer"]}
 
     def job_view(self, job):
         reports = [r for r in self.reports.values() if r["job"] == job["id"]]
@@ -122,7 +132,8 @@ class Jobs(Things):
 
     def report_view(self, report):
         out = {k: report[k] for k in ("id", "job", "kind", "text", "start",
-                                      "end", "corrects", "review")}
+                                      "end", "corrects", "review",
+                                      "customer", "place", "project")}
         out["counts"] = self.effective(report)
         out["signed"] = bool(report["signer"])
         return out

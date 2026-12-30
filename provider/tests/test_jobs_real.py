@@ -218,6 +218,7 @@ class Jobs(unittest.TestCase):
         report = self.ok("report", job=job, kind="done", text="Fixed")
         r = self.signed("accept", device, 1, report=report, by=self.ada)
         self.assertEqual(r.get("rule"), "jobs.not-delegated", r)
+        self.ok("rule", review="required", self_review="allowed")
         granted = self.ok("delegate", person=self.ada, rights=["accept"])
         self.refused("jobs.not-delegated", "accept", report=report,
                      by=self.ada)  # no signature
@@ -227,6 +228,54 @@ class Jobs(unittest.TestCase):
         self.ok("undelegate", delegation=granted)
         r = self.signed("accept", device, 3, report=report, by=self.ada)
         self.assertEqual(r.get("rule"), "jobs.not-delegated", r)
+
+    def delegate(self, name, secret):
+        person = self.thing("person", name)
+        device = self.pair(person, secret)
+        self.ok("delegate", person=person, rights=["accept"])
+        return person, device
+
+    def test_a_delegate_does_not_review_their_own_work(self):
+        key = bytes([11]) * 32
+        ada_device = self.pair(self.ada)
+        self.ok("delegate", person=self.ada, rights=["accept"])
+        bo, bo_device = self.delegate("Bo", key)
+        job = self.assign()
+        report = self.ok("report", job=job, kind="done", text="Fixed")
+        r = self.signed("accept", ada_device, 1, report=report, by=self.ada)
+        self.assertEqual(r.get("rule"), "jobs.self-review", r)
+        r = self.signed("accept", bo_device, 1, key, report=report, by=bo)
+        self.assertEqual(r["status"], "accepted", r)
+
+    def test_the_holder_of_an_assigned_device_counts_as_its_author(self):
+        key = bytes([11]) * 32
+        bo, device = self.delegate("Bo", key)
+        job = self.assign(assignee=device)
+        report = self.ok("report", job=job, kind="done", text="Fixed")
+        r = self.signed("accept", device, 1, key, report=report, by=bo)
+        self.assertEqual(r.get("rule"), "jobs.self-review", r)
+
+    def test_an_unsigned_device_report_is_for_the_owner_to_review(self):
+        key = bytes([11]) * 32
+        bo, device = self.delegate("Bo", key)
+        origin = {"device": device, "counter": 1, "action": "report",
+                  "kind": "note", "text": "who wrote this"}
+        report = self.ok("report", kind="note", text="who wrote this",
+                         origin=origin)
+        r = self.signed("accept", device, 2, key, report=report, by=bo)
+        self.assertEqual(r.get("rule"), "jobs.self-review", r)
+        self.ok("accept", report=report)
+
+    def test_a_delegate_cannot_overturn_a_review(self):
+        key = bytes([11]) * 32
+        bo, bo_device = self.delegate("Bo", key)
+        job = self.assign()
+        report = self.ok("report", job=job, kind="done", text="Fixed")
+        self.ok("refuse_report", report=report, reason="loose")
+        r = self.signed("accept", bo_device, 1, key, report=report, by=bo)
+        self.assertEqual(r.get("rule"), "jobs.reviewed", r)
+        self.ok("accept", report=report)  # the owner may
+        self.assertEqual(self.status(job), "done")
 
     def test_a_device_cannot_act_as_the_owner_by_leaving_out_who(self):
         device = self.pair(self.ada)

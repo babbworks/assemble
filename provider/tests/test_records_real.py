@@ -252,6 +252,13 @@ class Records(unittest.TestCase):
         self.assertEqual(self.req("pair", **again).get("rule"),
                          "records.pairing")
 
+    def test_a_key_belongs_to_one_device_only(self):
+        _device, person, _pairing, secret = self.paired()
+        other = self.create("second", kind="device")
+        r = self.req("pair", thing=other, holder=person,
+                     public_key=identity.public_key_hex(secret))
+        self.assertEqual(r.get("rule"), "records.pairing", r)
+
     def test_a_new_key_leaves_earlier_work_signable_up_to_the_counter(self):
         device, person, pairing, secret = self.paired()
         self.req("unpair", pairing=pairing, last_counter=5)
