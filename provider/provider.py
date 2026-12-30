@@ -92,6 +92,15 @@ def handle(request, backend=None, cas=None):
     path, body = request.get("path"), request.get("body") or {}
     if path not in ALLOWED:
         return {"status": "refused", "reason": f"unmapped path {path}"}
+    # These services do not yet compile a signable exact envelope. A
+    # preview must never fall through to the existing side-effecting
+    # direct-write path, and an identity must not be silently ignored.
+    if path in {"/api/publishing/publish", "/api/publishing/retract",
+                "/api/filing/file", "/api/filing/move",
+                "/api/tracking/decide"} and (body.get("plan") or "identity" in body):
+        return {"status": "refused", "operation": path, "layer": "service",
+                "rule": "plan-sign-unavailable",
+                "reason": "Exact plan/sign is not implemented for this operation; nothing was submitted."}
     call = backend if backend is not None else http_call()
     if path in PUBLISHING_ROUTES:
         board = body.get("board", "babb-work")
