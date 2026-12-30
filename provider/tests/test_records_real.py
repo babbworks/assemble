@@ -12,6 +12,7 @@ import support  # noqa: E402
 from provider import handle  # noqa: E402
 sys.path.append(str(HERE.parent.parent))
 from core import identity  # noqa: E402
+from records.service import Records as Service  # noqa: E402
 
 ROOT = os.environ.get("STREAM_REPO")
 
@@ -198,6 +199,35 @@ class Records(unittest.TestCase):
                          signature=signature)
             self.assertEqual(r.get("rule"), "records.origin-mismatch", r)
         self.assertEqual(len(self.w.log(self.board)), n)
+
+    def test_a_counter_cannot_be_used_twice(self):
+        device, _person, pairing, secret = self.paired()
+        self.assertEqual(self.device_create(device, secret, 1,
+                                            "Yard")["status"], "accepted")
+        self.req("unpair", pairing=pairing, last_counter=5)
+        r = self.device_create(device, secret, 1, "Forged later")
+        self.assertEqual(r.get("rule"), "records.counter-used", r)
+
+    def test_unpair_without_a_counter_accepts_nothing_more(self):
+        device, _person, pairing, secret = self.paired()
+        self.assertEqual(self.req("unpair",
+                                  pairing=pairing)["status"], "accepted")
+        r = self.device_create(device, secret, 0, "Yard")
+        self.assertEqual(r.get("rule"), "records.signature", r)
+
+    def test_a_false_signature_written_straight_to_the_log_is_not_believed(self):
+        device, _person, _pairing, _secret = self.paired()
+        origin = {"device": device, "counter": 1, "kind": "place",
+                  "name": "Fake"}
+        env = Service(None).envelope(
+            "records.create", "create",
+            {"principal": "morgen", "board": self.board}, "raw", "Fake", [],
+            {"kind": "place", "origin": origin, "signature": "ab" * 64})
+        self.assertEqual(self.w.call("/api/writer/submit",
+                                     {"envelope": env})["status"], "accepted")
+        item = [t for t in self.things().values() if t["name"] == "Fake"][0]
+        self.assertEqual((item["signed_by"], item["holder"], item["proven"]),
+                         (None, None, False))
 
     def test_only_a_device_and_a_person_can_be_paired(self):
         a = self.create("Orchard Cafe")

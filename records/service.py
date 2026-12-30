@@ -14,7 +14,7 @@ REPLACED = {"replaced_viewer_envelope"}  # reads the board being replaced
 FIELDS = {  # action -> (required, optional)
     "create": ({"kind", "name"}, {"origin", "signature"}),
     "pair": ({"thing", "holder", "public_key"}, set()),
-    "unpair": ({"pairing", "last_counter"}, set()),
+    "unpair": ({"pairing"}, {"last_counter"}),
     "open_board": ({"name", "purpose"}, {"replaces"}),
     "close_board": ({"successor"}, set()),
     "rename": ({"thing", "name"}, set()),
@@ -56,11 +56,11 @@ class Records(Service):
                 except ValueError as exc:
                     self.refuse(op, "origin", str(exc))
                 data["origin"] = body["origin"]
-            # what is recorded must be what the device recorded
-            if body["origin"].get("kind") != body["kind"] or \
-                    body["origin"].get("name") != body["name"]:
-                self.refuse(op, "origin-mismatch",
-                            "kind and name must be those in the device record")
+                # what is recorded must be what the device recorded
+                if body["origin"].get("kind") != body["kind"] or \
+                        body["origin"].get("name") != name:
+                    self.refuse(op, "origin-mismatch", "kind and name must "
+                                "be those in the device record")
             if body.get("signature") is not None:
                 data["signature"] = body["signature"]
 
@@ -72,6 +72,10 @@ class Records(Service):
                             data["origin"], data["signature"]):
                         self.refuse(op, "signature",
                                 "not signed by a device paired for this record")
+                if ident not in things.things and "signature" in data and \
+                        things.counter_used(data["origin"]):
+                    self.refuse(op, "counter-used",
+                                "that device has already used this counter")
                 if ident in things.things:
                     self.refuse(op, "already-recorded",
                             f"that device record is already {ident}")
@@ -91,9 +95,11 @@ class Records(Service):
                 body["same"] in things.links or
                 self.refuse(op, "not-joined", "no such joining in force"))
         if action == "unpair":
-            if type(body["last_counter"]) is not int or body["last_counter"] < 0:
+            # without last_counter nothing further is accepted from the key
+            last = body.get("last_counter", -1)
+            if type(last) is not int or last < -1:
                 self.refuse(op, "pairing",
-                        "last_counter is the last record still accepted")
+                            "last_counter is the last record still accepted")
 
             def check():
                 held = things.pairings.get(body["pairing"])
@@ -101,7 +107,7 @@ class Records(Service):
                     self.refuse(op, "pairing", "no such pairing in force")
             return ("unpair", [body["pairing"]],
                     {"pairing": body["pairing"],
-                     "last_counter": body["last_counter"]}, check)
+                     "last_counter": last}, check)
         thing = self.known(op, things, body["thing"])
         if action == "pair":
             holder = self.known(op, things, body["holder"])
@@ -137,11 +143,6 @@ class Records(Service):
                     "items": things.views(body.get("kind"))}
         self.known(op, things, body["thing"])
         item = things.view(body["thing"])
-        held = things.things[item["id"]]
-        # checked again here, so reading one thing does not rest on the writer
-        item["proven"] = bool(held["signed_by"]) and verify_record(
-            things.pairings[held["signed_by"]]["public_key"],
-            held["origin"], held["signature"])
         return {"status": "read", "operation": op, "item": item}
 
     def check_fields(self, op, action, body):

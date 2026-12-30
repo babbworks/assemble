@@ -1,11 +1,23 @@
 """What the log says exists. Nothing here is stored."""
+import json
+from functools import lru_cache
+
+from core.identity import verify_record
 from core.ids import origin_id
+from core.submit import canonical
 from core.journal import genesis, typed
 
 BRIDGE = "bridge/records-{}/1"
 ACTIONS = ("create", "rename", "alias", "same", "unsame", "pair", "unpair",
            "open_board", "close_board")
 BRIDGES = {BRIDGE.format(a): a for a in ACTIONS}
+
+
+@lru_cache(maxsize=65536)
+def _checked(public_key, signed, signature):
+    """Verifying costs milliseconds; the answer for given bytes never
+    changes."""
+    return verify_record(public_key, json.loads(signed), signature)
 
 
 class Things:
@@ -35,7 +47,7 @@ class Things:
             except ValueError:
                 return
             signed_by, holder = None, None
-            if data.get("signature") and data.get("origin"):
+            if data.get("signature") and isinstance(data.get("origin"), dict):
                 signed_by = self.pairing_for(data["origin"])
                 if signed_by:
                     holder = self.pairings[signed_by]["holder"]
@@ -81,6 +93,30 @@ class Things:
             if cited:
                 self.links.pop(cited[0], None)
 
+    def counter_used(self, origin):
+        """The id of a signed thing already holding this device counter."""
+        key = (origin.get("device"), origin.get("counter"))
+        for ident, thing in self.things.items():
+            held = thing["origin"]
+            if thing["signed_by"] and \
+                    (held.get("device"), held.get("counter")) == key:
+                return ident
+        return None
+
+    def proven(self, ident):
+        """Whether the device record behind a thing really is signed by the
+        key it claims. Checked from the log, not taken from the writer."""
+        thing = self.things[ident]
+        if not thing["signed_by"]:
+            return False
+        origin = thing["origin"]
+        return (origin_id(origin) == ident
+                and origin.get("kind") == thing["kind"]
+                and self.counter_used(origin) == ident
+                and _checked(
+                    self.pairings[thing["signed_by"]]["public_key"],
+                    canonical(origin), thing["signature"]))
+
     def pairing_for(self, origin):
         """The newest pairing that covers this device record, or None."""
         device, counter = origin.get("device"), origin.get("counter")
@@ -113,10 +149,14 @@ class Things:
                 if name != thing["name"] and name not in aliases:
                     aliases.append(name)
         extra = {"purpose": thing["purpose"]} if "purpose" in thing else {}
-        return {**extra,
+        proven = self.proven(ident)
+        return {**extra, "proven": proven,
                 "id": ident, "kind": thing["kind"], "name": thing["name"],
                 "aliases": aliases, "merged": merged,
-                "signed_by": thing["signed_by"], "holder": thing["holder"]}
+                "signed_by": thing["signed_by"] if proven else None,
+                "holder": thing["holder"] if proven else None,
+                **({"signed": {k: thing["origin"].get(k)
+                               for k in ("kind", "name")}} if proven else {})}
 
     def views(self, kind=None):
         items = [self.view(i) for i in self.things if self.root(i) == i]
