@@ -10,6 +10,8 @@ Code: `records/`, ids in `core/ids.py`.
 | `/api/records/unsame` | same (the digest of the joining act) | |
 | `/api/records/pair` | thing (device), holder (person), public_key | |
 | `/api/records/unpair` | pairing, last_counter | |
+| `/api/records/open_board` | name, purpose (on the root board) | replaces, replaced_viewer_envelope |
+| `/api/records/close_board` | successor | |
 | `/api/records/list` | board | kind |
 | `/api/records/get` | board, thing | |
 
@@ -33,3 +35,7 @@ anything, keeps the old id answering, and can be withdrawn.
 A device signs its record (Ed25519). A signature that does not match a pairing in
 force is refused. An unsigned record is kept as a report: `proven` is false.
 After `unpair`, records up to `last_counter` still verify; later ones do not.
+
+**Boards:** a root board records its child boards. A change of setup opens a new
+board that `replaces` the old: the old one is closed, stays readable and takes no
+more records from this service. Other services do not yet check for closing.

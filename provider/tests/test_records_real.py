@@ -35,7 +35,8 @@ class Records(unittest.TestCase):
 
     def req(self, operation, **body):
         body.setdefault("board", self.board)
-        body.setdefault("viewer_envelope", self.w.viewer_envelope(self.board))
+        body.setdefault("viewer_envelope",
+                        self.w.viewer_envelope(body["board"]))
         if operation not in ("list", "get"):
             self.n += 1
             body.setdefault("request_key", f"k{self.n}")
@@ -50,6 +51,7 @@ class Records(unittest.TestCase):
         return r["thing"]
 
     def things(self, **kw):
+        kw.setdefault("board", self.board)
         r = self.req("list", **kw)
         self.assertEqual(r["status"], "read", r)
         return {t["id"]: t for t in r["items"]}
@@ -187,6 +189,32 @@ class Records(unittest.TestCase):
         a = self.create("Orchard Cafe")
         r = self.req("pair", thing=a, holder=a, public_key="00" * 32)
         self.assertEqual(r.get("rule"), "records.pairing", r)
+
+    def test_a_child_board_is_opened_and_listed(self):
+        child = self.board + "-crew"
+        r = self.req("open_board", name=child, purpose="crew work")
+        self.assertEqual(r["status"], "accepted", r)
+        self.assertEqual([(t["name"], t["purpose"]) for t in
+                          self.things(kind="board").values()],
+                         [(child, "crew work")])
+        # the child has the same owner and takes records
+        self.assertEqual(self.req("create", board=child, kind="customer",
+                                  name="Ada")["status"], "accepted")
+
+    def test_replacing_a_board_closes_the_old_one(self):
+        old, new = self.board + "-a", self.board + "-b"
+        self.req("open_board", name=old, purpose="setup one")
+        self.create("Ada", board=old)
+        r = self.req("open_board", name=new, purpose="setup two",
+                     replaces=old,
+                     replaced_viewer_envelope=self.w.viewer_envelope(old))
+        self.assertEqual(r["status"], "accepted", r)
+        refused = self.req("create", board=old, kind="customer", name="Late")
+        self.assertEqual((refused["status"], refused["rule"]),
+                         ("refused", "records.board-closed"), refused)
+        self.assertIn(new, refused["reason"])
+        # still readable
+        self.assertEqual(len(self.things(board=old)), 1)
 
     def test_list_filters_by_kind(self):
         self.create("Ada", kind="person")

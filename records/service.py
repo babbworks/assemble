@@ -1,4 +1,6 @@
 """Records service: create, name and merge the things work is about."""
+import re
+
 from core.identity import verify_record
 from core.ids import origin_id
 from core.journal import parse_journal, read_board
@@ -7,15 +9,19 @@ from core.submit import has_own_act, lookup, settle
 from core.views import store_from_env
 from records.fold import ACTIONS, BRIDGE, Things
 
+BOARD_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
 KINDS = ("company", "customer", "place", "person", "device", "project")
 ACT_KIND = "record"
 MAX_NAME_BYTES = 200
 COMMON = {"board", "viewer_envelope"}
+REPLACED = {"replaced_viewer_envelope"}  # reads the board being replaced
 WRITE = COMMON | {"principal", "request_key", "identity", "declare_kinds"}
 FIELDS = {  # action -> (required, optional)
     "create": ({"kind", "name"}, {"origin", "signature"}),
     "pair": ({"thing", "holder", "public_key"}, set()),
     "unpair": ({"pairing", "last_counter"}, set()),
+    "open_board": ({"name", "purpose"}, {"replaces"}),
+    "close_board": ({"successor"}, set()),
     "rename": ({"thing", "name"}, set()),
     "alias": ({"thing", "name"}, set()),
     "same": ({"thing", "into"}, set()),
@@ -39,6 +45,8 @@ def _load(call, op, body):
 def _check_fields(op, action, body):
     required, optional = FIELDS[action]
     allowed = required | optional | (WRITE if action in ACTIONS else COMMON)
+    if action == "open_board":
+        allowed |= REPLACED
     needed = required | {"board"} | (
         {"principal", "request_key"} if action in ACTIONS else set())
     if set(body) - allowed:
@@ -91,6 +99,16 @@ def _plan(op, action, things, body):
                 _refuse(op, "records.already-recorded",
                         f"that device record is already {ident}")
         return name, [], data, check
+    if action == "close_board":
+        return (body["successor"], [], {}, lambda: None)
+    if action == "open_board":
+        name = _name(op, body)
+
+        def check():
+            if any(t["kind"] == "board" and t["name"] == name
+                   for t in things.things.values()):
+                _refuse(op, "records.board", f"{name} is already open")
+        return name, [], {"purpose": body["purpose"]}, check
     if action == "unsame":
         return "not the same", [body["same"]], {}, lambda: (
             body["same"] in things.links or
@@ -174,6 +192,15 @@ def _write(call, op, action, body):
     if body["principal"] != things.owner:
         _refuse(op, "records.not-owner", "only the board owner records things")
     text, cites, data, check = _plan(op, action, things, body)
+    # a closed board takes nothing more; a repeat of an earlier act still
+    # answers, which the check below allows for
+    plain = check
+
+    def check():
+        if things.closed:
+            _refuse(op, "records.board-closed",
+                    f"this board was replaced by {things.closed}")
+        plain()
     key = f"records-{action}:local:{body['request_key']}:act"
     # the key keeps two identical entries, or a repeated rename, distinct acts
     env = _envelope(op, action, body, key, text, cites, {**data, "key": key})
@@ -196,6 +223,39 @@ def _write(call, op, action, body):
     return result
 
 
+def _open_board(call, op, body):
+    """Provision the child, record it on the root, close what it replaces."""
+    name, old = body["name"].strip(), body.get("replaces")
+    if not BOARD_RE.match(name) or (old and not BOARD_RE.match(old)):
+        _refuse(op, "records.board", "board names use letters, digits . _ -")
+    root = _load(call, op, body)
+    if body["principal"] != root.owner:
+        _refuse(op, "records.not-owner", "only the board owner opens boards")
+    if old and not any(t["kind"] == "board" and t["name"] == old
+                       for t in root.things.values()):
+        _refuse(op, "records.board", f"{old} is not a board opened from here")
+    reply = call("/api/writer/provision",
+                 {"board": name, "owner": root.owner})
+    if reply.get("status") != "accepted":
+        raise Stop(refused(op, "backend-access",
+                           reply.get("error", "board was not provisioned"),
+                           rule="records.board"))
+    made = _write(call, op, "open_board",
+                  {k: v for k, v in body.items() if k != "replaces"})
+    if made["status"] != "accepted" or not old:
+        return made
+    envelopes = body.get("replaced_viewer_envelope")
+    closing = {"board": old, "principal": body["principal"],
+               "request_key": body["request_key"], "successor": name,
+               "declare_kinds": body.get("declare_kinds")}
+    if envelopes:
+        closing["viewer_envelope"] = envelopes
+    closed = _write(call, op, "close_board", closing)
+    if closed["status"] != "accepted":
+        return {**made, "status": "partial", "close": closed}
+    return made
+
+
 def route(path, body, call):
     action = ROUTES[path]
     op = "records." + action
@@ -204,6 +264,8 @@ def route(path, body, call):
                        rule="records.field-missing")
     try:
         _check_fields(op, action, body)
+        if action == "open_board":
+            return _open_board(call, op, body)
         if action in ACTIONS:
             return _write(call, op, action, body)
         things = _load(call, op, body)

@@ -3,7 +3,8 @@ from core.ids import origin_id
 from core.journal import genesis, typed
 
 BRIDGE = "bridge/records-{}/1"
-ACTIONS = ("create", "rename", "alias", "same", "unsame", "pair", "unpair")
+ACTIONS = ("create", "rename", "alias", "same", "unsame", "pair", "unpair",
+           "open_board", "close_board")
 BRIDGES = {BRIDGE.format(a): a for a in ACTIONS}
 
 
@@ -14,6 +15,7 @@ class Things:
         self.things = {}  # id -> {kind, name, aliases, created (act digest)}
         self.links = {}  # "same as" act digest -> (from id, into id)
         self.pairings = {}  # act digest -> {device, holder, public_key, ...}
+        self.closed = None  # the board that replaced this one
         for rec in records:
             self._apply(rec)
 
@@ -57,6 +59,14 @@ class Things:
                     "device": data["thing"], "holder": data["holder"],
                     "public_key": data.get("public_key"),
                     "last_counter": None}
+        elif action == "open_board":
+            self.things.setdefault(rec["digest"], {
+                "kind": "board", "name": value, "aliases": [],
+                "created": rec["digest"], "signed_by": None, "holder": None,
+                "origin": None, "signature": None,
+                "purpose": data.get("purpose")})
+        elif action == "close_board":
+            self.closed = self.closed or value
         elif action == "unpair":
             pairing = self.pairings.get(data.get("pairing"))
             if pairing is not None and pairing["last_counter"] is None:
@@ -102,7 +112,9 @@ class Things:
                          *self.things[other]["aliases"]]:
                 if name != thing["name"] and name not in aliases:
                     aliases.append(name)
-        return {"id": ident, "kind": thing["kind"], "name": thing["name"],
+        extra = {"purpose": thing["purpose"]} if "purpose" in thing else {}
+        return {**extra,
+                "id": ident, "kind": thing["kind"], "name": thing["name"],
                 "aliases": aliases, "merged": merged,
                 "signed_by": thing["signed_by"], "holder": thing["holder"]}
 
