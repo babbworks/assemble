@@ -168,7 +168,7 @@ class RealWriter(unittest.TestCase):
 
     def test_a_retraction_that_failed_is_finished_by_repeating_it(self):
         class Stuck(LocalFolderAdapter):
-            def retract(self, external_id, source=None):
+            def retract(self, external_id, sources=()):
                 raise OSError("in use")
         pub = self.svc.publish(self.public("stuck", "hard to remove"))
         ask = {"principal": "morgen", "request_key": "r-stuck",
@@ -200,7 +200,7 @@ class RealWriter(unittest.TestCase):
 
     def test_anyone_asking_again_finishes_a_failed_removal(self):
         class Stuck(LocalFolderAdapter):
-            def retract(self, external_id, source=None):
+            def retract(self, external_id, sources=()):
                 raise OSError("in use")
         pub = self.svc.publish(self.public("hang", "lingering"))["act_digest"]
         self.retract(pub, "r-1", self.fresh(Stuck(self.dest)))

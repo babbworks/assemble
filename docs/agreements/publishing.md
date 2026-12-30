@@ -24,8 +24,9 @@ Retracting again removes a copy an earlier attempt left; until then it lists as
 which narrows the gap but is not a lock: one station publishes at a time.
 Each board has its own folder under `ASSEMBLE_PUBLISHING_DIR`; retraction takes
 the text and its receipt, including a copy left at the top level by an earlier
-version when its receipt names the same source; otherwise it is left for the
-operator. A log entry counts only through its own bridge.
+version when its receipt names a source this board published as that file. One
+that names another source stays (`kept-shared`); one whose receipt cannot be read
+answers `unknown` for the operator to remove. A log entry counts only through its own bridge.
 
 **Retry:** same request_key, at any later time; across processes it rests on the
 Writer's request key and the recorded act.

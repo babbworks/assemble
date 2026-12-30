@@ -76,23 +76,41 @@ class T(unittest.TestCase):
         def away(path,body): return {"_http_status":400,"error":"no such board"}
         r=handle({"path":"/api/publishing/list","body":{"board":"../up"}},backend=away)
         self.assertEqual(r["status"],"refused",r)
+    def older(self,source=SRC,words=b"older words"):
+        top=LocalFolderAdapter(self.tmp.name)  # wrote at the top level
+        ident=top.publish(words,{"source_digest":source})["external_id"]
+        return top,ident,LocalFolderAdapter.for_board(self.tmp.name,"one")
     def test_a_copy_from_before_board_folders_is_retracted_by_its_owner(self):
-        old=LocalFolderAdapter(self.tmp.name)  # wrote at the top level
-        ident=old.publish(b"older words",{"source_digest":SRC})["external_id"]
-        new=LocalFolderAdapter.for_board(self.tmp.name,"one")
-        self.assertTrue(new.holds(ident,SRC))
-        self.assertEqual(new.retract(ident,SRC),"removed")
-        self.assertEqual((old.holds(ident),new.holds(ident,SRC)),(False,False))
-    def test_an_older_copy_of_someone_elses_source_is_left_alone(self):
-        old=LocalFolderAdapter(self.tmp.name)
-        ident=old.publish(b"shared words",{"source_digest":SRC})["external_id"]
-        other=LocalFolderAdapter.for_board(self.tmp.name,"two")
-        for source in ("sha256:"+"e"*64,None):
-            self.assertFalse(other.holds(ident,source))
-            self.assertEqual(other.retract(ident,source),"already-absent")
-        (pathlib.Path(self.tmp.name)/f"{ident}.receipt.json").write_text("junk")
-        self.assertEqual(other.retract(ident,SRC),"already-absent")
+        top,ident,new=self.older()
+        self.assertTrue(new.holds(ident,{SRC}))
+        self.assertEqual(new.retract(ident,{SRC}),"removed")
+        self.assertEqual((top.holds(ident),new.holds(ident,{SRC})),(False,False))
+    def test_an_older_copy_of_someone_elses_source_is_left_and_said_so(self):
+        top,ident,new=self.older()
+        self.assertFalse(new.holds(ident,{"sha256:"+"e"*64}))
+        self.assertEqual(new.retract(ident,{"sha256:"+"e"*64}),"kept-shared")
+        new.publish(b"older words",{"source_digest":"sha256:"+"e"*64})
+        self.assertEqual(new.retract(ident,{"sha256:"+"e"*64}),"kept-shared")
+        self.assertTrue(top.holds(ident))
+    def test_an_older_copy_of_unknown_origin_is_not_called_retracted(self):
+        top,ident,new=self.older()
+        receipt=pathlib.Path(self.tmp.name)/f"{ident}.receipt.json"
+        for damage in ("junk","[]",None):
+            if damage is None: receipt.unlink()
+            else: receipt.write_text(damage)
+            for act in (new.holds,new.retract):
+                with self.assertRaises(ValueError): act(ident,{SRC})
         self.assertTrue((pathlib.Path(self.tmp.name)/f"{ident}.md").exists())
+    def test_any_of_the_boards_publications_of_a_text_owns_its_older_copy(self):
+        other="sha256:"+"c"*64; self.log.seed(other)
+        top,ident,new=self.older(source=other,words=b"twin words")  # receipt names the second
+        svc=PublishingFiling(self.log,{"local-folder":new})
+        pubs=[svc.publish({**self.body,"source_digest":src,"request_key":key},b"twin words","public")
+              for src,key in ((SRC,"a"),(other,"b"))]
+        states=[svc.retract({"principal":"morgen","request_key":f"r{i}","publication_digest":p["act_digest"]})["destination_state"]
+                for i,p in enumerate((pubs[1],pubs[0]))]
+        self.assertEqual(states,["kept-shared","removed"])
+        self.assertFalse(top.holds(ident))
     def test_retract(self):
         r=self.svc.publish(self.body,b"hello","public")
         rr=self.svc.retract({"principal":"morgen","request_key":"r1","publication_digest":r["act_digest"],"reason":"oops"})
