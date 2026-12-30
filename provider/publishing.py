@@ -43,6 +43,8 @@ class LocalFolderAdapter:
         (self.root/f"{ext}.md").write_bytes(material)
         (self.root/f"{ext}.receipt.json").write_text(json.dumps(metadata,sort_keys=True))
         return {"external_id":ext,"url":None,"timestamp":int(time.time())}
+    def holds(self,external_id):
+        return (self.root/f"{external_id}.md").exists()
     def retract(self,external_id):
         p=self.root/f"{external_id}.md"
         if p.exists(): p.unlink(); return "removed"
@@ -138,6 +140,14 @@ class PublishingFiling:
             return {"status":"unknown","operation":op,"act_digest":d,
                     "reason":f"recorded, destination failure: {e}",
                     "reconcile":"retry same request_key; it writes the destination"}
+        if self._retraction(d):  # retracted while we were writing
+            try: self._remove(d)
+            except Exception as e:
+                return {"status":"unknown","operation":op,"act_digest":d,
+                        "reason":f"retracted, destination failure: {e}",
+                        "reconcile":"retract again; it removes the copy"}
+            return {"status":"accepted","operation":op,"act_digest":d,
+                    "destination_state":"retracted","request_key":body["request_key"]}
         ext={**ext,**wrote}
         return self._store(idem,{"status":"accepted","operation":op,"request_key":body["request_key"],
             "source_digest":body["source_digest"],"destination":dest,"act_digest":d,
@@ -150,17 +160,33 @@ class PublishingFiling:
         acts=dict(self.log.acts())
         if pub not in acts or acts[pub].get("op")!="publishing.publish":
             return refused(op,"publication not in log","ghost-publication")
+        if acts[pub]["destination"] not in self.adapters:
+            return {"status":"unknown","operation":op,"reason":"destination adapter unavailable","reconcile":"retry same request_key"}
         done=self._retraction(pub)
-        if done and (done.get("request_key"),done.get("principal"))!=(body["request_key"],body.get("principal")):
-            return refused(op,"already retracted","retraction-state")
-        try: d=self.log.append({"op":op,"kind":"publication","publication_digest":pub,"reason":body.get("reason"),"request_key":body["request_key"],"principal":body.get("principal"),"sensitivity":"public"})
-        except Exception as e: return self._append_failure(op,e)
-        try: state=self.adapters[acts[pub]["destination"]].retract(acts[pub]["external_id"])
+        ours=not done or (done.get("request_key"),done.get("principal"))==(body["request_key"],body.get("principal"))
+        d=None
+        if ours:
+            try: d=self.log.append({"op":op,"kind":"publication","publication_digest":pub,"reason":body.get("reason"),"request_key":body["request_key"],"principal":body.get("principal"),"sensitivity":"public"})
+            except Exception as e: return self._append_failure(op,e)
+        # also for someone else's retraction: its removal may have failed
+        try: state=self._remove(pub)
         except Exception as e:
             return {"status":"unknown","operation":op,"act_digest":d,
                     "reason":f"recorded, destination failure: {e}",
-                    "reconcile":"retry same request_key; it removes the copy"}
+                    "reconcile":"retry; it removes the copy"}
+        if not ours: return refused(op,"already retracted","retraction-state")
         return self._store(idem,{"status":"accepted","operation":op,"act_digest":d,"destination_state":state})
+    def _shared(self,publication,acts):
+        """Another live publication is the same file at the same place."""
+        mine=acts[publication]
+        return any(d!=publication and a.get("op")=="publishing.publish"
+                   and (a.get("destination"),a.get("external_id"))==(mine["destination"],mine["external_id"])
+                   and not self._retraction(d) for d,a in acts.items())
+    def _remove(self,publication):
+        acts=dict(self.log.acts())
+        if self._shared(publication,acts): return "kept-shared"
+        mine=acts[publication]
+        return self.adapters[mine["destination"]].retract(mine["external_id"])
     def _retraction(self,publication):
         for _,a in self.log.acts():
             if a.get("op")=="publishing.retract" and a.get("publication_digest")==publication:
@@ -188,9 +214,16 @@ class PublishingFiling:
         except Exception as e: return self._append_failure(op,e)
         return self._store(idem,{"status":"accepted","operation":op,"act_digest":d,"collection":body["to_collection"]})
     def list_publications(self):
-        retracted={a["publication_digest"] for _,a in self.log.acts() if a.get("op")=="publishing.retract"}
-        return [{"act_digest":d,"status":"retracted" if d in retracted else "published",**a}
-                for d,a in self.log.acts() if a.get("op")=="publishing.publish"]
+        acts=dict(self.log.acts())
+        retracted={a["publication_digest"] for a in acts.values() if a.get("op")=="publishing.retract"}
+        def status(d,a):
+            if d not in retracted: return "published"
+            holds=getattr(self.adapters.get(a["destination"]),"holds",None)
+            if holds and holds(a["external_id"]) and not self._shared(d,acts):
+                return "retraction-pending"
+            return "retracted"
+        return [{"act_digest":d,"status":status(d,a),**a}
+                for d,a in acts.items() if a.get("op")=="publishing.publish"]
     def list_filings(self,collection=None):
         latest={}
         for d,a in self.log.acts():

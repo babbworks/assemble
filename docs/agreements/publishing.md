@@ -18,6 +18,10 @@ public destination; a caller may raise sensitivity, never lower it.
 **Order:** the log records a publication or retraction before the destination is
 touched. A destination failure answers `unknown` with the recorded act; repeating
 the same request finishes it. Repeating a publish never restores a retracted copy.
+Retracting again removes a copy an earlier attempt left; until then it lists as
+`retraction-pending`. A file shared with another live publication stays
+(`kept-shared`). A retraction racing a publish is checked again after writing,
+which narrows the gap but is not a lock: one station publishes at a time.
 
 **Retry:** same request_key, at any later time; across processes it rests on the
 Writer's request key and the recorded act.

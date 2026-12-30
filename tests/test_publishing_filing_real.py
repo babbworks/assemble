@@ -180,6 +180,44 @@ class RealWriter(unittest.TestCase):
                          ("accepted", "removed"), r)
         self.assertEqual(self.files(), [])
 
+    def retract(self, pub, key, service=None):
+        return (service or self.fresh()).retract({
+            "principal": "morgen", "request_key": key,
+            "publication_digest": pub, "reason": "wrong"})
+
+    def test_a_retraction_during_a_publish_leaves_no_copy(self):
+        test = self
+
+        class Raced(LocalFolderAdapter):
+            def publish(self, material, metadata):
+                pub = test.publications()[0]["act_digest"]
+                test.retract(pub, "r-race")
+                return super().publish(material, metadata)
+        r = self.fresh(Raced(self.dest)).publish(
+            self.public("race", "raced words"))
+        self.assertEqual(r.get("destination_state"), "retracted", r)
+        self.assertEqual(self.files(), [])
+
+    def test_anyone_asking_again_finishes_a_failed_removal(self):
+        class Stuck(LocalFolderAdapter):
+            def retract(self, external_id):
+                raise OSError("in use")
+        pub = self.svc.publish(self.public("hang", "lingering"))["act_digest"]
+        self.retract(pub, "r-1", self.fresh(Stuck(self.dest)))
+        self.assertEqual(self.publications()[0]["status"],
+                         "retraction-pending")
+        r = self.retract(pub, "r-2")
+        self.assertEqual(r["rule"], "retraction-state", r)
+        self.assertEqual(self.files(), [])
+        self.assertEqual(self.publications()[0]["status"], "retracted")
+
+    def test_a_missing_destination_records_nothing(self):
+        pub = self.svc.publish(self.public("nodest", "kept"))["act_digest"]
+        n = len(self.log.records())
+        r = self.retract(pub, "r-none", PublishingFiling(self.log, {}))
+        self.assertEqual(r["status"], "unknown", r)
+        self.assertEqual(len(self.log.records()), n)
+
     def test_private_and_ghost_refuse_before_destination(self):
         src = self.note("secret", "private", "note-priv")
         r = self.svc.publish({"principal": "morgen", "request_key": "pub-priv",

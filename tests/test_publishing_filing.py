@@ -28,6 +28,14 @@ class T(unittest.TestCase):
             def publish(self,m,md): raise OSError("down")
         svc=PublishingFiling(self.log,{"local-folder":Boom()})
         self.assertEqual(svc.publish(self.body,b"x","public")["status"],"unknown")
+    def test_a_copy_shared_with_a_live_publication_stays(self):
+        other="sha256:"+"c"*64; self.log.seed(other)
+        first=self.svc.publish(self.body,b"twin words","public")
+        second=self.svc.publish({**self.body,"source_digest":other,"request_key":"twin-2"},b"twin words","public")
+        def retract(pub,key):
+            return self.svc.retract({"principal":"morgen","request_key":key,"publication_digest":pub["act_digest"]})
+        self.assertEqual(retract(first,"r-a")["destination_state"],"kept-shared")
+        self.assertEqual(retract(second,"r-b")["destination_state"],"removed")
     def test_retract(self):
         r=self.svc.publish(self.body,b"hello","public")
         rr=self.svc.retract({"principal":"morgen","request_key":"r1","publication_digest":r["act_digest"],"reason":"oops"})
