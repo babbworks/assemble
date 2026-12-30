@@ -11,16 +11,16 @@
 **Every task ends with** (Stream path in `STREAM_REPO`, temporary `HOME`): both `unittest discover` runs (`provider/tests`, `tests`), `python3 -B tools/check_repository.py`, then a commit.
 
 ## Tasks
-- [ ] **1. Baseline.** Commit the approved design and decision rows, branch `feat/one-code-base`, record the Stream revision and current results in `docs/VALIDATION.md`.
-- [ ] **2. Stale test.** In `tests/test_tracking.py`, a caller's `viewer_is_owner: true` must leave the private title hidden. Change the test, not `provider/tracking.py`.
-- [ ] **3. Shared module.** Create `core/` (`outcomes.py`, `journal.py`); move the outcome helpers and `load_board(call, op, board, viewer_envelope=None)` out of `provider/service.py`. New test: the envelope reaches the Writer unchanged. Id code waits for part 3.
-- [ ] **4. Join grammar.** Port `provider/cocause.py` and its 12 tests from `claude/co-cause-join`: `validate`, `count`, `evaluate`, `satisfy`, `render`. It is pure logic, so it goes first.
-- [ ] **5. Join in the fold.** Bring the branch's `cocause/1` changes into `fold.py`, `registry.py` and `declarations.json` by hand, keeping `main`'s routing, publishing and tracking.
-- [ ] **6. Join in the service.** Add its operations (including `review.list`) to `service.py`, every log read passing the viewer envelope. Port the 23 real-Writer tests.
-- [ ] **7. The branch's other work.** Compare its large-text transport and identity test changes with `main`; port what `main` lacks and list anything left out.
-- [ ] **8. Design documents.** Copy the capability map and service contract draft from `codex/assemble-repin-f43a4b4`, renamed "service agreement", marked proposed. No code from that branch.
-- [ ] **9. Agreements.** One page per service (provider, publishing, tracking, genero): operations, inputs, outcomes, retry rule, what it leaves out.
-- [ ] **10. Close.** Run everything from a clean checkout; record counts, skips and the Stream revision; list unmerged branches as superseded without deleting them.
+- [x] **1. Baseline.** Commit the approved design and decision rows, branch `feat/one-code-base`, record the Stream revision and current results in `docs/VALIDATION.md`.
+- [x] **2. Stale test.** In `tests/test_tracking.py`, a caller's `viewer_is_owner: true` must leave the private title hidden. Change the test, not `provider/tracking.py`.
+- [x] **3. Shared module.** Create `core/` (`outcomes.py`, `journal.py`); move the outcome helpers and `load_board(call, op, board, viewer_envelope=None)` out of `provider/service.py`. New test: the envelope reaches the Writer unchanged. Id code waits for part 3.
+- [x] **4. Join grammar.** Port `provider/cocause.py` and its 12 tests from `claude/co-cause-join`: `validate`, `count`, `evaluate`, `satisfy`, `render`. It is pure logic, so it goes first.
+- [x] **5. Join in the fold.** Bring the branch's `cocause/1` changes into `fold.py`, `registry.py` and `declarations.json` by hand, keeping `main`'s routing, publishing and tracking.
+- [x] **6. Join in the service.** Add its operations (including `review.list`) to `service.py`, every log read passing the viewer envelope. Port the 23 real-Writer tests.
+- [x] **7. The branch's other work.** Compare its large-text transport and identity test changes with `main`; port what `main` lacks and list anything left out.
+- [x] **8. Design documents.** Copy the capability map and service contract draft from `codex/assemble-repin-f43a4b4`, renamed "service agreement", marked proposed. No code from that branch.
+- [x] **9. Agreements.** One page per service (provider, publishing, tracking, genero): operations, inputs, outcomes, retry rule, what it leaves out.
+- [x] **10. Close.** Run everything from a clean checkout; record counts, skips and the Stream revision; list unmerged branches as superseded without deleting them.
 
 ## Review focus
 - A private board read without a valid envelope is refused, never shown.

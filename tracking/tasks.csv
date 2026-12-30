@@ -11,3 +11,4 @@ ASM-009,"Publishing: append to the log before writing the destination, with a si
 ASM-010,Let a remote owner read private stored text with a signed request per item,open,Assemble,docs/agreements/provider.md,Decide how callers supply the per-item envelope,2026-12-30
 ASM-011,Publishing: a signed retry made a second later is refused as a changed payload,open,Assemble,tests/test_publishing_filing_real.py; present on main before the single code base,"Find which signed field changes between retries, probably the claim times",2026-12-30
 ASM-012,Join reporting: role names containing review give the wrong refusal rule; counted lists returns that do not count,open,Assemble,provider/service.py; provider/fold.py,Return reason codes from the fold; filter counted,2026-12-30
+ASM-013,Decide whether to port the Genero completeness evidence branch,open,Assemble,branch codex/genero-completeness-evidence,Compare its Genero and writer-log changes with the single code base,2026-12-30
