@@ -76,6 +76,13 @@ class T(unittest.TestCase):
         def away(path,body): return {"_http_status":400,"error":"no such board"}
         r=handle({"path":"/api/publishing/list","body":{"board":"../up"}},backend=away)
         self.assertEqual(r["status"],"refused",r)
+    def test_a_copy_from_before_board_folders_is_still_retracted(self):
+        old=LocalFolderAdapter(self.tmp.name)  # wrote at the top level
+        ident=old.publish(b"older words",{})["external_id"]
+        new=LocalFolderAdapter.for_board(self.tmp.name,"one")
+        self.assertTrue(new.holds(ident))
+        self.assertEqual(new.retract(ident),"removed")
+        self.assertEqual((old.holds(ident),new.holds(ident)),(False,False))
     def test_retract(self):
         r=self.svc.publish(self.body,b"hello","public")
         rr=self.svc.retract({"principal":"morgen","request_key":"r1","publication_digest":r["act_digest"],"reason":"oops"})

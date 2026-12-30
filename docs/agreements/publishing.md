@@ -23,7 +23,8 @@ Retracting again removes a copy an earlier attempt left; until then it lists as
 (`kept-shared`). A retraction racing a publish is checked again after writing,
 which narrows the gap but is not a lock: one station publishes at a time.
 Each board has its own folder under `ASSEMBLE_PUBLISHING_DIR`; retraction takes
-the text and its receipt. A log entry counts only through its own bridge.
+the text and its receipt, including a copy left at the top level by an earlier
+version. A log entry counts only through its own bridge.
 
 **Retry:** same request_key, at any later time; across processes it rests on the
 Writer's request key and the recorded act.

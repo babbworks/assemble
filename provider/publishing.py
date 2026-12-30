@@ -33,20 +33,25 @@ def refused(op,reason,rule=None):
 class LocalFolderAdapter:
     """Dry-run destination: writes material+receipt into a folder."""
     name="local-folder"
-    def __init__(self,root): self.root=pathlib.Path(root)
+    def __init__(self,root,earlier=None):
+        self.root=pathlib.Path(root)
+        self.earlier=earlier  # where copies were written before board folders
     @classmethod
     def for_board(cls,base,board):
         """Boards do not share files: a retraction sees only its own log."""
         if not isinstance(board,str) or not NAME_RE.fullmatch(board):
             raise ValueError("board name cannot be a folder")
-        return cls(pathlib.Path(base)/board)
+        return cls(pathlib.Path(base)/board,earlier=pathlib.Path(base))
     def _file(self,external_id,suffix):
         # ids come back from the log, so they are checked before any path
         if not isinstance(external_id,str) or not re.fullmatch(r"[0-9a-f]{16}",external_id):
             raise ValueError("not an id this destination gave")
         return self.root/f"{external_id}{suffix}"
     def _files(self,external_id):
-        return [self._file(external_id,s) for s in (".md",".receipt.json")]
+        files=[self._file(external_id,s) for s in (".md",".receipt.json")]
+        # a retraction must reach an older copy too, even one another board
+        # also published: taking down too much is the safer mistake
+        return files+[self.earlier/p.name for p in files if self.earlier]
     def identify(self,material):
         """The id this destination will give, known before writing."""
         return hashlib.sha256(material).hexdigest()[:16]
