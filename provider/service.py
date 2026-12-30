@@ -22,6 +22,7 @@ import fold as foldmod  # noqa: E402
 from backend import BackendUnavailable, CasHttpError  # noqa: E402
 from core.journal import read_board  # noqa: E402
 from core.outcomes import Stop, refused, unknown  # noqa: E402
+from core.views import store_from_env  # noqa: E402
 
 NAMED_AGENTS = ("claude", "codex", "muse")
 KINDS = ("dispatch", "return", "review", "join")
@@ -242,7 +243,8 @@ def check_digest(op, body, *names):
 
 
 def load_board(call, op, board, viewer_envelope=None):
-    return read_board(call, op, board, foldmod.load, viewer_envelope)
+    return read_board(call, op, board, foldmod.parse_journal, foldmod.Board,
+                      viewer_envelope, store_from_env())
 
 
 def vocab(call, op):

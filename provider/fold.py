@@ -40,13 +40,14 @@ def typed(digest):
     return "sha256:" + digest.removeprefix("sha256:")
 
 
-def parse_journal(text):
-    """Verify COMMIT markers, sequence and act digests; return records."""
+def parse_journal(text, start=0):
+    """Verify COMMIT markers, sequence and act digests; return records.
+    start is the sequence of the first line."""
     data = text.encode() if isinstance(text, str) else text
     if data and not data.endswith(b"\n"):
         raise JournalError("journal has an uncommitted or damaged tail")
     records = []
-    for number, line in enumerate(data.splitlines()):
+    for number, line in enumerate(data.splitlines(), start):
         try:
             body, marker, commit = line.rsplit(b"\t", 2)
         except ValueError:

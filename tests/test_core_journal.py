@@ -17,7 +17,8 @@ class ReadBoard(unittest.TestCase):
             self.sent.append((path, body))
             return reply
         return read_board(call, "dispatch.list", "demo",
-                          lambda text: Folded(owner), **kwargs)
+                          lambda text, start: [], lambda records: Folded(owner),
+                          **kwargs)
 
     def test_viewer_envelope_reaches_the_writer_unchanged(self):
         envelope = {"signed": "yes"}

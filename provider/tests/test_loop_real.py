@@ -8,6 +8,8 @@ Run: STREAM_REPO=/path/to/stream python3 -m unittest discover \
      -s provider/tests -p 'test_loop_real.py'
 """
 import hashlib
+import tempfile
+import shutil
 import os
 import pathlib
 import sys
@@ -261,6 +263,22 @@ class RealLoop(LoopBase):
         self.assertEqual(item["text"], text)
         digest = "sha256:" + hashlib.sha256(text.encode()).hexdigest()
         self.assertEqual(item["material"], digest)
+
+    def test_saved_views_give_the_same_answer_as_a_full_read(self):
+        where = pathlib.Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, where, True)
+        cap = self.capture()
+        self.assign(cap)
+        full = self.dlist()
+        os.environ["ASSEMBLE_VIEW_DIR"] = str(where)
+        self.addCleanup(os.environ.pop, "ASSEMBLE_VIEW_DIR", None)
+        self.assertEqual(self.dlist(), full)
+        self.assertTrue(list(where.glob("*.db")))
+        d = full["items"][0]["digest"]
+        self.ret(d, text="done")
+        saved = self.dlist()
+        os.environ.pop("ASSEMBLE_VIEW_DIR")
+        self.assertEqual(saved, self.dlist())
 
     def test_refuse_then_resubmit_latest_predominates(self):
         cap = self.capture()
