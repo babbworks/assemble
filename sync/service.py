@@ -100,7 +100,8 @@ class Sync(Records):
         return "sent", data["jobs"], data, lambda: None
 
     def result(self, action, state, body, main, data):
-        return {"payload": self.payload, "screens": self.screens()}
+        return {"payload": self.payload, "setup": self.setup,
+                "screens": self.screens()}
 
     def read(self, op, action, state, body):
         self.gather(op, state, body)

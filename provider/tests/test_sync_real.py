@@ -119,8 +119,10 @@ class Sync(unittest.TestCase):
         r = self.call("records", "screen", width=20, height=2,
                       fields=["customer", "instruction"])
         self.assertEqual(r["status"], "accepted", r)
-        self.assertEqual(self.send()["screens"][0]["lines"],
+        sent = self.send()
+        self.assertEqual(sent["screens"][0]["lines"],
                          ["Orchard Cafe", "Fix the gate"])
+        self.assertEqual(sent["setup"]["width"], 20)
         r = self.call("records", "screen", width=40, height=1,
                       thing=self.tqt)
         self.assertEqual(r["status"], "accepted", r)
