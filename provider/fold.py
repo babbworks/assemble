@@ -315,7 +315,12 @@ class Board:
                                 "return and its accept review")
         if ret in self.cocause:
             return  # already joined: the first join stands
+        if self.latest_review(ret)["digest"] != rev:
+            return self._ignore(rec, "join v1 cites a superseded accept")
         d = self.returns[ret]["dispatch"]
+        if not self.dispatches[d]["implicit"]:
+            return self._ignore(rec, "join v1 cannot join a dispatch with "
+                                "a declared predicate")
         join = {"digest": rec["digest"], "position": rec["position"],
                 "dispatch": d, "returns": [ret], "reviews": [rev],
                 "reason": m["value"], "request_key": env.get("request_key"),

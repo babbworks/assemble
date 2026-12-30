@@ -497,6 +497,22 @@ class CoCause(LoopBase):
         self.v1_join(b, vb, "v1-b")        # main joined each return
         self.assertEqual((status()[a], status()[b]), ("joined", "joined"))
 
+    def test_v1_join_cannot_complete_a_dispatch_with_a_predicate(self):
+        d, _ = self.dispatch(pred({"code": ["claude"], "audit": ["codex"]},
+                                  {"all": [LEAF("code"), LEAF("audit")]}))
+        r, v, _ = self.returned(d, "code", "claude")
+        self.v1_join(r, v, "v1-part")
+        self.assertEqual(self.dstate(d)[0], "returned")
+
+    def test_v1_join_citing_a_superseded_accept_is_ignored(self):
+        cap = self.capture()
+        d = self.assign(cap)["act"]["act_digest"]
+        r = self.ret(d)["act"]["act_digest"]
+        v = self.review("accept", r)["act"]["act_digest"]
+        self.assertAccepted(self.review("refuse", r, "second thoughts"))
+        self.v1_join(r, v, "v1-stale")
+        self.assertNotEqual(self.dstate(d)[0], "joined")
+
     def test_another_callers_request_key_does_not_skip_the_checks(self):
         d, _ = self.dispatch(pred({"code": ["claude"]}, LEAF("code")))
         self.assertAccepted(self.ret(d, agent="claude", role="code",
