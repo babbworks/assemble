@@ -14,6 +14,8 @@ import base64
 import hashlib
 import json
 import re
+import pathlib
+import sys
 
 import cocause
 from backend import BackendUnavailable, CasHttpError
@@ -28,44 +30,12 @@ B_JOIN = "bridge/review-join/2"
 B_JOIN_V1 = "bridge/review-join/1"  # first slice: cites [return, review]
 C_ASSIGN, C_NOTE, C_GRADE, C_DISPUTE, C_ATTEST, C_JOURNAL = (
     124, 74, 42, 11, 10, 66)
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+from core.journal import (  # noqa: E402
+    JournalError, genesis, parse_journal, typed)
+
 DIGEST_RE = re.compile(r"^sha256:[0-9a-f]{64}$")
 FACETS = ("topic", "service", "sensitivity")
-
-
-class JournalError(ValueError):
-    pass
-
-
-def typed(digest):
-    return "sha256:" + digest.removeprefix("sha256:")
-
-
-def parse_journal(text, start=0):
-    """Verify COMMIT markers, sequence and act digests; return records.
-    start is the sequence of the first line."""
-    data = text.encode() if isinstance(text, str) else text
-    if data and not data.endswith(b"\n"):
-        raise JournalError("journal has an uncommitted or damaged tail")
-    records = []
-    for number, line in enumerate(data.splitlines(), start):
-        try:
-            body, marker, commit = line.rsplit(b"\t", 2)
-        except ValueError:
-            raise JournalError(f"malformed frame at sequence {number}")
-        if marker != b"COMMIT" or \
-                hashlib.sha256(body).hexdigest().encode() != commit:
-            raise JournalError(f"commit marker mismatch at {number}")
-        frame = json.loads(body)
-        if frame.get("sequence") != number:
-            raise JournalError(f"sequence mismatch at {number}")
-        canonical = base64.b64decode(frame["act_base64"], validate=True)
-        if hashlib.sha256(canonical).hexdigest() != frame["act_digest"]:
-            raise JournalError(f"act digest mismatch at {number}")
-        records.append({"position": number + 1,
-                        "digest": "sha256:" + frame["act_digest"],
-                        "act": json.loads(canonical),
-                        "env": frame.get("envelope") or {}})
-    return records
 
 
 def _roles(rec):
@@ -122,16 +92,7 @@ class Board:
                              "bridge": _bridge(rec), "reason": reason})
 
     def _fold(self):
-        for rec in self.records:
-            act, env = rec["act"], rec["env"]
-            kind, data = act.get("kind"), act.get("data") or {}
-            if kind == "genesis" and self.owner is None:
-                self.owner = data.get("owner") or env.get("principal")
-                self.kinds |= set((data.get("units") or {}).keys())
-            elif kind == "admit" and data.get("member"):
-                self.members.add(data["member"])
-            elif kind == "define_kind" and data.get("name"):
-                self.kinds.add(data["name"])
+        self.owner, self.members, self.kinds = genesis(self.records)
         for rec in self.records:  # position order: latest predominates
             if rec["act"].get("kind") != "act":
                 continue

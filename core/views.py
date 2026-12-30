@@ -39,7 +39,10 @@ class RecordStore:
             finally:
                 db.close()
             records = [json.loads(r[1]) for r in rows]
-        except (sqlite3.Error, ValueError):
+            if [r["position"] for r in records] != \
+                    list(range(1, len(records) + 1)):
+                raise ValueError("saved positions are not a run")
+        except (sqlite3.Error, ValueError, KeyError, TypeError):
             self.drop(board)
             return [], None
         return records, rows[-1][0] if rows else None

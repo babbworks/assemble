@@ -8,6 +8,7 @@ common form is in [SERVICE-AGREEMENT-DRAFT.md](../SERVICE-AGREEMENT-DRAFT.md).
 - [Publishing and filing](publishing.md)
 - [Tracking](tracking.md)
 - [Genero routing](genero.md)
+- [Records](records.md)
 
 All run behind the one-shot provider process (`provider/provider.py`): one
 `{path, body}` in, one receipt out. The Stream log is the authority. No service

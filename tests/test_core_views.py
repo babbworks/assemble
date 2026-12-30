@@ -6,10 +6,11 @@ from core.views import RecordStore
 
 
 def parse(text, start=0):
-    """Toy journal: one line per record, "<sequence> <word>"."""
+    """Toy journal: one line per record, "<sequence> <word>". Only a line
+    feed ends a line, as in the real journal."""
     out = []
-    for offset, line in enumerate(text.splitlines()):
-        number, word = line.split()
+    for offset, line in enumerate(text.encode().splitlines()):
+        number, word = line.decode().split(" ", 1)
         if int(number) != start + offset:
             raise ValueError("sequence mismatch")
         out.append({"position": int(number) + 1, "word": word})
@@ -55,6 +56,21 @@ class SavedRecords(unittest.TestCase):
         writer.words += ["c"]
         self.assertEqual(self.read(writer), ["a", "b", "c"])
         self.assertEqual(writer.asked, [None, 1])
+
+    def test_a_line_separator_inside_a_record_does_not_split_it(self):
+        writer = Writer("a\u2028b", "c\x0cd")
+        self.assertEqual(self.read(writer), ["a\u2028b", "c\x0cd"])
+        writer.words += ["e"]
+        self.assertEqual(self.read(writer), ["a\u2028b", "c\x0cd", "e"])
+        self.assertEqual(writer.asked, [None, 1])
+
+    def test_a_saved_view_that_no_longer_verifies_is_rebuilt(self):
+        writer = Writer("a", "b")
+        self.read(writer)
+        store = RecordStore(self.dir)
+        store.append("demo", 1, ["1 b\n"], [{"position": 9, "word": "junk"}])
+        store.append("demo", 2, ["9 bad\n"], [{"position": 3, "word": "x"}])
+        self.assertEqual(self.read(writer), ["a", "b"])
 
     def test_a_different_history_is_read_again_from_the_start(self):
         self.read(Writer("a", "b"))
