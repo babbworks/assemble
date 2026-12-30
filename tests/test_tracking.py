@@ -20,9 +20,10 @@ class TrackingSynthetic(unittest.TestCase):
     def test_private_redacted_and_export_refuses(self):
         items = {i["subject_digest"]: i for i in self.svc.list_items({})["items"]}
         self.assertIsNone(items[PRIV]["title"]); self.assertTrue(items[PRIV]["redacted"])
-        owner = {i["subject_digest"]: i for i in
-                 self.svc.list_items({"viewer_is_owner": True})["items"]}
-        self.assertEqual(owner[PRIV]["title"], "secret work")
+        claimed = {i["subject_digest"]: i for i in
+                   self.svc.list_items({"viewer_is_owner": True})["items"]}
+        self.assertIsNone(claimed[PRIV]["title"])
+        self.assertTrue(claimed[PRIV]["redacted"])
         self.assertEqual(self.svc.export({"subject_digest": PRIV})["rule"], "sensitivity")
         self.assertEqual(self.svc.export({"subject_digest": SRC})["status"], "accepted")
     def test_decide_idempotent_conflict_ghost_verdict(self):
