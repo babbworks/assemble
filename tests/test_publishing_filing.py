@@ -24,6 +24,7 @@ class T(unittest.TestCase):
         self.assertEqual(self.svc.publish({**self.body,"title":"changed"},b"hello","public")["rule"],"idempotency-conflict")
     def test_destination_failure_unknown(self):
         class Boom:
+            def identify(self,m): return "x"
             def publish(self,m,md): raise OSError("down")
         svc=PublishingFiling(self.log,{"local-folder":Boom()})
         self.assertEqual(svc.publish(self.body,b"x","public")["status"],"unknown")

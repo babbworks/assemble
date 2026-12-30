@@ -110,6 +110,76 @@ class RealWriter(unittest.TestCase):
         v = self.log.verify()
         self.assertTrue(v.get("ok"), v)
 
+    def public(self, key, text):
+        src = self.note(text, "public", f"note-{key}")
+        return {"principal": "morgen", "request_key": key,
+                "source_digest": src, "destination": "local-folder",
+                "title": "t"}
+
+    def files(self):
+        return list(self.dest.glob("*.md"))
+
+    def publications(self):
+        return self.svc.list_publications()
+
+    def fresh(self, adapter=None):
+        return PublishingFiling(self.log, {
+            "local-folder": adapter or LocalFolderAdapter(self.dest)})
+
+    def test_a_retry_a_second_later_is_the_same_publication(self):
+        body = self.public("later", "same words")
+        first = self.svc.publish(body)
+        time.sleep(1.1)
+        again = self.fresh().publish(body)
+        self.assertEqual(again["status"], "accepted", again)
+        self.assertEqual(again["act_digest"], first["act_digest"])
+        self.assertEqual(len(self.publications()), 1)
+
+    def test_a_failed_write_is_already_on_record_and_a_retry_finishes_it(
+            self):
+        class Full(LocalFolderAdapter):
+            def publish(self, material, metadata):
+                raise OSError("disk full")
+        body = self.public("full", "not yet written")
+        r = self.fresh(Full(self.dest)).publish(body)
+        self.assertEqual(r["status"], "unknown", r)
+        self.assertEqual((len(self.publications()), self.files()), (1, []))
+        r = self.fresh().publish(body)
+        self.assertEqual(r["status"], "accepted", r)
+        self.assertEqual((len(self.publications()), len(self.files())), (1, 1))
+
+    def test_nothing_is_written_when_the_log_cannot_take_it(self):
+        body = self.public("nolog", "stays home")
+        self.log.append = lambda act: (_ for _ in ()).throw(
+            RuntimeError("writer away"))
+        with self.assertRaises(RuntimeError):
+            self.svc.publish(body)
+        self.assertEqual(self.files(), [])
+
+    def test_repeating_a_publish_does_not_undo_a_retraction(self):
+        body = self.public("gone", "taken back")
+        pub = self.svc.publish(body)["act_digest"]
+        self.svc.retract({"principal": "morgen", "request_key": "r-gone",
+                          "publication_digest": pub, "reason": "wrong"})
+        r = self.fresh().publish(body)
+        self.assertEqual((r["status"], r.get("destination_state")),
+                         ("accepted", "retracted"), r)
+        self.assertEqual(self.files(), [])
+
+    def test_a_retraction_that_failed_is_finished_by_repeating_it(self):
+        class Stuck(LocalFolderAdapter):
+            def retract(self, external_id):
+                raise OSError("in use")
+        pub = self.svc.publish(self.public("stuck", "hard to remove"))
+        ask = {"principal": "morgen", "request_key": "r-stuck",
+               "publication_digest": pub["act_digest"], "reason": "wrong"}
+        r = self.fresh(Stuck(self.dest)).retract(ask)
+        self.assertEqual(r["status"], "unknown", r)
+        r = self.fresh().retract(ask)
+        self.assertEqual((r["status"], r["destination_state"]),
+                         ("accepted", "removed"), r)
+        self.assertEqual(self.files(), [])
+
     def test_private_and_ghost_refuse_before_destination(self):
         src = self.note("secret", "private", "note-priv")
         r = self.svc.publish({"principal": "morgen", "request_key": "pub-priv",

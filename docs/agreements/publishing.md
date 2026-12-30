@@ -15,12 +15,14 @@ Code: `provider/publishing.py`.
 **Rules:** private material never publishes; internal material never goes to a
 public destination; a caller may raise sensitivity, never lower it.
 
-**Retry:** same request_key. The service's own memory lasts one process; across
-processes it rests on the Writer's request key, which has not been tested here.
+**Order:** the log records a publication or retraction before the destination is
+touched. A destination failure answers `unknown` with the recorded act; repeating
+the same request finishes it. Repeating a publish never restores a retracted copy.
+
+**Retry:** same request_key, at any later time; across processes it rests on the
+Writer's request key and the recorded act.
 
 **Leaves out:**
-- **The destination is written before the log records it.** A failure between the
-  two leaves a publication the log does not know about.
 - No signed preview: `plan` or `identity` on any write is refused
   (`plan-sign-unavailable`).
 - The only real adapter is a local folder (`ASSEMBLE_PUBLISHING_DIR`).

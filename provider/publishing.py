@@ -34,9 +34,12 @@ class LocalFolderAdapter:
     """Dry-run destination: writes material+receipt into a folder."""
     name="local-folder"
     def __init__(self,root): self.root=pathlib.Path(root)
+    def identify(self,material):
+        """The id this destination will give, known before writing."""
+        return hashlib.sha256(material).hexdigest()[:16]
     def publish(self,material,metadata):
         self.root.mkdir(parents=True,exist_ok=True)
-        ext=hashlib.sha256(material).hexdigest()[:16]
+        ext=self.identify(material)
         (self.root/f"{ext}.md").write_bytes(material)
         (self.root/f"{ext}.receipt.json").write_text(json.dumps(metadata,sort_keys=True))
         return {"external_id":ext,"url":None,"timestamp":int(time.time())}
@@ -119,14 +122,23 @@ class PublishingFiling:
         adapter=self.adapters.get(dest)
         if adapter is None:
             return {"status":"unknown","operation":op,"reason":"destination adapter unavailable","reconcile":"retry same request_key"}
-        try: ext=adapter.publish(material,{"source_digest":body["source_digest"],"title":body.get("title")})
-        except Exception as e:
-            return {"status":"unknown","operation":op,"reason":f"destination failure: {e}","reconcile":"retry same request_key; destination consulted before rewrite"}
+        # The log first: nothing leaves without a record of it. The act holds
+        # only what is known beforehand, so a later retry is the same act.
+        ext={"external_id":adapter.identify(material),"url":None}
         act={"op":op,"kind":"publication","source_digest":body["source_digest"],"destination":dest,
              "request_key":body["request_key"],"principal":body.get("principal"),
              "sensitivity":sens,"title":body.get("title"),"_material":material,**ext}
         try: d=self.log.append(act)
         except Exception as e: return self._append_failure(op,e)
+        if self._retraction(d):
+            return {"status":"accepted","operation":op,"act_digest":d,
+                    "destination_state":"retracted","request_key":body["request_key"]}
+        try: wrote=adapter.publish(material,{"source_digest":body["source_digest"],"title":body.get("title")})
+        except Exception as e:
+            return {"status":"unknown","operation":op,"act_digest":d,
+                    "reason":f"recorded, destination failure: {e}",
+                    "reconcile":"retry same request_key; it writes the destination"}
+        ext={**ext,**wrote}
         return self._store(idem,{"status":"accepted","operation":op,"request_key":body["request_key"],
             "source_digest":body["source_digest"],"destination":dest,"act_digest":d,
             "material_digest":"sha256:"+hashlib.sha256(material).hexdigest(),
@@ -138,12 +150,22 @@ class PublishingFiling:
         acts=dict(self.log.acts())
         if pub not in acts or acts[pub].get("op")!="publishing.publish":
             return refused(op,"publication not in log","ghost-publication")
-        if any(a.get("op")==op and a.get("publication_digest")==pub for _,a in self.log.acts()):
+        done=self._retraction(pub)
+        if done and (done.get("request_key"),done.get("principal"))!=(body["request_key"],body.get("principal")):
             return refused(op,"already retracted","retraction-state")
-        state=self.adapters[acts[pub]["destination"]].retract(acts[pub]["external_id"])
-        try: d=self.log.append({"op":op,"kind":"publication","publication_digest":pub,"reason":body.get("reason"),"destination_state":state,"request_key":body["request_key"],"principal":body.get("principal"),"sensitivity":"public"})
+        try: d=self.log.append({"op":op,"kind":"publication","publication_digest":pub,"reason":body.get("reason"),"request_key":body["request_key"],"principal":body.get("principal"),"sensitivity":"public"})
         except Exception as e: return self._append_failure(op,e)
+        try: state=self.adapters[acts[pub]["destination"]].retract(acts[pub]["external_id"])
+        except Exception as e:
+            return {"status":"unknown","operation":op,"act_digest":d,
+                    "reason":f"recorded, destination failure: {e}",
+                    "reconcile":"retry same request_key; it removes the copy"}
         return self._store(idem,{"status":"accepted","operation":op,"act_digest":d,"destination_state":state})
+    def _retraction(self,publication):
+        for _,a in self.log.acts():
+            if a.get("op")=="publishing.retract" and a.get("publication_digest")==publication:
+                return a
+        return None
     def file(self,body):
         op="filing.file"; idem=self._idem(op,body)
         if isinstance(idem,dict): return idem
