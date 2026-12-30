@@ -43,3 +43,7 @@ unpaired without a counter.
 **Boards:** a root board records its child boards. A change of setup opens a new
 board that `replaces` the old: the old one is closed, stays readable and takes no
 more records from this service. Other services do not yet check for closing.
+
+A device has one key in force. `unpair` withdraws the key for good. A record in
+the log that cannot be understood, or whose signature fails, changes nothing and
+uses no counter.

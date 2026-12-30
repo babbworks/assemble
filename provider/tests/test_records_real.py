@@ -229,6 +229,60 @@ class Records(unittest.TestCase):
         self.assertEqual((item["signed_by"], item["holder"], item["proven"]),
                          (None, None, False))
 
+    def raw(self, action, data, text="x"):
+        """An act written straight to the log, past the service's checks."""
+        self.n += 1
+        env = Service(None).envelope(
+            f"records.{action}", action,
+            {"principal": "morgen", "board": self.board}, f"raw{self.n}",
+            text, [], data)
+        r = self.w.call("/api/writer/submit", {"envelope": env})
+        self.assertEqual(r["status"], "accepted", r)
+
+    def test_a_key_is_paired_once_and_revocation_is_final(self):
+        device, person, pairing, secret = self.paired()
+        public = identity.public_key_hex(secret)
+        again = dict(thing=device, holder=person, public_key=public)
+        self.assertEqual(self.req("pair", **again).get("rule"),
+                         "records.pairing")
+        self.raw("pair", dict(again))  # nor does the log make it so
+        self.req("unpair", pairing=pairing)
+        self.assertEqual(self.device_create(device, secret, 1, "Yard")
+                         .get("rule"), "records.signature")
+        self.assertEqual(self.req("pair", **again).get("rule"),
+                         "records.pairing")
+
+    def test_a_new_key_leaves_earlier_work_signable_up_to_the_counter(self):
+        device, person, pairing, secret = self.paired()
+        self.req("unpair", pairing=pairing, last_counter=5)
+        r = self.req("pair", thing=device, holder=person,
+                     public_key=identity.public_key_hex(bytes([9]) * 32))
+        self.assertEqual(r["status"], "accepted", r)
+        for key, counter in ((secret, 5), (bytes([9]) * 32, 6)):
+            r = self.device_create(device, key, counter, f"Yard {counter}")
+            self.assertEqual(r["status"], "accepted", r)
+
+    def test_a_forged_record_does_not_use_up_a_counter(self):
+        device, _person, _pairing, secret = self.paired()
+        origin = {"device": device, "counter": 1, "kind": "place",
+                  "name": "Fake"}
+        self.raw("create", {"kind": "place", "origin": origin,
+                            "signature": "ab" * 64}, "Fake")
+        r = self.device_create(device, secret, 1, "Yard")
+        self.assertEqual(r["status"], "accepted", r)
+
+    def test_malformed_records_in_the_log_do_not_stop_reading(self):
+        device, person, _pairing, _secret = self.paired()
+        origin = {"device": device, "counter": 2, "kind": "place",
+                  "name": "Odd"}
+        self.raw("create", {"kind": "place", "origin": origin,
+                            "signature": ["not", "text"]}, "Odd")
+        self.raw("pair", {"thing": person, "holder": person, "public_key": 7})
+        self.raw("pair", {"thing": ["x"], "holder": person,
+                          "public_key": "00" * 32})
+        self.raw("create", {"kind": "place", "origin": "not a dict"}, "Odd 2")
+        self.assertIn("Ada", [t["name"] for t in self.things().values()])
+
     def test_only_a_device_and_a_person_can_be_paired(self):
         a = self.create("Orchard Cafe")
         r = self.req("pair", thing=a, holder=a, public_key="00" * 32)

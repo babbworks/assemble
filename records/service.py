@@ -66,14 +66,12 @@ class Records(Service):
 
             def check():
                 if "signature" in data:
-                    pairing = ident and things.pairing_for(data["origin"])
-                    if not pairing or not verify_record(
-                            things.pairings[pairing]["public_key"],
+                    if not ident or not things.signed_pairing(
                             data["origin"], data["signature"]):
                         self.refuse(op, "signature",
                                 "not signed by a device paired for this record")
                 if ident not in things.things and "signature" in data and \
-                        things.counter_used(data["origin"]):
+                        things.used(data["origin"]):
                     self.refuse(op, "counter-used",
                                 "that device has already used this counter")
                 if ident in things.things:
@@ -117,9 +115,14 @@ class Records(Service):
                     any(c not in "0123456789abcdef" for c in key):
                 self.refuse(op, "pairing",
                         "pair a device with a person, giving its public key")
+
+            def check():
+                if not things.may_pair(body["thing"], key):
+                    self.refuse(op, "pairing", "the device already has a key "
+                                "in force, or this key was withdrawn")
             return ("paired", [thing["created"], holder["created"]],
                     {"thing": body["thing"], "holder": body["holder"],
-                     "public_key": key}, lambda: None)
+                     "public_key": key}, check)
         if action in ("rename", "alias"):
             return (self.text(op, body), [thing["created"]],
                     {"thing": body["thing"]}, lambda: None)

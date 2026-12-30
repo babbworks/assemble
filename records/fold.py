@@ -20,6 +20,10 @@ def _checked(public_key, signed, signature):
     return verify_record(public_key, json.loads(signed), signature)
 
 
+def _slot(origin):
+    return str(origin.get("device")), str(origin.get("counter"))
+
+
 class Things:
     def __init__(self, records):
         self.records = records
@@ -28,10 +32,38 @@ class Things:
         self.links = {}  # "same as" act digest -> (from id, into id)
         self.pairings = {}  # act digest -> {device, holder, public_key, ...}
         self.closed = None  # the board that replaced this one
+        self.counters = set()  # (device, counter) of every signed act
+        self.signed = {}  # act digest -> (holder, device) that signed it
         for rec in records:
             self._apply(rec)
 
     def _apply(self, rec):
+        """A record the fold cannot make sense of changes nothing; one bad
+        entry must not stop the board being read."""
+        try:
+            self._verify(rec)
+            self._fold(rec)
+        except (TypeError, ValueError, KeyError, AttributeError):
+            pass
+
+    def _verify(self, rec):
+        """Signatures are checked here, once, against the pairings in force
+        when the record was written. Only a verified one uses a counter."""
+        env, act = rec["env"], rec["act"]
+        if env.get("principal") != self.owner:
+            return
+        for data in (act.get("data") or {}).values():
+            if not isinstance(data, dict):
+                continue
+            origin, signature = data.get("origin"), data.get("signature")
+            pairing = self.signed_pairing(origin, signature)
+            if pairing and not self.used(origin):
+                self.counters.add(_slot(origin))
+                held = self.pairings[pairing]
+                self.signed[rec["digest"]] = (held["holder"], held["device"],
+                                              pairing)
+
+    def _fold(self, rec):
         env, act = rec["env"], rec["act"]
         action = BRIDGES.get((env.get("bridge") or {}).get("id"))
         data = (act.get("data") or {}).get("record")
@@ -47,10 +79,12 @@ class Things:
             except ValueError:
                 return
             signed_by, holder = None, None
-            if data.get("signature") and isinstance(data.get("origin"), dict):
-                signed_by = self.pairing_for(data["origin"])
-                if signed_by:
-                    holder = self.pairings[signed_by]["holder"]
+            origin = data.get("origin")
+            # signed only if the device signed this kind and this name
+            if rec["digest"] in self.signed and \
+                    origin.get("kind") == data.get("kind") and \
+                    origin.get("name") == value:
+                holder, _device, signed_by = self.signed[rec["digest"]]
             self.things.setdefault(ident, {
                 "kind": data.get("kind"), "name": value, "aliases": [],
                 "created": rec["digest"], "signed_by": signed_by,
@@ -66,7 +100,8 @@ class Things:
                 thing["aliases"].append(value)
         elif action == "pair":
             if data.get("thing") in self.things and \
-                    data.get("holder") in self.things:
+                    data.get("holder") in self.things and \
+                    self.may_pair(data["thing"], data.get("public_key")):
                 self.pairings[rec["digest"]] = {
                     "device": data["thing"], "holder": data["holder"],
                     "public_key": data.get("public_key"),
@@ -81,8 +116,10 @@ class Things:
             self.closed = self.closed or value
         elif action == "unpair":
             pairing = self.pairings.get(data.get("pairing"))
-            if pairing is not None and pairing["last_counter"] is None:
-                pairing["last_counter"] = data.get("last_counter")
+            last = data.get("last_counter")
+            if pairing is not None and pairing["last_counter"] is None \
+                    and type(last) is int:
+                pairing["last_counter"] = last
         elif action == "same":
             a, b = data.get("thing"), data.get("into")
             if a in self.things and b in self.things \
@@ -93,40 +130,34 @@ class Things:
             if cited:
                 self.links.pop(cited[0], None)
 
-    def counter_used(self, origin):
-        """The id of a signed thing already holding this device counter."""
-        key = (origin.get("device"), origin.get("counter"))
-        for ident, thing in self.things.items():
-            held = thing["origin"]
-            if thing["signed_by"] and \
-                    (held.get("device"), held.get("counter")) == key:
-                return ident
-        return None
+    def used(self, origin):
+        return _slot(origin) in self.counters
 
-    def proven(self, ident):
-        """Whether the device record behind a thing really is signed by the
-        key it claims. Checked from the log, not taken from the writer."""
-        thing = self.things[ident]
-        if not thing["signed_by"]:
+    def may_pair(self, device, public_key):
+        """A device has one key in force, and a withdrawn key never returns."""
+        if not isinstance(public_key, str):
             return False
-        origin = thing["origin"]
-        return (origin_id(origin) == ident
-                and origin.get("kind") == thing["kind"]
-                and self.counter_used(origin) == ident
-                and _checked(
-                    self.pairings[thing["signed_by"]]["public_key"],
-                    canonical(origin), thing["signature"]))
+        return not any(
+            p["public_key"] == public_key and p["last_counter"] is not None
+            or p["device"] == device and p["last_counter"] is None
+            for p in self.pairings.values())
 
-    def pairing_for(self, origin):
-        """The newest pairing that covers this device record, or None."""
+    def signed_pairing(self, origin, signature):
+        """The pairing whose key signed this device record and still covers
+        its counter, or None."""
+        if not isinstance(origin, dict) or not isinstance(signature, str):
+            return None
         device, counter = origin.get("device"), origin.get("counter")
-        found = None
-        for digest, pairing in self.pairings.items():
+        if type(counter) is not int:
+            return None
+        for digest, pairing in reversed(list(self.pairings.items())):
             last = pairing["last_counter"]
             if pairing["device"] == device and \
-                    (last is None or (type(counter) is int and counter <= last)):
-                found = digest
-        return found
+                    (last is None or counter <= last) and \
+                    _checked(pairing["public_key"], canonical(origin),
+                             signature):
+                return digest
+        return None
 
     def root(self, ident):
         """The id used from now on for this one."""
@@ -149,7 +180,7 @@ class Things:
                 if name != thing["name"] and name not in aliases:
                     aliases.append(name)
         extra = {"purpose": thing["purpose"]} if "purpose" in thing else {}
-        proven = self.proven(ident)
+        proven = thing["signed_by"] is not None
         return {**extra, "proven": proven,
                 "id": ident, "kind": thing["kind"], "name": thing["name"],
                 "aliases": aliases, "merged": merged,
