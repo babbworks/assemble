@@ -34,6 +34,19 @@ class LocalFolderAdapter:
     """Dry-run destination: writes material+receipt into a folder."""
     name="local-folder"
     def __init__(self,root): self.root=pathlib.Path(root)
+    @classmethod
+    def for_board(cls,base,board):
+        """Boards do not share files: a retraction sees only its own log."""
+        if not isinstance(board,str) or not NAME_RE.fullmatch(board):
+            raise ValueError("board name cannot be a folder")
+        return cls(pathlib.Path(base)/board)
+    def _file(self,external_id,suffix):
+        # ids come back from the log, so they are checked before any path
+        if not isinstance(external_id,str) or not re.fullmatch(r"[0-9a-f]{16}",external_id):
+            raise ValueError("not an id this destination gave")
+        return self.root/f"{external_id}{suffix}"
+    def _files(self,external_id):
+        return [self._file(external_id,s) for s in (".md",".receipt.json")]
     def identify(self,material):
         """The id this destination will give, known before writing."""
         return hashlib.sha256(material).hexdigest()[:16]
@@ -44,11 +57,11 @@ class LocalFolderAdapter:
         (self.root/f"{ext}.receipt.json").write_text(json.dumps(metadata,sort_keys=True))
         return {"external_id":ext,"url":None,"timestamp":int(time.time())}
     def holds(self,external_id):
-        return (self.root/f"{external_id}.md").exists()
+        return any(p.exists() for p in self._files(external_id))
     def retract(self,external_id):
-        p=self.root/f"{external_id}.md"
-        if p.exists(): p.unlink(); return "removed"
-        return "already-absent"
+        present=[p for p in self._files(external_id) if p.exists()]
+        for p in present: p.unlink()
+        return "removed" if present else "already-absent"
 
 class MemoryLog:
     """Synthetic labelled log seam for tests."""
@@ -219,8 +232,9 @@ class PublishingFiling:
         def status(d,a):
             if d not in retracted: return "published"
             holds=getattr(self.adapters.get(a["destination"]),"holds",None)
-            if holds and holds(a["external_id"]) and not self._shared(d,acts):
-                return "retraction-pending"
+            try: left=bool(holds and holds(a.get("external_id")) and not self._shared(d,acts))
+            except (ValueError,OSError): left=True  # cannot be shown removed
+            if left: return "retraction-pending"
             return "retracted"
         return [{"act_digest":d,"status":status(d,a),**a}
                 for d,a in acts.items() if a.get("op")=="publishing.publish"]

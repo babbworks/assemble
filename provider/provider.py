@@ -131,8 +131,15 @@ def handle(request, backend=None, cas=None):
                 call, board, viewer_envelope=body.get("viewer_envelope")),
             board=board, principal=body.get("principal") or "morgen")
         dest = os.environ.get("ASSEMBLE_PUBLISHING_DIR")
-        adapters = ({"local-folder": LocalFolderAdapter(dest)} if dest
-                    else {})
+        adapters = {}
+        if dest:
+            try:
+                adapters["local-folder"] = LocalFolderAdapter.for_board(
+                    dest, board)
+            except ValueError as exc:
+                return {"status": "refused", "operation": path,
+                        "layer": "service", "rule": "board",
+                        "reason": str(exc)}
         svc = PublishingFiling(log, adapters)
         method = getattr(svc, PUBLISHING_ROUTES[path])
         try:

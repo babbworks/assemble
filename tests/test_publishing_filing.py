@@ -1,6 +1,9 @@
 import sys,pathlib,tempfile,unittest
 sys.path.insert(0,str(pathlib.Path(__file__).parent.parent/"provider"))
 from publishing import *
+from writer_log import WriterLog
+import os
+from provider import handle
 SRC="sha256:"+"a"*64
 class T(unittest.TestCase):
     def setUp(self):
@@ -36,6 +39,43 @@ class T(unittest.TestCase):
             return self.svc.retract({"principal":"morgen","request_key":key,"publication_digest":pub["act_digest"]})
         self.assertEqual(retract(first,"r-a")["destination_state"],"kept-shared")
         self.assertEqual(retract(second,"r-b")["destination_state"],"removed")
+    def test_an_id_that_is_not_ours_never_reaches_the_disk(self):
+        adapter=LocalFolderAdapter(self.tmp.name)
+        for bad in ("../x","/etc/passwd","a"*16+"\n",None,["x"]):
+            for act in (adapter.holds,adapter.retract):
+                with self.assertRaises(ValueError): act(bad)
+    def test_a_forged_publication_does_not_break_the_list_or_retract(self):
+        forged=self.log.append({"op":"publishing.publish","source_digest":SRC,"destination":"local-folder","external_id":"../x","principal":"morgen"})
+        r=self.svc.retract({"principal":"morgen","request_key":"r-f","publication_digest":forged})
+        self.assertEqual(r["status"],"unknown",r)
+        self.assertEqual([x["status"] for x in self.svc.list_publications()],["retraction-pending"])
+    def test_retraction_takes_the_receipt_too(self):
+        r=self.svc.publish(self.body,b"hello","public")
+        self.svc.retract({"principal":"morgen","request_key":"r-x","publication_digest":r["act_digest"]})
+        self.assertEqual(list(pathlib.Path(self.tmp.name).iterdir()),[])
+    def test_each_board_has_its_own_folder(self):
+        a=LocalFolderAdapter.for_board(self.tmp.name,"one")
+        b=LocalFolderAdapter.for_board(self.tmp.name,"two")
+        ident=a.publish(b"same",{})["external_id"]; b.publish(b"same",{})
+        a.retract(ident)
+        self.assertEqual((a.holds(ident),b.holds(ident)),(False,True))
+        for bad in ("..","a/b","",None):
+            with self.assertRaises(ValueError): LocalFolderAdapter.for_board(self.tmp.name,bad)
+    def test_only_the_publishing_bridge_makes_a_publication(self):
+        def record(bridge):
+            return {"act_digest":"sha256:"+"d"*64,"position":1,"envelope":{"bridge":{"id":bridge},"act":{"data":{"bridge":{"publishing":{"op":"publishing.publish"}}}}}}
+        class Board:
+            def __init__(self,bridge): self.bridge=bridge
+            def board(self,name): return self
+            def acts(self): return [record(self.bridge)]
+        self.assertEqual(WriterLog(Board("bridge/filing-file/1")).acts(),[])
+        self.assertEqual(len(WriterLog(Board("bridge/publishing-publish/1")).acts()),1)
+    def test_a_board_name_that_is_no_folder_is_answered_not_raised(self):
+        os.environ["ASSEMBLE_PUBLISHING_DIR"]=self.tmp.name
+        self.addCleanup(os.environ.pop,"ASSEMBLE_PUBLISHING_DIR",None)
+        def away(path,body): return {"_http_status":400,"error":"no such board"}
+        r=handle({"path":"/api/publishing/list","body":{"board":"../up"}},backend=away)
+        self.assertEqual(r["status"],"refused",r)
     def test_retract(self):
         r=self.svc.publish(self.body,b"hello","public")
         rr=self.svc.retract({"principal":"morgen","request_key":"r1","publication_digest":r["act_digest"],"reason":"oops"})
