@@ -1,4 +1,5 @@
 """Records service: create, name and merge the things work is about."""
+from core.identity import verify_record
 from core.ids import origin_id
 from core.journal import parse_journal, read_board
 from core.outcomes import Stop, refused, unknown
@@ -12,7 +13,9 @@ MAX_NAME_BYTES = 200
 COMMON = {"board", "viewer_envelope"}
 WRITE = COMMON | {"principal", "request_key", "identity", "declare_kinds"}
 FIELDS = {  # action -> (required, optional)
-    "create": ({"kind", "name"}, {"origin"}),
+    "create": ({"kind", "name"}, {"origin", "signature"}),
+    "pair": ({"thing", "holder", "public_key"}, set()),
+    "unpair": ({"pairing", "last_counter"}, set()),
     "rename": ({"thing", "name"}, set()),
     "alias": ({"thing", "name"}, set()),
     "same": ({"thing", "into"}, set()),
@@ -42,7 +45,7 @@ def _check_fields(op, action, body):
         _refuse(op, "records.field-undeclared",
                 f"undeclared fields {sorted(set(body) - allowed)}")
     for name in sorted(needed):
-        if not body.get(name):
+        if body.get(name) in (None, ""):
             _refuse(op, "records.field-missing", f"{name} is required")
 
 
@@ -73,8 +76,17 @@ def _plan(op, action, things, body):
             except ValueError as exc:
                 _refuse(op, "records.origin", str(exc))
             data["origin"] = body["origin"]
+        if body.get("signature") is not None:
+            data["signature"] = body["signature"]
 
         def check():
+            if "signature" in data:
+                pairing = ident and things.pairing_for(data["origin"])
+                if not pairing or not verify_record(
+                        things.pairings[pairing]["public_key"],
+                        data["origin"], data["signature"]):
+                    _refuse(op, "records.signature",
+                            "not signed by a device paired for this record")
             if ident in things.things:
                 _refuse(op, "records.already-recorded",
                         f"that device record is already {ident}")
@@ -83,7 +95,30 @@ def _plan(op, action, things, body):
         return "not the same", [body["same"]], {}, lambda: (
             body["same"] in things.links or
             _refuse(op, "records.not-joined", "no such joining in force"))
+    if action == "unpair":
+        if type(body["last_counter"]) is not int or body["last_counter"] < 0:
+            _refuse(op, "records.pairing",
+                    "last_counter is the last record still accepted")
+
+        def check():
+            held = things.pairings.get(body["pairing"])
+            if held is None or held["last_counter"] is not None:
+                _refuse(op, "records.pairing", "no such pairing in force")
+        return ("unpair", [body["pairing"]],
+                {"pairing": body["pairing"],
+                 "last_counter": body["last_counter"]}, check)
     thing = _known(op, things, body["thing"])
+    if action == "pair":
+        holder = _known(op, things, body["holder"])
+        key = body["public_key"]
+        if thing["kind"] != "device" or holder["kind"] != "person" or \
+                not isinstance(key, str) or len(key) != 64 or \
+                any(c not in "0123456789abcdef" for c in key):
+            _refuse(op, "records.pairing",
+                    "pair a device with a person, giving its public key")
+        return ("paired", [thing["created"], holder["created"]],
+                {"thing": body["thing"], "holder": body["holder"],
+                 "public_key": key}, lambda: None)
     if action in ("rename", "alias"):
         return (_name(op, body), [thing["created"]],
                 {"thing": body["thing"]}, lambda: None)
@@ -176,8 +211,13 @@ def route(path, body, call):
             return {"status": "read", "operation": op,
                     "items": things.views(body.get("kind"))}
         _known(op, things, body["thing"])
-        return {"status": "read", "operation": op,
-                "item": things.view(body["thing"])}
+        item = things.view(body["thing"])
+        held = things.things[item["id"]]
+        # checked again here, so reading one thing does not rest on the writer
+        item["proven"] = bool(held["signed_by"]) and verify_record(
+            things.pairings[held["signed_by"]]["public_key"],
+            held["origin"], held["signature"])
+        return {"status": "read", "operation": op, "item": item}
     except Stop as stop:
         return stop.outcome
     except Exception as exc:

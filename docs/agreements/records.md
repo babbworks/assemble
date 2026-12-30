@@ -8,8 +8,12 @@ Code: `records/`, ids in `core/ids.py`.
 | `/api/records/rename`, `/alias` | thing, name | |
 | `/api/records/same` | thing, into | |
 | `/api/records/unsame` | same (the digest of the joining act) | |
+| `/api/records/pair` | thing (device), holder (person), public_key | |
+| `/api/records/unpair` | pairing, last_counter | |
 | `/api/records/list` | board | kind |
 | `/api/records/get` | board, thing | |
+
+**Signing:** `create` takes `signature` over the canonical `origin`.
 
 Writes also take board, principal and request_key.
 
@@ -26,4 +30,6 @@ anything, keeps the old id answering, and can be withdrawn.
 **Retry:** same request_key; a changed request under it is refused.
 
 **Leaves out:** only the board owner writes. No fields beyond kind and name yet.
-Nothing is signed yet, so an `origin` is taken on the station's word.
+A device signs its record (Ed25519). A signature that does not match a pairing in
+force is refused. An unsigned record is kept as a report: `proven` is false.
+After `unpair`, records up to `last_counter` still verify; later ones do not.

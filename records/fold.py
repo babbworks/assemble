@@ -3,7 +3,7 @@ from core.ids import origin_id
 from core.journal import genesis, typed
 
 BRIDGE = "bridge/records-{}/1"
-ACTIONS = ("create", "rename", "alias", "same", "unsame")
+ACTIONS = ("create", "rename", "alias", "same", "unsame", "pair", "unpair")
 BRIDGES = {BRIDGE.format(a): a for a in ACTIONS}
 
 
@@ -13,6 +13,7 @@ class Things:
         self.owner, self.members, self.kinds = genesis(records)
         self.things = {}  # id -> {kind, name, aliases, created (act digest)}
         self.links = {}  # "same as" act digest -> (from id, into id)
+        self.pairings = {}  # act digest -> {device, holder, public_key, ...}
         for rec in records:
             self._apply(rec)
 
@@ -31,9 +32,16 @@ class Things:
                     else rec["digest"]
             except ValueError:
                 return
+            signed_by, holder = None, None
+            if data.get("signature") and data.get("origin"):
+                signed_by = self.pairing_for(data["origin"])
+                if signed_by:
+                    holder = self.pairings[signed_by]["holder"]
             self.things.setdefault(ident, {
                 "kind": data.get("kind"), "name": value, "aliases": [],
-                "created": rec["digest"]})
+                "created": rec["digest"], "signed_by": signed_by,
+                "holder": holder, "origin": data.get("origin"),
+                "signature": data.get("signature")})
         elif action in ("rename", "alias"):
             thing = self.things.get(data.get("thing"))
             if thing is None:
@@ -42,15 +50,37 @@ class Things:
                 thing["name"] = value
             elif value not in thing["aliases"]:
                 thing["aliases"].append(value)
+        elif action == "pair":
+            if data.get("thing") in self.things and \
+                    data.get("holder") in self.things:
+                self.pairings[rec["digest"]] = {
+                    "device": data["thing"], "holder": data["holder"],
+                    "public_key": data.get("public_key"),
+                    "last_counter": None}
+        elif action == "unpair":
+            pairing = self.pairings.get(data.get("pairing"))
+            if pairing is not None and pairing["last_counter"] is None:
+                pairing["last_counter"] = data.get("last_counter")
         elif action == "same":
             a, b = data.get("thing"), data.get("into")
             if a in self.things and b in self.things \
                     and self.root(a) != self.root(b):
                 self.links[rec["digest"]] = (self.root(a), self.root(b))
-        else:
+        elif action == "unsame":
             cited = [typed(c) for c in act.get("cites") or []]
             if cited:
                 self.links.pop(cited[0], None)
+
+    def pairing_for(self, origin):
+        """The newest pairing that covers this device record, or None."""
+        device, counter = origin.get("device"), origin.get("counter")
+        found = None
+        for digest, pairing in self.pairings.items():
+            last = pairing["last_counter"]
+            if pairing["device"] == device and \
+                    (last is None or (type(counter) is int and counter <= last)):
+                found = digest
+        return found
 
     def root(self, ident):
         """The id used from now on for this one."""
@@ -73,7 +103,8 @@ class Things:
                 if name != thing["name"] and name not in aliases:
                     aliases.append(name)
         return {"id": ident, "kind": thing["kind"], "name": thing["name"],
-                "aliases": aliases, "merged": merged}
+                "aliases": aliases, "merged": merged,
+                "signed_by": thing["signed_by"], "holder": thing["holder"]}
 
     def views(self, kind=None):
         items = [self.view(i) for i in self.things if self.root(i) == i]

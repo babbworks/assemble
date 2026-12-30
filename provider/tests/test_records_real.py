@@ -10,6 +10,8 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent)]
 import support  # noqa: E402
 from provider import handle  # noqa: E402
+sys.path.append(str(HERE.parent.parent))
+from core import identity  # noqa: E402
 
 ROOT = os.environ.get("STREAM_REPO")
 
@@ -139,6 +141,52 @@ class Records(unittest.TestCase):
             self.assertEqual(self.things()[a]["name"], "North\u2028Yard")
         self.create("After")
         self.assertEqual(len(self.things()), 2)
+
+    def paired(self, secret=bytes([3]) * 32):
+        device = self.create("tqt", kind="device")
+        person = self.create("Ada", kind="person")
+        r = self.req("pair", thing=device, holder=person,
+                     public_key=identity.public_key_hex(secret))
+        self.assertEqual(r["status"], "accepted", r)
+        return device, person, r["act"]["act_digest"], secret
+
+    def device_create(self, device, secret, counter, name, **kw):
+        origin = {"device": device, "counter": counter, "name": name}
+        return self.req("create", kind="place", name=name, origin=origin,
+                        signature=identity.sign_record(secret, origin), **kw)
+
+    def test_a_signed_device_record_is_proven_to_its_holder(self):
+        device, person, pairing, secret = self.paired()
+        r = self.device_create(device, secret, 1, "Yard")
+        self.assertEqual(r["status"], "accepted", r)
+        item = self.req("get", thing=r["thing"])["item"]
+        self.assertEqual((item["signed_by"], item["holder"], item["proven"]),
+                         (pairing, person, True))
+
+    def test_an_unsigned_record_is_kept_but_not_proven(self):
+        a = self.create("Yard", kind="place")
+        item = self.req("get", thing=a)["item"]
+        self.assertEqual((item["signed_by"], item["proven"]), (None, False))
+
+    def test_a_wrong_or_revoked_signature_writes_nothing(self):
+        device, _person, pairing, secret = self.paired()
+        n = len(self.w.log(self.board))
+        r = self.device_create(device, bytes([4]) * 32, 1, "Yard")
+        self.assertEqual(r.get("rule"), "records.signature", r)
+        self.assertEqual(len(self.w.log(self.board)), n)
+        self.assertEqual(self.req("unpair", pairing=pairing,
+                                  last_counter=1)["status"], "accepted")
+        # work done before the revocation still counts, later work does not
+        self.assertEqual(self.device_create(device, secret, 1,
+                                            "Old")["status"], "accepted")
+        self.assertEqual(self.device_create(device, secret, 2,
+                                            "New").get("rule"),
+                         "records.signature")
+
+    def test_only_a_device_and_a_person_can_be_paired(self):
+        a = self.create("Orchard Cafe")
+        r = self.req("pair", thing=a, holder=a, public_key="00" * 32)
+        self.assertEqual(r.get("rule"), "records.pairing", r)
 
     def test_list_filters_by_kind(self):
         self.create("Ada", kind="person")
