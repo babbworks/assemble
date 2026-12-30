@@ -14,7 +14,9 @@ A change is `{"id": …, "set": {column: text}}` or `{"id": …, "remove": true}
 board holds; a join enters a register once. The log is the authority: the CSV in
 `ASSEMBLE_REGISTER_DIR/<board>/<register>.csv` is rebuilt whole from it and
 replaced in one step, readable by its owner only. Each row names the join that
-last changed it. Text that a spreadsheet would run as a formula is prefixed `'`.
+last changed it. Text that a spreadsheet would run as a formula is prefixed `'`, also after `;` or
+`,`. Ids and values are one printable line. An act in the log that breaks these
+rules changes nothing.
 The digest lists unreviewed returns, accepted returns not joined, joins not yet
 applied and job reports waiting, with a fingerprint of that list.
 

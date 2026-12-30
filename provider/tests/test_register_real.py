@@ -9,8 +9,10 @@ import unittest
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent)]
+sys.path.append(str(HERE.parent.parent))
 import support  # noqa: E402
 from provider import handle  # noqa: E402
+from register.service import Register as Service  # noqa: E402
 
 ROOT = os.environ.get("STREAM_REPO")
 
@@ -139,6 +141,37 @@ class Register(unittest.TestCase):
         self.assertEqual((row["id"], row["name"], row["note"],
                           row["balance"]),
                          ("'=1+1", "'@cmd", "'-2+3", "-12.50"))
+
+    def test_a_formula_cannot_hide_behind_a_separator_or_space(self):
+        self.apply(self.joined(), [{"id": "s1", "set": {
+            "a": "x;=1+1", "b": "  =2+2", "c": "see, @cmd", "d": "a; fine"}}])
+        row = self.rows()[0]
+        self.assertEqual((row["a"], row["b"], row["c"], row["d"]),
+                         ("x;'=1+1", "'  =2+2", "see, '@cmd", "a; fine"))
+        r = self.apply(self.joined(), [{"id": "s2", "set": {"a": "x\n=1"}}])
+        self.assertEqual(r.get("rule"), "register.changes", r)
+
+    def test_an_act_written_straight_to_the_log_is_held_to_the_same_rules(
+            self):
+        join = self.joined()
+        self.apply(self.joined(), [{"id": "s1", "set": {"name": "Ada"}}])
+        for n, (register, changes) in enumerate((
+                ("suppliers", [{"id": "s2", "set": {"=cmd": "x"}}]),
+                ("suppliers", [{"id": "s3", "set": {"name": ["x"]}}]),
+                ("suppliers", [{"id": ["s4"], "set": {"name": "x"}}]),
+                ("../x", [{"id": "s5", "set": {"name": "x"}}]))):
+            env = Service(None).envelope(
+                "register.apply", "apply",
+                {"principal": "morgen", "board": self.board}, f"raw{n}",
+                "applied", [join], {"register": register, "join": join,
+                                    "changes": changes})
+            r = self.w.call("/api/writer/submit", {"envelope": env})
+            self.assertEqual(r["status"], "accepted", r)
+        r = self.call("/api/register/export", principal="morgen",
+                      register="suppliers")
+        self.assertEqual(r["status"], "accepted", r)
+        self.assertEqual([(x["id"], x["name"]) for x in self.rows()],
+                         [("s1", "Ada")])
 
     def test_the_file_is_rebuilt_from_the_log(self):
         self.apply(self.joined(), [{"id": "s1", "set": {"name": "Ada"}}])

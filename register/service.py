@@ -8,13 +8,10 @@ import tempfile
 from core.outcomes import refused
 from core.service import Service
 from core.submit import canonical, tagged_digest
-from register.fold import Registers
+from register.fold import NAME_RE, Registers, valid_changes
 
-NAME_RE = re.compile(r"^[a-z][a-z0-9_]{0,31}$")
 BOARD_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
 NUMBER_RE = re.compile(r"^-?\d+(\.\d+)?$")
-MAX_CHANGES = 100
-MAX_VALUE_BYTES = 800
 FIELDS = {
     "apply": ({"register", "join", "changes"}, set()),
     "export": ({"register"}, set()),
@@ -25,9 +22,12 @@ ROUTES = {f"/api/register/{action}": action for action in FIELDS}
 
 
 def cell(value):
-    """Spreadsheets run cells that start like a formula; keep them text."""
-    if value[:1] in ("=", "+", "-", "@", "\t", "\r") \
-            and not NUMBER_RE.match(value):
+    """Spreadsheets run cells that start like a formula; keep them text.
+    Some locales split on `;` or `,`, so the same holds after those."""
+    if NUMBER_RE.fullmatch(value):
+        return value
+    value = re.sub(r"([;,]\s*)(?=[=+\-@])", r"\1'", value)
+    if value.lstrip()[:1] in ("=", "+", "-", "@"):
         return "'" + value
     return value
 
@@ -39,8 +39,8 @@ def write_csv(path, rows):
     handle, temporary = tempfile.mkstemp(dir=path.parent, suffix=".tmp")
     try:
         with os.fdopen(handle, "w", newline="", encoding="utf-8") as out:
-            writer = csv.writer(out)
-            writer.writerow(["id", *columns, "source"])
+            writer = csv.writer(out, quoting=csv.QUOTE_ALL)
+            writer.writerow(["id", *map(cell, columns), "source"])
             for ident in sorted(rows):
                 row = rows[ident]
                 writer.writerow([cell(ident)]
@@ -56,34 +56,17 @@ class Register(Service):
     name, act_kind, fields, state = "register", "register", FIELDS, Registers
     actions = ("apply", "export")
 
-    def _text(self, value, limit):
-        return isinstance(value, str) and len(value.encode()) <= limit
-
     def register_name(self, op, body):
         if not isinstance(body["register"], str) \
-                or not NAME_RE.match(body["register"]) \
-                or not BOARD_RE.match(str(body["board"])):
+                or not NAME_RE.fullmatch(body["register"]) \
+                or not BOARD_RE.fullmatch(str(body["board"])):
             self.refuse(op, "name", "a register name is a-z, digits and _")
         return body["register"]
 
     def changes(self, op, changes):
-        def good(change):
-            if not isinstance(change, dict) or not change.get("id") \
-                    or not self._text(change["id"], 100):
-                return False
-            if set(change) == {"id", "remove"}:
-                return change["remove"] is True
-            values = change.get("set")
-            return set(change) == {"id", "set"} and \
-                isinstance(values, dict) and bool(values) and all(
-                    NAME_RE.match(k) and k not in ("id", "source")
-                    and self._text(v, MAX_VALUE_BYTES)
-                    for k, v in values.items())
-        if not isinstance(changes, list) or \
-                not 0 < len(changes) <= MAX_CHANGES or \
-                not all(good(c) for c in changes):
+        if not valid_changes(changes):
             self.refuse(op, "changes", "each change is an id with `set` "
-                        "(column: text) or `remove`: true")
+                        "(column: one line of text) or `remove`: true")
         return changes
 
     def plan(self, op, action, state, body):
