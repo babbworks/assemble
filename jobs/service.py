@@ -305,7 +305,10 @@ class JobsService(Service):
             device = body.get("device")
             if device is not None:
                 self.thing(op, state, device, ("device",), "device")
-            first, last = state.period(self.day(op, body["on"]), device)
+            try:
+                first, last = state.period(self.day(op, body["on"]), device)
+            except OverflowError:
+                self.refuse(op, "date", "that period is off the calendar")
             return {"status": "read", "operation": op,
                     **state.hours(first.isoformat(), last.isoformat(),
                                   device)}

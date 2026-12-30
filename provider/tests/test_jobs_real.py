@@ -270,6 +270,12 @@ class Jobs(unittest.TestCase):
             self.refused("jobs.time", "report", customer=self.cafe,
                          kind="time", text="x", start=start, end=end)
 
+    def test_a_period_at_the_edge_of_the_calendar_is_refused(self):
+        for on in ("9999-12-31",):  # its week ends in year 10000
+            r = self.call("jobs", "hours", reading=True, on=on)
+            self.assertEqual((r["status"], r.get("rule")),
+                             ("refused", "jobs.date"), r)
+
     def test_times_must_be_in_order(self):
         job = self.assign()
         self.refused("jobs.time", "report", job=job, kind="time", text="x",
