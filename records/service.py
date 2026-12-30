@@ -1,5 +1,6 @@
 """Records service: create, name and merge the things work is about."""
 import re
+from datetime import date
 
 from core.identity import verify_record
 from core.ids import origin_id
@@ -20,6 +21,7 @@ FIELDS = {  # action -> (required, optional)
     "close_board": ({"successor"}, set()),
     "include": ({"profile", "thing"}, set()),
     "exclude": ({"profile", "thing"}, set()),
+    "period": ({"days", "anchor"}, {"thing"}),
     "rename": ({"thing", "name"}, set()),
     "alias": ({"thing", "name"}, set()),
     "same": ({"thing", "into"}, set()),
@@ -95,6 +97,23 @@ class Records(Service):
             return (action, [profile["created"], item["created"]],
                     {"profile": body["profile"], "thing": body["thing"]},
                     check)
+        if action == "period":
+            days, anchor = body["days"], body["anchor"]
+            try:
+                valid = type(days) is int and 0 < days <= 366 \
+                    and len(anchor) == 10 and date.fromisoformat(anchor)
+            except (TypeError, ValueError):
+                valid = False
+            device = body.get("thing")
+            if not valid or (device is not None and self.known(
+                    op, things, device)["kind"] != "device"):
+                self.refuse(op, "period", "give 1 to 366 days and a date "
+                            "one period starts on, for the board or a device")
+            data, cites = {"days": days, "anchor": anchor}, []
+            if device is not None:
+                data["thing"] = device
+                cites = [things.things[device]["created"]]
+            return f"{days} days from {anchor}", cites, data, lambda: None
         if action == "close_board":
             return (body["successor"], [], {}, lambda: None)
         if action == "open_board":

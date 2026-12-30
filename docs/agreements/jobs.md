@@ -25,3 +25,9 @@ A delegate does not review their own work unless the board allows it, and only
 the owner reviews a report a second time.
 
 **Limits:** text is 1 to 800 bytes; at most 370 jobs are generated at once.
+
+**Time in a period.** `/api/jobs/hours` (board, on, optional device) totals the
+time reports that count, by the day each began, per day, customer and person;
+time waiting for review is given apart. The period is the one holding `on`, from
+`/api/records/period` (days, anchor date, optional device). Without a setting it
+is a week from Monday; a device's own setting comes before the board's.

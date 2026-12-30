@@ -70,6 +70,69 @@ class Jobs(unittest.TestCase):
         fields.update(kw)
         return self.ok("assign", **fields)
 
+    def worked(self, start, end, job=None):
+        kw = {"job": job} if job else {"customer": self.cafe}
+        return self.ok("report", kind="time", text="work", start=start,
+                       end=end, **kw)
+
+    def hours(self, **kw):
+        r = self.call("jobs", "hours", reading=True, **kw)
+        self.assertEqual(r["status"], "read", r)
+        return r
+
+    def period(self, **kw):
+        r = self.call("records", "period", **kw)
+        self.assertEqual(r["status"], "accepted", r)
+
+    def test_hours_are_totalled_over_a_week_from_monday_by_default(self):
+        job = self.assign()
+        self.worked("2026-12-28T09:00", "2026-12-28T10:30", job)  # Monday
+        self.worked("2027-01-03T23:00", "2027-01-04T01:00")       # Sunday
+        self.worked("2027-01-04T09:00", "2027-01-04T10:00")       # next week
+        self.ok("rule", review="auto")
+        r = self.hours(on="2026-12-30")
+        self.assertEqual((r["start"], r["end"]),
+                         ("2026-12-28", "2027-01-03"))
+        self.assertEqual(r["waiting"], 210)  # not accepted yet: not counted
+        self.assertEqual(r["minutes"], 0)
+        for report in self.call("jobs", "reports", reading=True)["items"]:
+            self.ok("accept", report=report["id"])
+        r = self.hours(on="2026-12-30")
+        self.assertEqual((r["minutes"], r["waiting"]), (210, 0))
+        self.assertEqual(r["by_day"],
+                         {"2026-12-28": 90, "2027-01-03": 120})
+        self.assertEqual(r["by_customer"], {self.cafe: 210})
+        self.assertEqual(r["by_person"], {self.ada: 90, "": 120})
+
+    def test_a_week_may_start_on_another_day_or_a_period_be_days(self):
+        self.period(days=7, anchor="2026-12-27")  # a Sunday
+        r = self.hours(on="2027-01-02")
+        self.assertEqual((r["start"], r["end"]),
+                         ("2026-12-27", "2027-01-02"))
+        self.period(days=3, anchor="2026-12-28")
+        r = self.hours(on="2026-12-27")  # before the anchor
+        self.assertEqual((r["start"], r["end"]),
+                         ("2026-12-25", "2026-12-27"))
+
+    def test_a_device_may_keep_its_own_period(self):
+        watch = self.thing("device", "watch")
+        self.period(days=3, anchor="2026-12-28", thing=watch)
+        self.assertEqual(self.hours(on="2026-12-30", device=watch)["end"],
+                         "2026-12-30")
+        self.assertEqual(self.hours(on="2026-12-30")["end"], "2027-01-03")
+
+    def test_a_period_needs_whole_days_and_a_real_date(self):
+        for kw in ({"days": 0, "anchor": "2026-12-28"},
+                   {"days": True, "anchor": "2026-12-28"},
+                   {"days": 7, "anchor": "monday"},
+                   {"days": 7, "anchor": "2026-12-28", "thing": self.ada}):
+            r = self.call("records", "period", **kw)
+            self.assertEqual((r["status"], r.get("rule")),
+                             ("refused", "records.period"), r)
+        r = self.call("jobs", "hours", reading=True, on="soon")
+        self.assertEqual((r["status"], r.get("rule")),
+                         ("refused", "jobs.date"), r)
+
     def jobs(self, **kw):
         r = self.call("jobs", "list", reading=True, **kw)
         self.assertEqual(r["status"], "read", r)

@@ -112,6 +112,37 @@ class Jobs(Things):
         return self.root(self.jobs[report["job"]]["assignee"]) in {
             self.root(i) for i in report["signer"]}
 
+    def hours(self, first, last, device=None):
+        """Time in a period, by the day it began. Only what counts is
+        totalled; what still waits for review is given apart."""
+        counting = {i: r for i, r in self.reports.items() if self.effective(r)}
+        replaced = {r["corrects"] for r in counting.values() if r["corrects"]}
+        out = {"start": first, "end": last, "minutes": 0, "waiting": 0,
+               "by_day": {}, "by_customer": {}, "by_person": {}}
+        for ident, report in self.reports.items():
+            if report["kind"] != "time" or ident in replaced \
+                    or not first <= report["start"][:10] <= last:
+                continue
+            signer = report["signer"]
+            if device is not None and not (
+                    signer and self.root(signer[1]) == self.root(device)):
+                continue
+            spent = minutes(report["start"], report["end"])
+            if ident not in counting:
+                if report["review"] is None:
+                    out["waiting"] += spent
+                continue
+            job = self.jobs.get(report["job"]) or {}
+            out["minutes"] += spent
+            for name, key in (
+                    ("by_day", report["start"][:10]),
+                    ("by_customer",
+                     report["customer"] or job.get("customer") or ""),
+                    ("by_person", signer[0] if signer
+                     else job.get("assignee") or "")):
+                out[name][key] = out[name].get(key, 0) + spent
+        return out
+
     def job_view(self, job):
         reports = [r for r in self.reports.values() if r["job"] == job["id"]]
         counting = [r for r in reports if self.effective(r)]

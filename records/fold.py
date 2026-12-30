@@ -1,5 +1,6 @@
 """What the log says exists. Nothing here is stored."""
 import json
+from datetime import date, timedelta
 from functools import lru_cache
 
 from core.identity import verify_record
@@ -10,7 +11,7 @@ from core.journal import genesis, typed
 BRIDGE = "bridge/records-{}/1"
 ACTIONS = ("create", "rename", "alias", "same", "unsame", "pair", "unpair",
            "open_board", "close_board",
-           "include", "exclude")
+           "include", "exclude", "period")
 BRIDGES = {BRIDGE.format(a): a for a in ACTIONS}
 
 
@@ -35,6 +36,7 @@ class Things:
         self.pairings = {}  # act digest -> {device, holder, public_key, ...}
         self.closed = None  # the board that replaced this one
         self.groups = {}  # profile id -> [thing ids], in order added
+        self.periods = {}  # device id, or None for the board -> (days, anchor)
         self.counters = {}  # (key, device, counter) -> signed record digest
         self.signed = {}  # act digest -> (holder, device) that signed it
         for rec in records:
@@ -128,6 +130,11 @@ class Things:
                     held.append(thing)
                 elif action == "exclude" and thing in held:
                     held.remove(thing)
+        elif action == "period":
+            days, anchor = data.get("days"), data.get("anchor")
+            if type(days) is int and 0 < days <= 366:
+                self.periods[data.get("thing")] = (
+                    days, date.fromisoformat(anchor))
         elif action == "close_board":
             self.closed = self.closed or value
         elif action == "unpair":
@@ -155,6 +162,14 @@ class Things:
     def holds(self, origin):
         """Whether this signed device record is in the log."""
         return tagged_digest(canonical(origin)) in self.counters.values()
+
+    def period(self, on, device=None):
+        """(first, last) day of the period holding `on`: the device's own
+        setting, else the board's, else a week from Monday."""
+        days, anchor = self.periods.get(device) or self.periods.get(None) \
+            or (7, date(2026, 1, 5))
+        first = on - timedelta(days=(on - anchor).days % days)
+        return first, first + timedelta(days=days - 1)
 
     def may_pair(self, device, public_key):
         """A device has one key in force, and a key is used once: never on a
