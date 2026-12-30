@@ -10,6 +10,7 @@ common form is in [SERVICE-AGREEMENT-DRAFT.md](../SERVICE-AGREEMENT-DRAFT.md).
 - [Genero routing](genero.md)
 - [Records](records.md)
 - [Jobs](jobs.md)
+- [Money](money.md)
 - [Sync](sync.md)
 - [Preparation](preparation.md)
 - [Register](register.md)

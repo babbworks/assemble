@@ -31,6 +31,7 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import genero  # noqa: E402
 from records import service as records_service  # noqa: E402
 from jobs import service as jobs_service  # noqa: E402
+from money import service as money_service  # noqa: E402
 from sync import service as sync_service  # noqa: E402
 from preparation import service as preparation_service  # noqa: E402
 from register import service as register_service  # noqa: E402
@@ -56,6 +57,7 @@ TRACKING_ROUTES = set(tracking.ROUTES)
 ALLOWED = (FORWARDED | set(service.ROUTES) | GENERO_ROUTES
            | set(PUBLISHING_ROUTES) | TRACKING_ROUTES
            | set(records_service.ROUTES) | set(jobs_service.ROUTES)
+           | set(money_service.ROUTES)
            | set(sync_service.ROUTES)
            | set(preparation_service.ROUTES)
            | set(register_service.ROUTES)
@@ -116,6 +118,8 @@ def handle(request, backend=None, cas=None):
     call = backend if backend is not None else http_call()
     if path in records_service.ROUTES:
         return records_service.route(path, body, call)
+    if path in money_service.ROUTES:
+        return money_service.route(path, body, call)
     if path in jobs_service.ROUTES:
         return jobs_service.route(path, body, call)
     if path in sync_service.ROUTES:
