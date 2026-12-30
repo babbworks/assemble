@@ -25,7 +25,7 @@ class Registry(unittest.TestCase):
     def test_shipped_declarations_verify(self):
         out = registry.verify()
         self.assertTrue(out["ok"], out)
-        self.assertEqual(out["declarations"], 3)
+        self.assertEqual(out["declarations"], 4)
 
     def test_hash_mismatch_authority_and_staleness_are_caught(self):
         def edit_status(d):
@@ -57,6 +57,22 @@ class Registry(unittest.TestCase):
         self.assertIn("declared but not built service/dispatch.relate",
                       self.tampered(invent)["problems"])
 
+    def test_grammar_declaration_drift_is_caught(self):
+        def drift(d):
+            g = next(x for x in d["declarations"]
+                     if x["id"] == "grammar/cocause")
+            g["forms"] = g["forms"][:-1]
+            g["hash"] = registry.declaration_hash(g)
+        self.assertIn("stale grammar forms", self.tampered(drift)["problems"])
+
+        def limits(d):
+            g = next(x for x in d["declarations"]
+                     if x["id"] == "grammar/cocause")
+            g["limits"]["depth"] = 99
+            g["hash"] = registry.declaration_hash(g)
+        self.assertIn("stale grammar limits",
+                      self.tampered(limits)["problems"])
+
     def test_describe_and_list_grant_nothing(self):
         d = registry.describe("service/returns")
         self.assertEqual((d["authority"], d["discovery_grants"],
@@ -87,7 +103,7 @@ class Registry(unittest.TestCase):
                     "**Refusals.", "**Evidence status.**"]
         for op in ("dispatch.assign", "dispatch.list", "returns.submit",
                    "returns.list", "review.accept", "review.refuse",
-                   "review.join"):
+                   "review.join", "review.list"):
             text = (DOCS / f"{op}.md").read_text()
             for section in required:
                 self.assertIn(section, text, f"{op}: {section}")
@@ -102,7 +118,7 @@ class Registry(unittest.TestCase):
                 % (str(app), str(registry.DECLARATIONS)))
         out = subprocess.run([sys.executable, "-c", code],
                              capture_output=True, text=True)
-        self.assertEqual(json.loads(out.stdout), [True, True, True],
+        self.assertEqual(json.loads(out.stdout), [True] * 4,
                          out.stderr[-300:])
 
 

@@ -19,7 +19,7 @@ writes. Routing rules are declared data: ASSEMBLE_GENERO_RULES (JSON
 list) replaces the default internal-lane rules;
 ASSEMBLE_GENERO_AUTHORIZED_ASSERTORS (comma list) names principals
 authorized to lower sensitivity when identity-verified.
-Optional ASSEMBLE_WRITER_WORKSPACE enables local CAS for long returns.
+Long returns go through Stream's CAS HTTP on the same backend and token.
 """
 import json
 import os
@@ -150,9 +150,7 @@ def handle(request, backend=None, cas=None):
                     "reason": f"backend: {exc}",
                     "reconcile": "retry same request_key"}
     if path in service.ROUTES:
-        return service.route(path, body, call,
-                             cas if cas is not None
-                             else service.cas_from_env())
+        return service.route(path, body, call, cas)
     try:
         reply = call(path, body)
     except BackendUnavailable as exc:

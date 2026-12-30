@@ -38,7 +38,7 @@ rubric, or partial acceptance. No effect on books, grants or members.
 | return digest names no recorded act | kernel | 603 |
 | digest names a dispatch that has no return | service | svc.dispatch-unreturned |
 | digest names another recorded act that is not a valid return | service | svc.not-a-return |
-| return already joined | service | svc.already-joined |
+| return is in the joined co-cause set | service | svc.already-joined (a late return of a joined dispatch may still be reviewed) |
 | reason empty | service | svc.reason-empty |
 | principal not the owner | service | svc.not-owner (kernel `702` if bypassed) |
 | `review` kind undeclared | kernel | 712 |
@@ -53,3 +53,5 @@ probed `d737036` 2026-12-19. Proven against the real Writer: accept in the
 full loop, svc.dispatch-unreturned writes nothing, 603 ghost return,
 svc.not-a-return, svc.already-joined, agent review refused 702 when sent
 raw, svc.not-owner.
+
+Late-return review allowed after a join, joined co-cause member refused `svc.already-joined`: co-cause suite.
