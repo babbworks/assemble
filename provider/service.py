@@ -12,10 +12,15 @@ import json
 import os
 import pathlib
 import re
+import sys
 import tempfile
 
-import fold as foldmod
-from backend import BackendUnavailable
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+
+import fold as foldmod  # noqa: E402
+from backend import BackendUnavailable  # noqa: E402
+from core.journal import read_board  # noqa: E402
+from core.outcomes import Stop, refused, unknown  # noqa: E402
 
 NAMED_AGENTS = ("claude", "codex", "muse")
 KINDS = ("dispatch", "return", "review", "join")
@@ -62,13 +67,6 @@ LIST_FIELDS = {
 }
 
 
-class Stop(Exception):
-    """Carries a finished outcome out of validation code."""
-
-    def __init__(self, outcome):
-        self.outcome = outcome
-
-
 # -- helpers --------------------------------------------------------------
 def canonical(obj):
     return json.dumps(obj, sort_keys=True, separators=(",", ":"),
@@ -77,18 +75,6 @@ def canonical(obj):
 
 def tagged_digest(data):
     return "sha256:" + hashlib.sha256(data).hexdigest()
-
-
-def refused(op, layer, reason, rule=None, code=None, **extra):
-    return {"status": "refused", "operation": op, "layer": layer,
-            "code": code, "rule": rule, "reason": reason, **extra}
-
-
-def unknown(op, reason, **extra):
-    return {"status": "unknown", "operation": op, "reason": reason,
-            "reconcile": "retry with the same request_key; the log is "
-                         "consulted before anything is submitted again",
-            **extra}
 
 
 class LocalCas:
@@ -185,30 +171,7 @@ def check_digest(op, body, *names):
 
 
 def load_board(call, op, board, viewer_envelope=None):
-    body = {"board": board}
-    if viewer_envelope is not None:
-        # Private boards export only to authenticated owner (viewer
-        # authorization); caller presents signed viewer_envelope.
-        body["viewer_envelope"] = viewer_envelope
-    try:
-        reply = call("/api/writer/export-assemble", body)
-    except BackendUnavailable as exc:
-        raise Stop(unknown(op, f"backend: {exc}"))
-    if "_http_status" in reply:
-        raise Stop(refused(op, "backend-access",
-                           reply.get("error", "backend refused the read"),
-                           rule=f"http-{reply['_http_status']}"))
-    if "acts_log" not in reply:
-        raise Stop(unknown(op, "backend export reply has no journal"))
-    try:
-        folded = foldmod.load(reply["acts_log"])
-    except (foldmod.JournalError, ValueError, KeyError, TypeError,
-            AttributeError) as exc:
-        raise Stop(unknown(op, f"journal failed verification: {exc}"))
-    if folded.owner is None:
-        raise Stop(refused(op, "service", f"board {board!r} has no genesis",
-                           rule="svc.board-unknown"))
-    return folded, reply["acts_log"]
+    return read_board(call, op, board, foldmod.load, viewer_envelope)
 
 
 def vocab(call, op):
