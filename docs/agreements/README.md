@@ -12,6 +12,7 @@ common form is in [SERVICE-AGREEMENT-DRAFT.md](../SERVICE-AGREEMENT-DRAFT.md).
 - [Jobs](jobs.md)
 - [Sync](sync.md)
 - [Preparation](preparation.md)
+- [Register](register.md)
 
 All run behind the one-shot provider process (`provider/provider.py`): one
 `{path, body}` in, one receipt out. The Stream log is the authority. No service
