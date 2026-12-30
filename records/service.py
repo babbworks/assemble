@@ -8,7 +8,8 @@ from core.service import Service
 from records.fold import ACTIONS, Things
 
 BOARD_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
-KINDS = ("company", "customer", "place", "person", "device", "project")
+KINDS = ("company", "customer", "place", "person", "device", "project",
+         "profile")
 MAX_NAME_BYTES = 200
 REPLACED = {"replaced_viewer_envelope"}  # reads the board being replaced
 FIELDS = {  # action -> (required, optional)
@@ -17,6 +18,8 @@ FIELDS = {  # action -> (required, optional)
     "unpair": ({"pairing"}, {"last_counter"}),
     "open_board": ({"name", "purpose"}, {"replaces"}),
     "close_board": ({"successor"}, set()),
+    "include": ({"profile", "thing"}, set()),
+    "exclude": ({"profile", "thing"}, set()),
     "rename": ({"thing", "name"}, set()),
     "alias": ({"thing", "name"}, set()),
     "same": ({"thing", "into"}, set()),
@@ -79,6 +82,19 @@ class Records(Service):
                     self.refuse(op, "already-recorded",
                             f"that device record is already {ident}")
             return name, [], data, check
+        if action in ("include", "exclude"):
+            profile = self.known(op, things, body["profile"])
+            item = self.known(op, things, body["thing"])
+
+            def check():
+                held = body["thing"] in things.groups.get(body["profile"], [])
+                if profile["kind"] != "profile" or item["kind"] == "profile" \
+                        or held == (action == "include"):
+                    self.refuse(op, "member", "a profile type takes a thing "
+                                "once, and only gives back what it holds")
+            return (action, [profile["created"], item["created"]],
+                    {"profile": body["profile"], "thing": body["thing"]},
+                    check)
         if action == "close_board":
             return (body["successor"], [], {}, lambda: None)
         if action == "open_board":

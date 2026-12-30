@@ -321,6 +321,20 @@ class Records(unittest.TestCase):
         # still readable
         self.assertEqual(len(self.things(board=old)), 1)
 
+    def test_a_profile_type_gathers_things_and_lets_them_go(self):
+        crew = self.create("Field crew", kind="profile")
+        ada = self.create("Ada", kind="person")
+        r = self.req("include", profile=crew, thing=ada)
+        self.assertEqual(r["status"], "accepted", r)
+        self.assertEqual(self.things()[crew]["members"], [ada])
+        self.assertEqual(self.req("include", profile=crew, thing=ada)
+                         .get("rule"), "records.member")
+        self.assertEqual(self.req("exclude", profile=crew,
+                                  thing=ada)["status"], "accepted")
+        self.assertEqual(self.things()[crew]["members"], [])
+        self.assertEqual(self.req("include", profile=ada, thing=crew)
+                         .get("rule"), "records.member")
+
     def test_list_filters_by_kind(self):
         self.create("Ada", kind="person")
         self.create("Orchard Cafe")

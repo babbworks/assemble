@@ -9,7 +9,8 @@ from core.journal import genesis, typed
 
 BRIDGE = "bridge/records-{}/1"
 ACTIONS = ("create", "rename", "alias", "same", "unsame", "pair", "unpair",
-           "open_board", "close_board")
+           "open_board", "close_board",
+           "include", "exclude")
 BRIDGES = {BRIDGE.format(a): a for a in ACTIONS}
 
 
@@ -33,6 +34,7 @@ class Things:
         self.links = {}  # "same as" act digest -> (from id, into id)
         self.pairings = {}  # act digest -> {device, holder, public_key, ...}
         self.closed = None  # the board that replaced this one
+        self.groups = {}  # profile id -> [thing ids], in order added
         self.counters = {}  # (key, device, counter) -> signed record digest
         self.signed = {}  # act digest -> (holder, device) that signed it
         for rec in records:
@@ -117,6 +119,15 @@ class Things:
                 "created": rec["digest"], "signed_by": None, "holder": None,
                 "origin": None, "signature": None,
                 "purpose": data.get("purpose")})
+        elif action in ("include", "exclude"):
+            profile, thing = data.get("profile"), data.get("thing")
+            if profile in self.things and thing in self.things \
+                    and self.things[profile]["kind"] == "profile":
+                held = self.groups.setdefault(profile, [])
+                if action == "include" and thing not in held:
+                    held.append(thing)
+                elif action == "exclude" and thing in held:
+                    held.remove(thing)
         elif action == "close_board":
             self.closed = self.closed or value
         elif action == "unpair":
@@ -194,6 +205,8 @@ class Things:
                     aliases.append(name)
         extra = {"purpose": thing["purpose"]} if "purpose" in thing else {}
         proven = thing["signed_by"] is not None
+        if thing["kind"] == "profile":
+            extra["members"] = list(self.groups.get(ident, []))
         return {**extra, "proven": proven,
                 "id": ident, "kind": thing["kind"], "name": thing["name"],
                 "aliases": aliases, "merged": merged,
