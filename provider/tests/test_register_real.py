@@ -151,6 +151,18 @@ class Register(unittest.TestCase):
         r = self.apply(self.joined(), [{"id": "s2", "set": {"a": "x\n=1"}}])
         self.assertEqual(r.get("rule"), "register.changes", r)
 
+    def test_no_reading_of_the_file_shows_a_formula(self):
+        nasty = ['x";=1+1', 'x;"=1+1', 'x; " \' =1', '"=1', '" ;" @a', "a|+b",
+                 'q",=1', '""; -x']
+        self.apply(self.joined(), [{"id": f"s{i}", "set": {"v": v}}
+                                   for i, v in enumerate(nasty)])
+        text = (self.dir / self.board / "suppliers.csv").read_text()
+        for delimiter in (",", ";", "|"):
+            for row in csv.reader(text.splitlines(), delimiter=delimiter):
+                for field in row:
+                    self.assertNotIn(field.lstrip(' "')[:1],
+                                     ("=", "+", "-", "@"), (delimiter, field))
+
     def test_an_act_written_straight_to_the_log_is_held_to_the_same_rules(
             self):
         join = self.joined()

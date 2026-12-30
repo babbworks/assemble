@@ -23,11 +23,13 @@ ROUTES = {f"/api/register/{action}": action for action in FIELDS}
 
 def cell(value):
     """Spreadsheets run cells that start like a formula; keep them text.
-    Some locales split on `;` or `,`, so the same holds after those."""
+    Some locales split on `;`, `,` or `|`, and quotes or spaces after such a
+    split are dropped, so the same holds behind any of those."""
     if NUMBER_RE.fullmatch(value):
         return value
-    value = re.sub(r"([;,]\s*)(?=[=+\-@])", r"\1'", value)
-    if value.lstrip()[:1] in ("=", "+", "-", "@"):
+    value = re.sub(r"""([;,|"][\s"']*)(?=[=+\-@])""", r"\1'", value)
+    if value.lstrip(""" \"'""")[:1] in ("=", "+", "-", "@") \
+            and value[:1] != "'":
         return "'" + value
     return value
 
