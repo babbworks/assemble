@@ -110,6 +110,7 @@ class Board:
         self.captures, self.dispatches, self.returns = {}, {}, {}
         self.reviews, self.joins, self.ignored = {}, {}, []
         self.cocause = {}  # return digest -> dispatch it was joined under
+        self.later_v1 = {}  # return digest -> its own later v1 join
         self.facets, self.facet_by = {}, {}
         self._fold()
 
@@ -260,13 +261,7 @@ class Board:
     def _join(self, rec, c, bridge=B_JOIN):
         env, m, cites = rec["env"], _m(rec), _cites(rec)
         if bridge == B_JOIN_V1:
-            # first-slice join: [return, accept review] of one return.
-            # Same judgement as today: lift it to the co-cause form.
-            first = self.returns.get(cites[0]) if len(cites) == 2 else None
-            if first is None:
-                return self._ignore(rec, "join v1 does not cite a "
-                                    "recognised return")
-            cites = [first["dispatch"]] + cites
+            return self._join_v1(rec, c)
         if c != C_ATTEST or _roles(rec).get("k") != "join" or \
                 rec["act"].get("stratum") != "enacted" or \
                 not _typed_ok(m, ("text",)) or len(cites) < 2 or \
@@ -300,6 +295,36 @@ class Board:
             "principal": env.get("principal")}
         for x in rets:
             self.cocause[x] = d["digest"]
+
+    def _join_v1(self, rec, c):
+        """A first-slice join, [return, accept review], judged by the rule
+        it was written under: it joins that return whether or not it is the
+        latest, and one dispatch may hold several."""
+        env, m, cites = rec["env"], _m(rec), _cites(rec)
+        if c != C_ATTEST or _roles(rec).get("k") != "join" or \
+                rec["act"].get("stratum") != "enacted" or \
+                not _typed_ok(m, ("text",)) or len(cites) != 2:
+            return self._ignore(rec, "join v1 shape")
+        if env.get("principal") != self.owner:
+            return self._ignore(rec, "joiner is not the board owner")
+        ret, rev = cites
+        review = self.reviews.get(rev)
+        if ret not in self.returns or review is None or \
+                review["return"] != ret or review["verdict"] != "accept":
+            return self._ignore(rec, "join v1 does not cite a recognised "
+                                "return and its accept review")
+        if ret in self.cocause:
+            return  # already joined: the first join stands
+        d = self.returns[ret]["dispatch"]
+        join = {"digest": rec["digest"], "position": rec["position"],
+                "dispatch": d, "returns": [ret], "reviews": [rev],
+                "reason": m["value"], "request_key": env.get("request_key"),
+                "principal": env.get("principal")}
+        if d in self.joins:
+            self.later_v1[ret] = join
+        else:
+            self.joins[d] = join
+        self.cocause[ret] = d
 
     def cocause_problem(self, d, rets, revs):
         """Public: why this cited set cannot be joined now, else None."""
@@ -361,7 +386,8 @@ class Board:
         self.facets.setdefault(target, {})[facet] = value
 
     def joins_by_digest(self):
-        return {j["digest"]: j for j in self.joins.values()}
+        return {j["digest"]: j for j in
+                [*self.joins.values(), *self.later_v1.values()]}
 
     # -- derived views -----------------------------------------------
     def dispatch_returns(self, dispatch_digest):
@@ -448,8 +474,9 @@ class Board:
                "review": rev,
                "reviews": sum(1 for r in self.reviews.values()
                               if r["return"] == ret["digest"]),
-               "join": self.joins.get(ret["dispatch"])
-               if ret["digest"] in self.cocause else None,
+               "join": self.later_v1.get(ret["digest"]) or
+               (self.joins.get(ret["dispatch"])
+                if ret["digest"] in self.cocause else None),
                "facets": self.facets.get(ret["digest"], {})}
         if ret["material"]:
             out["material_state"], out["text"] = _material(

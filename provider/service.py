@@ -399,6 +399,19 @@ def settle(call, board, env, subkey):
             "reason": "writer log kept moving; nothing confirmed written"}
 
 
+def _caller(env):
+    """Stream namespaces request keys by signed operator, else principal."""
+    claim = env.get("identity") or {}
+    return str(claim.get("operator") or env.get("principal") or "").casefold()
+
+
+def has_own_act(folded, env):
+    """Whether this caller already has an act in the log under this key."""
+    key, caller = env["request_key"].casefold(), _caller(env)
+    return any(r["env"].get("request_key", "").casefold() == key
+               and _caller(r["env"]) == caller for r in folded.records)
+
+
 def declare_missing(call, op, board, owner, folded, identity=None):
     """Owner-only, explicit: one define_kind c18 per missing kind."""
     out = []
@@ -469,16 +482,15 @@ def write(op, body, call, cas, plan):
         if state in ("settled", "conflict"):
             main = pre
         else:
-            # Stream hides private receipts, so a retry can reach here. If
-            # the log already holds this key, the state checks would judge
-            # the retry against its own act: let the Writer decide instead
-            # (same envelope replays, a changed one conflicts).
-            if not any(r["env"].get("request_key") == env["request_key"]
-                       for r in folded.records):
+            # Stream hides private receipts, so a retry can look new here.
+            # The log still shows this caller's earlier act under the key:
+            # write nothing else and let the Writer replay or refuse it.
+            repeat = has_own_act(folded, env)
+            if not repeat:
                 spec["check"]()
-            if spec.get("cas_bytes") is not None:
+            if spec.get("cas_bytes") is not None and not repeat:
                 put_long_text(op, cas or HttpCas(call), spec["cas_bytes"])
-            if body.get("declare_kinds"):
+            if body.get("declare_kinds") and not repeat:
                 if principal != folded.owner:
                     raise Stop(refused(op, "service",
                                        "only the board owner declares kinds",

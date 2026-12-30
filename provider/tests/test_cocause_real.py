@@ -472,6 +472,40 @@ class CoCause(LoopBase):
         self.assertTrue(any("join v1" in i["reason"]
                             for i in self.dlist()["ignored"]))
 
+    def v1_join(self, ret, review, key):
+        act = service.build_act("review.join", "morgen", self.board,
+                                [ret, review],
+                                {"type": "text", "value": key})
+        env = service.envelope("review.join", self.board, "morgen", key,
+                               act, {}, None)
+        env["bridge"] = {"id": "bridge/review-join/1"}
+        self.assertEqual(self.w.call("/api/writer/submit", {
+            "envelope": env})["status"], "accepted")
+
+    def test_v1_joins_written_by_main_still_read_as_joined(self):
+        cap = self.capture()
+        d = self.assign(cap)["act"]["act_digest"]
+        a = self.ret(d, text="first")["act"]["act_digest"]
+        b = self.ret(d, text="second")["act"]["act_digest"]
+        va = self.review("accept", a)["act"]["act_digest"]
+        vb = self.review("accept", b)["act"]["act_digest"]
+        self.v1_join(a, va, "v1-a")        # not the latest return
+        status = lambda: {i["digest"]: i["status"]
+                          for i in self.rlist()["items"]}
+        self.assertEqual((self.dstate(d)[0], status()[a]),
+                         ("joined", "joined"))
+        self.v1_join(b, vb, "v1-b")        # main joined each return
+        self.assertEqual((status()[a], status()[b]), ("joined", "joined"))
+
+    def test_another_callers_request_key_does_not_skip_the_checks(self):
+        d, _ = self.dispatch(pred({"code": ["claude"]}, LEAF("code")))
+        self.assertAccepted(self.ret(d, agent="claude", role="code",
+                                     request_key="shared"))
+        n = len(self.acts())
+        other = self.ret(d, agent="codex", role="code", request_key="shared")
+        self.assertEqual(other["status"], "refused", other)
+        self.assertEqual(len(self.acts()), n)
+
     def raw_join(self, cites, key, reason="raw"):
         act = service.build_act("review.join", "morgen", self.board, cites,
                                 {"type": "text", "value": reason})
