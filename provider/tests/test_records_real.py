@@ -335,6 +335,14 @@ class Records(unittest.TestCase):
         self.assertEqual(self.req("include", profile=ada, thing=crew)
                          .get("rule"), "records.member")
 
+    def test_a_device_says_who_it_is_paired_to(self):
+        device, person, pairing, _secret = self.paired()
+        item = self.things()[device]
+        self.assertEqual((item["paired_to"], item["after_sync"],
+                          item["pairing"]), (person, "keep", pairing))
+        self.req("unpair", pairing=pairing)
+        self.assertIsNone(self.things()[device]["paired_to"])
+
     def test_list_filters_by_kind(self):
         self.create("Ada", kind="person")
         self.create("Orchard Cafe")

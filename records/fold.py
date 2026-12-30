@@ -205,6 +205,14 @@ class Things:
                     aliases.append(name)
         extra = {"purpose": thing["purpose"]} if "purpose" in thing else {}
         proven = thing["signed_by"] is not None
+        if thing["kind"] == "device":
+            extra.update(paired_to=None, after_sync=None, pairing=None)
+            for digest, pairing in self.pairings.items():
+                if pairing["device"] == ident and \
+                        pairing["last_counter"] is None:
+                    extra.update(paired_to=pairing["holder"],
+                                 after_sync=pairing["after_sync"],
+                                 pairing=digest)
         if thing["kind"] == "profile":
             extra["members"] = list(self.groups.get(ident, []))
         return {**extra, "proven": proven,
