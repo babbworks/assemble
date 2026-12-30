@@ -229,6 +229,47 @@ class Jobs(unittest.TestCase):
         self.ok("accept", report=fix)
         self.assertEqual(self.jobs()[job]["minutes"], 30)
 
+    def test_a_device_cannot_correct_anothers_time_without_review(self):
+        self.ok("rule", review="auto")
+        ours = self.pair(self.ada)
+        bo = self.thing("person", "Bo")
+        other = bytes([6]) * 32
+        theirs = self.thing("device", "other")
+        self.assertEqual(self.call(
+            "records", "pair", thing=theirs, holder=bo,
+            public_key=identity.public_key_hex(other))["status"], "accepted")
+        first = self.worked("2026-12-30T09:00", "2026-12-30T10:00")
+        fix = dict(kind="time", text="x", start="2026-12-30T09:00",
+                   end="2026-12-30T09:01", corrects=first)
+        r = self.signed("report", theirs, 1, secret=other, **fix)
+        self.assertEqual(r["status"], "accepted", r)
+        total = self.hours(on="2026-12-30")
+        self.assertEqual((total["minutes"], total["waiting"]), (60, 1))
+        self.ok("accept", report=r["act"]["act_digest"])
+        self.assertEqual(self.hours(on="2026-12-30")["minutes"], 1)
+
+    def test_a_device_may_correct_its_holders_own_time(self):
+        self.ok("rule", review="auto")
+        ours = self.pair(self.ada)
+        fields = dict(kind="time", text="x", start="2026-12-30T09:00",
+                      end="2026-12-30T10:00", customer=self.cafe)
+        first = self.signed("report", ours, 1, **fields)["act"]["act_digest"]
+        r = self.signed("report", ours, 2, corrects=first,
+                        **{**fields, "end": "2026-12-30T09:30"})
+        self.assertEqual(r["status"], "accepted", r)
+        self.assertEqual(self.hours(on="2026-12-30")["minutes"], 30)
+
+    def test_a_correction_is_of_the_same_kind(self):
+        first = self.worked("2026-12-30T09:00", "2026-12-30T10:00")
+        self.refused("jobs.report", "report", kind="note", text="gone",
+                     corrects=first)
+
+    def test_times_are_written_one_way(self):
+        for start, end in (("20261230T090000Z", "20261230T100000Z"),
+                           ("2026-12-30 09:00", "2026-12-30 10:00")):
+            self.refused("jobs.time", "report", customer=self.cafe,
+                         kind="time", text="x", start=start, end=end)
+
     def test_times_must_be_in_order(self):
         job = self.assign()
         self.refused("jobs.time", "report", job=job, kind="time", text="x",

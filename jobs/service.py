@@ -174,8 +174,10 @@ class JobsService(Service):
         if body.get("corrects"):
             old = self.listed(op, state, state.reports, body["corrects"],
                               "report")
-            if state.reports[old]["job"] != job:
-                self.refuse(op, "report", "that report is of another job")
+            if state.reports[old]["job"] != job \
+                    or state.reports[old]["kind"] != body["kind"]:
+                self.refuse(op, "report", "a correction is of the same job "
+                            "and kind")
             data["corrects"] = old
             cites.append(old)
         return self.text(op, body["text"]), cites, data, lambda: None

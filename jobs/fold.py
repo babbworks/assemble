@@ -1,4 +1,5 @@
 """What the log says about jobs. Nothing here is stored."""
+import re
 from datetime import datetime
 
 from records.fold import Things
@@ -9,7 +10,14 @@ ACTIONS = ("assign", "ack", "report", "accept", "refuse_report", "rule",
 BRIDGES = {BRIDGE.format(a): a for a in ACTIONS}
 
 
+STAMP = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}", re.ASCII)
+
+
 def minutes(start, end):
+    """Between two YYYY-MM-DDTHH:MM times; anything written otherwise raises,
+    so that the first ten characters are always the day."""
+    if not (STAMP.fullmatch(start) and STAMP.fullmatch(end)):
+        raise ValueError("times are YYYY-MM-DDTHH:MM")
     return int((datetime.fromisoformat(end)
                 - datetime.fromisoformat(start)).total_seconds() // 60)
 
@@ -101,7 +109,7 @@ class Jobs(Things):
         the station or signed by the job's own assignee."""
         if report["review"] is not None:
             return report["review"] == "accept"
-        if not report["auto"]:
+        if not report["auto"] or not self.may_replace(report):
             return False
         if report["origin"] is None:
             return True
@@ -111,6 +119,19 @@ class Jobs(Things):
             return True
         return self.root(self.jobs[report["job"]]["assignee"]) in {
             self.root(i) for i in report["signer"]}
+
+    def may_replace(self, report):
+        """Without review, only the station or whoever signed the original
+        may replace it."""
+        if not report["corrects"]:
+            return True
+        old = self.reports.get(report["corrects"])
+        if not old or old["kind"] != report["kind"]:
+            return False
+        if report["origin"] is None:
+            return True
+        return bool(report["signer"] and old["signer"]) and \
+            self.root(report["signer"][0]) == self.root(old["signer"][0])
 
     def hours(self, first, last, device=None):
         """Time in a period, by the day it began. Only what counts is

@@ -31,3 +31,7 @@ time reports that count, by the day each began, per day, customer and person;
 time waiting for review is given apart. The period is the one holding `on`, from
 `/api/records/period` (days, anchor date, optional device). Without a setting it
 is a week from Monday; a device's own setting comes before the board's.
+
+**Corrections.** A report that corrects another is of the same job and kind.
+Without a review it replaces the original only when entered at the station or
+signed by the same person's device; otherwise it waits.
