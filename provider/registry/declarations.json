@@ -3,7 +3,7 @@
   "declarations": [
     {
       "authority": "none",
-      "hash": "sha256:b3de119631ce8c96eba686cb7c8eb68987070ead79f8e8ced0bfc89714725493",
+      "hash": "sha256:0234df43a6f74c0b6e584a801e8531bfe712beae74093387abc343647f75cb4d",
       "id": "service/dispatch",
       "notes": "Owner assigns a recorded capture to claude, codex or muse. ASSIGN c124 reported: records, confers no authority. Compiled by Assemble provider; log is authority.",
       "operations": [
@@ -16,6 +16,7 @@
             "sensitivity"
           ],
           "name": "assign",
+          "predicate": "optional cocause/1 declared at assign; bound into the act",
           "status": "available"
         },
         {
@@ -40,9 +41,9 @@
     },
     {
       "authority": "none",
-      "hash": "sha256:a3b5af968a20ff335f13bc9a016ce99cf59b13620db2dbf0df8137a36121db93",
+      "hash": "sha256:4d197fc6b38e91cf0ba32ba874576707bdc9faf6d9c5fca30b852cda0f0169c5",
       "id": "service/returns",
-      "notes": "Agent records a result against its own dispatch. NOTE c74 reported. Long text needs a CAS port; only a local workspace adapter exists (no HTTP CAS endpoint in Stream).",
+      "notes": "Agent records a result against its own dispatch (NOTE c74 reported), in a declared role when the dispatch has a predicate. Long text goes through Stream CAS HTTP, digest verified both ways.",
       "operations": [
         {
           "bridge": "bridge/returns-submit/1",
@@ -52,9 +53,9 @@
             "service",
             "sensitivity"
           ],
-          "material": "inline<=1024 bytes available; CAS digest long: local CAS port only",
+          "material": "inline<=1024 bytes; CAS digest long via Stream CAS HTTP (verified end to end)",
           "name": "submit",
-          "status": "partial"
+          "status": "available"
         },
         {
           "bridge": null,
@@ -73,14 +74,14 @@
           "status": "available"
         }
       ],
-      "status": "partial",
+      "status": "available",
       "version": 1
     },
     {
       "authority": "none",
-      "hash": "sha256:5f1410389e53d6b10999665d1453cd49807d51b1b788541ff9543ccd3f7d689a",
+      "hash": "sha256:dafb16a2d8d50016844ea3a7e0434965691aedc7a8c4acf0f9bea66ee89a18c3",
       "id": "service/review",
-      "notes": "Owner judges a return (GRADE c42 / DISPUTE c11 enacted) and promotes an accepted one (ATTEST c10, spec 6.2 promotion). Join covers a single return only.",
+      "notes": "Owner judges a return (GRADE c42 / DISPUTE c11 enacted) and promotes a co-cause set under the dispatch's declared cocause/1 predicate (ATTEST c10, spec 6.2 promotion). Late and rival returns/joins are recorded, never silently win.",
       "operations": [
         {
           "bridge": "bridge/review-accept/1",
@@ -105,7 +106,7 @@
           "status": "available"
         },
         {
-          "bridge": "bridge/review-join/1",
+          "bridge": "bridge/review-join/2",
           "coordinate": "c10 enacted",
           "facets": [
             "topic",
@@ -113,14 +114,8 @@
             "sensitivity"
           ],
           "name": "join",
-          "notes": "single return; co-cause set over all returns and completeness predicate unmapped",
-          "status": "partial"
-        },
-        {
-          "bridge": null,
-          "name": "list",
-          "notes": "review state is shown by returns.list and dispatch.list; no review.list built",
-          "status": "unmapped"
+          "notes": "co-cause set under a declared predicate; see grammar/cocause",
+          "status": "available"
         },
         {
           "bridge": "bridge/assemble-facet/1",
@@ -131,9 +126,43 @@
           ],
           "name": "facet-assert",
           "status": "available"
+        },
+        {
+          "bridge": null,
+          "name": "list",
+          "notes": "fold of reviews and joins; latest verdict per return",
+          "status": "available"
         }
       ],
-      "status": "partial",
+      "status": "available",
+      "version": 1
+    },
+    {
+      "authority": "none",
+      "counts_modes": [
+        "accepted",
+        "returned"
+      ],
+      "forms": [
+        "role",
+        "all",
+        "any",
+        "n_of"
+      ],
+      "grammar": "cocause/1",
+      "hash": "sha256:c60be0c603672db36e5fafb09a33933ace09d3c47a88d0899061ac4d6258facf",
+      "id": "grammar/cocause",
+      "limits": {
+        "agents_per_role": 16,
+        "bytes": 4096,
+        "count": 16,
+        "depth": 4,
+        "nodes": 32,
+        "roles": 16
+      },
+      "notes": "Declared-data completeness predicate for co-cause joins. Four forms compose; the kernel knows nothing of it. Authors name roles and member classes, never act digests.",
+      "operations": [],
+      "status": "available",
       "version": 1
     }
   ],

@@ -479,7 +479,8 @@ class BackendWriter:
         if isinstance(reply, dict) and "_http_status" in reply:
             raise ValueError(reply.get("error", "backend refused export"))
         records = []
-        for line in (reply.get("acts_log") or "").splitlines():
+        # only a line feed ends a frame; a record may hold U+2028 and friends
+        for line in filter(None, (reply.get("acts_log") or "").split("\n")):
             frame = _json.loads(line.rsplit("\t", 2)[0])
             canonical = base64.b64decode(frame["act_base64"])
             act = _json.loads(canonical)

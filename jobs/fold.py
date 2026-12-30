@@ -1,0 +1,139 @@
+"""What the log says about jobs. Nothing here is stored."""
+from datetime import datetime
+
+from records.fold import Things
+
+BRIDGE = "bridge/jobs-{}/1"
+ACTIONS = ("assign", "ack", "report", "accept", "refuse_report", "rule",
+           "delegate", "undelegate", "schedule", "generate")
+BRIDGES = {BRIDGE.format(a): a for a in ACTIONS}
+
+
+def minutes(start, end):
+    return int((datetime.fromisoformat(end)
+                - datetime.fromisoformat(start)).total_seconds() // 60)
+
+
+class Jobs(Things):
+    def __init__(self, records):
+        self.jobs, self.reports, self.delegations = {}, {}, {}
+        self.schedules, self.rule = {}, "required"
+        self.self_review = False
+        super().__init__(records)
+
+    def _fold(self, rec):
+        super()._fold(rec)
+        env, act = rec["env"], rec["act"]
+        action = BRIDGES.get((env.get("bridge") or {}).get("id"))
+        data = (act.get("data") or {}).get("job")
+        if action is None or act.get("kind") != "act" or \
+                not isinstance(data, dict) or \
+                env.get("principal") != self.owner:
+            return
+        digest = rec["digest"]
+        text = ((act.get("roles") or {}).get("m") or {}).get("value")
+        if action == "assign":
+            self.jobs[digest] = {
+                "id": digest, "instruction": text, "acked": False,
+                "ack_required": bool(data.get("ack_required")),
+                **{k: data.get(k) for k in (
+                    "assignee", "customer", "place", "due", "project",
+                    "schedule")}}
+        elif action == "ack" and data.get("job") in self.jobs:
+            self.jobs[data["job"]]["acked"] = True
+        elif action == "report" and (data.get("job") is None
+                                    or data["job"] in self.jobs):
+            if data.get("kind") == "time":
+                minutes(data["start"], data["end"])  # raises if malformed
+            origin, signer = data.get("origin"), None
+            # signed only if the device signed what was recorded
+            if digest in self.signed and origin.get("action") == "report" \
+                    and origin.get("job") == data.get("job") \
+                    and all(origin.get(k) == data.get(k) for k in (
+                        "customer", "place", "project", "start", "end",
+                        "corrects")) \
+                    and origin.get("kind") == data.get("kind") \
+                    and origin.get("text") == text:
+                signer = self.signed[digest][:2]
+            self.reports[digest] = {
+                "signer": signer,
+                "id": digest, "text": text, "review": None,
+                "auto": self.rule == "auto",
+                **{k: data.get(k) for k in (
+                    "job", "kind", "start", "end", "corrects", "origin",
+                    "customer", "place", "project")}}
+        elif action in ("accept", "refuse_report") \
+                and data.get("report") in self.reports:
+            self.reports[data["report"]]["review"] = \
+                "accept" if action == "accept" else "refuse"
+        elif action == "rule":
+            self.rule = data.get("review")
+            self.self_review = data.get("self_review") == "allowed"
+        elif action == "delegate":
+            self.delegations[digest] = {"person": data.get("person"),
+                                        "rights": data.get("rights") or []}
+        elif action == "undelegate":
+            self.delegations.pop(data.get("delegation"), None)
+        elif action == "schedule":
+            self.schedules[digest] = {"instruction": text, **{
+                k: data.get(k) for k in (
+                    "assignee", "customer", "place", "project", "every",
+                    "start", "end")}}
+
+    # -- signatures ----------------------------------------------------
+    def signer(self, origin, signature):
+        """(holder, device) when a device record is signed by a key now
+        covering it, else None."""
+        pairing = self.signed_pairing(origin, signature)
+        if not pairing:
+            return None
+        held = self.pairings[pairing]
+        return self.root(held["holder"]), self.root(held["device"])
+
+    def may(self, person, right):
+        return any(self.root(d["person"]) == self.root(person)
+                   and right in d["rights"]
+                   for d in self.delegations.values())
+
+    # -- views ---------------------------------------------------------
+    def effective(self, report):
+        """Whether a report counts: accepted, or on an auto board entered at
+        the station or signed by the job's own assignee."""
+        if report["review"] is not None:
+            return report["review"] == "accept"
+        if not report["auto"]:
+            return False
+        if report["origin"] is None:
+            return True
+        if not report["signer"]:
+            return False
+        if report["job"] is None:
+            return True
+        return self.root(self.jobs[report["job"]]["assignee"]) in {
+            self.root(i) for i in report["signer"]}
+
+    def job_view(self, job):
+        reports = [r for r in self.reports.values() if r["job"] == job["id"]]
+        counting = [r for r in reports if self.effective(r)]
+        replaced = {r["corrects"] for r in counting if r["corrects"]}
+        counting = [r for r in counting if r["id"] not in replaced]
+        if any(r["kind"] == "done" for r in counting):
+            status = "done"
+        elif any(r["kind"] == "done" and r["review"] is None
+                 for r in reports):
+            status = "reported"
+        elif job["ack_required"] and not job["acked"]:
+            status = "awaiting-ack"
+        else:
+            status = "assigned"
+        return {**job, "status": status,
+                "minutes": sum(minutes(r["start"], r["end"])
+                               for r in counting if r["kind"] == "time")}
+
+    def report_view(self, report):
+        out = {k: report[k] for k in ("id", "job", "kind", "text", "start",
+                                      "end", "corrects", "review",
+                                      "customer", "place", "project")}
+        out["counts"] = self.effective(report)
+        out["signed"] = bool(report["signer"])
+        return out

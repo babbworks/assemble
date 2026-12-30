@@ -1,0 +1,207 @@
+"""What the log says exists. Nothing here is stored."""
+import json
+from functools import lru_cache
+
+from core.identity import verify_record
+from core.ids import origin_id
+from core.submit import canonical, tagged_digest
+from core.journal import genesis, typed
+
+BRIDGE = "bridge/records-{}/1"
+ACTIONS = ("create", "rename", "alias", "same", "unsame", "pair", "unpair",
+           "open_board", "close_board")
+BRIDGES = {BRIDGE.format(a): a for a in ACTIONS}
+
+
+@lru_cache(maxsize=65536)
+def _checked(public_key, signed, signature):
+    """Verifying costs milliseconds; the answer for given bytes never
+    changes."""
+    return verify_record(public_key, json.loads(signed), signature)
+
+
+def _slot(public_key, origin):
+    # per key: an erased device with a new key counts from the start again
+    return public_key, str(origin.get("device")), str(origin.get("counter"))
+
+
+class Things:
+    def __init__(self, records):
+        self.records = records
+        self.owner, self.members, self.kinds = genesis(records)
+        self.things = {}  # id -> {kind, name, aliases, created (act digest)}
+        self.links = {}  # "same as" act digest -> (from id, into id)
+        self.pairings = {}  # act digest -> {device, holder, public_key, ...}
+        self.closed = None  # the board that replaced this one
+        self.counters = {}  # (key, device, counter) -> signed record digest
+        self.signed = {}  # act digest -> (holder, device) that signed it
+        for rec in records:
+            self._apply(rec)
+
+    def _apply(self, rec):
+        """A record the fold cannot make sense of changes nothing; one bad
+        entry must not stop the board being read."""
+        try:
+            self._verify(rec)
+            self._fold(rec)
+        except (TypeError, ValueError, KeyError, AttributeError):
+            pass
+
+    def _verify(self, rec):
+        """Signatures are checked here, once, against the pairings in force
+        when the record was written. Only a verified one uses a counter."""
+        env, act = rec["env"], rec["act"]
+        if env.get("principal") != self.owner:
+            return
+        for data in (act.get("data") or {}).values():
+            if not isinstance(data, dict):
+                continue
+            origin, signature = data.get("origin"), data.get("signature")
+            pairing = self.signed_pairing(origin, signature)
+            if pairing:
+                held = self.pairings[pairing]
+                slot = _slot(held["public_key"], origin)
+                if slot in self.counters:
+                    continue
+                self.counters[slot] = tagged_digest(canonical(origin))
+                self.signed[rec["digest"]] = (held["holder"], held["device"],
+                                              pairing)
+
+    def _fold(self, rec):
+        env, act = rec["env"], rec["act"]
+        action = BRIDGES.get((env.get("bridge") or {}).get("id"))
+        data = (act.get("data") or {}).get("record")
+        if action is None or act.get("kind") != "act" or \
+                not isinstance(data, dict) or \
+                env.get("principal") != self.owner:
+            return
+        value = ((act.get("roles") or {}).get("m") or {}).get("value")
+        if action == "create":
+            try:
+                ident = origin_id(data["origin"]) if data.get("origin") \
+                    else rec["digest"]
+            except ValueError:
+                return
+            signed_by, holder = None, None
+            origin = data.get("origin")
+            # signed only if the device signed this kind and this name
+            if rec["digest"] in self.signed and \
+                    origin.get("kind") == data.get("kind") and \
+                    origin.get("name") == value:
+                holder, _device, signed_by = self.signed[rec["digest"]]
+            self.things.setdefault(ident, {
+                "kind": data.get("kind"), "name": value, "aliases": [],
+                "created": rec["digest"], "signed_by": signed_by,
+                "holder": holder, "origin": data.get("origin"),
+                "signature": data.get("signature")})
+        elif action in ("rename", "alias"):
+            thing = self.things.get(data.get("thing"))
+            if thing is None:
+                return
+            if action == "rename":
+                thing["name"] = value
+            elif value not in thing["aliases"]:
+                thing["aliases"].append(value)
+        elif action == "pair":
+            if data.get("thing") in self.things and \
+                    data.get("holder") in self.things and \
+                    self.may_pair(data["thing"], data.get("public_key")):
+                self.pairings[rec["digest"]] = {
+                    "device": data["thing"], "holder": data["holder"],
+                    "public_key": data.get("public_key"),
+                    "after_sync": data.get("after_sync", "keep"),
+                    "last_counter": None}
+        elif action == "open_board":
+            self.things.setdefault(rec["digest"], {
+                "kind": "board", "name": value, "aliases": [],
+                "created": rec["digest"], "signed_by": None, "holder": None,
+                "origin": None, "signature": None,
+                "purpose": data.get("purpose")})
+        elif action == "close_board":
+            self.closed = self.closed or value
+        elif action == "unpair":
+            pairing = self.pairings.get(data.get("pairing"))
+            last = data.get("last_counter")
+            if pairing is not None and pairing["last_counter"] is None \
+                    and type(last) is int:
+                pairing["last_counter"] = last
+        elif action == "same":
+            a, b = data.get("thing"), data.get("into")
+            if a in self.things and b in self.things \
+                    and self.root(a) != self.root(b):
+                self.links[rec["digest"]] = (self.root(a), self.root(b))
+        elif action == "unsame":
+            cited = [typed(c) for c in act.get("cites") or []]
+            if cited:
+                self.links.pop(cited[0], None)
+
+    def used(self, origin, signature):
+        """Whether the key that signed this has already used its counter."""
+        pairing = self.signed_pairing(origin, signature)
+        return bool(pairing) and _slot(
+            self.pairings[pairing]["public_key"], origin) in self.counters
+
+    def holds(self, origin):
+        """Whether this signed device record is in the log."""
+        return tagged_digest(canonical(origin)) in self.counters.values()
+
+    def may_pair(self, device, public_key):
+        """A device has one key in force, and a key is used once: never on a
+        second device, and never again after it is withdrawn."""
+        if not isinstance(public_key, str):
+            return False
+        return not any(
+            p["public_key"] == public_key
+            or p["device"] == device and p["last_counter"] is None
+            for p in self.pairings.values())
+
+    def signed_pairing(self, origin, signature):
+        """The pairing whose key signed this device record and still covers
+        its counter, or None."""
+        if not isinstance(origin, dict) or not isinstance(signature, str):
+            return None
+        device, counter = origin.get("device"), origin.get("counter")
+        if type(counter) is not int:
+            return None
+        for digest, pairing in reversed(list(self.pairings.items())):
+            last = pairing["last_counter"]
+            if pairing["device"] == device and \
+                    (last is None or counter <= last) and \
+                    _checked(pairing["public_key"], canonical(origin),
+                             signature):
+                return digest
+        return None
+
+    def root(self, ident):
+        """The id used from now on for this one."""
+        parent = dict(self.links.values())
+        seen = set()
+        while ident in parent and ident not in seen:
+            seen.add(ident)
+            ident = parent[ident]
+        return ident
+
+    def view(self, ident):
+        ident = self.root(ident)
+        thing = self.things[ident]
+        merged = sorted(i for i in self.things
+                        if i != ident and self.root(i) == ident)
+        aliases = list(thing["aliases"])
+        for other in merged:
+            for name in [self.things[other]["name"],
+                         *self.things[other]["aliases"]]:
+                if name != thing["name"] and name not in aliases:
+                    aliases.append(name)
+        extra = {"purpose": thing["purpose"]} if "purpose" in thing else {}
+        proven = thing["signed_by"] is not None
+        return {**extra, "proven": proven,
+                "id": ident, "kind": thing["kind"], "name": thing["name"],
+                "aliases": aliases, "merged": merged,
+                "signed_by": thing["signed_by"] if proven else None,
+                "holder": thing["holder"] if proven else None,
+                **({"signed": {k: thing["origin"].get(k)
+                               for k in ("kind", "name")}} if proven else {})}
+
+    def views(self, kind=None):
+        items = [self.view(i) for i in self.things if self.root(i) == i]
+        return [t for t in items if kind in (None, t["kind"])]

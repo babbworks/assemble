@@ -19,15 +19,19 @@ writes. Routing rules are declared data: ASSEMBLE_GENERO_RULES (JSON
 list) replaces the default internal-lane rules;
 ASSEMBLE_GENERO_AUTHORIZED_ASSERTORS (comma list) names principals
 authorized to lower sensitivity when identity-verified.
-Optional ASSEMBLE_WRITER_WORKSPACE enables local CAS for long returns.
+Long returns go through Stream's CAS HTTP on the same backend and token.
 """
 import json
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import genero  # noqa: E402
+from records import service as records_service  # noqa: E402
+from jobs import service as jobs_service  # noqa: E402
+from sync import service as sync_service  # noqa: E402
 import genero_routes  # noqa: E402
 import service  # noqa: E402
 import tracking  # noqa: E402
@@ -47,7 +51,9 @@ FORWARDED = {
 GENERO_ROUTES = set(genero_routes.ROUTES) | {"/api/genero/list"}
 TRACKING_ROUTES = set(tracking.ROUTES)
 ALLOWED = (FORWARDED | set(service.ROUTES) | GENERO_ROUTES
-           | set(PUBLISHING_ROUTES) | TRACKING_ROUTES)
+           | set(PUBLISHING_ROUTES) | TRACKING_ROUTES
+           | set(records_service.ROUTES) | set(jobs_service.ROUTES)
+           | set(sync_service.ROUTES))
 GENERO_KINDS = ("route", "external-event", "return", "review", "join",
                 "acceptance")
 DEFAULT_GENERO_RULES = [
@@ -92,7 +98,22 @@ def handle(request, backend=None, cas=None):
     path, body = request.get("path"), request.get("body") or {}
     if path not in ALLOWED:
         return {"status": "refused", "reason": f"unmapped path {path}"}
+    # These services do not yet compile a signable exact envelope. A
+    # preview must never fall through to the existing side-effecting
+    # direct-write path, and an identity must not be silently ignored.
+    if path in {"/api/publishing/publish", "/api/publishing/retract",
+                "/api/filing/file", "/api/filing/move",
+                "/api/tracking/decide"} and (body.get("plan") or "identity" in body):
+        return {"status": "refused", "operation": path, "layer": "service",
+                "rule": "plan-sign-unavailable",
+                "reason": "Exact plan/sign is not implemented for this operation; nothing was submitted."}
     call = backend if backend is not None else http_call()
+    if path in records_service.ROUTES:
+        return records_service.route(path, body, call)
+    if path in jobs_service.ROUTES:
+        return jobs_service.route(path, body, call)
+    if path in sync_service.ROUTES:
+        return sync_service.route(path, body, call)
     if path in PUBLISHING_ROUTES:
         board = body.get("board", "babb-work")
         log = writer_log.WriterLog(
@@ -150,9 +171,7 @@ def handle(request, backend=None, cas=None):
                     "reason": f"backend: {exc}",
                     "reconcile": "retry same request_key"}
     if path in service.ROUTES:
-        return service.route(path, body, call,
-                             cas if cas is not None
-                             else service.cas_from_env())
+        return service.route(path, body, call, cas)
     try:
         reply = call(path, body)
     except BackendUnavailable as exc:

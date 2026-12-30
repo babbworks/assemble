@@ -5,5 +5,14 @@ ADR-003,Tracking authority,accepted,WORK/Tasktivity and repo-owned registers; Li
 ADR-004,Generative semantic basis,proposed,Typed relations plus rules constraints authority and evidence; final primitive basis not affirmed,WORK synthesis 2026-11-29,2026-12-01
 ADR-005,Log topology and master record,open,Choose shared grouped service-local or hybrid layout and define master-record authority,Owner discussion; docs/CONTRACTS-LOGS-AND-VIEWS.md,2026-12-01
 ADR-006,Sitesical View Pack and Reader,proposed,Treat as candidate architecture pending model and Reader contracts,Owner discussion; no implementation acceptance claimed,2026-12-01
-ADR-007,Stream readiness,accepted,Keep Stream independent and defer inclusion while Alpha is not ready,Owner constraint in this conversation,2026-12-01
+ADR-007,Stream readiness,superseded,Keep Stream independent and defer inclusion while Alpha is not ready,Owner constraint in this conversation,2026-12-30
 ADR-008,Reader versus Autos installation responsibility,open,Distinguish kernel setup service installation model activation and authority assignment,Current synthesis of owner design question,2026-12-01
+ADR-009,Stream inclusion,accepted,"Supersedes ADR-007. Assemble builds on Gen Spec 2 and the Stream writer; affirm the core: the log is authority, views are folded from it, reports take effect only when accepted by authority, honest outcomes, written contracts","Owner answers, design session 2026-12-30",2026-12-30
+ADR-010,Completion scope,accepted,"Complete Assemble before babb-app depends on it. Complete means one full trace works, question to dispatch, return, review, join and publish, plus a device round trip, including failures","Owner answers, design session 2026-12-30",2026-12-30
+ADR-011,Code home,accepted,"One repository, babbworks/assemble, with many services, each in its own folder with its own contract","Owner answers, design session 2026-12-30",2026-12-30
+ADR-012,Earlier code,accepted,niagaraassembly code keeps running until each replacement passes its tests and takes over,"Owner answers, design session 2026-12-30",2026-12-30
+ADR-013,Unmerged work,accepted,Rewrite the co-cause join onto main; keep the second service design's documents and leave its code,"Owner answers, design session 2026-12-30",2026-12-30
+ADR-014,Board topology,accepted,A root board with child boards per concern or device; a setup change opens a new board that cites the closed one,"Owner answers, design session 2026-12-30",2026-12-30
+ADR-015,Identity,accepted,A thing's id is the fingerprint of its creating record; unsigned records stay reports until signed or accepted; people and devices both have ids,"Owner answers, design session 2026-12-30",2026-12-30
+ADR-016,First work,accepted,"Foundation first (one code base, stable ids, saved views, signed identity), then dispatch and device","Owner answers, design session 2026-12-30",2026-12-30
+ADR-017,Records service,accepted,"Customers, places, products and assets are defined by a new records service","Owner answers, design session 2026-12-30",2026-12-30

@@ -10,11 +10,12 @@ say which.
 |---|---|---|---|
 | dispatch.assign | [dispatch.assign.md](dispatch.assign.md) | ASSIGN c124, reported | available |
 | dispatch.list | [dispatch.list.md](dispatch.list.md) | none (fold) | available |
-| returns.submit | [returns.submit.md](returns.submit.md) | NOTE c74, reported | partial (long text needs a CAS port) |
+| returns.submit | [returns.submit.md](returns.submit.md) | NOTE c74, reported | available (long text via Stream CAS HTTP) |
 | returns.list | [returns.list.md](returns.list.md) | none (fold) | available |
 | review.accept | [review.accept.md](review.accept.md) | GRADE c42, enacted | available |
 | review.refuse | [review.refuse.md](review.refuse.md) | DISPUTE c11, enacted | available |
-| review.join | [review.join.md](review.join.md) | ATTEST c10, enacted (promotion of a NOTE) | partial (single return; no co-cause set, no completeness predicate) |
+| review.join | [review.join.md](review.join.md) | ATTEST c10, enacted (promotion of a NOTE) | available; co-cause set under a declared predicate, grammar in [cocause-grammar.md](cocause-grammar.md) |
+| review.list | [review.list.md](review.list.md) | none (fold) | available |
 
 No operation is unmapped. Three verbs that look nearer by name were rejected
 because the spec names them as traps (`design/gen-spec-2-reference-pack/
@@ -105,6 +106,21 @@ main act's digest, so they cannot be pre-signed and their receipts say
 `label-only`; declaration acts likewise. Folds cannot recover `verified`
 from the log export, so list items say `label-only` or
 `claimed-unverified` and the receipt is the authority.
+
+**Statuses.** Dispatch: `assigned` (no return), `returned` (returns exist,
+predicate not satisfied), `satisfied` (the counted returns meet the
+predicate, awaiting a join), `joined`. This replaces the first slice's
+`accepted`/`refused` dispatch statuses, which only made sense for one
+return; a refused return now leaves the dispatch `returned` with the
+shortfall naming what is missing. Return: `returned`, `accepted`, `refused`,
+`joined` (in the joined co-cause set) or `late` (arrived after the join).
+
+**Co-cause joins** are declared data, not code: a `cocause/1` predicate bound
+into the dispatch act, specified in [cocause-grammar.md](cocause-grammar.md), names roles
+and member classes, never act digests; the join cites the dispatch and the
+returns that satisfy it, and the fold re-judges every join at its log
+position, so a raw join the kernel accepted but the predicate does not
+satisfy is listed under `ignored` and changes nothing.
 
 **Source of truth**: the Stream log. List and read are folds of the Writer's
 `export-assemble` journal; nothing is stored here, no second status

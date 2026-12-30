@@ -19,7 +19,7 @@ facet shown, not a filter on who may read (no read authority is built).
 **Allowed data and fields.** Request: `board`; optional `digest` (one
 dispatch), `agent`, `status`, `topic`, `sensitivity`. Output item: `digest`,
 `position`, `board`, `agent`, `capture` {digest, kind, text|material},
-`status` (assigned | returned | accepted | refused | joined), `returns`
+`status` (assigned | returned | satisfied | joined; changed from the first slice, where one return gave accepted/refused), `predicate`, `satisfied`, `shortfall`, `counted` (return digests that count), `join`, `rival_joins`, `returns`
 count, `latest_return` digest, `facets`, `principal`, `request_key`,
 `authentication`. Plus `ignored` (well-formed-looking acts the fold rejected,
 each with a reason) and `fold` {source, acts, head}.
@@ -44,3 +44,5 @@ Writer: fold state after every step of the loop, filters (agent, status,
 sensitivity), `ignored` for forged acts, owner's facet value not overridable by
 an agent, third-party facets ignored. Synthetic: backend down is unknown,
 damaged journal is unknown, poisoned entries ignored.
+
+Predicate, shortfall, counted set, join and rival joins proven in the co-cause suite; CAS states as for returns.submit.

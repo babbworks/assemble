@@ -31,8 +31,21 @@ owner (probed: the kernel accepts a reported ASSIGN from claude). Facet acts
 are NOTE c74 by the owner under the owner's open grant. Ingress caller is the
 request's `ingress` (default `local`) and is part of the Writer request key.
 
+**Predicate (optional).** `predicate` is a `cocause/1` object, specified in
+[cocause-grammar.md](cocause-grammar.md), declared by the dispatcher and bound
+into the act as `data.kernel.predicate`, so it is part of the dispatch's
+identity and cannot change after returns arrive (a change is a new dispatch;
+see review.join). Absent means the implicit single-return predicate and
+`data.kernel` stays `{}`, so the bridge id stays `/1`. With a predicate,
+`agent` is the lead and must be one of the role agents; every role agent must
+be an admitted non-owner member (not limited to the three named agents:
+sensors and witnesses may be members). The kernel tolerates and canonically
+binds the field but does not interpret it (as for `facet_assertion`); service
+and fold interpret it. `data.kernel` is exactly `{predicate}` or `{}`;
+anything else makes the fold ignore the act.
+
 **Allowed data and fields.** Request: `board`, `capture_digest`, `agent`,
-`request_key`; required `principal`; optional `ingress`, `topic`, `sensitivity`,
+`request_key`; optional `predicate`; required `principal`; optional `ingress`, `topic`, `sensitivity`,
 `declare_kinds`, `plan`, `identity`. Anything else refuses `svc.field-undeclared`.
 `kernel_checked`: `{}`. `bridge_envelope`: `{assemble: {operation:
 "dispatch.assign", bridge: "bridge/dispatch-assign/1"}}`. `provenance_policy`:
@@ -51,7 +64,9 @@ which this slice does not add. ASSIGN's `m` limit slot is unused.
 | capture digest not `sha256:<64 lowercase hex>` | bridge-census | 710 |
 | capture digest names no recorded act | kernel | 603 |
 | digest names a recorded act that is not a question/log-note capture | service | svc.not-a-capture |
-| agent not claude/codex/muse | service | svc.agent-unnamed |
+| agent not claude/codex/muse (no predicate) | service | svc.agent-unnamed |
+| predicate malformed, undeclared role/form, over limit | service | svc.predicate-invalid + `problems` [{path, reason}] |
+| lead agent not among the role agents | service | svc.predicate-lead-not-in-roles |
 | agent not admitted on the board | service | svc.agent-not-member |
 | principal missing | service | svc.field-missing |
 | principal is not the board owner | service | svc.not-owner |
@@ -63,17 +78,16 @@ which this slice does not add. ASSIGN's `m` limit slot is unused.
 
 **Evidence status.** Kernel verdicts for c124 reported (accepted, grants
 unchanged), enacted (500), ghost cite (603), duplicate (611), missing src
-(704), undeclared kind (712) observed 2026-12-19 on Stream `d737036`.
-Proven against the real Writer in `provider/tests/test_loop_real.py`: full
-loop, 712 without `declare_kinds`, 712 on a zero-declaration board, 603 ghost
-capture, 710 on bare/uppercase/short digests, svc.not-a-capture, svc.not-owner
-(and a forged non-owner ASSIGN the kernel accepts is ignored by the fold),
-svc.agent-unnamed, 611 on identical re-dispatch, idempotent retry, conflict,
-unknown-then-reconcile, partial facets (712 on an undeclared
-facet-assertion kind), facet bad values refused before any write.
-Synthetic only: stale confirms, damaged journal, poisoned entries.
-
-Authentication (proven against the real Writer, `test_identity_real.py`):
-plan then signed call gives `verified` for the main act and `label-only` for
-the facet acts; a claim for another payload does not bind and an untrusted
-key refuses, both writing nothing.
+(704), undeclared kind (712) observed on Stream `d737036` 2026-12-19; the
+kernel tolerates and canonically binds extra `data.kernel` fields
+(`predicate`), probed 2026-12-19, and refuses an envelope `bridge` object
+that carries more than an id (so the predicate cannot live there). Proven
+against the real Writer: the first slice's cases (updated for Stream
+`50b9bec`, which now pre-declares our kinds, so 712 is shown on a board whose
+opening declares only capture and facet-assertion), and predicate
+declaration: bound into the act and listed back, malformed or undeclared
+predicates refused naming path and reason with nothing written, weakening is
+a new dispatch and nothing transfers, an identical predicate re-dispatch is
+611, a forged amendment is ignored by the fold.
+Authentication: `test_identity_real.py` (plan then signed call gives
+`verified` for the main act, `label-only` for facets).

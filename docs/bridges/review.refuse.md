@@ -32,3 +32,5 @@ conflict, unknown).
 probed `d737036` 2026-12-19. Proven against the real Writer: refuse then
 resubmit then accept then join (latest predominates, earlier return stays
 `refused`), refuse after join refused svc.already-joined.
+
+As review.accept.

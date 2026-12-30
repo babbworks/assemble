@@ -11,3 +11,31 @@ Selection and transformations are described in IMPORT-POLICY.md. Original source
 The local source collection does not certify remote freshness, other-machine completeness, semantic validity of redacted runtime examples, external URL availability or exhaustive disclosure safety. The repository is initially private and has no newly asserted license. Review publication audience and rights before making it public.
 
 Initial publication: `babbworks/assemble` was created as a private repository and `main` was pushed successfully at `76e461d`. GitHub readback confirmed private visibility and the main default branch. Subsequent bookkeeping changes record completion without changing source imports.
+
+## Single code base, baseline (2026-12-30)
+
+Stream revision `e3bdc6e`. Run with `STREAM_REPO` set to a Stream checkout and a temporary `HOME`:
+
+- `python3 -B -m unittest discover -s provider/tests`: 67 run, all passed.
+- `python3 -B -m unittest discover -s tests`: 63 run, 1 failure (`test_tracking.test_private_redacted_and_export_refuses`).
+
+## Single code base, result (2026-12-30)
+
+`feat/one-code-base` at `49ddab7`, fresh clone, Stream `e3bdc6e`, `STREAM_REPO` set and a temporary `HOME`:
+
+- `provider/tests`: 113 run, all passed, none skipped.
+- `tests`: 66 run, all passed, none skipped.
+- `tools/check_repository.py`: passed.
+
+Without `STREAM_REPO` the real-Writer tests skip and the run still prints OK; a run with skips does not count.
+
+`tests/test_publishing_filing_real` can fail intermittently (ASM-011). The cause is older than this branch.
+
+### Earlier branches
+
+Nothing was deleted.
+
+- `claude/co-cause-join`: replaced; its task-register rows were not carried over.
+- `codex/assemble-phase2-plan-sign`: replaced; the refusal of unsupported plan and signed writes is here.
+- `codex/assemble-repin-f43a4b4`: the capability map and service agreement draft are here; its code and other documents stay there by decision ADR-010 to ADR-014.
+- `codex/genero-completeness-evidence`: **not carried over** (ASM-013).
