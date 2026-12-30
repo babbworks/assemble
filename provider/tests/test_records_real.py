@@ -105,7 +105,8 @@ class Records(unittest.TestCase):
                          ("refused", "records.same-loop"), r)
 
     def test_a_device_record_fixes_the_id_before_the_station_sees_it(self):
-        origin = {"device": "tqt-1", "counter": 7, "name": "New place"}
+        origin = {"device": "tqt-1", "counter": 7, "kind": "place",
+                  "name": "New place"}
         want = "sha256:" + hashlib.sha256(json.dumps(
             origin, sort_keys=True, separators=(",", ":"),
             ensure_ascii=False).encode()).hexdigest()
@@ -153,7 +154,8 @@ class Records(unittest.TestCase):
         return device, person, r["act"]["act_digest"], secret
 
     def device_create(self, device, secret, counter, name, **kw):
-        origin = {"device": device, "counter": counter, "name": name}
+        origin = {"device": device, "counter": counter, "kind": "place",
+                  "name": name}
         return self.req("create", kind="place", name=name, origin=origin,
                         signature=identity.sign_record(secret, origin), **kw)
 
@@ -184,6 +186,18 @@ class Records(unittest.TestCase):
         self.assertEqual(self.device_create(device, secret, 2,
                                             "New").get("rule"),
                          "records.signature")
+
+    def test_a_signed_record_cannot_carry_a_different_name_or_kind(self):
+        device, _person, _pairing, secret = self.paired()
+        origin = {"device": device, "counter": 1, "kind": "place",
+                  "name": "Yard"}
+        signature = identity.sign_record(secret, origin)
+        n = len(self.w.log(self.board))
+        for kind, name in (("place", "Somewhere else"), ("customer", "Yard")):
+            r = self.req("create", kind=kind, name=name, origin=origin,
+                         signature=signature)
+            self.assertEqual(r.get("rule"), "records.origin-mismatch", r)
+        self.assertEqual(len(self.w.log(self.board)), n)
 
     def test_only_a_device_and_a_person_can_be_paired(self):
         a = self.create("Orchard Cafe")

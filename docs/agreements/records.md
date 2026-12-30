@@ -32,7 +32,8 @@ anything, keeps the old id answering, and can be withdrawn.
 **Retry:** same request_key; a changed request under it is refused.
 
 **Leaves out:** only the board owner writes. No fields beyond kind and name yet.
-A device signs its record (Ed25519). A signature that does not match a pairing in
+A device signs its record (Ed25519); the record's kind and name must match the
+request. A signature that does not match a pairing in
 force is refused. An unsigned record is kept as a report: `proven` is false.
 After `unpair`, records up to `last_counter` still verify; later ones do not.
 
