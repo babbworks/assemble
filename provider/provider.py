@@ -34,6 +34,7 @@ from jobs import service as jobs_service  # noqa: E402
 from sync import service as sync_service  # noqa: E402
 from preparation import service as preparation_service  # noqa: E402
 from register import service as register_service  # noqa: E402
+from report import service as report_service  # noqa: E402
 import genero_routes  # noqa: E402
 import service  # noqa: E402
 import tracking  # noqa: E402
@@ -57,7 +58,8 @@ ALLOWED = (FORWARDED | set(service.ROUTES) | GENERO_ROUTES
            | set(records_service.ROUTES) | set(jobs_service.ROUTES)
            | set(sync_service.ROUTES)
            | set(preparation_service.ROUTES)
-           | set(register_service.ROUTES))
+           | set(register_service.ROUTES)
+           | set(report_service.ROUTES))
 GENERO_KINDS = ("route", "external-event", "return", "review", "join",
                 "acceptance")
 DEFAULT_GENERO_RULES = [
@@ -118,6 +120,8 @@ def handle(request, backend=None, cas=None):
         return jobs_service.route(path, body, call)
     if path in sync_service.ROUTES:
         return sync_service.route(path, body, call)
+    if path in report_service.ROUTES:
+        return report_service.route(path, body, call)
     if path in register_service.ROUTES:
         return register_service.route(path, body, call)
     if path in preparation_service.ROUTES:
