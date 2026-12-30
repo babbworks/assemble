@@ -6,7 +6,8 @@ from core.identity import verify_record
 from core.ids import origin_id
 from core.outcomes import Stop, refused
 from core.service import Service
-from records.fold import ACTIONS, Things
+from records.fold import (ACTIONS, SCREEN_FIELDS, Things,
+                          valid_screen)
 
 BOARD_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
 KINDS = ("company", "customer", "place", "person", "device", "project",
@@ -22,6 +23,7 @@ FIELDS = {  # action -> (required, optional)
     "include": ({"profile", "thing"}, set()),
     "exclude": ({"profile", "thing"}, set()),
     "period": ({"days", "anchor"}, {"thing"}),
+    "screen": ({"width", "height"}, {"fields", "thing"}),
     "rename": ({"thing", "name"}, set()),
     "alias": ({"thing", "name"}, set()),
     "same": ({"thing", "into"}, set()),
@@ -114,6 +116,21 @@ class Records(Service):
                 data["thing"] = device
                 cites = [things.things[device]["created"]]
             return f"{days} days from {anchor}", cites, data, lambda: None
+        if action == "screen":
+            data = {"width": body["width"], "height": body["height"],
+                    "fields": body.get("fields", SCREEN_FIELDS)}
+            device = body.get("thing")
+            if not valid_screen(**data) or (device is not None and self.known(
+                    op, things, device)["kind"] != "device"):
+                self.refuse(op, "screen", "8 to 80 wide, 1 to 40 high, "
+                            f"showing some of {SCREEN_FIELDS}, for the board "
+                            "or a device")
+            cites = []
+            if device is not None:
+                data["thing"] = device
+                cites = [things.things[device]["created"]]
+            text = f"{data['width']} by {data['height']}"
+            return text, cites, data, lambda: None
         if action == "close_board":
             return (body["successor"], [], {}, lambda: None)
         if action == "open_board":

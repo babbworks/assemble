@@ -11,7 +11,8 @@ from core.journal import genesis, typed
 BRIDGE = "bridge/records-{}/1"
 ACTIONS = ("create", "rename", "alias", "same", "unsame", "pair", "unpair",
            "open_board", "close_board",
-           "include", "exclude", "period")
+           "include", "exclude", "period",
+           "screen")
 BRIDGES = {BRIDGE.format(a): a for a in ACTIONS}
 
 
@@ -27,6 +28,18 @@ def _slot(public_key, origin):
     return public_key, str(origin.get("device")), str(origin.get("counter"))
 
 
+SCREEN_FIELDS = ["instruction", "place", "customer", "due"]
+DEFAULT_SCREEN = {"width": 16, "height": 8, "fields": SCREEN_FIELDS}
+
+
+def valid_screen(width, height, fields):
+    return type(width) is int and 8 <= width <= 80 \
+        and type(height) is int and 1 <= height <= 40 \
+        and isinstance(fields, list) and bool(fields) \
+        and all(f in SCREEN_FIELDS for f in fields) \
+        and len(set(fields)) == len(fields)
+
+
 class Things:
     def __init__(self, records):
         self.records = records
@@ -37,6 +50,7 @@ class Things:
         self.closed = None  # the board that replaced this one
         self.groups = {}  # profile id -> [thing ids], in order added
         self.periods = {}  # device id, or None for the board -> (days, anchor)
+        self.screens = {}  # device id, or None -> {width, height, fields}
         self.counters = {}  # (key, device, counter) -> signed record digest
         self.signed = {}  # act digest -> (holder, device) that signed it
         for rec in records:
@@ -135,6 +149,11 @@ class Things:
             if type(days) is int and 0 < days <= 366:
                 self.periods[data.get("thing")] = (
                     days, date.fromisoformat(anchor))
+        elif action == "screen":
+            if valid_screen(data.get("width"), data.get("height"),
+                            data.get("fields")):
+                self.screens[data.get("thing")] = {
+                    k: data[k] for k in ("width", "height", "fields")}
         elif action == "close_board":
             self.closed = self.closed or value
         elif action == "unpair":
@@ -170,6 +189,12 @@ class Things:
             or (7, date(2026, 1, 5))
         first = on - timedelta(days=(on - anchor).days % days)
         return first, first + timedelta(days=days - 1)
+
+    def screen_setup(self, device=None):
+        """The device's own setup, else the board's, else the unmeasured
+        assumption."""
+        return dict(self.screens.get(device) or self.screens.get(None)
+                    or DEFAULT_SCREEN)
 
     def may_pair(self, device, public_key):
         """A device has one key in force, and a key is used once: never on a

@@ -14,6 +14,7 @@ Code: `records/`, ids in `core/ids.py`.
 | `/api/records/close_board` | successor | |
 | `/api/records/include`, `exclude` | profile, thing | |
 | `/api/records/period` | days, anchor | thing (a device) |
+| `/api/records/screen` | width, height | fields, thing (a device) |
 | `/api/records/list` | board | kind |
 | `/api/records/get` | board, thing | |
 
