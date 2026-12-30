@@ -47,11 +47,16 @@ class LocalFolderAdapter:
         if not isinstance(external_id,str) or not re.fullmatch(r"[0-9a-f]{16}",external_id):
             raise ValueError("not an id this destination gave")
         return self.root/f"{external_id}{suffix}"
-    def _files(self,external_id):
+    def _files(self,external_id,source=None):
         files=[self._file(external_id,s) for s in (".md",".receipt.json")]
-        # a retraction must reach an older copy too, even one another board
-        # also published: taking down too much is the safer mistake
-        return files+[self.earlier/p.name for p in files if self.earlier]
+        if self.earlier:
+            # the top level was shared by every board: touch an older copy
+            # only when its receipt says it came from this same source
+            old=[self.earlier/p.name for p in files]
+            try: named=json.loads(old[1].read_text()).get("source_digest")
+            except (OSError,ValueError,AttributeError): named=None
+            if source and named==source: files+=old
+        return files
     def identify(self,material):
         """The id this destination will give, known before writing."""
         return hashlib.sha256(material).hexdigest()[:16]
@@ -61,10 +66,10 @@ class LocalFolderAdapter:
         (self.root/f"{ext}.md").write_bytes(material)
         (self.root/f"{ext}.receipt.json").write_text(json.dumps(metadata,sort_keys=True))
         return {"external_id":ext,"url":None,"timestamp":int(time.time())}
-    def holds(self,external_id):
-        return any(p.exists() for p in self._files(external_id))
-    def retract(self,external_id):
-        present=[p for p in self._files(external_id) if p.exists()]
+    def holds(self,external_id,source=None):
+        return any(p.exists() for p in self._files(external_id,source))
+    def retract(self,external_id,source=None):
+        present=[p for p in self._files(external_id,source) if p.exists()]
         for p in present: p.unlink()
         return "removed" if present else "already-absent"
 
@@ -204,7 +209,7 @@ class PublishingFiling:
         acts=dict(self.log.acts())
         if self._shared(publication,acts): return "kept-shared"
         mine=acts[publication]
-        return self.adapters[mine["destination"]].retract(mine["external_id"])
+        return self.adapters[mine["destination"]].retract(mine["external_id"],mine.get("source_digest"))
     def _retraction(self,publication):
         for _,a in self.log.acts():
             if a.get("op")=="publishing.retract" and a.get("publication_digest")==publication:
@@ -237,7 +242,7 @@ class PublishingFiling:
         def status(d,a):
             if d not in retracted: return "published"
             holds=getattr(self.adapters.get(a["destination"]),"holds",None)
-            try: left=bool(holds and holds(a.get("external_id")) and not self._shared(d,acts))
+            try: left=bool(holds and holds(a.get("external_id"),a.get("source_digest")) and not self._shared(d,acts))
             except (ValueError,OSError): left=True  # cannot be shown removed
             if left: return "retraction-pending"
             return "retracted"
