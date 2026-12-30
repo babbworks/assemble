@@ -49,16 +49,18 @@ class LocalFolderAdapter:
         return self.root/f"{external_id}{suffix}"
     def _files(self,external_id,sources=()):
         """(files that are ours to remove, whether another's older copy
-        stays). Raises when an older copy's origin cannot be told."""
+        stays). The last is None when an older copy's origin cannot be
+        told."""
         files=[self._file(external_id,s) for s in (".md",".receipt.json")]
         if not self.earlier: return files,False
         # the top level was shared by every board
         old=[self.earlier/p.name for p in files]
         if not any(p.exists() for p in old): return files,False
         try: named=json.loads(old[1].read_text())["source_digest"]
-        except (OSError,ValueError,KeyError,TypeError):
-            raise ValueError(f"cannot tell whose {old[0].name} is; remove it by hand")
-        if named in set(sources): return files+old,False
+        except (OSError,ValueError,KeyError,TypeError): named=None
+        if not (isinstance(named,str) and DIGEST_RE.fullmatch(named)):
+            return files,None
+        if named in sources: return files+old,False
         return files,True
     def identify(self,material):
         """The id this destination will give, known before writing."""
@@ -69,12 +71,18 @@ class LocalFolderAdapter:
         (self.root/f"{ext}.md").write_bytes(material)
         (self.root/f"{ext}.receipt.json").write_text(json.dumps(metadata,sort_keys=True))
         return {"external_id":ext,"url":None,"timestamp":int(time.time())}
+    def _unclear(self,external_id):
+        raise ValueError(f"cannot tell whose {self.earlier/external_id}.md is; remove it by hand")
     def holds(self,external_id,sources=()):
-        return any(p.exists() for p in self._files(external_id,sources)[0])
+        files,stays=self._files(external_id,sources)
+        if any(p.exists() for p in files): return True
+        if stays is None: self._unclear(external_id)
+        return False
     def retract(self,external_id,sources=()):
         files,stays=self._files(external_id,sources)
         present=[p for p in files if p.exists()]
-        for p in present: p.unlink()
+        for p in present: p.unlink()  # our own go whatever the older one is
+        if stays is None: self._unclear(external_id)
         if stays: return "kept-shared"
         return "removed" if present else "already-absent"
 
@@ -213,8 +221,10 @@ class PublishingFiling:
     def _sources(self,publication,acts):
         """Every source this board has published as that file."""
         mine=acts[publication]
-        return {a.get("source_digest") for a in acts.values()
+        return {a["source_digest"] for a in acts.values()
                 if a.get("op")=="publishing.publish"
+                and isinstance(a.get("source_digest"),str)
+                and DIGEST_RE.fullmatch(a["source_digest"])
                 and (a.get("destination"),a.get("external_id"))==(mine["destination"],mine["external_id"])}
     def _remove(self,publication):
         acts=dict(self.log.acts())

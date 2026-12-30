@@ -1,3 +1,4 @@
+import json
 import sys,pathlib,tempfile,unittest
 sys.path.insert(0,str(pathlib.Path(__file__).parent.parent/"provider"))
 from publishing import *
@@ -111,6 +112,24 @@ class T(unittest.TestCase):
                 for i,p in enumerate((pubs[1],pubs[0]))]
         self.assertEqual(states,["kept-shared","removed"])
         self.assertFalse(top.holds(ident))
+    def test_the_boards_own_copy_goes_even_when_the_older_one_is_unclear(self):
+        top,ident,new=self.older()
+        new.publish(b"older words",{"source_digest":SRC})
+        (pathlib.Path(self.tmp.name)/f"{ident}.receipt.json").write_text("junk")
+        with self.assertRaises(ValueError): new.retract(ident,{SRC})
+        self.assertFalse((pathlib.Path(self.tmp.name)/"one"/f"{ident}.md").exists())
+        self.assertTrue(top.holds(ident))
+    def test_a_malformed_source_neither_breaks_the_list_nor_retraction(self):
+        top,ident,new=self.older()
+        receipt=pathlib.Path(self.tmp.name)/f"{ident}.receipt.json"
+        receipt.write_text(json.dumps({"source_digest":["not","text"]}))
+        with self.assertRaises(ValueError): new.holds(ident,{SRC})
+        receipt.write_text(json.dumps({"source_digest":SRC}))
+        self.assertTrue(new.holds(ident,{SRC,"junk",None}))
+        svc=PublishingFiling(self.log,{"local-folder":new})
+        acts={"p":{"op":"publishing.publish","destination":"local-folder","external_id":ident,"source_digest":SRC},
+              "q":{"op":"publishing.publish","destination":"local-folder","external_id":ident,"source_digest":["x"]}}
+        self.assertEqual(svc._sources("p",acts),{SRC})
     def test_retract(self):
         r=self.svc.publish(self.body,b"hello","public")
         rr=self.svc.retract({"principal":"morgen","request_key":"r1","publication_digest":r["act_digest"],"reason":"oops"})
