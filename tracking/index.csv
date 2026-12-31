@@ -3,4 +3,4 @@ tasks,tasks.csv,Tasks,Assemble tasks,Current repository-owned backlog,Assemble,R
 decisions,decisions.csv,Decisions,Assemble decisions,Owner directions and unresolved design choices,Assemble,Owner instructions and attributed proposals,initial consolidation,2026-12-30,17
 services,services.csv,Services,Assemble services,"Each service, what it takes in and puts out",Assemble,Repository reading records,agent (claude),2026-12-31,23
 sources,sources.csv,Sources,Old code and specifications,What informs which service and how much was read,Assemble,Repository reading records,agent (claude),2026-12-31,12
-insights,insights.csv,Insights,Findings from old work,"What was learned, which services it affects and whether it is built",Assemble,Repository reading records,agent (claude),2026-12-31,14
+insights,insights.csv,Insights,Findings from old work,"What was learned, which services it affects and whether it is built",Assemble,Repository reading records,agent (claude),2026-12-31,15

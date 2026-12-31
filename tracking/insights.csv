@@ -13,3 +13,4 @@ INS-011,"No questionnaire must be completed; several answers may qualify or cont
 INS-012,Entry starting points guide capture without assigning identities or forcing a hierarchy,SRC-10,SVC-02; SVC-03,proposed,no,2026-12-31
 INS-013,Freeze exactly what will be sent and preview it before anything runs; approval to run is its own gate,SRC-08,SVC-05; SVC-19,proposed,no,2026-12-31
 INS-014,"Assemble dispatch names only three fixed agents, so a person cannot be dispatched to",SVC-05 code,SVC-05; SVC-08,open,no,2026-12-31
+INS-015,"Contracts cover services as well as customer work: offered services, provided services and software services can share one shape",Owner direction; ABC and MAKE service kinds; docs/SERVICE-AGREEMENT-DRAFT.md,SVC-03; SVC-05; SVC-09,open,no,2026-12-31
