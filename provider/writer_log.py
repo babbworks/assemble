@@ -257,9 +257,13 @@ class WriterLog:
 
     def acts(self):
         """Reconstruct service-shaped acts from bridge buckets."""
-        out = []
+        out, routes = [], {}  # route digest -> what it routes
         for rec in self.records():
             act = rec["envelope"]["act"]
+            routed = self._routed(rec, act, routes)
+            if routed:
+                out.append((rec.get("act_digest"), routed))
+                continue
             bridge = (act.get("data") or {}).get("bridge") or {}
             recd = None
             for bucket in ("publishing", "filing", "genero", "tracking"):
@@ -277,6 +281,30 @@ class WriterLog:
                             {**recd, "sensitivity": sens,
                              "position": rec.get("position")}))
         return out
+
+    @staticmethod
+    def _routed(rec, act, routes):
+        """One of the router's records, shaped as tracking reads them."""
+        env = rec["envelope"]
+        step = str((env.get("bridge") or {}).get("id"))
+        step = step.removeprefix("bridge/genero-").removesuffix("/1")
+        data = act.get("data") or {}
+        record = data.get("genero") or (data.get("kernel") or {}).get("genero")
+        if step not in ("route", "sent", "ack", "withdraw") \
+                or not isinstance(record, dict):
+            return None
+        if step == "route":
+            routes[rec.get("act_digest")] = \
+                record.get("item") or rec.get("act_digest")
+        subject = routes.get(rec.get("act_digest") if step == "route"
+                             else record.get("route"))
+        if subject is None:
+            return None
+        op = "genero.route" if step == "route" else "genero." + (
+            "withdrawn" if step == "withdraw" else str(record.get("state")))
+        return {"op": op, "subject_digest": subject,
+                "sensitivity": (env.get("facets") or {}).get("sensitivity"),
+                "position": rec.get("position")}
 
     # -- kind declaration --
     def declared_kinds(self):

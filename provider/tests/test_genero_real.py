@@ -394,6 +394,23 @@ class Router(unittest.TestCase):
         self.assertEqual(dropped.stat().st_mode & 0o077, 0)
         self.assertEqual(self.state_of(route), "sent")
 
+    def test_tracking_follows_a_routed_item(self):
+        self.include(self.tqt)
+        job = self.job()
+        route = self.ok("genero", "route", kind="job", item=job,
+                        to=self.tqt)["routes"][0]
+        self.send()
+        def tracked():
+            r = self.w.viewer_envelope(self.board)
+            out = provider.handle({"path": "/api/tracking/list", "body": {
+                "board": self.board, "viewer_envelope": r}},
+                backend=self.w.call)
+            found, = [i for i in out["items"] if i["subject_digest"] == job]
+            return found["state"]
+        self.assertEqual(tracked(), "sent")
+        self.ok("genero", "ack", route=route, state="accepted", by=self.tqt)
+        self.assertEqual(tracked(), "accepted")
+
     # -- delivery and answers -------------------------------------------
     def test_a_job_goes_in_the_next_send_and_the_device_answers(self):
         self.include(self.tqt)

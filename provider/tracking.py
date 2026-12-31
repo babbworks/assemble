@@ -12,7 +12,12 @@ import hashlib, json
 ROUTES = {"/api/tracking/decide": "decide", "/api/tracking/list": "list_items",
           "/api/tracking/item": "item", "/api/tracking/awaiting": "awaiting",
           "/api/tracking/export": "export"}
-STATES = {"genero.route": "routed", "genero.accept": "accepted-by-lane",
+STATES = {"genero.route": "routed", "genero.sent": "sent",
+          "genero.received": "received", "genero.accepted": "accepted",
+          "genero.refused": "refused", "genero.withdrawn": "withdrawn",
+          "genero.unknown": "unknown", "genero.failed": "failed",
+          # the earlier router's records, still in existing logs
+          "genero.accept": "accepted-by-lane",
           "genero.return": "returned", "genero.review": "reviewed",
           "genero.join": "joined", "publishing.publish": "published",
           "publishing.retract": "retracted", "filing.file": "filed",
@@ -137,7 +142,8 @@ class Tracking:
         owner = self._viewer_is_owner(body)
         items = [self._view(i, owner)
                  for i in self._fold().values()
-                 if i["state"] in ("routed", "accepted-by-lane", "returned", "reviewed")
+                 if i["state"] in ("routed", "sent", "received", "accepted",
+                                   "accepted-by-lane", "returned", "reviewed")
                  and "decision" not in i]
         return {"status": "accepted", "derived": True, "items": items,
                 "count": len(items)}

@@ -1,6 +1,6 @@
 # Tracking
 
-Code: `provider/tracking.py`. A derived view over routing, publishing and filing
+Code: `provider/tracking.py`. A derived view over Genero routes, publishing and filing
 records.
 
 | Operation | Body |
