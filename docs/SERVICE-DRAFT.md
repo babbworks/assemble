@@ -1,6 +1,6 @@
-# Common service agreement and capability matrix
+# Common service page and capability matrix
 
-> Brought in on 2026-12-30 from `codex/assemble-repin-f43a4b4` as a **proposal**. No code from that branch is here. What it calls a service contract is now a *service agreement*; links to documents left on that branch are plain text.
+> Brought in on 2026-12-30 from `codex/assemble-repin-f43a4b4` as a **proposal**. No code from that branch is here. What it calls a service contract is now a *service*; links to documents left on that branch are plain text.
 
 Status: design draft. The words MUST, SHOULD and MAY describe proposed contract levels, not adopted Stream law. A service is independently useful without a browser, process, server or dedicated board. The contract describes observable behavior; it does not require a particular language, transport or implementation.
 

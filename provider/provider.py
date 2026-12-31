@@ -9,7 +9,7 @@ Stream log remains authority. Unknown paths refuse honestly.
 Forwarded paths pass through to the Writer unchanged. The seven
 Dispatch / Returns / Review paths are answered by service.py, which
 compiles each into separately judged Stream acts (docs/bridges/).
-Genero, the router (genero/, docs/agreements/genero.md), answers
+Genero, the router (genero/, docs/services/genero.md), answers
 /api/genero/*; agent tasks it delivers go through dispatch.assign.
 Long returns go through Stream's CAS HTTP on the same backend and token.
 """

@@ -1,6 +1,6 @@
 # Assemble: a system of services
 
-> Brought in on 2026-12-30 from `codex/assemble-repin-f43a4b4` as a **proposal**. No code from that branch is here. What it calls a service contract is now a *service agreement*; links to documents left on that branch are plain text.
+> Brought in on 2026-12-30 from `codex/assemble-repin-f43a4b4` as a **proposal**. No code from that branch is here. What it calls a service contract is now a *service*; links to documents left on that branch are plain text.
 
 Status: design draft, 2026-12-18. This document develops the owner's direction; it is not an implementation, a Stream conformance claim, or an adoption of every proposed boundary. Stream is independent. Baseline: [gen-spec-2 as amended](https://github.com/babbworks/stream/blob/c0ea5e28c2e1a70f2a4f5a25f0c54ae3daf5854e/spec/versions/gen-spec-2.md) and its [freeze and residual waivers](https://github.com/babbworks/stream/blob/ddc065509a083446414c2e104a5d0e4613fac172/design/gen-spec-2-reference-pack/FREEZE.md).
 
@@ -56,4 +56,4 @@ Observe first what a service was asked, what it actually did and what evidence e
 
 Select the Writer hosting and durable single-writer strategy; the first concrete bridges and profile; trustworthy identity and local access control for record-only input; board granularity; the actual service manifest schema and versioning; and the operations requiring Genero. Determine strict View binding and enforcement independently from a mere recorded digest. An Assembly nested in another Assembly requires its own contract and cannot be assumed to equal a nested board.
 
-See Stream service crosswalk, [common service agreement](SERVICE-AGREEMENT-DRAFT.md), Logger and Questions, and implementation plan.
+See Stream service crosswalk, [common service page](SERVICE-DRAFT.md), Logger and Questions, and implementation plan.

@@ -1,4 +1,4 @@
-# Jobs service agreement
+# Jobs service
 
 **Purpose:** say who is to do what, by when, for whom and where, and what came back.
 

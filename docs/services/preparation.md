@@ -1,4 +1,4 @@
-# Preparation service agreement
+# Preparation service
 
 **Purpose:** settle what is being asked before anyone is sent to answer it.
 Stream captures a question and keeps its text; this service records the rest.

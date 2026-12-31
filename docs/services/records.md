@@ -61,4 +61,4 @@ unnamed thing is known by its number. A thing may also be made here from a
 operator name, so Bonjour signs with the station's key. Bonjour marks its
 records private, so Genero tells nothing outside the names they carry. Kinds
 made by Bonjour are taken as written; this service makes `asset` and
-`agreement` too. Not read back: Bonjour does not learn of things made here.
+`contract` too. Not read back: Bonjour does not learn of things made here.

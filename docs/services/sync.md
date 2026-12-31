@@ -1,4 +1,4 @@
-# Sync service agreement
+# Sync service
 
 **Purpose:** give a device its work for a period, take its records, and say what
 is safely in the log.
