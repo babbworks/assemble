@@ -56,6 +56,10 @@ in; only the owner's `public` opens one, and a captured task needs it. A route
 made to a device nobody holds belongs to whoever is given it first.
 Jobs and notes carry no classification, so the owner's `public` is the mark.
 
+A classification filed under a thing's making record counts for the thing. A
+slip for outside leaves out the name of anything recorded as other than public;
+words typed into an instruction or a note are not examined.
+
 **States:** routed, sent, received, accepted or refused; unknown, failed,
 withdrawn.
 

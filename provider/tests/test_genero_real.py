@@ -327,6 +327,45 @@ class Router(unittest.TestCase):
         self.ok("genero", "route", kind="task",
                 item=self.capture("public", "c2"), to=partner, public=True)
 
+    # -- every record a slip reads is checked ---------------------------
+    def born(self, kind, name, count):
+        """A thing whose id is its birth record's, not its log record's."""
+        birth = {"form": "bonjour-birth/1", "kind": kind, "name": name,
+                 "device": "d-0123456789abcdef", "count": count, "at": 1}
+        r = self.ok("records", "create", kind=kind, name=name, origin=birth)
+        return r["thing"], r["act"]["act_digest"]
+
+    def outside_partner(self):
+        partner = self.thing("outside", "Partner")
+        self.include(partner, inside=False)
+        return partner, self.adapter()
+
+    def test_a_things_classification_is_found_from_its_id(self):
+        partner, _ = self.outside_partner()
+        group, record = self.born("profile", "Regulars", 1)
+        self.classify(record, "private")
+        r = self.call("genero", "route", kind="list", item=group,
+                      to=partner, public=True)
+        self.assertEqual(r.get("rule"), "genero.private", r)
+
+    def test_private_names_stay_out_of_an_outside_slip(self):
+        partner, adapter = self.outside_partner()
+        secret, record = self.born("customer", "Quiet Holdings", 2)
+        self.classify(record, "private")
+        group = self.thing("profile", "Regulars")
+        for member in (self.cafe, secret):
+            self.ok("records", "include", profile=group, thing=member)
+        job = self.ok("jobs", "assign", instruction="Deliver", assignee=self.ada,
+                      customer=secret, place=self.yard,
+                      due="2026-12-31")["act"]["act_digest"]
+        for n, (kind, item) in enumerate((("job", job), ("list", group))):
+            self.ok("genero", "route", kind=kind, item=item, to=partner,
+                    public=True)
+        self.ok("genero", "deliver", to=partner)
+        self.assertNotIn("Quiet Holdings", str(adapter.slips))
+        self.assertIn("Demo Cafe", str(adapter.slips))
+        self.assertIn("Yard", str(adapter.slips))
+
     # -- delivery and answers -------------------------------------------
     def test_a_job_goes_in_the_next_send_and_the_device_answers(self):
         self.include(self.tqt)

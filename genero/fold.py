@@ -104,8 +104,19 @@ class Routing(Jobs):
     def releasable(self, kind, item):
         """Restrict-only: anything recorded as other than public stays in,
         whatever a caller says. A captured task must be recorded public."""
-        recorded = self.classified.get(item, set())
+        recorded = self.recorded(item)
         return recorded <= {"public"} and (kind != "task" or bool(recorded))
+
+    def recorded(self, ident):
+        """Every classification filed under this id. A thing is also filed
+        under the record that made it, and so are those merged into it."""
+        names = {ident}
+        if ident in self.things:
+            root = self.root(ident)
+            for other, thing in self.things.items():
+                if self.root(other) == root:
+                    names |= {other, thing["created"]}
+        return set().union(*(self.classified.get(n, set()) for n in names))
 
     def holder_of(self, device):
         for pairing in self.pairings.values():
@@ -184,21 +195,29 @@ class Routing(Jobs):
         return out
 
     def item_view(self, route):
-        """The routed thing, with the names it cites."""
+        """The routed thing, with the names it cites. A destination outside
+        is not told the name of anything recorded as other than public."""
         kind, item = route["kind"], route["item"]
+        settings = self.participants.get(route["to"]) or {}
+
+        def named(ident):
+            if not settings.get("inside") \
+                    and not self.recorded(ident) <= {"public"}:
+                return None
+            return self.name_of(ident)
         out = {"id": item or route["id"]}
         if kind == "note":
             out.update(id=route["id"], text=route["text"])
         elif kind == "job":
             job = self.jobs[item]
             out.update(due=job["due"], instruction=job["instruction"],
-                       **{k: self.name_of(job[k]) for k in (
+                       **{k: named(job[k]) for k in (
                            "customer", "place", "project")})
         elif kind == "return":
             out.update(text=self.reports[item]["text"])
         elif kind == "list":
-            out.update(name=self.name_of(item), members=[
-                self.name_of(m) for m in self.groups.get(item, [])])
+            members = [named(m) for m in self.groups.get(item, [])]
+            out.update(name=named(item), members=[m for m in members if m])
         return out
 
     def slips_for(self, target):

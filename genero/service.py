@@ -111,7 +111,11 @@ class Genero(Service):
             data = {k: body.get(k) for k in (
                 "kind", "item", "to", "for", "holder", "detail", "public",
                 "rules")}
-            cites = [body["item"]] if body.get("item") else []
+            item = body.get("item")
+            # a thing's id need not be a record; its making record is
+            if body["kind"] == "list":
+                item = state.things[item]["created"]
+            cites = [item] if item else []
             text = body["text"] if body["kind"] == "note" else body["kind"]
             return text, cites, data, nothing
         route = self.known_route(op, state, body["route"])
