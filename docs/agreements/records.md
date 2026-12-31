@@ -12,6 +12,9 @@ Code: `records/`, ids in `core/ids.py`.
 | `/api/records/unpair` | pairing | last_counter |
 | `/api/records/open_board` | name, purpose (on the root board) | replaces, replaced_viewer_envelope |
 | `/api/records/close_board` | successor | |
+| `/api/records/include`, `exclude` | profile, thing | |
+| `/api/records/period` | days, anchor | thing (a device) |
+| `/api/records/screen` | width, height | fields, thing (a device) |
 | `/api/records/list` | board | kind |
 | `/api/records/get` | board, thing | |
 
@@ -47,3 +50,6 @@ more records from this service. Other services do not yet check for closing.
 A device has one key in force, and a key is paired once, ever. `unpair` withdraws it. A record in
 the log that cannot be understood, or whose signature fails, changes nothing and
 uses no counter.
+
+**Profile types** are things of kind `profile` that gather other things. They
+group only; they do not yet grant or limit anything.

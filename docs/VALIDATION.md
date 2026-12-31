@@ -39,3 +39,12 @@ Nothing was deleted.
 - `codex/assemble-phase2-plan-sign`: replaced; the refusal of unsupported plan and signed writes is here.
 - `codex/assemble-repin-f43a4b4`: the capability map and service agreement draft are here; its code and other documents stay there by decision ADR-010 to ADR-014.
 - `codex/genero-completeness-evidence`: **not carried over** (ASM-013).
+
+## 2026-12-30: one day's trace
+
+`provider/tests/test_trace_real.py` runs the owner's software day against a real
+Stream Writer (`e3bdc6e` plus `feat/export-from-sequence`, unmerged): question,
+revision, review, dispatch, return, review, join, CSV register, job, device send
+and receive, review, report. First replies are dropped and each step repeated.
+The device is simulated and nothing is installed or running as a service.
+

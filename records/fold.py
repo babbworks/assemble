@@ -1,5 +1,6 @@
 """What the log says exists. Nothing here is stored."""
 import json
+from datetime import date, timedelta
 from functools import lru_cache
 
 from core.identity import verify_record
@@ -9,7 +10,9 @@ from core.journal import genesis, typed
 
 BRIDGE = "bridge/records-{}/1"
 ACTIONS = ("create", "rename", "alias", "same", "unsame", "pair", "unpair",
-           "open_board", "close_board")
+           "open_board", "close_board",
+           "include", "exclude", "period",
+           "screen")
 BRIDGES = {BRIDGE.format(a): a for a in ACTIONS}
 
 
@@ -25,6 +28,18 @@ def _slot(public_key, origin):
     return public_key, str(origin.get("device")), str(origin.get("counter"))
 
 
+SCREEN_FIELDS = ["instruction", "place", "customer", "due"]
+DEFAULT_SCREEN = {"width": 16, "height": 8, "fields": SCREEN_FIELDS}
+
+
+def valid_screen(width, height, fields):
+    return type(width) is int and 8 <= width <= 80 \
+        and type(height) is int and 1 <= height <= 40 \
+        and isinstance(fields, list) and bool(fields) \
+        and all(f in SCREEN_FIELDS for f in fields) \
+        and len(set(fields)) == len(fields)
+
+
 class Things:
     def __init__(self, records):
         self.records = records
@@ -33,6 +48,9 @@ class Things:
         self.links = {}  # "same as" act digest -> (from id, into id)
         self.pairings = {}  # act digest -> {device, holder, public_key, ...}
         self.closed = None  # the board that replaced this one
+        self.groups = {}  # profile id -> [thing ids], in order added
+        self.periods = {}  # device id, or None for the board -> (days, anchor)
+        self.screens = {}  # device id, or None -> {width, height, fields}
         self.counters = {}  # (key, device, counter) -> signed record digest
         self.signed = {}  # act digest -> (holder, device) that signed it
         for rec in records:
@@ -117,6 +135,25 @@ class Things:
                 "created": rec["digest"], "signed_by": None, "holder": None,
                 "origin": None, "signature": None,
                 "purpose": data.get("purpose")})
+        elif action in ("include", "exclude"):
+            profile, thing = data.get("profile"), data.get("thing")
+            if profile in self.things and thing in self.things \
+                    and self.things[profile]["kind"] == "profile":
+                held = self.groups.setdefault(profile, [])
+                if action == "include" and thing not in held:
+                    held.append(thing)
+                elif action == "exclude" and thing in held:
+                    held.remove(thing)
+        elif action == "period":
+            days, anchor = data.get("days"), data.get("anchor")
+            if type(days) is int and 0 < days <= 366:
+                self.periods[data.get("thing")] = (
+                    days, date.fromisoformat(anchor))
+        elif action == "screen":
+            if valid_screen(data.get("width"), data.get("height"),
+                            data.get("fields")):
+                self.screens[data.get("thing")] = {
+                    k: data[k] for k in ("width", "height", "fields")}
         elif action == "close_board":
             self.closed = self.closed or value
         elif action == "unpair":
@@ -144,6 +181,20 @@ class Things:
     def holds(self, origin):
         """Whether this signed device record is in the log."""
         return tagged_digest(canonical(origin)) in self.counters.values()
+
+    def period(self, on, device=None):
+        """(first, last) day of the period holding `on`: the device's own
+        setting, else the board's, else a week from Monday."""
+        days, anchor = self.periods.get(device) or self.periods.get(None) \
+            or (7, date(2026, 1, 5))
+        first = on - timedelta(days=(on - anchor).days % days)
+        return first, first + timedelta(days=days - 1)
+
+    def screen_setup(self, device=None):
+        """The device's own setup, else the board's, else the unmeasured
+        assumption."""
+        return dict(self.screens.get(device) or self.screens.get(None)
+                    or DEFAULT_SCREEN)
 
     def may_pair(self, device, public_key):
         """A device has one key in force, and a key is used once: never on a
@@ -194,6 +245,16 @@ class Things:
                     aliases.append(name)
         extra = {"purpose": thing["purpose"]} if "purpose" in thing else {}
         proven = thing["signed_by"] is not None
+        if thing["kind"] == "device":
+            extra.update(paired_to=None, after_sync=None, pairing=None)
+            for digest, pairing in self.pairings.items():
+                if pairing["device"] == ident and \
+                        pairing["last_counter"] is None:
+                    extra.update(paired_to=pairing["holder"],
+                                 after_sync=pairing["after_sync"],
+                                 pairing=digest)
+        if thing["kind"] == "profile":
+            extra["members"] = list(self.groups.get(ident, []))
         return {**extra, "proven": proven,
                 "id": ident, "kind": thing["kind"], "name": thing["name"],
                 "aliases": aliases, "merged": merged,

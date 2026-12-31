@@ -9,10 +9,12 @@ from core.submit import canonical, tagged_digest
 from jobs import service as jobs_service
 from jobs.fold import Jobs
 from records import service as records_service
+from records.fold import SCREEN_FIELDS, valid_screen
 from records.service import Records
 
 FIELDS = {
-    "send": ({"device", "start", "end"}, {"width", "height"}),
+    "send": ({"device", "start", "end"}, {"width", "height", "fields"}),
+    "preview": ({"device", "start", "end"}, {"width", "height", "fields"}),
     "receive": ({"device", "records"}, set()),
 }
 ROUTES = {f"/api/sync/{action}": action for action in FIELDS}
@@ -37,10 +39,12 @@ def station_secret():
     return secret if len(secret) == 32 else None
 
 
-def screen(job, names, width, height):
+def screen(job, names, width, height, fields):
     """How one job reads on the device, and whether anything was cut off."""
-    parts = [job["instruction"], names.get(job["place"], ""),
-             names.get(job["customer"], ""), job["due"]]
+    values = {"instruction": job["instruction"], "due": job["due"],
+              "place": names.get(job["place"], ""),
+              "customer": names.get(job["customer"], "")}
+    parts = [values[field] for field in fields]
     lines = [line for part in parts for line in textwrap.wrap(part, width)]
     return {"job": job["id"], "lines": lines[:height],
             "cut": len(lines) > height}
@@ -57,7 +61,8 @@ class Sync(Records):
         self.refuse(op, "not-paired", "that device has no key in force")
 
     # -- sending -------------------------------------------------------
-    def plan(self, op, action, state, body):
+    def gather(self, op, state, body):
+        """What would be sent, and the screen it would be read on."""
         holder = self.pairing(op, state, body["device"])["holder"]
         mine = {state.root(holder), state.root(body["device"])}
         jobs = []
@@ -75,29 +80,41 @@ class Sync(Records):
         self.payload = {"device": body["device"], "person": holder,
                         "start": body["start"], "end": body["end"],
                         "jobs": jobs, "names": names}
-        self.size = (self.number(op, body, "width", 16, 8, 80),
-                     self.number(op, body, "height", 8, 1, 40))
+        saved = state.screen_setup(body["device"])
+        self.setup = {k: body.get(k, saved[k]) for k in saved}
+        if not valid_screen(**self.setup):
+            self.refuse(op, "size", "8 to 80 wide, 1 to 40 high, showing "
+                        f"some of {SCREEN_FIELDS}")
+        return jobs, things
+
+    def screens(self):
+        return [screen(job, self.payload["names"], **self.setup)
+                for job in self.payload["jobs"]]
+
+    def plan(self, op, action, state, body):
+        jobs, things = self.gather(op, state, body)
         # the log keeps which ids left the station, never the names
         data = {"device": body["device"], "jobs": [j["id"] for j in jobs],
                 "things": things,
                 "digest": tagged_digest(canonical(self.payload))}
         return "sent", data["jobs"], data, lambda: None
 
-    def number(self, op, body, name, default, low, high):
-        value = body.get(name, default)
-        if type(value) is not int or not low <= value <= high:
-            self.refuse(op, "size", f"{name} is {low} to {high}")
-        return value
-
     def result(self, action, state, body, main, data):
-        return {"payload": self.payload, "screens": [
-            screen(job, self.payload["names"], *self.size)
-            for job in self.payload["jobs"]]}
+        return {"payload": self.payload, "setup": self.setup,
+                "screens": self.screens()}
+
+    def read(self, op, action, state, body):
+        self.gather(op, state, body)
+        return {"status": "read", "operation": op, "setup": self.setup,
+                "screens": self.screens()}
 
     # -- receiving -----------------------------------------------------
     def run(self, action, body):
         if action == "receive":
             return self.receive("sync.receive", body)
+        if action == "preview":
+            return self.read("sync.preview", action,
+                             self.load("sync.preview", body), body)
         return self.write("sync.send", "send", body)
 
     def receive(self, op, body):

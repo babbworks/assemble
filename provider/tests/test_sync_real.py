@@ -114,6 +114,46 @@ class Sync(unittest.TestCase):
         self.assertTrue(self.send(width=16, height=2)["screens"][0]["cut"])
 
     # -- receiving -----------------------------------------------------
+    def test_a_saved_screen_setup_shapes_the_preview_and_the_send(self):
+        self.assign()
+        r = self.call("records", "screen", width=20, height=2,
+                      fields=["customer", "instruction"])
+        self.assertEqual(r["status"], "accepted", r)
+        sent = self.send()
+        self.assertEqual(sent["screens"][0]["lines"],
+                         ["Orchard Cafe", "Fix the gate"])
+        self.assertEqual(sent["setup"]["width"], 20)
+        r = self.call("records", "screen", width=40, height=1,
+                      thing=self.tqt)
+        self.assertEqual(r["status"], "accepted", r)
+        self.assertEqual(self.send()["screens"][0],
+                         {"job": self.send()["screens"][0]["job"],
+                          "lines": ["Fix the gate"], "cut": True})
+
+    def test_a_preview_tries_a_setup_and_writes_nothing(self):
+        self.assign()
+        before = len(self.w.log(self.board))
+        r = handle({"path": "/api/sync/preview", "body": {
+            "board": self.board, "device": self.tqt, "start": "2026-12-31",
+            "end": "2026-12-31", "width": 30, "height": 1,
+            "viewer_envelope": self.w.viewer_envelope(self.board)}},
+            backend=self.w.call)
+        self.assertEqual(r["status"], "read", r)
+        self.assertEqual(r["screens"][0]["lines"], ["Fix the gate"])
+        self.assertEqual(r["setup"]["width"], 30)
+        self.assertEqual(len(self.w.log(self.board)), before)
+
+    def test_a_screen_setup_must_be_sensible(self):
+        for kw in (dict(width=4, height=2), dict(width=20, height=0),
+                   dict(width=20, height=2, fields=["price"]),
+                   dict(width=20, height=2, fields=[]),
+                   dict(width=20, height=2, fields=["due", "due"]),
+                   dict(width=20, height=2, fields="due"),
+                   dict(width=20, height=2, thing=self.ada)):
+            r = self.call("records", "screen", **kw)
+            self.assertEqual((r["status"], r.get("rule")),
+                             ("refused", "records.screen"), r)
+
     def test_field_work_arrives_with_a_new_place_named_in_the_batch(self):
         job = self.assign()
         self.send()

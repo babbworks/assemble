@@ -24,6 +24,7 @@ FIELDS = {
     "generate": ({"schedule", "start", "end"}, set()),
     "list": (set(), {"assignee", "status", "start", "end"}),
     "reports": (set(), {"job"}),
+    "hours": ({"on"}, {"device"}),
 }
 ROUTES = {f"/api/jobs/{action}": action for action in FIELDS}
 RIGHTS = {"assign": "assign", "accept": "accept", "refuse_report": "accept"}
@@ -173,8 +174,10 @@ class JobsService(Service):
         if body.get("corrects"):
             old = self.listed(op, state, state.reports, body["corrects"],
                               "report")
-            if state.reports[old]["job"] != job:
-                self.refuse(op, "report", "that report is of another job")
+            if state.reports[old]["job"] != job \
+                    or state.reports[old]["kind"] != body["kind"]:
+                self.refuse(op, "report", "a correction is of the same job "
+                            "and kind")
             data["corrects"] = old
             cites.append(old)
         return self.text(op, body["text"]), cites, data, lambda: None
@@ -298,6 +301,17 @@ class JobsService(Service):
 
     # -- reads ---------------------------------------------------------
     def read(self, op, action, state, body):
+        if action == "hours":
+            device = body.get("device")
+            if device is not None:
+                self.thing(op, state, device, ("device",), "device")
+            try:
+                first, last = state.period(self.day(op, body["on"]), device)
+            except OverflowError:
+                self.refuse(op, "date", "that period is off the calendar")
+            return {"status": "read", "operation": op,
+                    **state.hours(first.isoformat(), last.isoformat(),
+                                  device)}
         if action == "reports":
             items = [state.report_view(r) for r in state.reports.values()
                      if body.get("job") in (None, r["job"])]

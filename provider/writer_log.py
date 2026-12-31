@@ -267,7 +267,10 @@ class WriterLog:
                         bridge[bucket].get("op"):
                     recd = bridge[bucket]
                     break
-            if recd is not None:
+            # an op counts only when written through its own bridge
+            entry = OPS.get(str(recd.get("op"))) if recd else None
+            written = (rec["envelope"].get("bridge") or {}).get("id")
+            if entry is not None and written == entry[3]:
                 sens = recd.get("sensitivity") or (
                     rec["envelope"].get("facets") or {}).get("sensitivity")
                 out.append((rec.get("act_digest"),
