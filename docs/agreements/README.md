@@ -7,7 +7,7 @@ common form is in [SERVICE-AGREEMENT-DRAFT.md](../SERVICE-AGREEMENT-DRAFT.md).
 - [Dispatch, returns and review](provider.md)
 - [Publishing and filing](publishing.md)
 - [Tracking](tracking.md)
-- [Genero routing](genero.md)
+- [Genero, the router](genero.md)
 - [Records](records.md)
 - [Jobs](jobs.md)
 - [Money](money.md)

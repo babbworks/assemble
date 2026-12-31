@@ -6,6 +6,8 @@ from core.identity import public_key_hex, sign_record
 from core.journal import parse_journal
 from core.outcomes import Stop
 from core.submit import canonical, tagged_digest
+from genero import core
+from genero import service as genero_service
 from jobs import service as jobs_service
 from jobs.fold import Jobs
 from records import service as records_service
@@ -19,7 +21,7 @@ FIELDS = {
 }
 ROUTES = {f"/api/sync/{action}": action for action in FIELDS}
 MAX_RECORDS = 500
-TAKES = ("create", "ack", "report")
+TAKES = ("create", "ack", "report", "genero-ack")
 
 
 def station_secret():
@@ -41,9 +43,10 @@ def station_secret():
 
 def screen(job, names, width, height, fields):
     """How one job reads on the device, and whether anything was cut off."""
-    values = {"instruction": job["instruction"], "due": job["due"],
-              "place": names.get(job["place"], ""),
-              "customer": names.get(job["customer"], "")}
+    # what the station chose not to send is simply not on the screen
+    values = {"instruction": job.get("instruction", ""), "due": job["due"],
+              "place": names.get(job.get("place"), ""),
+              "customer": names.get(job.get("customer"), "")}
     parts = [values[field] for field in fields]
     lines = [line for part in parts for line in textwrap.wrap(part, width)]
     return {"job": job["id"], "lines": lines[:height],
@@ -74,18 +77,55 @@ class Sync(Records):
                 jobs.append({k: job[k] for k in (
                     "id", "instruction", "due", "ack_required", "customer",
                     "place", "project") if job[k] is not None})
+        jobs, extra = self.routed(op, state, body, jobs)
         things = sorted({job[k] for job in jobs
                          for k in ("customer", "place", "project") if k in job})
         names = {i: state.things[state.root(i)]["name"] for i in things}
         self.payload = {"device": body["device"], "person": holder,
                         "start": body["start"], "end": body["end"],
-                        "jobs": jobs, "names": names}
+                        "jobs": jobs, "names": names, **extra}
         saved = state.screen_setup(body["device"])
         self.setup = {k: body.get(k, saved[k]) for k in saved}
         if not valid_screen(**self.setup):
             self.refuse(op, "size", "8 to 80 wide, 1 to 40 high, showing "
                         f"some of {SCREEN_FIELDS}")
         return jobs, things
+
+    def ask(self, op, action, body, **fields):
+        """Genero, through its public operations only."""
+        request = {k: body[k] for k in ("board", "viewer_envelope")
+                   if body.get(k) is not None}
+        answer = genero_service.route(
+            f"/api/genero/{action}", {**request, **fields}, self.call)
+        if answer["status"] not in ("read", "accepted"):
+            raise Stop({**answer, "operation": op})
+        return answer
+
+    def routed(self, op, state, body, jobs):
+        """Once a board routes to this device or has rules, Genero says which
+        jobs go and how much of each; before that, nothing changes."""
+        held = self.ask(op, "outbox", body, device=body["device"])
+        self.unsent = held["unsent"]
+        if not held["rules"] and not held["routed"]:
+            return jobs, {}
+        shown = {s["route"]: s for s in held["slips"]
+                 if not (s["kind"] == "job" and s.get("due")
+                         and not body["start"] <= s["due"] <= body["end"])}
+        by_item = {s["id"]: s for s in shown.values() if s["kind"] == "job"}
+        everything = {i: state.jobs[i] for i in by_item}
+        chosen = []
+        for ident, one in by_item.items():
+            job = everything[ident]
+            keep = ["id", "due", "ack_required"]
+            keep += [k for k in ("customer", "place", "project") if k in one]
+            keep += ["instruction"] if "text" in one else []
+            chosen.append({k: job[k] for k in keep if job[k] is not None})
+        self.unsent = [r for r in self.unsent if r in shown]
+        device = state.things[state.root(body["device"])]
+        return chosen, {"me": {"code": core.code_of(state.root(body["device"])),
+                               "name": device["name"]},
+                        "slips": list(shown.values()), "held": held["held"],
+                        "withdrawn": held["withdrawn"]}
 
     def screens(self):
         return [screen(job, self.payload["names"], **self.setup)
@@ -100,7 +140,19 @@ class Sync(Records):
         return "sent", data["jobs"], data, lambda: None
 
     def result(self, action, state, body, main, data):
-        return {"payload": self.payload, "setup": self.setup,
+        unmarked = []
+        for ident in self.unsent:
+            # the send is already recorded: a mark that fails is said, and
+            # the next send marks it again
+            try:
+                self.ask("sync.send", "sent", body, route=ident,
+                         principal=body["principal"],
+                         request_key=genero_service.short(body["request_key"],
+                                                          ident))
+            except Stop:
+                unmarked.append(ident)
+        return {**({"unmarked": unmarked} if unmarked else {}),
+                "payload": self.payload, "setup": self.setup,
                 "screens": self.screens()}
 
     def read(self, op, action, state, body):
@@ -155,6 +207,8 @@ class Sync(Records):
         for name in ("viewer_envelope", "declare_kinds"):
             if body.get(name) is not None:
                 request[name] = body[name]
+        if action == "genero-ack":
+            return genero_service.route("/api/genero/ack", request, self.call)
         owner = records_service if action == "create" else jobs_service
         return owner.route(f"/api/{'records' if action == 'create' else 'jobs'}"
                            f"/{action}", request, self.call)

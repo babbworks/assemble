@@ -2,6 +2,7 @@
 from core import identity
 from core.ids import origin_id
 from core.submit import canonical, tagged_digest
+from genero import core
 
 
 class Device:
@@ -22,6 +23,10 @@ class Device:
 
     def create(self, kind, name):
         return self.record("create", kind=kind, name=name)
+
+    def genero_ack(self, route, state, time="2026-12-31T12:00"):
+        """Answer a routed item: received, accepted or refused."""
+        return self.record("genero-ack", **core.ack(route, state, time))
 
     def outbox(self):
         return list(self.history)
