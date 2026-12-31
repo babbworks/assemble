@@ -46,7 +46,7 @@ class Routing(Jobs):
         elif action == "route":
             self.routes[rec["digest"]] = {
                 "id": rec["digest"], "state": "routed", "proven": False,
-                "reason": None, "on_behalf": False,
+                "reason": None, "on_behalf": False, "answered": None,
                 "text": text if data.get("kind") == "note" else None,
                 **{k: data.get(k) for k in (
                     "kind", "item", "to", "for", "holder", "detail",
@@ -64,6 +64,8 @@ class Routing(Jobs):
             if action == "ack":
                 route["on_behalf"] = bool(data.get("on_behalf"))
                 route["proven"] = self.answered_by_device(rec, route, data)
+                if route["proven"]:  # the device's own clock, as it said
+                    route["answered"] = data["origin"].get("time")
 
     def answered_by_device(self, rec, route, data):
         """The destination device itself signed this answer."""

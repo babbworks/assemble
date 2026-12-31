@@ -349,6 +349,9 @@ class Router(unittest.TestCase):
         self.assertEqual(r["status"], "accepted", r)
         row, = self.routes()
         self.assertEqual((row["state"], row["proven"]), ("accepted", True))
+        sent = self.device.outbox()[-1]["origin"]
+        self.assertEqual((sent["form"], row["answered"]),
+                         ("genero-ack/1", sent["time"]))
 
     def test_without_rules_sync_sends_as_before(self):
         job = self.job()

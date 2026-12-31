@@ -39,7 +39,7 @@
   }
  ],
  "slip": {
-  "job": {
+  "item": {
    "id": "sha256:abababababababababababababababababababababababababababababababab",
    "instruction": "Fix the gate",
    "due": "2026-12-31",
@@ -49,14 +49,34 @@
   "code": {
    "form": "genero-slip/1",
    "kind": "job",
+   "id": "sha256:abababababababababababababababababababababababababababababababab",
+   "code": "NENTQ-AXBNE",
    "due": "2026-12-31"
   },
-  "names_adds": [
-   "customer",
-   "place"
-  ],
-  "full_adds": [
-   "text"
-  ]
+  "names": {
+   "form": "genero-slip/1",
+   "kind": "job",
+   "id": "sha256:abababababababababababababababababababababababababababababababab",
+   "code": "NENTQ-AXBNE",
+   "due": "2026-12-31",
+   "customer": "Demo Cafe",
+   "place": "Yard"
+  },
+  "full": {
+   "form": "genero-slip/1",
+   "kind": "job",
+   "id": "sha256:abababababababababababababababababababababababababababababababab",
+   "code": "NENTQ-AXBNE",
+   "due": "2026-12-31",
+   "customer": "Demo Cafe",
+   "place": "Yard",
+   "text": "Fix the gate"
+  }
+ },
+ "ack": {
+  "form": "genero-ack/1",
+  "route": "sha256:cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+  "state": "received",
+  "time": "2026-12-31T12:00"
  }
 }

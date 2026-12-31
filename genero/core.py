@@ -100,6 +100,11 @@ def slip(kind, item, level):
     return out
 
 
+def ack(route, state, time):
+    """A destination's answer; a device adds itself, a counter, and signs."""
+    return {"form": ACK_FORM, "route": route, "state": state, "time": time}
+
+
 def fit(slips, max_items=None, max_bytes=None):
     """(what goes now, what waits): earliest due first, none cut."""
     order = sorted(slips, key=lambda s: (s.get("due") is None,

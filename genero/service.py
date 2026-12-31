@@ -16,7 +16,7 @@ FIELDS = {
     "route": ({"kind"}, {"item", "to", "detail", "public", "text"}),
     "sent": ({"route"}, {"state", "reason"}),
     "ack": ({"route", "state"}, {"by", "on_behalf", "reason", "origin",
-                                 "signature"}),
+                                 "signature", "form", "time"}),
     "withdraw": ({"route"}, {"reason"}),
     "run": (set(), set()),
     "deliver": ({"to"}, {"by_hand"}),
@@ -137,7 +137,8 @@ class Genero(Service):
             signer = state.signer(origin, body.get("signature"))
             if not signer or signer[1] != state.root(route["to"]) \
                     or origin.get("route") != body["route"] \
-                    or origin.get("state") != said:
+                    or origin.get("state") != said \
+                    or origin.get("form") != core.ACK_FORM:
                 self.refuse(op, "signature",
                             "not signed by the device it was sent to")
             data.update(origin=origin, signature=body["signature"])

@@ -77,6 +77,15 @@ class Slips(unittest.TestCase):
         full = core.slip("job", JOB, "full")
         self.assertEqual(set(full) - set(names), {"text"})
 
+    def test_other_implementations_have_examples_to_match(self):
+        self.assertEqual(VECTORS["slip"]["item"], JOB)
+        for level in core.LEVELS:
+            self.assertEqual(core.slip("job", JOB, level),
+                             VECTORS["slip"][level], level)
+        said = VECTORS["ack"]
+        self.assertEqual(core.ack(said["route"], said["state"], said["time"]),
+                         said)
+
     def test_what_does_not_fit_waits_and_nothing_is_cut(self):
         slips = [core.slip("job", {**JOB, "id": "sha256:" + c * 64,
                                    "due": due}, "full")
