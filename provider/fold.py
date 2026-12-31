@@ -21,7 +21,13 @@ import cocause
 from backend import BackendUnavailable, CasHttpError
 
 CAPTURE_BRIDGES = {"bridge/questions-capture/1": "question",
-                   "bridge/logger-capture/1": "log-note"}
+                   "bridge/logger-capture/1": "log-note",
+                   # the question bank's wordings are questions too
+                   "bridge/bank-add/1": "question",
+                   "bridge/bank-revise/1": "question"}
+# a bank record that takes a wording out of use, and the key that names it
+BANK_ENDS = {"bridge/bank-retire/1": "question",
+             "bridge/bank-revise/1": "replaces"}
 B_ASSIGN = "bridge/dispatch-assign/1"
 B_RETURN = "bridge/returns-submit/1"
 B_ACCEPT = "bridge/review-accept/1"
@@ -97,6 +103,8 @@ class Board:
             if rec["act"].get("kind") != "act":
                 continue
             bridge, c = _bridge(rec), rec["act"].get("c")
+            if bridge in BANK_ENDS:
+                self._end(rec, BANK_ENDS[bridge])
             if bridge in CAPTURE_BRIDGES:
                 self._capture(rec, bridge)
             elif bridge == B_ASSIGN:
@@ -117,6 +125,9 @@ class Board:
         if rec["act"].get("c") not in (C_JOURNAL, C_NOTE) or \
                 not _typed_ok(m, ("text", "digest")):
             return self._ignore(rec, "capture shape")
+        if bridge.startswith("bridge/bank-") \
+                and rec["env"].get("principal") != self.owner:
+            return self._ignore(rec, "only the owner keeps the bank")
         mats = [x.get("digest") for x in rec["env"].get("material") or []
                 if isinstance(x, dict)]
         in_cas = m["type"] == "digest" or m["value"] in mats
@@ -128,6 +139,15 @@ class Board:
             "material": m["value"] if m["type"] == "digest" or in_cas or
                     (m["type"] == "text" and
                      DIGEST_RE.match(m["value"])) else None}
+
+    def _end(self, rec, key):
+        data = rec["act"].get("data") or {}
+        record = data.get("bank") or (data.get("kernel") or {}).get("bank")
+        if rec["env"].get("principal") == self.owner \
+                and isinstance(record, dict) \
+                and isinstance(record.get(key), str) \
+                and record[key] in self.captures:
+            self.captures[record[key]]["ended"] = True
 
     def _assign(self, rec, c):
         r, cites, env = _roles(rec), _cites(rec), rec["env"]

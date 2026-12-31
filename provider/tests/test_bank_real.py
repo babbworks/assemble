@@ -161,6 +161,32 @@ class Bank(unittest.TestCase):
         self.assertFalse(any(gone in pair for pair in found))
         self.assertEqual(len(self.items()), 4)
 
+    def dispatch(self, q, key):
+        return provider.handle({"path": "/api/dispatch/assign", "body": {
+            "board": self.board, "principal": "morgen", "agent": "claude",
+            "capture_digest": q, "request_key": key,
+            "declare_kinds": True,
+            "viewer_envelope": self.w.viewer_envelope(self.board)}},
+            backend=self.w.call)
+
+    def test_a_bank_question_goes_straight_to_dispatch(self):
+        q = self.add("Which firms make this here?")
+        r = self.dispatch(q, "d1")
+        self.assertEqual(r["status"], "accepted", r)
+        old = self.add("Old wording?")
+        new = self.ok("revise", question=old, text="New wording?")["question"]
+        self.assertEqual(self.dispatch(old, "d2")["rule"], "svc.not-a-capture")
+        self.assertEqual(self.dispatch(new, "d3")["status"], "accepted")
+        self.ok("retire", question=new, reason="done")
+        self.assertEqual(self.dispatch(new, "d4")["rule"], "svc.not-a-capture")
+
+    def test_a_bank_question_can_be_bundled(self):
+        q = self.add("Which firms closed this year?")
+        r = self.req("bundle", service="preparation", purpose="Demo",
+                     outcomes="A list",
+                     questions=[{"question": q, "framing": "Demo only"}])
+        self.assertEqual(r["status"], "accepted", r)
+
     def test_every_operation_can_be_discovered(self):
         out = provider.handle({"path": "/api/catalog/list", "body": {}})
         self.assertEqual(out["status"], "read", out)
