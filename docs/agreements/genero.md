@@ -70,8 +70,10 @@ A device that is not included then gets none. Before that, sync is unchanged.
 **Detail:** `code` (ids, codes, dates), `names` (and names), `full` (and text).
 Unset is `full`, which is what sync sent before.
 
+**Outside:** a deployment supplies an adapter, or sets `ASSEMBLE_OUTSIDE_DIR` and
+each slip is written there as `<target code>/<route>.json`.
+
 **Leaves out:** only the board owner writes, and anyone holding the Writer's
-token can write around Genero. No outside connection is built; a deployment
-supplies an adapter. Agents other than `claude`, `codex` and `muse` cannot be
+token can write around Genero. No network connection is built. Agents other than `claude`, `codex` and `muse` cannot be
 handed tasks by dispatch and read their own list; Stream does not let them
 sign. `tracking` does not yet read these records. Device answers are simulated.

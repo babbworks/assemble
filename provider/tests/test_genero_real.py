@@ -378,6 +378,22 @@ class Router(unittest.TestCase):
         self.assertNotIn("Quiet Holdings", str(adapter.slips))
         self.assertIn("Yard", str(adapter.slips))
 
+    def test_a_folder_is_a_real_outside_connection(self):
+        out = tempfile.TemporaryDirectory()
+        self.addCleanup(out.cleanup)
+        os.environ["ASSEMBLE_OUTSIDE_DIR"] = out.name
+        self.addCleanup(os.environ.pop, "ASSEMBLE_OUTSIDE_DIR")
+        partner = self.thing("outside", "Partner")
+        self.include(partner, inside=False)
+        route = self.ok("genero", "route", kind="note", text="Demo note",
+                        to=partner, public=True)["routes"][0]
+        self.ok("genero", "deliver", to=partner)
+        dropped, = pathlib.Path(out.name).rglob("*.json")
+        self.assertEqual(dropped.parent.name, core.code_of(partner))
+        self.assertIn("Demo note", dropped.read_text())
+        self.assertEqual(dropped.stat().st_mode & 0o077, 0)
+        self.assertEqual(self.state_of(route), "sent")
+
     # -- delivery and answers -------------------------------------------
     def test_a_job_goes_in_the_next_send_and_the_device_answers(self):
         self.include(self.tqt)
