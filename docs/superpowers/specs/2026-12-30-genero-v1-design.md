@@ -54,11 +54,28 @@ keeps the old code.
 | task | work for an agent | dispatch |
 | note | a short text | Genero |
 
+## Participants (owner: built in from the start)
+
+There will be many agents and devices. Anything that takes part in routing is
+named and then included, and only included participants can be routed to.
+
+- **Kinds:** person, device, agent, outside target. `records` already names the
+  first two and gains `agent` and `outside`, so naming, renaming, aliases and
+  "same as" work the same for all. Genero holds only participation.
+- **Code:** every participant shows a written code such as `T0RXS-3R3VA`, made
+  from its record id by the same rule Bonjour uses, so no extra assignment is
+  needed. Names may repeat; the code tells them apart. Routed items show codes
+  the same way. Bonjour's short numbers come when that work joins Assemble.
+- **Including:** `include` sets inside or outside the station, detail level and,
+  for a device, capacity. Inside or outside must be chosen for an agent or
+  outside target; a person or paired device is inside (call).
+- **Excluding:** nothing new is routed to it; what is waiting is held and shown.
+- **No limit** on how many. A batch is a profile type of participants.
+
 ## Destinations
 
-A **person** or **device** by record id; an **agent** by name; an **outside**
-target declared in the rules; a **batch**, meaning a profile type of devices or
-persons, which becomes one route for each member, so each arrives on its own.
+A **participant**, by record id, or a **batch**, which becomes one route for
+each member, so each arrives on its own.
 
 A route to a person with one paired device goes to that device. With none, it
 waits in the Operator's view to be passed on by hand. With several, the rules
@@ -80,16 +97,16 @@ codes. Set on a rule or a single route:
 - `names`: plus names of the things cited.
 - `full`: plus instruction text and list member details.
 
-Default `names`, which is what sync sends today (call). A device also declares
+Default `names`, which is what sync sends today (call). The level is kept on the
+participant and can be changed for one route. A device also declares
 how many items and bytes it can hold. What does not fit stays waiting and is
 listed as such; nothing is silently cut.
 
 ## May it go
 
-Outside destinations take only what is marked public. Unmarked means private.
-Paired devices, known persons and agents count as inside the station (call:
-this treats an agent as inside, as today; an agent run by an outside company is
-a case you may want treated as outside).
+A participant marked outside takes only what is marked public. Unmarked means
+private. Each agent is marked when included, so one run by an outside company
+can be marked outside.
 
 ## States
 
@@ -109,7 +126,9 @@ a case you may want treated as outside).
 - **Device:** waiting items join the next `sync/send` for that device. Genero
   decides; sync carries and signs. Sync's own job selection stays until a board
   has Genero rules (call).
-- **Agent:** `dispatch.assign`; sent when dispatch accepts it.
+- **Agent:** `dispatch.assign` when dispatch knows the agent; sent when it
+  accepts. Any other agent reads its own waiting list, and the route is sent
+  once it reports received.
 - **Person without a device:** the Operator marks it passed on.
 - **Outside:** an adapter seam and a test adapter only.
 
@@ -117,6 +136,8 @@ a case you may want treated as outside).
 
 | Operation | Does |
 |---|---|
+| `/api/genero/include`, `exclude` | a participant and its settings |
+| `/api/genero/participants` | list them: code, name, kind, settings |
 | `/api/genero/rules` | adopt the rules |
 | `/api/genero/route` | route one item |
 | `/api/genero/run` | apply the rules to everything not yet routed; safe to repeat |
@@ -128,6 +149,13 @@ a case you may want treated as outside).
 
 Retry and outcomes follow the other services: a request key, and `accepted`,
 `partial`, `refused` or `unknown`.
+
+## Screens and commands (owner)
+
+In babb-app, a **Participants** screen: add and name, include and exclude, set
+inside or outside, detail and capacity, and group into batches. A **Routing**
+screen: waiting, delivered and failed, by participant, and the rules. The same
+actions exist as `babb-app` commands. The device shows its own code and name.
 
 ## Device format
 
@@ -143,16 +171,22 @@ not changed here. Demo data only in these repositories, as before.
 
 ## Limits to state in the agreement
 
-Only the board owner writes; a device's signature is inside its ack. Anyone
+Only the board owner writes; a device's signature is inside its ack. An agent
+cannot sign as itself beyond `claude`, `codex` and `muse`: Stream's signed
+claims accept only those, so for others the station records what they report
+and marks it as reported. Dispatch has the same list today; widening it is a
+small Assemble change, widening Stream's is a Stream change. Anyone
 holding the Writer's token can write around Genero. Device behaviour is
-simulated until firmware exists. Bonjour codes appear once that work joins
-Assemble; until then a slip's code is the start of the record id (call).
+simulated until firmware exists.
 
 ## Done when
 
 - A rule routes a job to a person's device; it is in the next send; a simulated
   device answers received and accepted; the list shows each step.
 - A batch route shows each device's own state.
+- A new agent and device are added, named and included from babb-app, show their
+  codes, and can be routed to; an excluded one cannot.
+- The core's codes match Bonjour's test examples.
 - A private item to an outside target is refused before the adapter is touched.
 - A lost reply and a repeated run create no second route or delivery.
 - A wrong sender's ack is refused.
