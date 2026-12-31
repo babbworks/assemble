@@ -18,3 +18,6 @@ ADR-016,First work,accepted,"Foundation first (one code base, stable ids, saved 
 ADR-017,Records service,accepted,"Customers, places, products and assets are defined by a new records service","Owner answers, design session 2026-12-30",2026-12-30
 ADR-018,Naming,accepted,Use service for what is offered and contract for who agreed to it; no separate 'service agreement',Owner direction,2026-12-31
 ADR-019,Services and questions,accepted,"A service is groups of questions it needs and the output types it gives; defaults and single options are answers, not another kind of field",Owner direction,2026-12-31
+ADR-020,Jobs,accepted,A job is a dispatch of a service; a board's services and how they nest and link are the picture of what an entity can do,Owner direction,2026-12-31
+ADR-021,Gaps,accepted,Work can be dispatched with questions unanswered,Owner direction,2026-12-31
+ADR-022,Services design,accepted,"Approved: question bank, service and contract as linked records. Later: a service recorder and designer in the command line and app that draws on inventory, resources and routines, while a bare service can still be written directly",Owner direction,2026-12-31

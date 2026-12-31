@@ -1,6 +1,6 @@
 # Services, contracts and questions: design
 
-Status: proposed, 31 December 2026. Nothing here is built unless it says so.
+Status: approved by the owner, 31 December 2026. Nothing here is built unless it says so.
 
 ## Intent
 
@@ -83,9 +83,20 @@ The bank starts empty and grows as work is done.
 Each step is usable from the command line before the application is designed
 around it.
 
+## Jobs, gaps and capacity
+
+A job is a dispatch of a service. Work can be dispatched with questions
+unanswered; the gaps are shown and filling them is part of the work. A board's
+services, with how they nest and link, are the picture of what an entity can do.
+
+## Later: recording and designing services
+
+The command line and application will help turn what is already recorded
+(inventory, resources, routines) into services. Writing a bare service directly
+must stay possible without any of that.
+
 ## Open
 
-- Whether a job stays its own record or becomes a dispatch of a service.
-- Whether dispatching needs every question answered, or some may stay open.
+- How one service contains or depends on another.
 - How an agent actually runs a dispatch (the execution service).
 - The application itself, from the Stream Reader: a separate design.
