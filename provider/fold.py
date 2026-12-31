@@ -141,11 +141,16 @@ class Board:
                      DIGEST_RE.match(m["value"])) else None}
 
     def _end(self, rec, key):
-        data = rec["act"].get("data") or {}
-        record = data.get("bank") or (data.get("kernel") or {}).get("bank")
-        if rec["env"].get("principal") == self.owner \
-                and isinstance(record, dict) \
-                and isinstance(record.get(key), str) \
+        # who wrote it first, then each level's type: a bad record changes
+        # nothing and must never stop the board being read
+        if rec["env"].get("principal") != self.owner:
+            return
+        data = rec["act"].get("data")
+        record = data.get("bank") if isinstance(data, dict) else None
+        if record is None and isinstance(data, dict) \
+                and isinstance(data.get("kernel"), dict):
+            record = data["kernel"].get("bank")
+        if isinstance(record, dict) and isinstance(record.get(key), str) \
                 and record[key] in self.captures:
             self.captures[record[key]]["ended"] = True
 

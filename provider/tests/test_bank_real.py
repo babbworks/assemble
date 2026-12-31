@@ -187,6 +187,29 @@ class Bank(unittest.TestCase):
                      questions=[{"question": q, "framing": "Demo only"}])
         self.assertEqual(r["status"], "accepted", r)
 
+    def test_a_members_malformed_record_does_not_stop_dispatch(self):
+        q = self.add("Still readable?")
+        for key, bridge, kernel in (
+                ("m1", "bank-retire", {"kernel": "not a record"}),
+                ("m2", "bank-revise", {"bank": ["no"]})):
+            env = {"request_key": key, "board": self.board,
+                   "principal": "claude", "recorder": "claude",
+                   "operator_stance": "operator",
+                   "scope_pin": {"board": self.board, "service": "bank"},
+                   "bridge": {"id": f"bridge/{bridge}/1"}, "facets": {},
+                   "act": {"kind": "act", "c": 74, "phase": "instant",
+                           "stratum": "reported", "s": "claude",
+                           "o": self.board, "k": "bank", "src": "bank",
+                           "m": {"type": "text", "value": "x"},
+                           "data": {"kernel": kernel, "bridge": {},
+                                    "provenance": {}}}}
+            self.add(f"kind declared {key}?")
+            r = self.w.call("/api/writer/submit",
+                            {"board": self.board, "envelope": env})
+            self.assertEqual(r["status"], "accepted", r)
+        r = self.dispatch(q, "d9")
+        self.assertEqual(r["status"], "accepted", r)
+
     def test_every_operation_can_be_discovered(self):
         out = provider.handle({"path": "/api/catalog/list", "body": {}})
         self.assertEqual(out["status"], "read", out)
