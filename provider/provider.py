@@ -9,16 +9,8 @@ Stream log remains authority. Unknown paths refuse honestly.
 Forwarded paths pass through to the Writer unchanged. The seven
 Dispatch / Returns / Review paths are answered by service.py, which
 compiles each into separately judged Stream acts (docs/bridges/).
-The Genero paths (/api/genero/{route,list,accept,github_event,
-return,review,join,reconcile}) are answered by genero_routes.py over
-a WriterLog on the same backend: sensitivity is folded from the log
-(verified-assertor lowering only) before routing, join enforces the
-route's declared completeness predicate, and the GitHub lane adapter
-is the recorded dry-run qualification adapter -- no real external
-writes. Routing rules are declared data: ASSEMBLE_GENERO_RULES (JSON
-list) replaces the default internal-lane rules;
-ASSEMBLE_GENERO_AUTHORIZED_ASSERTORS (comma list) names principals
-authorized to lower sensitivity when identity-verified.
+Genero, the router (genero/, docs/agreements/genero.md), answers
+/api/genero/*; agent tasks it delivers go through dispatch.assign.
 Long returns go through Stream's CAS HTTP on the same backend and token.
 """
 import json
@@ -28,15 +20,14 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-import genero  # noqa: E402
 from records import service as records_service  # noqa: E402
+from genero import service as router_service  # noqa: E402
 from jobs import service as jobs_service  # noqa: E402
 from money import service as money_service  # noqa: E402
 from sync import service as sync_service  # noqa: E402
 from preparation import service as preparation_service  # noqa: E402
 from register import service as register_service  # noqa: E402
 from report import service as report_service  # noqa: E402
-import genero_routes  # noqa: E402
 import service  # noqa: E402
 import tracking  # noqa: E402
 import writer_log  # noqa: E402
@@ -52,9 +43,8 @@ FORWARDED = {
     "/api/registry/list", "/api/registry/describe",
     "/api/registry/verify",
 }
-GENERO_ROUTES = set(genero_routes.ROUTES) | {"/api/genero/list"}
 TRACKING_ROUTES = set(tracking.ROUTES)
-ALLOWED = (FORWARDED | set(service.ROUTES) | GENERO_ROUTES
+ALLOWED = (FORWARDED | set(service.ROUTES) | set(router_service.ROUTES)
            | set(PUBLISHING_ROUTES) | TRACKING_ROUTES
            | set(records_service.ROUTES) | set(jobs_service.ROUTES)
            | set(money_service.ROUTES)
@@ -62,44 +52,6 @@ ALLOWED = (FORWARDED | set(service.ROUTES) | GENERO_ROUTES
            | set(preparation_service.ROUTES)
            | set(register_service.ROUTES)
            | set(report_service.ROUTES))
-GENERO_KINDS = ("route", "external-event", "return", "review", "join",
-                "acceptance")
-DEFAULT_GENERO_RULES = [
-    {"id": f"genero-{lane}", "version": 1, "match": {}, "lane": lane}
-    for lane in ("claude", "codex", "muse", "human", "github")]
-
-
-def genero_rules():
-    raw = os.environ.get("ASSEMBLE_GENERO_RULES")
-    if not raw:
-        return DEFAULT_GENERO_RULES
-    rules = json.loads(raw)
-    if not isinstance(rules, list) or not all(
-            isinstance(r, dict) and r.get("id") and r.get("lane")
-            for r in rules):
-        raise ValueError("ASSEMBLE_GENERO_RULES must be a JSON list of "
-                         "{id, lane, match?, completeness?} rules")
-    return rules
-
-
-def genero_service(call, body, ensure_kinds=False):
-    """Genero over the Writer backend for this one request. The
-    provider is one-shot, so all state folds from the log (including
-    idempotency); nothing here is stored between processes."""
-    board = body.get("board") or "babb-work"
-    log = writer_log.WriterLog(
-        writer_log.BackendWriter(call, board=board,
-                                 viewer_envelope=body.get("viewer_envelope")),
-        board=board,
-        principal=body.get("principal") or "morgen")
-    if ensure_kinds:
-        log.ensure_kinds(kinds=GENERO_KINDS)
-    assertors = [a for a in os.environ.get(
-        "ASSEMBLE_GENERO_AUTHORIZED_ASSERTORS", "").split(",") if a]
-    return genero.Genero(
-        log, genero_rules(),
-        adapters={"github": genero.RecordedGitHubAdapter()},
-        authorized_assertors=assertors or None)
 
 
 def handle(request, backend=None, cas=None):
@@ -157,25 +109,10 @@ def handle(request, backend=None, cas=None):
             return {"status": "unknown", "operation": path,
                     "reason": f"backend: {exc}",
                     "reconcile": "retry same request_key"}
-    if path in GENERO_ROUTES:
-        # plan:true and list write nothing, so they must not declare
-        # kinds either; writes declare missing Genero kinds first.
-        ensure = path != "/api/genero/list" and not body.get("plan")
-        try:
-            svc = genero_service(call, body, ensure_kinds=ensure)
-            return genero_routes.handle({"path": path, "body": body}, svc)
-        except BackendUnavailable as exc:
-            return {"status": "unknown", "layer": "backend-access",
-                    "reason": f"backend: {exc}",
-                    "reconcile": "retry with the same request_key; "
-                                 "idempotency folds from the log"}
-        except writer_log.WriterRefused as exc:
-            return {"status": "refused", "layer": "writer",
-                    "code": exc.receipt.get("code"),
-                    "reason": exc.receipt.get("reason")}
-        except ValueError as exc:  # declared rules misconfigured
-            return {"status": "refused", "layer": "service",
-                    "rule": "genero-rules-invalid", "reason": str(exc)}
+    if path in router_service.ROUTES:
+        return router_service.route(
+            path, body, call, lambda request: service.route(
+                "/api/dispatch/assign", request, call, cas))
     if path in TRACKING_ROUTES:
         board = body.get("board", "babb-work")
         log = writer_log.WriterLog(

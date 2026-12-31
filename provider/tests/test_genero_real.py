@@ -1,0 +1,273 @@
+"""Genero, the router, against the real Stream Writer."""
+import os
+import pathlib
+import sys
+import tempfile
+import unittest
+
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path[:0] = [str(HERE), str(HERE.parent)]
+sys.path.append(str(HERE.parent.parent))
+import support  # noqa: E402
+import provider  # noqa: E402
+from core.submit import canonical, tagged_digest  # noqa: E402
+from device.sim import Device  # noqa: E402
+from genero import core, service as genero_service  # noqa: E402
+
+ROOT = os.environ.get("STREAM_REPO")
+READS = ("list", "reports", "get", "participants", "outbox")
+
+
+class Outside:
+    """A test adapter; can lose the reply after delivering."""
+
+    def __init__(self):
+        self.got, self.lose = [], False
+
+    def lookup(self, route):
+        return route in self.got
+
+    def send(self, route, slip):
+        self.got.append(route)
+        if self.lose:
+            raise ConnectionError("reply lost")
+
+
+@unittest.skipUnless(ROOT, "needs STREAM_REPO")
+class Router(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.w = support.RealWriter(pathlib.Path(ROOT)).start()
+        cls.dir = tempfile.TemporaryDirectory()
+        os.environ["ASSEMBLE_STATION_KEY"] = cls.dir.name + "/station.key"
+
+    @classmethod
+    def tearDownClass(cls):
+        os.environ.pop("ASSEMBLE_STATION_KEY", None)
+        cls.dir.cleanup()
+        cls.w.stop()
+
+    def setUp(self):
+        self.board = "syn-" + tagged_digest(self.id().encode())[7:15]
+        r = self.w.call("/api/writer/provision",
+                        {"board": self.board, "owner": "morgen"})
+        self.assertEqual(r["status"], "accepted", r)
+        self.n = 0
+        self.ada = self.thing("person", "Ada")
+        self.cafe = self.thing("customer", "Demo Cafe")
+        self.yard = self.thing("place", "Yard")
+        self.tqt = self.thing("device", "tqt")
+        self.device = Device(self.tqt, bytes([7]) * 32)
+        self.ok("records", "pair", thing=self.tqt, holder=self.ada,
+                public_key=self.device.public_key, after_sync="keep")
+
+    def call(self, service, operation, **body):
+        body.setdefault("board", self.board)
+        body.setdefault("viewer_envelope",
+                        self.w.viewer_envelope(self.board))
+        if operation not in READS:
+            self.n += 1
+            body.setdefault("request_key", f"k{self.n}")
+            body.setdefault("principal", "morgen")
+            body.setdefault("declare_kinds", True)
+        return provider.handle(
+            {"path": f"/api/{service}/{operation}", "body": body},
+            backend=self.w.call)
+
+    def ok(self, service, operation, **body):
+        r = self.call(service, operation, **body)
+        self.assertIn(r["status"], ("accepted", "read"), r)
+        return r
+
+    def thing(self, kind, name):
+        return self.ok("records", "create", kind=kind, name=name)["thing"]
+
+    def include(self, thing, **more):
+        return self.ok("genero", "include", thing=thing, **more)
+
+    def job(self, text="Fix the gate", due="2026-12-31"):
+        r = self.ok("jobs", "assign", instruction=text, assignee=self.ada,
+                    customer=self.cafe, place=self.yard, due=due)
+        return r["act"]["act_digest"]
+
+    def routes(self):
+        return self.ok("genero", "list")["routes"]
+
+    def state_of(self, route):
+        return {r["id"]: r["state"] for r in self.routes()}[route]
+
+    def send(self):
+        return self.ok("sync", "send", device=self.tqt, start="2026-12-31",
+                       end="2027-01-06")
+
+    # -- participants ---------------------------------------------------
+    def test_only_named_and_included_things_take_part(self):
+        job = self.job()
+        r = self.call("genero", "route", kind="job", item=job, to=self.tqt)
+        self.assertEqual(r["rule"], "genero.not-included", r)
+        self.include(self.tqt)
+        bot = self.thing("agent", "helper")
+        r = self.call("genero", "include", thing=bot)
+        self.assertEqual(r["rule"], "genero.inside", r)
+        self.include(bot, inside=False)
+        r = self.call("genero", "include", thing=self.cafe)
+        self.assertEqual(r["rule"], "genero.kind", r)
+        shown = {p["id"]: p for p in
+                 self.ok("genero", "participants")["items"]}
+        self.assertEqual(shown[bot]["code"], core.code_of(bot))
+        self.assertTrue(shown[self.tqt]["included"])
+        self.assertFalse(shown[self.ada]["included"])
+        self.ok("genero", "exclude", thing=self.tqt)
+        r = self.call("genero", "route", kind="job", item=job, to=self.tqt)
+        self.assertEqual(r["rule"], "genero.not-included", r)
+
+    # -- rules and routing ----------------------------------------------
+    def test_a_rule_sends_the_assignees_job_to_their_device_once(self):
+        self.include(self.tqt)
+        job = self.job()
+        r = self.ok("genero", "run")
+        self.assertEqual([u["item"] for u in r["unrouted"]], [job], r)
+        rules = self.ok("genero", "rules", rules=[
+            {"when": {"kind": "job"}, "to": "assignee"}])
+        r = self.ok("genero", "run")
+        self.assertEqual(len(r["routes"]), 1, r)
+        again = self.ok("genero", "run")
+        self.assertEqual(again["routes"], [], again)
+        route, = self.routes()
+        self.assertEqual((route["to"], route["for"], route["state"],
+                          route["rules"]),
+                         (self.tqt, self.ada, "routed",
+                          rules["act"]["act_digest"]))
+
+    def test_private_never_leaves_and_the_adapter_is_not_touched(self):
+        partner = self.thing("outside", "Partner")
+        self.include(partner, inside=False)
+        job = self.job()
+        r = self.call("genero", "route", kind="job", item=job, to=partner)
+        self.assertEqual(r["rule"], "genero.private", r)
+        self.assertEqual(self.routes(), [])
+        self.ok("genero", "route", kind="job", item=job, to=partner,
+                public=True)
+
+    def test_a_lost_reply_is_unknown_then_found_not_sent_twice(self):
+        partner = self.thing("outside", "Partner")
+        self.include(partner, inside=False)
+        route = self.ok("genero", "route", kind="note", text="Demo note",
+                        to=partner, public=True)["routes"][0]
+        adapter = Outside()
+        adapter.lose = True
+        genero_service.ADAPTERS["outside"] = adapter
+        self.addCleanup(genero_service.ADAPTERS.pop, "outside")
+        r = self.call("genero", "deliver", to=partner)
+        self.assertEqual(r["status"], "unknown", r)
+        self.assertEqual(self.state_of(route), "unknown")
+        adapter.lose = False
+        self.ok("genero", "deliver", to=partner)
+        self.assertEqual(adapter.got, [route])
+        self.assertEqual(self.state_of(route), "sent")
+
+    def test_a_batch_tracks_each_member(self):
+        second = self.thing("device", "second")
+        group = self.thing("profile", "Field kit")
+        for device in (self.tqt, second):
+            self.ok("records", "include", profile=group, thing=device)
+            self.include(device, inside=True)
+        r = self.ok("genero", "route", kind="note", text="Meet at seven",
+                    to=group)
+        self.assertEqual(len(r["routes"]), 2, r)
+        self.assertEqual({x["to"] for x in self.routes()},
+                         {self.tqt, second})
+
+    # -- delivery and answers -------------------------------------------
+    def test_a_job_goes_in_the_next_send_and_the_device_answers(self):
+        self.include(self.tqt)
+        job = self.job()
+        self.ok("genero", "rules",
+                rules=[{"when": {"kind": "job"}, "to": "assignee"}])
+        route, = self.ok("genero", "run")["routes"]
+        out = self.send()
+        self.assertEqual([s["route"] for s in out["payload"]["slips"]],
+                         [route])
+        self.assertEqual([j["id"] for j in out["payload"]["jobs"]], [job])
+        self.assertEqual(self.state_of(route), "sent")
+        self.device.genero_ack(route, "received")
+        self.device.genero_ack(route, "accepted")
+        r = self.call("sync", "receive", device=self.tqt,
+                      records=self.device.outbox())
+        self.assertEqual(r["status"], "accepted", r)
+        row, = self.routes()
+        self.assertEqual((row["state"], row["proven"]), ("accepted", True))
+
+    def test_without_rules_sync_sends_as_before(self):
+        job = self.job()
+        out = self.send()["payload"]
+        self.assertEqual([j["id"] for j in out["jobs"]], [job])
+        self.assertNotIn("slips", out)
+
+    def test_detail_and_capacity_are_the_stations_choice(self):
+        self.include(self.tqt, detail="code", max_items=1)
+        self.job("Second", due="2027-01-02")
+        self.job("First", due="2026-12-31")
+        self.ok("genero", "rules",
+                rules=[{"when": {"kind": "job"}, "to": "assignee"}])
+        self.ok("genero", "run")
+        out = self.send()["payload"]
+        self.assertEqual(len(out["slips"]), 1, out)
+        self.assertEqual(out["slips"][0]["due"], "2026-12-31")
+        self.assertEqual(out["held"], 1)
+        self.assertNotIn("First", str(out))
+        self.assertNotIn("Demo Cafe", str(out))
+
+    def test_only_the_destination_answers(self):
+        self.include(self.tqt)
+        route = self.ok("genero", "route", kind="note", text="Call in",
+                        to=self.tqt)["routes"][0]
+        stranger = self.thing("person", "Bo")
+        r = self.call("genero", "ack", route=route, state="received",
+                      by=stranger)
+        self.assertEqual(r["rule"], "genero.not-yours", r)
+        self.ok("genero", "ack", route=route, state="received", by=self.tqt)
+        r = self.call("genero", "ack", route=route, state="received",
+                      by=self.tqt)
+        self.assertEqual(r["rule"], "genero.state", r)
+        self.ok("genero", "ack", route=route, state="accepted", by=self.ada)
+        self.assertFalse(self.routes()[0]["proven"])
+
+    def test_a_person_without_a_device_is_passed_on_by_hand(self):
+        bo = self.thing("person", "Bo")
+        self.include(bo)
+        route = self.ok("genero", "route", kind="note", text="Ring the yard",
+                        to=bo)["routes"][0]
+        r = self.call("genero", "deliver", to=bo)
+        self.assertEqual(r["rule"], "genero.by-hand", r)
+        self.ok("genero", "deliver", to=bo, by_hand=True)
+        self.assertEqual(self.state_of(route), "sent")
+
+    def test_a_withdrawn_route_is_told_to_the_device(self):
+        self.include(self.tqt)
+        route = self.ok("genero", "route", kind="note", text="Old",
+                        to=self.tqt)["routes"][0]
+        self.send()
+        self.ok("genero", "withdraw", route=route, reason="cancelled")
+        out = self.send()["payload"]
+        self.assertEqual((out["slips"], out["withdrawn"]), ([], [route]))
+
+    def test_an_agent_task_goes_through_dispatch(self):
+        claude = self.thing("agent", "claude")
+        self.include(claude, inside=True)
+        capture = self.w.call("/api/logger/capture", {
+            "board": self.board, "principal": "morgen",
+            "text": "Draft the digest", "topic": "stream",
+            "sensitivity": "internal",
+            "request_key": "cap1"})
+        self.assertIn("capture", capture, capture)
+        capture = capture["capture"]["act_digest"]
+        route = self.ok("genero", "route", kind="task", item=capture,
+                        to=claude)["routes"][0]
+        self.ok("genero", "deliver", to=claude)
+        self.assertEqual(self.state_of(route), "sent")
+        self.assertIn(capture, str(self.ok("dispatch", "list")))
+
+
+if __name__ == "__main__":
+    unittest.main()

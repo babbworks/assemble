@@ -23,6 +23,10 @@ class Device:
     def create(self, kind, name):
         return self.record("create", kind=kind, name=name)
 
+    def genero_ack(self, route, state):
+        """Answer a routed item: received, accepted or refused."""
+        return self.record("genero-ack", route=route, state=state)
+
     def outbox(self):
         return list(self.history)
 
