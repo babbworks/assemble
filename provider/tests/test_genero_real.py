@@ -432,7 +432,8 @@ class Router(unittest.TestCase):
                            "stratum": "reported", "s": by, "o": self.board,
                            "k": "genero", "src": "dispatch",
                            "m": {"type": "text", "value": "x"},
-                           "data": {"kernel": {"genero": record},
+                           "data": {"kernel": {} if record is None
+                                    else {"genero": record},
                                     "bridge": bucket or {},
                                     "provenance": {}}}}
             r = self.w.call("/api/writer/submit",
@@ -443,6 +444,12 @@ class Router(unittest.TestCase):
         stray("ack", {"route": {"not": "a digest"}}, "morgen", "s2")
         stray("route", {"item": ["no"]}, "morgen", "s3")
         stray("ack", {"route": route, "state": "accepted"}, "morgen", "s4")
+        # the older record shape, forged by a member or malformed
+        for key, by, subject in (("s5", "claude", route),
+                                 ("s6", "morgen", ["not", "a digest"])):
+            stray("route", None, by, key, {"genero": {
+                "op": "genero.route", "subject_digest": subject,
+                "lane": "forged"}})
         out = provider.handle({"path": "/api/tracking/list", "body": {
             "board": self.board,
             "viewer_envelope": self.w.viewer_envelope(self.board)}},
@@ -451,6 +458,7 @@ class Router(unittest.TestCase):
         found, = [i for i in out["items"] if i["subject_digest"] == route]
         # the member's word and an answer to nothing sent change nothing
         self.assertEqual(found["state"], "routed", found)
+        self.assertNotIn("lane", found)
 
     # -- delivery and answers -------------------------------------------
     def test_a_job_goes_in_the_next_send_and_the_device_answers(self):

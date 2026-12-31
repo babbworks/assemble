@@ -83,27 +83,28 @@ class Tracking:
                      position=pos, verdict=body["verdict"], sensitivity=sens))
     def _fold(self):
         items = {}
+        order = {"public": 0, "internal": 1, "private": 2}
         for digest, act in self.log.acts():
+            # a malformed field is dropped, never allowed to stop the board
+            act = {k: v for k, v in act.items()
+                   if k == "position" or isinstance(v, str)}
             op = act.get("op")
             subject = act.get("subject_digest") or act.get("source_digest") \
                 or act.get("route_digest") or digest
-            if not isinstance(subject, str):
-                continue  # a malformed record must not stop the board
+            sens = act.get("sensitivity")
+            sens = sens if sens in order else "private"
             item = items.setdefault(subject, {
                 "subject_digest": subject, "state": "captured",
                 "derived": True, "events": [], "decisions": [],
-                "sensitivity": act.get("sensitivity") or "private",
-                "title": act.get("title")})
+                "sensitivity": sens, "title": act.get("title")})
             item["events"].append({"op": op, "act_digest": digest,
                                    "position": act.get("position")})
             if op in STATES: item["state"] = STATES[op]
             if act.get("lane"): item["lane"] = act["lane"]
             if act.get("title"): item["title"] = act["title"]
             # sensitivity only raises in fold (fail-closed)
-            order = {"public": 0, "internal": 1, "private": 2}
-            if order.get(act.get("sensitivity") or "private", 2) > \
-               order.get(item["sensitivity"], 2):
-                item["sensitivity"] = act.get("sensitivity") or "private"
+            if order[sens] > order[item["sensitivity"]]:
+                item["sensitivity"] = sens
             if op == "tracking.decide":
                 item["decisions"].append({"verdict": act.get("verdict"),
                     "act_digest": digest, "principal": act.get("principal")})

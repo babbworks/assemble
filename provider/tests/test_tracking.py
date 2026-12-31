@@ -24,6 +24,21 @@ class Tracking(unittest.TestCase):
         self.assertIsNone(item["title"])
         self.assertTrue(item.get("redacted"))
 
+    def test_a_malformed_record_does_not_stop_the_list(self):
+        log = tracking.MemoryLog()
+        good, bad = "sha256:" + "c" * 64, "sha256:" + "d" * 64
+        log.seed_act(bad, {"op": ["no"], "subject_digest": {"not": "one"},
+                           "sensitivity": {"no": 1}})
+        log.seed_act(bad, {"op": {"no": 1}, "sensitivity": ["public"],
+                           "title": {"no": 1}, "lane": ["x"]})
+        log.seed_act(good, {"op": "genero.route", "subject_digest": good,
+                            "sensitivity": "public"})
+        out = tracking.Tracking(log).list_items()
+        items = {i["subject_digest"]: i for i in out["items"]}
+        self.assertEqual(items[good]["state"], "routed")
+        self.assertEqual(items[bad]["sensitivity"], "private")
+        self.assertNotIn("lane", items[bad])
+
     def test_decide_never_stores_transport_only_fields(self):
         # decide() spreads the whole request body into the appended
         # act ({**body, "sensitivity": sens}); viewer_envelope,
