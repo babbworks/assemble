@@ -21,8 +21,11 @@ class Wiring(unittest.TestCase):
     def test_genero_list_mapped(self):
         def call(path, body):
             return {"acts_log": ""} if "export" in path else {"ok": True}
-        r = handle({"path": "/api/genero/list", "body": {}},
+        r = handle({"path": "/api/genero/list", "body": {"board": "demo"}},
                    backend=call)
-        self.assertEqual(r["status"], "accepted")
+        self.assertEqual(r["rule"], "svc.board-unknown", r)  # reached it
+        # no board is assumed for a caller who names none
+        r = handle({"path": "/api/genero/list", "body": {}}, backend=call)
+        self.assertEqual(r["rule"], "genero.field-missing", r)
 if __name__ == "__main__":
     unittest.main()
