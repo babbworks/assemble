@@ -1,6 +1,6 @@
 # Question bank Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** A bank of reusable questions on the Stream log, usable from the command line and dispatchable.
 
@@ -40,36 +40,36 @@ Each task: write the test in `provider/tests/test_bank_real.py`, run it and see 
 
 **Produces:** `POST /api/bank/add {text, sensitivity?}` returns `question` (the act digest); `/list` returns `items[{id, text, answer, state, replaces, replaced_by}]`; `/get {question}` returns `item`. `state` is `draft`, `ready` or `retired`. `bank.fold.Bank(records).questions: dict[id, item]`.
 
-- [ ] Tests: an added question lists as `draft` with exact text; 801 bytes refused `bank.text`; a member's forged add is not listed; a malformed one is ignored; a retry adds one.
-- [ ] Implement, pass, commit `feat(bank): add, list and get questions`.
+- [x] Tests: an added question lists as `draft` with exact text; 801 bytes refused `bank.text`; a member's forged add is not listed; a malformed one is ignored; a retry adds one.
+- [x] Implement, pass, commit `feat(bank): add, list and get questions`.
 
 ### Task 2: kinds of answer
 
 **Consumes:** Task 1. **Produces:** `add` also takes `answer`, `choices`, `thing_kind`; `/describe {question, answer, choices?, thing_kind?}` sets them; a question with an answer kind is `ready`.
 
-- [ ] Tests: each of the six kinds accepted; `choice` without choices refused `bank.choices`; one choice allowed; `thing` requires a kind from `records.service.KINDS`; unknown kind refused `bank.answer`.
-- [ ] Implement, pass, commit `feat(bank): kinds of answer`.
+- [x] Tests: each of the six kinds accepted; `choice` without choices refused `bank.choices`; one choice allowed; `thing` requires a kind from `records.service.KINDS`; unknown kind refused `bank.answer`.
+- [x] Implement, pass, commit `feat(bank): kinds of answer`.
 
 ### Task 3: revise and retire
 
 **Produces:** `/revise {question, text}` returns a new `question`, linking `replaces` and `replaced_by`, carrying the answer kind across; `/retire {question, reason}`. `list` hides retired and replaced unless `all` is true.
 
-- [ ] Tests: the old wording is unchanged after revise; revising a retired or replaced question is refused `bank.not-current`.
-- [ ] Implement, pass, commit `feat(bank): revise and retire`.
+- [x] Tests: the old wording is unchanged after revise; revising a retired or replaced question is refused `bank.not-current`.
+- [x] Implement, pass, commit `feat(bank): revise and retire`.
 
 ### Task 4: groups
 
 **Produces:** `/group {name, questions}` returns `group`; `/regroup {group, questions}`; `/groups` returns `items[{id, name, questions, stale}]`, where `stale` lists members since retired or replaced.
 
-- [ ] Tests: order is kept; an unknown, retired or repeated member is refused `bank.member`; a later revise marks the group stale without changing it.
-- [ ] Implement, pass, commit `feat(bank): named groups of questions`.
+- [x] Tests: order is kept; an unknown, retired or repeated member is refused `bank.member`; a later revise marks the group stale without changing it.
+- [x] Implement, pass, commit `feat(bank): named groups of questions`.
 
 ### Task 5: near duplicates
 
 **Produces:** `/duplicates` returns `items[{a, b, level, ratio}]`, level `same` (normalised text equal), `near` (0.90 and above) or `weak` (0.70 and above), by `difflib`, current questions only. Nothing is merged.
 
-- [ ] Tests: one case of each level; a retired question is left out.
-- [ ] Implement, pass, commit `feat(bank): report near duplicates`.
+- [x] Tests: one case of each level; a retired question is left out.
+- [x] Implement, pass, commit `feat(bank): report near duplicates`.
 
 ### Task 6: dispatch a bank question
 
@@ -77,8 +77,8 @@ Each task: write the test in `provider/tests/test_bank_real.py`, run it and see 
 
 **Consumes:** the `bank-add` and `bank-revise` bridges count as question captures.
 
-- [ ] Tests: `dispatch.assign` and `preparation/bundle` accept a bank question; a retired one is refused `svc.not-a-capture`.
-- [ ] Implement, pass, run `test_preparation_real` too, commit `feat(dispatch): bank questions can be dispatched`.
+- [x] Tests: `dispatch.assign` and `preparation/bundle` accept a bank question; a retired one is refused `svc.not-a-capture`.
+- [x] Implement, pass, run `test_preparation_real` too, commit `feat(dispatch): bank questions can be dispatched`.
 
 ### Task 7: command line
 
@@ -86,11 +86,11 @@ Each task: write the test in `provider/tests/test_bank_real.py`, run it and see 
 
 **Produces:** `babb-app question add|list|show|answer|revise|retire|group|duplicates`; questions are named by short code or id.
 
-- [ ] Test: add, give an answer kind, revise, group and list through the command line.
-- [ ] Implement, pass, run the app tests, commit `feat(app): question bank commands`.
+- [x] Test: add, give an answer kind, revise, group and list through the command line.
+- [x] Implement, pass, run the app tests, commit `feat(app): question bank commands`.
 
 ### Task 8: finish
 
-- [ ] Write `docs/services/bank.md` and link it from `docs/services/README.md`.
-- [ ] Update `tracking/services.csv` and `tracking/insights.csv` (INS-001 to INS-005).
-- [ ] Run all Assemble tests and `python3 -B tools/check_repository.py`; commit.
+- [x] Write `docs/services/bank.md` and link it from `docs/services/README.md`.
+- [x] Update `tracking/services.csv` and `tracking/insights.csv` (INS-001 to INS-005).
+- [x] Run all Assemble tests and `python3 -B tools/check_repository.py`; commit.

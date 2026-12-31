@@ -13,6 +13,7 @@ common form is in [SERVICE-DRAFT.md](../SERVICE-DRAFT.md).
 - [Money](money.md)
 - [Sync](sync.md)
 - [Preparation](preparation.md)
+- [Question bank](bank.md)
 - [Register](register.md)
 - [Report](report.md)
 

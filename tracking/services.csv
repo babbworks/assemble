@@ -1,6 +1,6 @@
 id,service,state,takes_in,puts_out,depends_on,status,updated
 SVC-01,questions,passthrough,captured wording,list and read,Stream; no question bank of its own,open,2026-12-31
-SVC-02,question bank,not built,standing questions and reviews,reusable accepted wording,questions,proposed,2026-12-31
+SVC-02,question bank,live,standing questions,reusable questions and groups,Stream,accepted,2026-12-31
 SVC-03,contracts (ABC),not built,"intentions, parties, flows and terms",accepted exact versions,records,proposed,2026-12-31
 SVC-04,preparation,live,question revisions and bundles,ready bundle,questions,open,2026-12-31
 SVC-05,dispatch,live,one captured question and an agent label,assignment record,preparation or direct capture,open,2026-12-31

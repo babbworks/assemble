@@ -1,9 +1,9 @@
 id,insight,found_in,affects,status,built,updated
-INS-001,"A question carries more than its wording: lens, trust, sensitivity, how it arrived, cadence, horizon, who raised it, what it supersedes and what its answer writes",SRC-01,SVC-02,proposed,no,2026-12-31
-INS-002,Capture may be a draft holding only the wording; the other fields are required later,SRC-01,SVC-01; SVC-02,proposed,no,2026-12-31
+INS-001,"A question carries more than its wording: lens, trust, sensitivity, how it arrived, cadence, horizon, who raised it, what it supersedes and what its answer writes",SRC-01,SVC-02,accepted,partly: answer kind and sensitivity,2026-12-31
+INS-002,Capture may be a draft holding only the wording; the other fields are required later,SRC-01,SVC-01; SVC-02,accepted,"yes, bank",2026-12-31
 INS-003,A revision is a new linked record; the original wording never changes,SRC-03,SVC-02,accepted,"yes, preparation",2026-12-31
 INS-004,Accepting a question and accepting a bundle are separate decisions; a reworded question makes the bundle stale,SRC-03,SVC-02; SVC-04,accepted,"yes, preparation",2026-12-31
-INS-005,"A bank needs near-duplicate detection, retirement and replacement, and revisit cadence",SRC-05,SVC-02,proposed,no,2026-12-31
+INS-005,"A bank needs near-duplicate detection, retirement and replacement, and revisit cadence",SRC-05,SVC-02,accepted,partly: duplicates and retire; no cadence,2026-12-31
 INS-006,Suggesting questions for a request can be plain text and metadata matching that shows its reasons,SRC-03,SVC-02; SVC-04,proposed,no,2026-12-31
 INS-007,Coverage instructions and evidence rules are not questions and are kept apart from them,SRC-07,SVC-02; SVC-04,proposed,no,2026-12-31
 INS-008,A reusable inquiry has a stable key separate from any one asked question,SRC-07,SVC-02; SVC-21,proposed,no,2026-12-31
@@ -14,3 +14,4 @@ INS-012,Entry starting points guide capture without assigning identities or forc
 INS-013,Freeze exactly what will be sent and preview it before anything runs; approval to run is its own gate,SRC-08,SVC-05; SVC-19,proposed,no,2026-12-31
 INS-014,"Assemble dispatch names only three fixed agents, so a person cannot be dispatched to",SVC-05 code,SVC-05; SVC-08,open,no,2026-12-31
 INS-015,"Contracts cover services as well as customer work: offered services, provided services and software services can share one shape",Owner direction; ABC and MAKE service kinds; docs/SERVICE-DRAFT.md,SVC-03; SVC-05; SVC-09,open,no,2026-12-31
+INS-016,Agents are the main users: every point of control is a named operation with declared inputs that code and scripts can discover and call,Owner direction,SVC-02; SVC-05; SVC-19,accepted,partly: catalog lists operations and input names,2026-12-31
