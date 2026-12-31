@@ -366,6 +366,18 @@ class Router(unittest.TestCase):
         self.assertIn("Demo Cafe", str(adapter.slips))
         self.assertIn("Yard", str(adapter.slips))
 
+    def test_a_private_rename_is_not_told_outside(self):
+        partner, adapter = self.outside_partner()
+        renamed = self.ok("records", "rename", thing=self.cafe,
+                          name="Quiet Holdings")["act"]["act_digest"]
+        self.classify(renamed, "private")
+        job = self.job()
+        self.ok("genero", "route", kind="job", item=job, to=partner,
+                public=True)
+        self.ok("genero", "deliver", to=partner)
+        self.assertNotIn("Quiet Holdings", str(adapter.slips))
+        self.assertIn("Yard", str(adapter.slips))
+
     # -- delivery and answers -------------------------------------------
     def test_a_job_goes_in_the_next_send_and_the_device_answers(self):
         self.include(self.tqt)

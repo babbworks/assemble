@@ -116,6 +116,7 @@ class Routing(Jobs):
             for other, thing in self.things.items():
                 if self.root(other) == root:
                     names |= {other, thing["created"]}
+                    names.add(thing.get("named_by"))
         return set().union(*(self.classified.get(n, set()) for n in names))
 
     def holder_of(self, device):

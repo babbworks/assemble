@@ -28,6 +28,14 @@ def _slot(public_key, origin):
     return public_key, str(origin.get("device")), str(origin.get("counter"))
 
 
+# what `bonjour send` writes: the slot its own record travels in
+BONJOUR = {"bridge/bonjour-new/1": "birth",
+           "bridge/bonjour-naming/1": "naming",
+           "bridge/bonjour-same/1": "same"}
+BONJOUR_FORMS = {"birth": "bonjour-birth/1", "naming": "bonjour-name/1",
+                 "same": "bonjour-same/1"}
+
+
 SCREEN_FIELDS = ["instruction", "place", "customer", "due"]
 DEFAULT_SCREEN = {"width": 16, "height": 8, "fields": SCREEN_FIELDS}
 
@@ -85,8 +93,41 @@ class Things:
                 self.signed[rec["digest"]] = (held["holder"], held["device"],
                                               pairing)
 
+    def _join_bonjour(self, rec, slot):
+        """A thing made by Bonjour keeps its Bonjour id here."""
+        data = rec["act"].get("data") or {}
+        record = data.get(slot) or (data.get("kernel") or {}).get(slot)
+        if rec["env"].get("principal") != self.owner \
+                or rec["act"].get("kind") != "act" \
+                or not isinstance(record, dict) \
+                or record.get("form") != BONJOUR_FORMS[slot]:
+            return
+        if slot == "birth":
+            # unnamed things are known by the number Bonjour sent as text
+            name = record.get("name") or (
+                (rec["act"].get("roles") or {}).get("m") or {}).get("value")
+            if record.get("kind") != "board" and isinstance(name, str):
+                self.things.setdefault(origin_id(record), {
+                    "kind": record["kind"], "name": name, "aliases": [],
+                    "created": rec["digest"], "signed_by": None,
+                    "holder": None, "origin": record, "signature": None})
+        elif slot == "naming":
+            thing = self.things.get(record.get("of"))
+            if thing and record.get("name"):
+                thing["name"] = record["name"]
+                thing["named_by"] = rec["digest"]
+        else:
+            a, b = record.get("of"), record.get("into")
+            if a in self.things and b in self.things \
+                    and self.things[a]["kind"] == self.things[b]["kind"] \
+                    and self.root(a) != self.root(b):
+                self.links[rec["digest"]] = (self.root(a), self.root(b))
+
     def _fold(self, rec):
         env, act = rec["env"], rec["act"]
+        slot = BONJOUR.get((env.get("bridge") or {}).get("id"))
+        if slot:
+            return self._join_bonjour(rec, slot)
         action = BRIDGES.get((env.get("bridge") or {}).get("id"))
         data = (act.get("data") or {}).get("record")
         if action is None or act.get("kind") != "act" or \
@@ -117,7 +158,7 @@ class Things:
             if thing is None:
                 return
             if action == "rename":
-                thing["name"] = value
+                thing["name"], thing["named_by"] = value, rec["digest"]
             elif value not in thing["aliases"]:
                 thing["aliases"].append(value)
         elif action == "pair":
