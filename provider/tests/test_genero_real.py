@@ -413,6 +413,44 @@ class Router(unittest.TestCase):
         self.ok("genero", "ack", route=route, state="accepted", by=self.tqt)
         self.assertEqual(tracked(), "accepted")
 
+    def test_tracking_is_not_moved_or_broken_by_stray_records(self):
+        self.board += "-s"
+        self.assertEqual(self.w.call("/api/writer/provision", {
+            "board": self.board, "owner": "morgen",
+            "members": ["claude"]})["status"], "accepted")
+        ada = self.thing("person", "Ada")
+        self.include(ada)
+        route = self.ok("genero", "route", kind="note", text="Demo",
+                        to=ada)["routes"][0]
+
+        def stray(step, record, by, key):
+            env = {"request_key": key, "board": self.board, "principal": by,
+                   "recorder": by, "operator_stance": "operator",
+                   "scope_pin": {"board": self.board, "service": "dispatch"},
+                   "bridge": {"id": f"bridge/genero-{step}/1"}, "facets": {},
+                   "act": {"kind": "act", "c": 74, "phase": "instant",
+                           "stratum": "reported", "s": by, "o": self.board,
+                           "k": "genero", "src": "dispatch",
+                           "m": {"type": "text", "value": "x"},
+                           "data": {"kernel": {"genero": record},
+                                    "bridge": {}, "provenance": {}}}}
+            r = self.w.call("/api/writer/submit",
+                            {"board": self.board, "envelope": env})
+            self.assertEqual(r["status"], "accepted", r)
+
+        stray("ack", {"route": route, "state": "accepted"}, "claude", "s1")
+        stray("ack", {"route": {"not": "a digest"}}, "morgen", "s2")
+        stray("route", {"item": ["no"]}, "morgen", "s3")
+        stray("ack", {"route": route, "state": "accepted"}, "morgen", "s4")
+        out = provider.handle({"path": "/api/tracking/list", "body": {
+            "board": self.board,
+            "viewer_envelope": self.w.viewer_envelope(self.board)}},
+            backend=self.w.call)
+        self.assertEqual(out["status"], "accepted", out)
+        found, = [i for i in out["items"] if i["subject_digest"] == route]
+        # the member's word and an answer to nothing sent change nothing
+        self.assertEqual(found["state"], "routed", found)
+
     # -- delivery and answers -------------------------------------------
     def test_a_job_goes_in_the_next_send_and_the_device_answers(self):
         self.include(self.tqt)
