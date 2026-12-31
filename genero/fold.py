@@ -1,4 +1,5 @@
 """What the log says about routing. Nothing here is stored."""
+from core.journal import typed
 from genero import core
 from jobs.fold import Jobs
 
@@ -20,8 +21,11 @@ class Routing(Jobs):
 
     def _fold(self, rec):
         self.seen.add(rec["digest"])
-        self.note_sensitivity(rec)
+        pairings = len(self.pairings)
         super()._fold(rec)
+        self.note_sensitivity(rec)
+        if len(self.pairings) > pairings:
+            self.bind_waiting_routes()
         env, act = rec["env"], rec["act"]
         action = BRIDGES.get((env.get("bridge") or {}).get("id"))
         data = (act.get("data") or {}).get("genero")
@@ -71,15 +75,28 @@ class Routing(Jobs):
             == self.root(route["to"])
 
     def note_sensitivity(self, rec):
-        env, act = rec["env"], rec["act"]
+        """Anyone's word may keep a record in; only the owner's "public"
+        may open it."""
+        env, data = rec["env"], rec["act"].get("data") or {}
+        # the exported journal puts it directly in data; a submitted
+        # envelope wraps it in "kernel"
+        said = data.get("facet_assertion") \
+            or (data.get("kernel") or {}).get("facet_assertion") or {}
         own = (env.get("facets") or {}).get("sensitivity")
-        if own:
-            self.classified.setdefault(rec["digest"], set()).add(own)
-        said = ((act.get("data") or {}).get("kernel") or {}).get(
-            "facet_assertion") or {}
-        if said.get("facet") == "sensitivity":
-            self.classified.setdefault(
-                said.get("target_digest"), set()).add(said.get("value"))
+        for target, value in (
+                (rec["digest"], own),
+                (said.get("target_digest"), said.get("value")
+                 if said.get("facet") == "sensitivity" else None)):
+            if target and value and (value != "public"
+                                     or env.get("principal") == self.owner):
+                self.classified.setdefault(typed(target), set()).add(value)
+
+    def bind_waiting_routes(self):
+        """A route made to a device nobody held belongs to whoever is
+        given it first."""
+        for route in self.routes.values():
+            if not route["holder"]:
+                route["holder"] = self.holder_of(route["to"])
 
     # -- what may leave, and to whom -----------------------------------
     def releasable(self, kind, item):

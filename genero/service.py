@@ -12,7 +12,7 @@ ADAPTERS = {}
 FIELDS = {
     "include": ({"thing"}, {"inside", "detail", "max_items", "max_bytes"}),
     "exclude": ({"thing"}, set()),
-    "rules": ({"rules"}, set()),
+    "rules": (set(), {"rules"}),  # [] clears them
     "route": ({"kind"}, {"item", "to", "detail", "public", "text"}),
     "sent": ({"route"}, {"state", "reason"}),
     "ack": ({"route", "state"}, {"by", "on_behalf", "reason", "origin",
@@ -98,7 +98,7 @@ class Genero(Service):
             return ("exclude", [state.things[body["thing"]]["created"]],
                     {"thing": body["thing"]}, nothing)
         if action == "rules":
-            problem = core.rules_problem(body["rules"])
+            problem = core.rules_problem(body.get("rules"))
             if problem:
                 self.refuse(op, "rules", problem)
             return "rules", [], {"rules": body["rules"]}, nothing

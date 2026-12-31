@@ -50,7 +50,9 @@ What does not fit a device's capacity waits; nothing is cut.
 participant is excluded, when it is now outside and the item is not public, or
 when the device has changed hands since it was routed. `list` says why.
 Withdraw it and route again. A record classified as other than `public` never
-goes outside, whatever `public` says; a captured task must be recorded public.
+goes outside, whatever `public` says. Anyone's classification can keep a record
+in; only the owner's `public` opens one, and a captured task needs it. A route
+made to a device nobody holds belongs to whoever is given it first.
 Jobs and notes carry no classification, so the owner's `public` is the mark.
 
 **States:** routed, sent, received, accepted or refused; unknown, failed,

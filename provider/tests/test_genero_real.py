@@ -13,6 +13,7 @@ import provider  # noqa: E402
 from core.submit import canonical, tagged_digest  # noqa: E402
 from device.sim import Device  # noqa: E402
 from genero import core, service as genero_service  # noqa: E402
+import service as dispatch  # noqa: E402
 
 ROOT = os.environ.get("STREAM_REPO")
 READS = ("list", "reports", "get", "participants", "outbox")
@@ -154,6 +155,14 @@ class Router(unittest.TestCase):
         self.assertEqual([(r["item"], r["to"]) for r in self.routes()],
                          [(job, bo)])
 
+    def test_rules_can_be_cleared(self):
+        self.ok("genero", "rules",
+                rules=[{"when": {"kind": "job"}, "to": "assignee"}])
+        self.ok("genero", "rules", rules=[])
+        self.assertEqual(self.ok("genero", "list")["rules"], [])
+        r = self.call("genero", "rules")
+        self.assertEqual(r["rule"], "genero.rules", r)
+
     def test_private_never_leaves_and_the_adapter_is_not_touched(self):
         partner = self.thing("outside", "Partner")
         self.include(partner, inside=False)
@@ -206,6 +215,63 @@ class Router(unittest.TestCase):
         genero_service.ADAPTERS["outside"] = adapter
         self.addCleanup(genero_service.ADAPTERS.pop, "outside")
         return adapter
+
+    def classify(self, target, value, by="morgen", key="f1"):
+        """Append a sensitivity assertion, as a later capture or agent does."""
+        env = {"request_key": key, "board": self.board, "principal": by,
+               "recorder": by, "operator_stance": "operator",
+               "scope_pin": {"board": self.board, "service": "dispatch"},
+               "bridge": {"id": dispatch.FACET_BRIDGE}, "facets": {},
+               "act": dispatch.facet_act(self.board, by, target,
+                                         "sensitivity", value)}
+        r = self.w.call("/api/writer/submit",
+                        {"board": self.board, "envelope": env})
+        self.assertEqual(r["status"], "accepted", r)
+
+    def test_raising_a_classification_later_holds_it_in(self):
+        partner = self.thing("outside", "Partner")
+        self.include(partner, inside=False)
+        adapter = self.adapter()
+        task = self.capture("public", "c1")
+        self.ok("genero", "route", kind="task", item=task, to=partner,
+                public=True)
+        self.classify(task, "private")
+        self.ok("genero", "deliver", to=partner)
+        self.assertEqual(adapter.got, [])
+        self.assertEqual(self.routes()[0]["held"], "not public")
+
+    def test_only_the_owners_word_opens_a_record(self):
+        self.board += "-m"
+        self.assertEqual(self.w.call("/api/writer/provision", {
+            "board": self.board, "owner": "morgen",
+            "members": ["claude"]})["status"], "accepted")
+        partner = self.thing("outside", "Partner")
+        self.include(partner, inside=False)
+        record = self.thing("place", "Store")
+        record = [r["act_digest"] for r in self.w.log(self.board)][-1]
+        self.classify(record, "public", by="claude", key="f2")
+        r = self.call("genero", "route", kind="task", item=record,
+                      to=partner, public=True)
+        self.assertEqual(r.get("rule"), "genero.private", r)
+        self.classify(record, "public", key="f3")
+        self.ok("genero", "route", kind="task", item=record, to=partner,
+                public=True)
+
+    def test_a_route_made_before_pairing_binds_to_the_first_holder(self):
+        self.ok("records", "unpair", pairing=self.pairing)
+        self.include(self.tqt, inside=True)
+        self.ok("genero", "route", kind="note", text="Loaded early",
+                to=self.tqt)
+        def pair(holder, byte):
+            return self.ok(
+                "records", "pair", thing=self.tqt, holder=holder,
+                public_key=Device(self.tqt, bytes([byte]) * 32).public_key,
+                after_sync="keep")["act"]["act_digest"]
+        first = pair(self.ada, 9)
+        self.assertEqual(len(self.send()["payload"]["slips"]), 1)
+        self.ok("records", "unpair", pairing=first)
+        pair(self.thing("person", "Bo"), 10)
+        self.assertEqual(self.send()["payload"]["slips"], [])
 
     def test_a_device_that_changes_hands_gets_nothing_meant_for_another(self):
         self.include(self.tqt)
