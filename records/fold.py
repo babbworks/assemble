@@ -115,7 +115,7 @@ class Things:
             thing = self.things.get(record.get("of"))
             if thing and record.get("name"):
                 thing["name"] = record["name"]
-                thing["named_by"] = rec["digest"]
+                thing.setdefault("named_by", []).append(rec["digest"])
         else:
             a, b = record.get("of"), record.get("into")
             if a in self.things and b in self.things \
@@ -158,7 +158,8 @@ class Things:
             if thing is None:
                 return
             if action == "rename":
-                thing["name"], thing["named_by"] = value, rec["digest"]
+                thing["name"] = value
+                thing.setdefault("named_by", []).append(rec["digest"])
             elif value not in thing["aliases"]:
                 thing["aliases"].append(value)
         elif action == "pair":

@@ -372,6 +372,8 @@ class Router(unittest.TestCase):
                           name="Quiet Holdings")["act"]["act_digest"]
         self.classify(renamed, "private")
         job = self.job()
+        # saying the same name again, unmarked, must not open it
+        self.ok("records", "rename", thing=self.cafe, name="Quiet Holdings")
         self.ok("genero", "route", kind="job", item=job, to=partner,
                 public=True)
         self.ok("genero", "deliver", to=partner)
