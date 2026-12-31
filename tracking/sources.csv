@@ -1,0 +1,13 @@
+id,source,path,revision,informs,read,notes,status,updated
+SRC-01,MAKE,kinds/question.json,f670eb4,SVC-02,field names,,open,2026-12-31
+SRC-02,MAKE,kinds/preparation_bundle.json; kinds/dispatch.json,f670eb4,SVC-04; SVC-05,field names,,open,2026-12-31
+SRC-03,MAKE,docs/preparation-bundles.md,f670eb4,SVC-02; SVC-04,first 40 lines,,open,2026-12-31
+SRC-04,MAKE,assembly/preparation.py,f670eb4,SVC-02; SVC-04,function names,,open,2026-12-31
+SRC-05,MAKE,assembly/question_bank.py,f670eb4,SVC-02,header and function names,,open,2026-12-31
+SRC-06,MAKE,assembly/question_requests.py; docs/native-question-requests.md,f670eb4,SVC-01; SVC-02,first 30 lines,,open,2026-12-31
+SRC-07,MAKE,domains/regional_news inquiry set (universal questions),f670eb4,SVC-02; SVC-21,structure only,domain content stays in MAKE,open,2026-12-31
+SRC-08,MAKE,docs/dispatch-console.md,f670eb4,SVC-05; SVC-19,first 35 lines,,open,2026-12-31
+SRC-09,ABC,abc123/schema.py,3d5b4a1,SVC-03,contract shape,,open,2026-12-31
+SRC-10,ABC,abc123/data/entries.json,3d5b4a1,SVC-03; SVC-02,family titles,,open,2026-12-31
+SRC-11,ABC,docs/preparation-and-lifecycle.md,3d5b4a1,SVC-03; SVC-04; SVC-20,first 60 lines,,open,2026-12-31
+SRC-12,MAKE,assembly/digest.py; services/join,f670eb4,SVC-21; SVC-22,not read,,open,2026-12-31

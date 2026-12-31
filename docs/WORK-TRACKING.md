@@ -4,6 +4,16 @@ The source of truth for work owned by this repository is the [task register](../
 
 WORK/Tasktivity continues to coordinate organizational work. Component repositories retain their implementation tasks and native records. Do not create a second authoritative service task by copying its imported backlog: record an Assemble dependency and reference the owner. Linear is optional, never a prerequisite.
 
+## Services, sources and insights
+
+[services.csv](../tracking/services.csv) lists each service and its state.
+[sources.csv](../tracking/sources.csv) lists old code and specifications, the
+services they inform and how much of each has been read.
+[insights.csv](../tracking/insights.csv) records what was learned; one insight
+may affect any service, so file it when found and take it up when that service
+is built. State the idea in general words: never copy private text or data.
+Status: `proposed`, `open`, `accepted` (adopted), `superseded` (dropped).
+
 ## Record conventions
 
 - Stable IDs: `ASM-001` for tasks and `ADR-001` for decisions.
