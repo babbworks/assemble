@@ -11,7 +11,7 @@ from records.fold import (ACTIONS, SCREEN_FIELDS, Things,
 
 BOARD_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
 KINDS = ("company", "customer", "place", "person", "device", "project",
-         "profile")
+         "profile", "agent", "outside")
 MAX_NAME_BYTES = 200
 REPLACED = {"replaced_viewer_envelope"}  # reads the board being replaced
 FIELDS = {  # action -> (required, optional)

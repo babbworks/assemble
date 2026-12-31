@@ -1,0 +1,62 @@
+{
+ "form": "genero-vectors/1",
+ "codes": [
+  {
+   "birth": {
+    "form": "bonjour-birth/1",
+    "kind": "person",
+    "name": "Ann R",
+    "device": "d-8f3a1c2e",
+    "count": 1,
+    "at": 1798640000
+   },
+   "id": "sha256:d031dc8f03da97133a1253cf2337789b10aa56784923310693ea1c69025418a3",
+   "code": "T0RXS-3R3VA"
+  },
+  {
+   "birth": {
+    "form": "bonjour-birth/1",
+    "kind": "customer",
+    "name": "",
+    "device": "d-8f3a1c2e",
+    "count": 2,
+    "at": 1798640000
+   },
+   "id": "sha256:3875948a02b1c5aa57af10a902408676e99be5560f4e887a978bed81832a6160",
+   "code": "71TS9-2G2P7"
+  },
+  {
+   "birth": {
+    "form": "bonjour-birth/1",
+    "kind": "person",
+    "name": "Zo\u00eb",
+    "device": "d-8f3a1c2e",
+    "count": 3,
+    "at": 1798640060
+   },
+   "id": "sha256:a248066fd6878fa52a039596a3279153bbfc9e0a719cbdb8c53bb8da687aca46",
+   "code": "M940C-VYPGY"
+  }
+ ],
+ "slip": {
+  "job": {
+   "id": "sha256:abababababababababababababababababababababababababababababababab",
+   "instruction": "Fix the gate",
+   "due": "2026-12-31",
+   "customer": "Demo Cafe",
+   "place": "Yard"
+  },
+  "code": {
+   "form": "genero-slip/1",
+   "kind": "job",
+   "due": "2026-12-31"
+  },
+  "names_adds": [
+   "customer",
+   "place"
+  ],
+  "full_adds": [
+   "text"
+  ]
+ }
+}
