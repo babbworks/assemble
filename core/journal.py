@@ -50,7 +50,7 @@ def genesis(records):
     for rec in records:
         act = rec["act"]
         kind, data = act.get("kind"), act.get("data") or {}
-        if kind == "genesis" and owner is None:
+        if kind in ("genesis", "initiate") and owner is None:  # root or child
             owner = data.get("owner") or rec["env"].get("principal")
             kinds |= set((data.get("units") or {}).keys())
         elif kind == "admit" and data.get("member"):

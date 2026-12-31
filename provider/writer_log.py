@@ -158,7 +158,7 @@ class WriterLog:
     def _board_owner(self, records):
         for rec in records:
             env, act = self._env_act(rec)
-            if act.get("kind") == "genesis":
+            if act.get("kind") in ("genesis", "initiate"):
                 return (self._kernel(act).get("owner")
                         or env.get("principal"))
         return None
@@ -345,7 +345,7 @@ class WriterLog:
         for rec in self.records():
             act = rec["envelope"]["act"]
             kernel = (act.get("data") or {}).get("kernel") or {}
-            if act.get("kind") == "genesis":
+            if act.get("kind") in ("genesis", "initiate"):
                 kinds |= set((kernel.get("units") or {}).keys())
             if act.get("kind") == "define_kind" and kernel.get("name"):
                 kinds.add(kernel["name"])
