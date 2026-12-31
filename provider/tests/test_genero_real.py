@@ -22,13 +22,14 @@ class Outside:
     """A test adapter; can lose the reply after delivering."""
 
     def __init__(self):
-        self.got, self.lose = [], False
+        self.got, self.lose, self.slips = [], False, []
 
     def lookup(self, route):
         return route in self.got
 
     def send(self, route, slip):
         self.got.append(route)
+        self.slips.append(slip)
         if self.lose:
             raise ConnectionError("reply lost")
 
@@ -58,8 +59,10 @@ class Router(unittest.TestCase):
         self.yard = self.thing("place", "Yard")
         self.tqt = self.thing("device", "tqt")
         self.device = Device(self.tqt, bytes([7]) * 32)
-        self.ok("records", "pair", thing=self.tqt, holder=self.ada,
-                public_key=self.device.public_key, after_sync="keep")
+        self.pairing = self.ok(
+            "records", "pair", thing=self.tqt, holder=self.ada,
+            public_key=self.device.public_key,
+            after_sync="keep")["act"]["act_digest"]
 
     def call(self, service, operation, **body):
         body.setdefault("board", self.board)
@@ -139,6 +142,18 @@ class Router(unittest.TestCase):
                          (self.tqt, self.ada, "routed",
                           rules["act"]["act_digest"]))
 
+    def test_a_rule_can_match_a_profile_type(self):
+        bo = self.thing("person", "Bo")
+        self.include(bo)
+        group = self.thing("profile", "Regular customers")
+        self.ok("records", "include", profile=group, thing=self.cafe)
+        job = self.job()
+        self.ok("genero", "rules",
+                rules=[{"when": {"kind": "job", "profile": group}, "to": bo}])
+        route, = self.ok("genero", "run")["routes"]
+        self.assertEqual([(r["item"], r["to"]) for r in self.routes()],
+                         [(job, bo)])
+
     def test_private_never_leaves_and_the_adapter_is_not_touched(self):
         partner = self.thing("outside", "Partner")
         self.include(partner, inside=False)
@@ -178,6 +193,63 @@ class Router(unittest.TestCase):
         self.assertEqual({x["to"] for x in self.routes()},
                          {self.tqt, second})
 
+    # -- what must be held back -----------------------------------------
+    def capture(self, sensitivity, key):
+        r = self.w.call("/api/logger/capture", {
+            "board": self.board, "principal": "morgen",
+            "text": "Draft " + sensitivity, "topic": "stream",
+            "sensitivity": sensitivity, "request_key": key})
+        return r["capture"]["act_digest"]
+
+    def adapter(self):
+        adapter = Outside()
+        genero_service.ADAPTERS["outside"] = adapter
+        self.addCleanup(genero_service.ADAPTERS.pop, "outside")
+        return adapter
+
+    def test_a_device_that_changes_hands_gets_nothing_meant_for_another(self):
+        self.include(self.tqt)
+        for_ada = self.ok("genero", "route", kind="note", text="For Ada",
+                          to=self.ada)["routes"][0]
+        to_tqt = self.ok("genero", "route", kind="note", text="Hers too",
+                         to=self.tqt)["routes"][0]
+        self.ok("records", "unpair", pairing=self.pairing)
+        bo = self.thing("person", "Bo")
+        self.ok("records", "pair", thing=self.tqt, holder=bo,
+                public_key=Device(self.tqt, bytes([8]) * 32).public_key,
+                after_sync="keep")
+        out = self.send()["payload"]
+        self.assertEqual(out["slips"], [], out)
+        self.assertEqual({r["id"]: bool(r["held"]) for r in self.routes()},
+                         {for_ada: True, to_tqt: True})
+        r = self.call("genero", "ack", route=for_ada, state="received", by=bo)
+        self.assertEqual(r["rule"], "genero.held", r)
+
+    def test_marked_outside_later_holds_what_was_private(self):
+        self.include(self.tqt)
+        self.ok("genero", "route", kind="note", text="Private", to=self.tqt)
+        self.include(self.tqt, inside=False)
+        self.assertEqual(self.send()["payload"]["slips"], [])
+
+    def test_outside_slips_keep_the_participants_detail(self):
+        partner = self.thing("outside", "Partner")
+        self.include(partner, inside=False, detail="code")
+        adapter = self.adapter()
+        self.ok("genero", "route", kind="note", text="Secret words",
+                to=partner, public=True)
+        self.ok("genero", "deliver", to=partner)
+        self.assertNotIn("Secret words", str(adapter.slips))
+
+    def test_a_recorded_classification_beats_the_callers_word(self):
+        partner = self.thing("outside", "Partner")
+        self.include(partner, inside=False)
+        inside = self.capture("internal", "c1")
+        r = self.call("genero", "route", kind="task", item=inside,
+                      to=partner, public=True)
+        self.assertEqual(r["rule"], "genero.private", r)
+        self.ok("genero", "route", kind="task",
+                item=self.capture("public", "c2"), to=partner, public=True)
+
     # -- delivery and answers -------------------------------------------
     def test_a_job_goes_in_the_next_send_and_the_device_answers(self):
         self.include(self.tqt)
@@ -190,6 +262,9 @@ class Router(unittest.TestCase):
                          [route])
         self.assertEqual([j["id"] for j in out["payload"]["jobs"]], [job])
         self.assertEqual(self.state_of(route), "sent")
+        self.assertEqual(out["payload"]["me"],
+                         {"code": core.code_of(self.tqt), "name": "tqt"})
+        self.assertEqual(out["payload"]["slips"][0]["sender"], "morgen")
         self.device.genero_ack(route, "received")
         self.device.genero_ack(route, "accepted")
         r = self.call("sync", "receive", device=self.tqt,

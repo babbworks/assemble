@@ -12,7 +12,7 @@ DEFAULT_LEVEL = "full"
 SLIP_FORM = "genero-slip/1"
 ACK_FORM = "genero-ack/1"
 ACK_STATES = ("received", "accepted", "refused")
-MATCH_ON = ("kind", "assignee", "customer", "place", "project")
+MATCH_ON = ("kind", "assignee", "customer", "place", "project", "profile")
 # Crockford base 32, as Bonjour writes its codes
 ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"
 # event -> the states it may follow
@@ -67,8 +67,10 @@ def match(rules, kind, facts):
     """The first rule that fits, or None."""
     for rule in rules:
         when = rule["when"]
+        # "profile" holds when anything the item names is in that type
         if when["kind"] == kind and all(
-                facts.get(k) == v for k, v in when.items() if k != "kind"):
+                v in facts.get(k, ()) if k == "profile" else facts.get(k) == v
+                for k, v in when.items() if k != "kind"):
             return rule
     return None
 

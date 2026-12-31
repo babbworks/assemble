@@ -6,6 +6,7 @@ from core.identity import public_key_hex, sign_record
 from core.journal import parse_journal
 from core.outcomes import Stop
 from core.submit import canonical, tagged_digest
+from genero import core
 from genero import service as genero_service
 from jobs import service as jobs_service
 from jobs.fold import Jobs
@@ -120,7 +121,10 @@ class Sync(Records):
             keep += ["instruction"] if "text" in one else []
             chosen.append({k: job[k] for k in keep if job[k] is not None})
         self.unsent = [r for r in self.unsent if r in shown]
-        return chosen, {"slips": list(shown.values()), "held": held["held"],
+        device = state.things[state.root(body["device"])]
+        return chosen, {"me": {"code": core.code_of(state.root(body["device"])),
+                               "name": device["name"]},
+                        "slips": list(shown.values()), "held": held["held"],
                         "withdrawn": held["withdrawn"]}
 
     def screens(self):
@@ -136,12 +140,19 @@ class Sync(Records):
         return "sent", data["jobs"], data, lambda: None
 
     def result(self, action, state, body, main, data):
+        unmarked = []
         for ident in self.unsent:
-            self.ask("sync.send", "sent", body, route=ident,
-                     principal=body["principal"],
-                     request_key=genero_service.short(body["request_key"],
-                                                      ident))
-        return {"payload": self.payload, "setup": self.setup,
+            # the send is already recorded: a mark that fails is said, and
+            # the next send marks it again
+            try:
+                self.ask("sync.send", "sent", body, route=ident,
+                         principal=body["principal"],
+                         request_key=genero_service.short(body["request_key"],
+                                                          ident))
+            except Stop:
+                unmarked.append(ident)
+        return {**({"unmarked": unmarked} if unmarked else {}),
+                "payload": self.payload, "setup": self.setup,
                 "screens": self.screens()}
 
     def read(self, op, action, state, body):

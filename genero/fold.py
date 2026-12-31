@@ -15,10 +15,12 @@ class Routing(Jobs):
         self.rules, self.rules_id = [], None
         self.routes = {}  # route act digest -> route
         self.seen = set()  # every record's digest: what may be cited
+        self.classified = {}  # record digest -> recorded sensitivities
         super().__init__(records)
 
     def _fold(self, rec):
         self.seen.add(rec["digest"])
+        self.note_sensitivity(rec)
         super()._fold(rec)
         env, act = rec["env"], rec["act"]
         action = BRIDGES.get((env.get("bridge") or {}).get("id"))
@@ -43,8 +45,8 @@ class Routing(Jobs):
                 "reason": None, "on_behalf": False,
                 "text": text if data.get("kind") == "note" else None,
                 **{k: data.get(k) for k in (
-                    "kind", "item", "to", "for", "detail", "public",
-                    "rules")}}
+                    "kind", "item", "to", "for", "holder", "detail",
+                    "public", "rules")}}
         else:
             route = self.routes.get(data.get("route"))
             event = {"sent": data.get("state", "sent"),
@@ -68,6 +70,48 @@ class Routing(Jobs):
             and self.root(self.signed[rec["digest"]][1]) \
             == self.root(route["to"])
 
+    def note_sensitivity(self, rec):
+        env, act = rec["env"], rec["act"]
+        own = (env.get("facets") or {}).get("sensitivity")
+        if own:
+            self.classified.setdefault(rec["digest"], set()).add(own)
+        said = ((act.get("data") or {}).get("kernel") or {}).get(
+            "facet_assertion") or {}
+        if said.get("facet") == "sensitivity":
+            self.classified.setdefault(
+                said.get("target_digest"), set()).add(said.get("value"))
+
+    # -- what may leave, and to whom -----------------------------------
+    def releasable(self, kind, item):
+        """Restrict-only: anything recorded as other than public stays in,
+        whatever a caller says. A captured task must be recorded public."""
+        recorded = self.classified.get(item, set())
+        return recorded <= {"public"} and (kind != "task" or bool(recorded))
+
+    def holder_of(self, device):
+        for pairing in self.pairings.values():
+            if self.root(pairing["device"]) == self.root(device) \
+                    and pairing["last_counter"] is None:
+                return self.root(pairing["holder"])
+        return None
+
+    def held(self, route):
+        """Why a route may not be delivered or answered now, or None."""
+        settings = self.participants.get(route["to"])
+        if settings is None:
+            return "not included"
+        if not settings["inside"] and not (core.may_go(False, route["public"])
+                                          and self.releasable(route["kind"],
+                                                              route["item"])):
+            return "not public"
+        if route["holder"] and self.holder_of(route["to"]) != route["holder"]:
+            return "the device changed hands"
+        return None
+
+    def level(self, route):
+        settings = self.participants.get(route["to"]) or {}
+        return route["detail"] or settings.get("detail") or core.DEFAULT_LEVEL
+
     # -- views ---------------------------------------------------------
     def name_of(self, ident):
         thing = self.things.get(self.root(ident)) if ident else None
@@ -86,7 +130,9 @@ class Routing(Jobs):
         return out
 
     def route_view(self, route):
+        live = route["state"] not in ("accepted", "refused", "withdrawn")
         return {**route, "name": self.name_of(route["to"]),
+                "held": self.held(route) if live else None,
                 "code": core.code_of(route["to"]),
                 "item_code": core.code_of(route["item"] or route["id"])}
 
@@ -112,7 +158,11 @@ class Routing(Jobs):
                 "assignee", "customer", "place", "project")}
         else:
             found = {}
-        return {k: found.get(k) for k in core.MATCH_ON[1:]}
+        out = {k: found.get(k) for k in core.MATCH_ON[1:]}
+        named = {self.root(v) for v in out.values() if v}
+        out["profile"] = [group for group, members in self.groups.items()
+                          if named & {self.root(m) for m in members}]
+        return out
 
     def item_view(self, route):
         """The routed thing, with the names it cites."""
@@ -140,14 +190,14 @@ class Routing(Jobs):
         slips = []
         for route in self.routes.values():
             if route["to"] != target or route["state"] in (
-                    "withdrawn", "refused"):
+                    "withdrawn", "refused") or self.held(route):
                 continue
             job = self.jobs.get(route["item"])
             if route["kind"] == "job" and (
                     job is None or self.job_view(job)["status"] == "done"):
                 continue
-            level = route["detail"] or settings["detail"] \
-                or core.DEFAULT_LEVEL
             slips.append({**core.slip(route["kind"], self.item_view(route),
-                                      level), "route": route["id"]})
+                                      self.level(route)),
+                          "route": route["id"],
+                          "sender": self.owner})
         return core.fit(slips, settings["max_items"], settings["max_bytes"])

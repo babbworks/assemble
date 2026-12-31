@@ -21,6 +21,9 @@ arrived. It does not do, review or complete the work.
 | `/api/genero/list` | | to, state |
 | `/api/genero/outbox` | device | |
 
+**Slips:** each names its sender, the board owner. A device is also told its
+own code and name.
+
 **Participants:** a person, device, agent or outside target, named in
 `records` and then included. Only those can be routed to. Each has a code made
 from its record id, the same code Bonjour makes. Inside or outside must be said
@@ -30,7 +33,9 @@ for an agent, an outside target or an unpaired device.
 record, for an agent), note (its own text).
 
 **Rules:** a list, first match wins: `when` (kind, and optionally assignee,
-customer, place, project), `to` (a participant, a batch or `assignee`),
+customer, place, project, or `profile`: a profile type holding one of
+those), `to` (a participant, a batch or `assignee`; for a return, this is the
+reviewer),
 `detail`. `run` applies them to open jobs and returns awaiting review; lists,
 tasks and notes are routed by hand. Each route cites the rules used.
 
@@ -40,6 +45,13 @@ assignee with one paired, included device is reached on it. Only the
 destination, its holder or the person it is for may answer, or the Operator
 marked as on their behalf. `proven` means the device itself signed the answer.
 What does not fit a device's capacity waits; nothing is cut.
+
+**Held:** an undelivered route is held, not sent or answerable, when its
+participant is excluded, when it is now outside and the item is not public, or
+when the device has changed hands since it was routed. `list` says why.
+Withdraw it and route again. A record classified as other than `public` never
+goes outside, whatever `public` says; a captured task must be recorded public.
+Jobs and notes carry no classification, so the owner's `public` is the mark.
 
 **States:** routed, sent, received, accepted or refused; unknown, failed,
 withdrawn.

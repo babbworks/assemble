@@ -104,7 +104,8 @@ class Genero(Service):
             return "rules", [], {"rules": body["rules"]}, nothing
         if action == "route":
             data = {k: body.get(k) for k in (
-                "kind", "item", "to", "for", "detail", "public", "rules")}
+                "kind", "item", "to", "for", "holder", "detail", "public",
+                "rules")}
             cites = [body["item"]] if body.get("item") else []
             text = body["text"] if body["kind"] == "note" else body["kind"]
             return text, cites, data, nothing
@@ -146,6 +147,9 @@ class Genero(Service):
                 self.refuse(op, "not-yours", "only the destination, or the "
                             "Operator on its behalf, may answer")
             data["by"] = body["by"]
+        why = state.held(route)
+        if why:
+            self.refuse(op, "held", why)
 
         def check():
             if origin is not None and state.used(origin, body["signature"]):
@@ -210,9 +214,11 @@ class Genero(Service):
             to, detail = rule["to"], detail or rule.get("detail")
         targets = self.targets(op, state, to, facts)
         public = body.get("public") is True
+        releasable = state.releasable(body["kind"], body.get("item"))
         for target, _ in targets:
             # all or nothing, before any record is written
-            if not core.may_go(state.participants[target]["inside"], public):
+            if not core.may_go(state.participants[target]["inside"],
+                               public and releasable):
                 self.refuse(op, "private", "only what is marked public "
                             "goes outside the station")
         made, last = [], None
@@ -222,6 +228,7 @@ class Genero(Service):
                        request_key=body["request_key"] if len(targets) == 1
                        else short(body["request_key"], target))
             one["for"] = person
+            one["holder"] = state.holder_of(target)
             one["rules"] = state.rules_id if rule else None
             last = self.write(op, "route", one)
             if last["status"] != "accepted":
@@ -267,10 +274,11 @@ class Genero(Service):
 
     def _deliver(self, op, state, body):
         to = state.root(body["to"])
-        settings = self.participant(op, state, to)
+        self.participant(op, state, to)
         kind = state.things[to]["kind"]
         waiting = [r for r in state.routes.values() if r["to"] == to
-                   and r["state"] in ("routed", "unknown", "failed")]
+                   and r["state"] in ("routed", "unknown", "failed")
+                   and not state.held(r)]
         if kind == "device":
             self.refuse(op, "by-sync", "a device gets its items in its next "
                         "sync")
@@ -284,8 +292,6 @@ class Genero(Service):
             elif kind == "agent":
                 outcome, reason = self.to_agent(op, state, body, route)
             else:
-                if not core.may_go(settings["inside"], route["public"]):
-                    continue
                 outcome, reason = self.to_outside(op, state, route)
             if outcome is None:
                 continue  # it reads its own list
@@ -324,7 +330,7 @@ class Genero(Service):
             self.refuse(op, "no-adapter", "this deployment has no connection "
                         "to that target")
         slip = core.slip(route["kind"], state.item_view(route),
-                         route["detail"] or core.DEFAULT_LEVEL)
+                         state.level(route))
         try:
             if not adapter.lookup(route["id"]):  # never send twice
                 adapter.send(route["id"], slip)
