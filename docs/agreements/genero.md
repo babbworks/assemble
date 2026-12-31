@@ -27,7 +27,8 @@ own code and name.
 **Participants:** a person, device, agent or outside target, named in
 `records` and then included. Only those can be routed to. Each has a code made
 from its record id, the same code Bonjour makes. Inside or outside must be said
-for an agent, an outside target or an unpaired device.
+for an agent, an outside target or an unpaired device. Including it again keeps
+what is not said; a `null` capacity clears it.
 
 **Kinds routed:** job, list (a profile type), return (a report), task (any
 record, for an agent), note (its own text).

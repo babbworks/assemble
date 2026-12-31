@@ -125,6 +125,17 @@ class Router(unittest.TestCase):
         r = self.call("genero", "route", kind="job", item=job, to=self.tqt)
         self.assertEqual(r["rule"], "genero.not-included", r)
 
+    def test_including_again_keeps_what_is_not_said(self):
+        self.include(self.tqt, inside=False, detail="code", max_items=2)
+        def settings():
+            found, = [p for p in self.ok("genero", "participants")["items"]
+                      if p["id"] == self.tqt]
+            return (found["inside"], found["detail"], found["max_items"])
+        self.include(self.tqt, max_bytes=500)
+        self.assertEqual(settings(), (False, "code", 2))
+        self.include(self.tqt, inside=True, detail="full", max_items=None)
+        self.assertEqual(settings(), (True, "full", None))
+
     # -- rules and routing ----------------------------------------------
     def test_a_rule_sends_the_assignees_job_to_their_device_once(self):
         self.include(self.tqt)

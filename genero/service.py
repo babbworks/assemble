@@ -74,7 +74,12 @@ class Genero(Service):
             if thing is None or thing["kind"] not in PARTICIPANT_KINDS:
                 self.refuse(op, "kind", "a participant is a "
                             f"{', '.join(PARTICIPANT_KINDS)} already named")
-            inside = body.get("inside")
+            # included again, what is not said is kept: a change to one
+            # setting never widens another; null clears a capacity
+            held = state.participants.get(body["thing"]) or {}
+            said = {k: body[k] if k in body else held.get(k) for k in (
+                "inside", "detail", "max_items", "max_bytes")}
+            inside = said["inside"]
             if inside is None and (
                     thing["kind"] == "person" or thing["kind"] == "device"
                     and state.view(body["thing"])["paired_to"]):
@@ -82,8 +87,8 @@ class Genero(Service):
             if type(inside) is not bool:
                 self.refuse(op, "inside", "say whether it is inside the "
                             "station or outside it")
-            detail = body.get("detail")
-            limits = {k: body.get(k) for k in ("max_items", "max_bytes")}
+            detail = said["detail"]
+            limits = {k: said[k] for k in ("max_items", "max_bytes")}
             if detail not in (None, *core.LEVELS) or any(
                     v is not None and (type(v) is not int or v < 1)
                     for v in limits.values()):
