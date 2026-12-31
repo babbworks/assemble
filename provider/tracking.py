@@ -87,6 +87,8 @@ class Tracking:
             op = act.get("op")
             subject = act.get("subject_digest") or act.get("source_digest") \
                 or act.get("route_digest") or digest
+            if not isinstance(subject, str):
+                continue  # a malformed record must not stop the board
             item = items.setdefault(subject, {
                 "subject_digest": subject, "state": "captured",
                 "derived": True, "events": [], "decisions": [],

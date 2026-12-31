@@ -423,7 +423,7 @@ class Router(unittest.TestCase):
         route = self.ok("genero", "route", kind="note", text="Demo",
                         to=ada)["routes"][0]
 
-        def stray(step, record, by, key):
+        def stray(step, record, by, key, bucket=None):
             env = {"request_key": key, "board": self.board, "principal": by,
                    "recorder": by, "operator_stance": "operator",
                    "scope_pin": {"board": self.board, "service": "dispatch"},
@@ -433,7 +433,8 @@ class Router(unittest.TestCase):
                            "k": "genero", "src": "dispatch",
                            "m": {"type": "text", "value": "x"},
                            "data": {"kernel": {"genero": record},
-                                    "bridge": {}, "provenance": {}}}}
+                                    "bridge": bucket or {},
+                                    "provenance": {}}}}
             r = self.w.call("/api/writer/submit",
                             {"board": self.board, "envelope": env})
             self.assertEqual(r["status"], "accepted", r)

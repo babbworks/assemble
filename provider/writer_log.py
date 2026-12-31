@@ -277,6 +277,15 @@ class WriterLog:
             if routed:
                 out.append((rec.get("act_digest"), routed))
                 continue
+            # on the router's bridges, only the owner's older-shaped
+            # records may go on to the general reading below
+            envelope = rec["envelope"]
+            if str((envelope.get("bridge") or {}).get("id")) in ROUTED and (
+                    envelope.get("principal") != owner
+                    or "genero" in (act.get("data") or {})
+                    or "genero" in ((act.get("data") or {}).get("kernel")
+                                    or {})):
+                continue
             bridge = (act.get("data") or {}).get("bridge") or {}
             recd = None
             for bucket in ("publishing", "filing", "genero", "tracking"):
