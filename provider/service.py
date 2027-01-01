@@ -491,7 +491,9 @@ def plan_assign(folded, body):
                                f"{agent!r} is not admitted on "
                                f"board {board!r}",
                                rule="svc.agent-not-member"))
-        if cites[0] in folded.by_digest and cites[0] not in folded.captures:
+        if cites[0] in folded.by_digest and (
+                cites[0] not in folded.captures
+                or folded.captures[cites[0]].get("ended")):
             raise Stop(refused(op, "service", "cited act is not a question "
                                "or log-note capture",
                                rule="svc.not-a-capture"))

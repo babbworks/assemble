@@ -1,0 +1,24 @@
+id,service,state,takes_in,puts_out,depends_on,status,updated
+SVC-01,questions,passthrough,captured wording,list and read,Stream; no question bank of its own,open,2026-12-31
+SVC-02,question bank,live,standing questions,reusable questions and groups,Stream,accepted,2026-12-31
+SVC-03,contracts (ABC),not built,"intentions, parties, flows and terms",accepted exact versions,records,proposed,2026-12-31
+SVC-04,preparation,live,question revisions and bundles,ready bundle,questions,open,2026-12-31
+SVC-05,dispatch,live,one captured question and an agent label,assignment record,preparation or direct capture,open,2026-12-31
+SVC-06,returns,live,agent result,result on record,dispatch,open,2026-12-31
+SVC-07,review,live,returns,"accept, refuse, simple join",returns,open,2026-12-31
+SVC-08,jobs,live,"instruction, assignee, customer, place, due",reports and hours,records,open,2026-12-31
+SVC-09,genero,live,items and participants,"routes, deliveries, answers",records,open,2026-12-31
+SVC-10,tracking,live,"routes, publishing and filing records",derived state and decisions,genero,open,2026-12-31
+SVC-11,records,live,names and kinds,"things, lists, pairings",,open,2026-12-31
+SVC-12,money,live,entries,journal and balances,records,open,2026-12-31
+SVC-13,sync,live,jobs for a device,screens,"jobs, records",open,2026-12-31
+SVC-14,register,live,the record,"rows, digest, export",,open,2026-12-31
+SVC-15,report,live,a period,written account,"jobs, money",open,2026-12-31
+SVC-16,publishing,live,accepted material,draft artifacts,review,open,2026-12-31
+SVC-17,filing,live,materials,filed locations,,open,2026-12-31
+SVC-18,planning,not built,"scope, time, dependencies",plan and estimates,contracts,proposed,2026-12-31
+SVC-19,execution,not built,a dispatch,attempts and result,dispatch,proposed,2026-12-31
+SVC-20,operations,not built,attempts,"progress, use, recovery",execution,proposed,2026-12-31
+SVC-21,digests and coverage,not built,accepted answers,what is answered and what is missing,"review, question bank",proposed,2026-12-31
+SVC-22,full join and promotion,not built,accepted results,proposed changes against a baseline,review,proposed,2026-12-31
+SVC-23,explore,not built,the record,search,,proposed,2026-12-31

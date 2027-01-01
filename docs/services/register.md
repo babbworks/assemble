@@ -1,4 +1,4 @@
-# Register service agreement
+# Register service
 
 **Purpose:** show what waits for review, and put joined results into CSV registers.
 

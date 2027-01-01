@@ -327,6 +327,139 @@ class Router(unittest.TestCase):
         self.ok("genero", "route", kind="task",
                 item=self.capture("public", "c2"), to=partner, public=True)
 
+    # -- every record a slip reads is checked ---------------------------
+    def born(self, kind, name, count):
+        """A thing whose id is its birth record's, not its log record's."""
+        birth = {"form": "bonjour-birth/1", "kind": kind, "name": name,
+                 "device": "d-0123456789abcdef", "count": count, "at": 1}
+        r = self.ok("records", "create", kind=kind, name=name, origin=birth)
+        return r["thing"], r["act"]["act_digest"]
+
+    def outside_partner(self):
+        partner = self.thing("outside", "Partner")
+        self.include(partner, inside=False)
+        return partner, self.adapter()
+
+    def test_a_things_classification_is_found_from_its_id(self):
+        partner, _ = self.outside_partner()
+        group, record = self.born("profile", "Regulars", 1)
+        self.classify(record, "private")
+        r = self.call("genero", "route", kind="list", item=group,
+                      to=partner, public=True)
+        self.assertEqual(r.get("rule"), "genero.private", r)
+
+    def test_private_names_stay_out_of_an_outside_slip(self):
+        partner, adapter = self.outside_partner()
+        secret, record = self.born("customer", "Quiet Holdings", 2)
+        self.classify(record, "private")
+        group = self.thing("profile", "Regulars")
+        for member in (self.cafe, secret):
+            self.ok("records", "include", profile=group, thing=member)
+        job = self.ok("jobs", "assign", instruction="Deliver", assignee=self.ada,
+                      customer=secret, place=self.yard,
+                      due="2026-12-31")["act"]["act_digest"]
+        for n, (kind, item) in enumerate((("job", job), ("list", group))):
+            self.ok("genero", "route", kind=kind, item=item, to=partner,
+                    public=True)
+        self.ok("genero", "deliver", to=partner)
+        self.assertNotIn("Quiet Holdings", str(adapter.slips))
+        self.assertIn("Demo Cafe", str(adapter.slips))
+        self.assertIn("Yard", str(adapter.slips))
+
+    def test_a_private_rename_is_not_told_outside(self):
+        partner, adapter = self.outside_partner()
+        renamed = self.ok("records", "rename", thing=self.cafe,
+                          name="Quiet Holdings")["act"]["act_digest"]
+        self.classify(renamed, "private")
+        job = self.job()
+        # saying the same name again, unmarked, must not open it
+        self.ok("records", "rename", thing=self.cafe, name="Quiet Holdings")
+        self.ok("genero", "route", kind="job", item=job, to=partner,
+                public=True)
+        self.ok("genero", "deliver", to=partner)
+        self.assertNotIn("Quiet Holdings", str(adapter.slips))
+        self.assertIn("Yard", str(adapter.slips))
+
+    def test_a_folder_is_a_real_outside_connection(self):
+        out = tempfile.TemporaryDirectory()
+        self.addCleanup(out.cleanup)
+        os.environ["ASSEMBLE_OUTSIDE_DIR"] = out.name
+        self.addCleanup(os.environ.pop, "ASSEMBLE_OUTSIDE_DIR")
+        partner = self.thing("outside", "Partner")
+        self.include(partner, inside=False)
+        route = self.ok("genero", "route", kind="note", text="Demo note",
+                        to=partner, public=True)["routes"][0]
+        self.ok("genero", "deliver", to=partner)
+        dropped, = pathlib.Path(out.name).rglob("*.json")
+        self.assertEqual(dropped.parent.name, core.code_of(partner))
+        self.assertIn("Demo note", dropped.read_text())
+        self.assertEqual(dropped.stat().st_mode & 0o077, 0)
+        self.assertEqual(self.state_of(route), "sent")
+
+    def test_tracking_follows_a_routed_item(self):
+        self.include(self.tqt)
+        job = self.job()
+        route = self.ok("genero", "route", kind="job", item=job,
+                        to=self.tqt)["routes"][0]
+        self.send()
+        def tracked():
+            r = self.w.viewer_envelope(self.board)
+            out = provider.handle({"path": "/api/tracking/list", "body": {
+                "board": self.board, "viewer_envelope": r}},
+                backend=self.w.call)
+            found, = [i for i in out["items"] if i["subject_digest"] == job]
+            return found["state"]
+        self.assertEqual(tracked(), "sent")
+        self.ok("genero", "ack", route=route, state="accepted", by=self.tqt)
+        self.assertEqual(tracked(), "accepted")
+
+    def test_tracking_is_not_moved_or_broken_by_stray_records(self):
+        self.board += "-s"
+        self.assertEqual(self.w.call("/api/writer/provision", {
+            "board": self.board, "owner": "morgen",
+            "members": ["claude"]})["status"], "accepted")
+        ada = self.thing("person", "Ada")
+        self.include(ada)
+        route = self.ok("genero", "route", kind="note", text="Demo",
+                        to=ada)["routes"][0]
+
+        def stray(step, record, by, key, bucket=None):
+            env = {"request_key": key, "board": self.board, "principal": by,
+                   "recorder": by, "operator_stance": "operator",
+                   "scope_pin": {"board": self.board, "service": "dispatch"},
+                   "bridge": {"id": f"bridge/genero-{step}/1"}, "facets": {},
+                   "act": {"kind": "act", "c": 74, "phase": "instant",
+                           "stratum": "reported", "s": by, "o": self.board,
+                           "k": "genero", "src": "dispatch",
+                           "m": {"type": "text", "value": "x"},
+                           "data": {"kernel": {} if record is None
+                                    else {"genero": record},
+                                    "bridge": bucket or {},
+                                    "provenance": {}}}}
+            r = self.w.call("/api/writer/submit",
+                            {"board": self.board, "envelope": env})
+            self.assertEqual(r["status"], "accepted", r)
+
+        stray("ack", {"route": route, "state": "accepted"}, "claude", "s1")
+        stray("ack", {"route": {"not": "a digest"}}, "morgen", "s2")
+        stray("route", {"item": ["no"]}, "morgen", "s3")
+        stray("ack", {"route": route, "state": "accepted"}, "morgen", "s4")
+        # the older record shape, forged by a member or malformed
+        for key, by, subject in (("s5", "claude", route),
+                                 ("s6", "morgen", ["not", "a digest"])):
+            stray("route", None, by, key, {"genero": {
+                "op": "genero.route", "subject_digest": subject,
+                "lane": "forged"}})
+        out = provider.handle({"path": "/api/tracking/list", "body": {
+            "board": self.board,
+            "viewer_envelope": self.w.viewer_envelope(self.board)}},
+            backend=self.w.call)
+        self.assertEqual(out["status"], "accepted", out)
+        found, = [i for i in out["items"] if i["subject_digest"] == route]
+        # the member's word and an answer to nothing sent change nothing
+        self.assertEqual(found["state"], "routed", found)
+        self.assertNotIn("lane", found)
+
     # -- delivery and answers -------------------------------------------
     def test_a_job_goes_in_the_next_send_and_the_device_answers(self):
         self.include(self.tqt)

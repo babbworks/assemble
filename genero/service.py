@@ -1,10 +1,13 @@
 """Genero, Assemble's router: where should this go, may it go there, and did
 it arrive? It does not do, review or complete the work."""
+import os
+
 from core.outcomes import Stop
 from core.service import Service
 from core.submit import canonical, tagged_digest
 from genero import core
 from genero.fold import ACTIONS, PARTICIPANT_KINDS, Routing
+from genero.folder import Folder
 
 # outside targets are delivered by whatever a deployment puts here:
 # .send(route, slip) and .lookup(route) -> whether it already arrived
@@ -111,7 +114,11 @@ class Genero(Service):
             data = {k: body.get(k) for k in (
                 "kind", "item", "to", "for", "holder", "detail", "public",
                 "rules")}
-            cites = [body["item"]] if body.get("item") else []
+            item = body.get("item")
+            # a thing's id need not be a record; its making record is
+            if body["kind"] == "list":
+                item = state.things[item]["created"]
+            cites = [item] if item else []
             text = body["text"] if body["kind"] == "note" else body["kind"]
             return text, cites, data, nothing
         route = self.known_route(op, state, body["route"])
@@ -332,6 +339,9 @@ class Genero(Service):
     def to_outside(self, op, state, route):
         adapter = ADAPTERS.get(state.name_of(route["to"])) \
             or ADAPTERS.get("outside")
+        if adapter is None and os.environ.get("ASSEMBLE_OUTSIDE_DIR"):
+            adapter = Folder(os.environ["ASSEMBLE_OUTSIDE_DIR"],
+                             core.code_of(route["to"]))
         if adapter is None:
             self.refuse(op, "no-adapter", "this deployment has no connection "
                         "to that target")

@@ -1,6 +1,6 @@
-# Common service agreement and capability matrix
+# Common service page and capability matrix
 
-> Brought in on 2026-12-30 from `codex/assemble-repin-f43a4b4` as a **proposal**. No code from that branch is here. What it calls a service contract is now a *service agreement*; links to documents left on that branch are plain text.
+> Brought in on 2026-12-30 from `codex/assemble-repin-f43a4b4` as a **proposal**. No code from that branch is here. What it calls a service contract is now a *service*; links to documents left on that branch are plain text.
 
 Status: design draft. The words MUST, SHOULD and MAY describe proposed contract levels, not adopted Stream law. A service is independently useful without a browser, process, server or dedicated board. The contract describes observable behavior; it does not require a particular language, transport or implementation.
 
@@ -73,3 +73,12 @@ See operation shapes and design vectors for concrete request/result requirements
 ## Tests that would justify implementation claims
 
 For each operation test input shape and absence; caller/read scope; exact supported bridge and profile; successful act and true first refusal; flagged retry and unflagged duplicate; concurrent calls and stale plan; projected versus reported material; missing artifact and unavailable Reader; effect succeeds/record fails and the converse; lost receipt and reconciliation. Add strict binding tests only where a trusted verifier exists. State version, corpus and unmodelled cases. These are proposed discriminating vectors, not tests already passed.
+
+## Calling: every operation is a small API
+
+Owner direction, 31 December 2026: agents are the main users. Each point of
+control is one named operation with declared inputs, the same result shape,
+stable refusal codes and safe retries, callable from code and scripts.
+`/api/catalog/list` lists every operation with its inputs, read from the code.
+Operations whose inputs are not declared yet show null. Owed: input types and a
+one-line purpose for each.

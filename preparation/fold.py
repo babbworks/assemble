@@ -5,6 +5,8 @@ BRIDGE = "bridge/preparation-{}/1"
 ACTIONS = ("revise", "review_question", "bundle", "review_bundle")
 BRIDGES = {BRIDGE.format(a): a for a in ACTIONS}
 CAPTURE = "bridge/questions-capture/1"
+BANKED = ("bridge/bank-add/1", "bridge/bank-revise/1")
+RETIRED = "bridge/bank-retire/1"
 
 
 class Preparation(Things):
@@ -17,7 +19,17 @@ class Preparation(Things):
         env, act = rec["env"], rec["act"]
         bridge = (env.get("bridge") or {}).get("id")
         digest = rec["digest"]
-        if bridge == CAPTURE:
+        if bridge in BANKED or bridge == RETIRED:
+            data = act.get("data") or {}
+            record = data.get("bank") or (data.get("kernel") or {}).get("bank")
+            if env.get("principal") != self.owner \
+                    or not isinstance(record, dict):
+                return
+            old = record.get("question" if bridge == RETIRED else "replaces")
+            if isinstance(old, str) and old in self.questions:
+                self.questions[old]["superseded_by"] = \
+                    old if bridge == RETIRED else digest
+        if bridge == CAPTURE or bridge in BANKED:
             self.questions[digest] = {"id": digest, "revises": None,
                                       "superseded_by": None, "review": None}
             return

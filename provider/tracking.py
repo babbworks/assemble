@@ -12,7 +12,12 @@ import hashlib, json
 ROUTES = {"/api/tracking/decide": "decide", "/api/tracking/list": "list_items",
           "/api/tracking/item": "item", "/api/tracking/awaiting": "awaiting",
           "/api/tracking/export": "export"}
-STATES = {"genero.route": "routed", "genero.accept": "accepted-by-lane",
+STATES = {"genero.route": "routed", "genero.sent": "sent",
+          "genero.received": "received", "genero.accepted": "accepted",
+          "genero.refused": "refused", "genero.withdrawn": "withdrawn",
+          "genero.unknown": "unknown", "genero.failed": "failed",
+          # the earlier router's records, still in existing logs
+          "genero.accept": "accepted-by-lane",
           "genero.return": "returned", "genero.review": "reviewed",
           "genero.join": "joined", "publishing.publish": "published",
           "publishing.retract": "retracted", "filing.file": "filed",
@@ -78,25 +83,28 @@ class Tracking:
                      position=pos, verdict=body["verdict"], sensitivity=sens))
     def _fold(self):
         items = {}
+        order = {"public": 0, "internal": 1, "private": 2}
         for digest, act in self.log.acts():
+            # a malformed field is dropped, never allowed to stop the board
+            act = {k: v for k, v in act.items()
+                   if k == "position" or isinstance(v, str)}
             op = act.get("op")
             subject = act.get("subject_digest") or act.get("source_digest") \
                 or act.get("route_digest") or digest
+            sens = act.get("sensitivity")
+            sens = sens if sens in order else "private"
             item = items.setdefault(subject, {
                 "subject_digest": subject, "state": "captured",
                 "derived": True, "events": [], "decisions": [],
-                "sensitivity": act.get("sensitivity") or "private",
-                "title": act.get("title")})
+                "sensitivity": sens, "title": act.get("title")})
             item["events"].append({"op": op, "act_digest": digest,
                                    "position": act.get("position")})
             if op in STATES: item["state"] = STATES[op]
             if act.get("lane"): item["lane"] = act["lane"]
             if act.get("title"): item["title"] = act["title"]
             # sensitivity only raises in fold (fail-closed)
-            order = {"public": 0, "internal": 1, "private": 2}
-            if order.get(act.get("sensitivity") or "private", 2) > \
-               order.get(item["sensitivity"], 2):
-                item["sensitivity"] = act.get("sensitivity") or "private"
+            if order[sens] > order[item["sensitivity"]]:
+                item["sensitivity"] = sens
             if op == "tracking.decide":
                 item["decisions"].append({"verdict": act.get("verdict"),
                     "act_digest": digest, "principal": act.get("principal")})
@@ -137,7 +145,8 @@ class Tracking:
         owner = self._viewer_is_owner(body)
         items = [self._view(i, owner)
                  for i in self._fold().values()
-                 if i["state"] in ("routed", "accepted-by-lane", "returned", "reviewed")
+                 if i["state"] in ("routed", "sent", "received", "accepted",
+                                   "accepted-by-lane", "returned", "reviewed")
                  and "decision" not in i]
         return {"status": "accepted", "derived": True, "items": items,
                 "count": len(items)}

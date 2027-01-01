@@ -52,6 +52,11 @@ not by themselves authorize lowering; pass authorized_assertors for
 grant holders until the grant vocabulary names the action.
 """
 import hashlib
+import pathlib
+import sys
+
+sys.path.append(str(pathlib.Path(__file__).resolve().parent.parent))
+from genero import core  # noqa: E402
 
 OPS = {  # op -> (coordinate, stratum, kind, bridge id, service facet)
     "publishing.publish": (10, "enacted", "publication",
@@ -84,6 +89,12 @@ SENSITIVITY_GRANT_ACTIONS = {"facet", "facet-assertion", "sensitivity",
                              "classify", "declassify"}
 MAX_INLINE_BYTES = 1024
 
+
+# the router's bridges, and the states each step may give
+ROUTED = {f"bridge/genero-{step}/1": step
+          for step in ("route", "sent", "ack", "withdraw")}
+ROUTED_STATES = {"sent": ("sent", "unknown", "failed"),
+                 "ack": core.ACK_STATES, "withdraw": ("withdrawn",)}
 
 class Conflict(Exception):
     pass
@@ -147,7 +158,7 @@ class WriterLog:
     def _board_owner(self, records):
         for rec in records:
             env, act = self._env_act(rec)
-            if act.get("kind") == "genesis":
+            if act.get("kind") in ("genesis", "initiate"):
                 return (self._kernel(act).get("owner")
                         or env.get("principal"))
         return None
@@ -257,9 +268,24 @@ class WriterLog:
 
     def acts(self):
         """Reconstruct service-shaped acts from bridge buckets."""
-        out = []
-        for rec in self.records():
+        out, records = [], self.records()
+        routes = {}  # route digest -> [what it routes, state]
+        owner = self._board_owner(records)
+        for rec in records:
             act = rec["envelope"]["act"]
+            routed = self._routed(rec, act, owner, routes)
+            if routed:
+                out.append((rec.get("act_digest"), routed))
+                continue
+            # on the router's bridges, only the owner's older-shaped
+            # records may go on to the general reading below
+            envelope = rec["envelope"]
+            if str((envelope.get("bridge") or {}).get("id")) in ROUTED and (
+                    envelope.get("principal") != owner
+                    or "genero" in (act.get("data") or {})
+                    or "genero" in ((act.get("data") or {}).get("kernel")
+                                    or {})):
+                continue
             bridge = (act.get("data") or {}).get("bridge") or {}
             recd = None
             for bucket in ("publishing", "filing", "genero", "tracking"):
@@ -278,13 +304,48 @@ class WriterLog:
                              "position": rec.get("position")}))
         return out
 
+    @staticmethod
+    def _routed(rec, act, owner, routes):
+        """One of the router's records, shaped as tracking reads them. It
+        counts on the router's own terms: written by the board owner, whole,
+        and a step its route can take."""
+        env = rec["envelope"]
+        step = ROUTED.get(str((env.get("bridge") or {}).get("id")))
+        data = act.get("data")
+        if step is None or env.get("principal") != owner \
+                or act.get("kind") != "act" or not isinstance(data, dict):
+            return None
+        record = data.get("genero")
+        if record is None and isinstance(data.get("kernel"), dict):
+            record = data["kernel"].get("genero")
+        if not isinstance(record, dict):
+            return None
+        digest = rec.get("act_digest")
+        if step == "route":
+            item = record.get("item") or digest
+            if not isinstance(item, str):
+                return None
+            routes[digest], event = [item, "routed"], "route"
+            found = routes[digest]
+        else:
+            ident = record.get("route")
+            found = routes.get(ident) if isinstance(ident, str) else None
+            event = "withdrawn" if step == "withdraw" else record.get("state")
+            if found is None or event not in ROUTED_STATES[step] \
+                    or not core.step(found[1], event):
+                return None
+            found[1] = event
+        return {"op": f"genero.{event}", "subject_digest": found[0],
+                "sensitivity": (env.get("facets") or {}).get("sensitivity"),
+                "position": rec.get("position")}
+
     # -- kind declaration --
     def declared_kinds(self):
         kinds = set()
         for rec in self.records():
             act = rec["envelope"]["act"]
             kernel = (act.get("data") or {}).get("kernel") or {}
-            if act.get("kind") == "genesis":
+            if act.get("kind") in ("genesis", "initiate"):
                 kinds |= set((kernel.get("units") or {}).keys())
             if act.get("kind") == "define_kind" and kernel.get("name"):
                 kinds.add(kernel["name"])

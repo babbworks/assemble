@@ -56,6 +56,10 @@ in; only the owner's `public` opens one, and a captured task needs it. A route
 made to a device nobody holds belongs to whoever is given it first.
 Jobs and notes carry no classification, so the owner's `public` is the mark.
 
+A classification filed under a thing's making record counts for the thing. A
+slip for outside leaves out the name of anything recorded as other than public;
+words typed into an instruction or a note are not examined.
+
 **States:** routed, sent, received, accepted or refused; unknown, failed,
 withdrawn.
 
@@ -66,8 +70,10 @@ A device that is not included then gets none. Before that, sync is unchanged.
 **Detail:** `code` (ids, codes, dates), `names` (and names), `full` (and text).
 Unset is `full`, which is what sync sent before.
 
+**Outside:** a deployment supplies an adapter, or sets `ASSEMBLE_OUTSIDE_DIR` and
+each slip is written there as `<target code>/<route>.json`.
+
 **Leaves out:** only the board owner writes, and anyone holding the Writer's
-token can write around Genero. No outside connection is built; a deployment
-supplies an adapter. Agents other than `claude`, `codex` and `muse` cannot be
+token can write around Genero. No network connection is built. Agents other than `claude`, `codex` and `muse` cannot be
 handed tasks by dispatch and read their own list; Stream does not let them
 sign. `tracking` does not yet read these records. Device answers are simulated.

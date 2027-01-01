@@ -30,3 +30,6 @@ proven; Bonjour commands, app tab, dispatch-service act shapes in
 fold, and verified viewer session owed.
 Vectors: tests/test_tracking.py synthetic labelled,
 tests/test_tracking_real.py real Writer STREAM_REPO.
+
+Genero route records fold under the routed item (a note under its route):
+routed, sent, received, accepted, refused, withdrawn, unknown, failed.

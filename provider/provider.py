@@ -9,7 +9,7 @@ Stream log remains authority. Unknown paths refuse honestly.
 Forwarded paths pass through to the Writer unchanged. The seven
 Dispatch / Returns / Review paths are answered by service.py, which
 compiles each into separately judged Stream acts (docs/bridges/).
-Genero, the router (genero/, docs/agreements/genero.md), answers
+Genero, the router (genero/, docs/services/genero.md), answers
 /api/genero/*; agent tasks it delivers go through dispatch.assign.
 Long returns go through Stream's CAS HTTP on the same backend and token.
 """
@@ -20,6 +20,8 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+from bank import service as bank_service  # noqa: E402
+import catalog  # noqa: E402
 from records import service as records_service  # noqa: E402
 from genero import service as router_service  # noqa: E402
 from jobs import service as jobs_service  # noqa: E402
@@ -51,7 +53,8 @@ ALLOWED = (FORWARDED | set(service.ROUTES) | set(router_service.ROUTES)
            | set(sync_service.ROUTES)
            | set(preparation_service.ROUTES)
            | set(register_service.ROUTES)
-           | set(report_service.ROUTES))
+           | set(report_service.ROUTES) | set(bank_service.ROUTES)
+           | {catalog.ROUTE})
 
 
 def handle(request, backend=None, cas=None):
@@ -68,6 +71,14 @@ def handle(request, backend=None, cas=None):
                 "rule": "plan-sign-unavailable",
                 "reason": "Exact plan/sign is not implemented for this operation; nothing was submitted."}
     call = backend if backend is not None else http_call()
+    if path == catalog.ROUTE:
+        return catalog.operations(ALLOWED, (
+            bank_service, records_service, jobs_service, money_service,
+            sync_service, preparation_service, register_service,
+            report_service, router_service))
+    if path in bank_service.ROUTES:
+        return bank_service.route(path, body, backend
+                                  if backend is not None else http_call())
     if path in records_service.ROUTES:
         return records_service.route(path, body, call)
     if path in money_service.ROUTES:

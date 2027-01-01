@@ -53,3 +53,12 @@ uses no counter.
 
 **Profile types** are things of kind `profile` that gather other things. They
 group only; they do not yet grant or limit anything.
+
+**Bonjour:** what `bonjour send` writes to the board (new, name, same as) is read
+here under Bonjour's own ids and written codes, when the board owner sent it. An
+unnamed thing is known by its number. A thing may also be made here from a
+`bonjour-birth/1` record, which keeps its id. Stream trusts one signing key per
+operator name, so Bonjour signs with the station's key. Bonjour marks its
+records private, so Genero tells nothing outside the names they carry. Kinds
+made by Bonjour are taken as written; this service makes `asset` and
+`contract` too. Not read back: Bonjour does not learn of things made here.

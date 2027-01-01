@@ -1,8 +1,8 @@
-# Service agreements
+# Services
 
 One page per service: what it offers, what it answers, how to retry and what it
 leaves out. These describe the code as it is, not as proposed; the proposal for a
-common form is in [SERVICE-AGREEMENT-DRAFT.md](../SERVICE-AGREEMENT-DRAFT.md).
+common form is in [SERVICE-DRAFT.md](../SERVICE-DRAFT.md).
 
 - [Dispatch, returns and review](provider.md)
 - [Publishing and filing](publishing.md)
@@ -13,6 +13,7 @@ common form is in [SERVICE-AGREEMENT-DRAFT.md](../SERVICE-AGREEMENT-DRAFT.md).
 - [Money](money.md)
 - [Sync](sync.md)
 - [Preparation](preparation.md)
+- [Question bank](bank.md)
 - [Register](register.md)
 - [Report](report.md)
 
