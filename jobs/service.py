@@ -13,11 +13,13 @@ FIELDS = {
                {"project", "ack_required", "schedule"} | ON_BEHALF),
     "ack": ({"job"}, SIGNABLE),
     "report": ({"kind", "text"}, {"job", "start", "end", "corrects",
-                                  "customer", "place", "project"} | SIGNABLE),
+                                  "customer", "place", "project", "for",
+                                  "by"} | SIGNABLE),
+    "choose": ({"report", "over"}, {"by"}),
     "accept": ({"report"}, {"reason"} | ON_BEHALF),
     "refuse_report": ({"report", "reason"}, ON_BEHALF),
     "rule": ({"review"}, {"self_review"}),
-    "delegate": ({"person", "rights"}, set()),
+    "delegate": ({"person", "rights"}, {"group"}),
     "undelegate": ({"delegation"}, set()),
     "schedule": ({"instruction", "assignee", "customer", "place", "every",
                   "start"}, {"end", "project"}),
@@ -158,6 +160,10 @@ class JobsService(Service):
             job = self.listed(op, state, state.jobs, job, "job")
         data = {"kind": body["kind"]} if job is None else \
             {"job": job, "kind": body["kind"]}
+        for name in ("for", "by"):
+            if body.get(name) is not None:
+                self.thing(op, state, body[name], ("person",), "person")
+                data[name] = body[name]
         if body["kind"] not in ("done", "time", "note"):
             self.refuse(op, "kind", "a report is done, time or note")
         if body["kind"] == "done" and job is None:
@@ -180,7 +186,35 @@ class JobsService(Service):
                             "and kind")
             data["corrects"] = old
             cites.append(old)
-        return self.text(op, body["text"]), cites, data, lambda: None
+        def check():
+            who, subject = body.get("by"), body.get("for")
+            if subject is None:
+                return
+            if who is not None and state.root(who) != state.root(subject) \
+                    and not state.may(who, "enter", subject):
+                self.refuse(op, "not-delegated", "entering for another needs "
+                            "that right in a group they belong to")
+        return self.text(op, body["text"]), cites, data, check
+
+    def plan_choose(self, op, state, body):
+        report = self.listed(op, state, state.reports, body["report"],
+                             "report")
+        over = self.listed(op, state, state.reports, body["over"], "report")
+
+        def check():
+            if over not in state.clashes(report):
+                self.refuse(op, "no-clash", "those two do not clash")
+            who = body.get("by")
+            subject = state.subject(state.reports[report])
+            if who is not None and state.root(who) != subject \
+                    and not state.may(who, "correct", subject):
+                self.refuse(op, "not-delegated", "choosing for another needs "
+                            "the right to correct in their group")
+        data = {"report": report, "over": over}
+        if body.get("by") is not None:
+            self.thing(op, state, body["by"], ("person",), "person")
+            data["by"] = body["by"]
+        return "chose", [report, over], data, check
 
     def plan_review(self, op, state, body, default):
         report = self.listed(op, state, state.reports, body["report"],
@@ -227,11 +261,18 @@ class JobsService(Service):
         person = self.thing(op, state, body["person"], ("person",), "person")
         rights = body["rights"]
         if not isinstance(rights, list) or \
-                not set(rights) <= {"assign", "accept"}:
-            self.refuse(op, "rights", "rights are assign and accept")
-        return ("delegated", [person],
-                {"person": body["person"], "rights": sorted(rights)},
-                lambda: None)
+                not set(rights) <= {"assign", "accept", "enter", "correct"}:
+            self.refuse(op, "rights",
+                        "rights are assign, accept, enter and correct")
+        data = {"person": body["person"], "rights": sorted(rights)}
+        cites = [person]
+        group = body.get("group")
+        if group is not None:
+            cites.append(self.thing(op, state, group, ("profile",), "profile"))
+            data["group"] = group
+        elif set(rights) & {"enter", "correct"}:
+            self.refuse(op, "rights", "enter and correct are given in a group")
+        return "delegated", cites, data, lambda: None
 
     def plan_undelegate(self, op, state, body):
         def check():

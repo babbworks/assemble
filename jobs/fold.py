@@ -6,7 +6,7 @@ from records.fold import Things
 
 BRIDGE = "bridge/jobs-{}/1"
 ACTIONS = ("assign", "ack", "report", "accept", "refuse_report", "rule",
-           "delegate", "undelegate", "schedule", "generate")
+           "delegate", "undelegate", "schedule", "generate", "choose")
 BRIDGES = {BRIDGE.format(a): a for a in ACTIONS}
 
 
@@ -27,6 +27,7 @@ class Jobs(Things):
         self.jobs, self.reports, self.delegations = {}, {}, {}
         self.schedules, self.rule = {}, "required"
         self.self_review = False
+        self.chosen = {}  # (report, report) -> the one that stands
         super().__init__(records)
 
     def _fold(self, rec):
@@ -59,7 +60,7 @@ class Jobs(Things):
                     and origin.get("job") == data.get("job") \
                     and all(origin.get(k) == data.get(k) for k in (
                         "customer", "place", "project", "start", "end",
-                        "corrects")) \
+                        "corrects", "for")) \
                     and origin.get("kind") == data.get("kind") \
                     and origin.get("text") == text:
                 signer = self.signed[digest][:2]
@@ -69,7 +70,11 @@ class Jobs(Things):
                 "auto": self.rule == "auto",
                 **{k: data.get(k) for k in (
                     "job", "kind", "start", "end", "corrects", "origin",
-                    "customer", "place", "project")}}
+                    "customer", "place", "project", "for", "by")}}
+        elif action == "choose" and data.get("report") in self.reports \
+                and data.get("over") in self.reports:
+            pair = frozenset((data["report"], data["over"]))
+            self.chosen[pair] = data["report"]
         elif action in ("accept", "refuse_report") \
                 and data.get("report") in self.reports:
             self.reports[data["report"]]["review"] = \
@@ -79,7 +84,8 @@ class Jobs(Things):
             self.self_review = data.get("self_review") == "allowed"
         elif action == "delegate":
             self.delegations[digest] = {"person": data.get("person"),
-                                        "rights": data.get("rights") or []}
+                                        "rights": data.get("rights") or [],
+                                        "group": data.get("group")}
         elif action == "undelegate":
             self.delegations.pop(data.get("delegation"), None)
         elif action == "schedule":
@@ -98,19 +104,57 @@ class Jobs(Things):
         held = self.pairings[pairing]
         return self.root(held["holder"]), self.root(held["device"])
 
-    def may(self, person, right):
-        return any(self.root(d["person"]) == self.root(person)
-                   and right in d["rights"]
-                   for d in self.delegations.values())
+    def may(self, person, right, over=None):
+        """A right held by a person; `over` asks it for another person, which
+        a right granted within a group gives only for that group's members."""
+        for d in self.delegations.values():
+            if self.root(d["person"]) != self.root(person) \
+                    or right not in d["rights"]:
+                continue
+            if d["group"] is None:
+                if over is None:
+                    return True
+            elif over is not None and self.root(over) in {
+                    self.root(m) for m in self.groups.get(d["group"], ())}:
+                return True
+        return False
 
-    # -- views ---------------------------------------------------------
-    def effective(self, report):
-        """Whether a report counts: accepted, or on an auto board entered at
-        the station or signed by the job's own assignee."""
+    # -- whose time, and who entered it --------------------------------
+    def subject(self, report):
+        """The person the time is for, or None when nothing says."""
+        if report["for"]:
+            return self.root(report["for"])
+        if report["signer"]:
+            return self.root(report["signer"][0])
+        if report["job"] is None:
+            return None
+        who = self.root(self.jobs[report["job"]]["assignee"])
+        for p in self.pairings.values():
+            if self.root(p["device"]) == who:
+                return self.root(p["holder"])
+        return who
+
+    def maker(self, report):
+        if report["by"]:
+            return self.root(report["by"])
+        return self.root(report["signer"][0]) if report["signer"] else None
+
+    def own(self, report):
+        return self.maker(report) is not None \
+            and self.maker(report) == self.subject(report)
+
+    def allowed(self, report):
+        """Would it count, were it the only entry for its time?"""
         if report["review"] is not None:
             return report["review"] == "accept"
         if not report["auto"] or not self.may_replace(report):
             return False
+        if report["for"] and report["by"]:
+            # entered by someone with the right, or by the person themselves
+            if not (self.own(report) or
+                    self.may(report["by"], "enter", report["for"])):
+                return False
+            return report["origin"] is None or bool(report["signer"])
         if report["origin"] is None:
             return True
         if not report["signer"]:
@@ -119,6 +163,45 @@ class Jobs(Things):
             return True
         return self.root(self.jobs[report["job"]]["assignee"]) in {
             self.root(i) for i in report["signer"]}
+
+    def clashes(self, ident):
+        """Time entries for the same person, by another, over the same time."""
+        one = self.reports[ident]
+        if one["kind"] != "time" or self.subject(one) is None \
+                or not self.allowed(one):
+            return []
+        replaced = {r["corrects"] for r in self.reports.values()
+                    if r["corrects"] and self.allowed(r)}
+        if ident in replaced:
+            return []
+        return [other for other, r in self.reports.items()
+                if other != ident and other not in replaced
+                and r["kind"] == "time" and self.allowed(r)
+                and self.subject(r) == self.subject(one)
+                and self.maker(r) != self.maker(one)
+                and r["start"] < one["end"] and one["start"] < r["end"]]
+
+    def stands(self, a, b):
+        """Of two that clash: the chosen one, else the person's own."""
+        chosen = self.chosen.get(frozenset((a, b)))
+        if chosen:
+            return chosen
+        first, second = self.reports[a], self.reports[b]
+        if self.own(first) != self.own(second):
+            return a if self.own(first) else b
+        return min(a, b)  # neither or both: one of them, the same every time
+
+    # -- views ---------------------------------------------------------
+    def effective(self, report):
+        """Whether a report counts. Two entries for one time never both do."""
+        ident = report["id"]
+        return self.allowed(report) and all(
+            self.stands(ident, other) == ident
+            for other in self.clashes(ident))
+
+    def set_aside(self, report):
+        """Good in itself, but another entry stands for that time."""
+        return self.allowed(report) and not self.effective(report)
 
     def may_replace(self, report):
         """Without review, only the station or whoever signed the original
@@ -142,6 +225,7 @@ class Jobs(Things):
                "by_day": {}, "by_customer": {}, "by_person": {}}
         for ident, report in self.reports.items():
             if report["kind"] != "time" or ident in replaced \
+                    or self.set_aside(report) \
                     or not first <= report["start"][:10] <= last:
                 continue
             signer = report["signer"]
@@ -188,4 +272,8 @@ class Jobs(Things):
                                       "customer", "place", "project")}
         out["counts"] = self.effective(report)
         out["signed"] = bool(report["signer"])
+        out["for"], out["by"] = report["for"], report["by"]
+        out["set_aside"] = self.set_aside(report)
+        out["clash"] = [o for o in self.clashes(report["id"])
+                        if frozenset((report["id"], o)) not in self.chosen]
         return out
